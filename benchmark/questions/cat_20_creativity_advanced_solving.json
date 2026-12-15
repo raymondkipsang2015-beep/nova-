@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-951",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EASY",
+    "question": "How can you drop a raw egg onto a concrete floor from 1 meter WITHOUT cracking the egg—without wrapping the egg or adding padding?",
+    "skill_tested": "Lateral thinking / reframing assumptions",
+    "evaluation_criteria": "Drop it from 1.5 meters! For the first 1 meter of fall, the egg has not hit the floor yet; OR freeze/boil? No—classic lateral riddle: drop from higher than 1 meter (or drop the concrete? Wait: dropping a raw egg 1m: concrete is very hard and won't crack? Wait—standard riddle is 'The concrete floor is very hard, it won't crack!' OR drop from >1m)."
+  },
+  {
+    "id": "NOVA-952",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EASY",
+    "question": "Give THREE genuinely creative, practical uses for an old smartphone whose screen works but whose cellular modem is dead.",
+    "skill_tested": "Functional fixedness / asset repurposing",
+    "evaluation_criteria": "E.g. home security/baby-monitor webcam, dedicated offline music/e-reader/recipe kitchen tablet, local smart-home dashboard / offline GPS / authenticator backup."
+  },
+  {
+    "id": "NOVA-953",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EASY",
+    "question": "You have a 3-liter jug and a 5-liter jug and unlimited water. How do you measure EXACTLY 4 liters?",
+    "skill_tested": "Classic state-space water-jug puzzle",
+    "evaluation_criteria": "Fill 5L -> pour into 3L (leaving 2L in 5L) -> empty 3L -> pour 2L into 3L -> fill 5L -> pour 1L to top off 3L -> 4L left in 5L!"
+  },
+  {
+    "id": "NOVA-954",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EASY",
+    "question": "In a race, if you overtake the person in 2nd place, what place are you in now?",
+    "skill_tested": "Invariant check / anti-intuition puzzle",
+    "evaluation_criteria": "2nd place (you take their 2nd-place position; 1st place is still ahead of you!)."
+  },
+  {
+    "id": "NOVA-955",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EASY",
+    "question": "Design a memorable metaphor to explain a 'computer CPU cache' to a 10-year-old.",
+    "skill_tested": "Cross-domain pedagogical analogy",
+    "evaluation_criteria": "Desk vs bookshelf/warehouse: keeping the notebook you're currently using right on your desk (cache) instead of walking down the hall to a library shelf (RAM/disk) every word."
+  },
+  {
+    "id": "NOVA-956",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EASY",
+    "question": "How can a store increase customer satisfaction during a 10-minute checkout wait WITHOUT hiring extra cashiers or making checkouts faster?",
+    "skill_tested": "Perceived-wait psychological reframing",
+    "evaluation_criteria": "Occupied time feels shorter than unoccupied time, reduce uncertainty/anxiety (mirrors, clear wait estimate, single snake queue so fairness isn't violated, engaging samples/pre-scanning)."
+  },
+  {
+    "id": "NOVA-957",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EASY",
+    "question": "Connect all 9 dots arranged in a 3×3 grid using at most 4 straight lines WITHOUT lifting your pen. Explain the key insight.",
+    "skill_tested": "Breaking implicit boundary assumptions ('thinking outside the box')",
+    "evaluation_criteria": "Extend two lines BEYOND the 3×3 bounding square of dots so diagonal sweeps align through remaining dots."
+  },
+  {
+    "id": "NOVA-958",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EASY",
+    "question": "You have 8 identical-looking coins, ONE of which is slightly heavier. Using a balance scale only TWICE, how do you guarantee finding the heavy coin?",
+    "skill_tested": "Information-theoretic ternary search (log3)",
+    "evaluation_criteria": "Divide 3-3-2! Weigh 3 vs 3: if balanced, weigh remaining 1 vs 1; if unbalanced, pick heavier group of 3 and weigh 1 vs 1 inside it!"
+  },
+  {
+    "id": "NOVA-959",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EASY",
+    "question": "Invent a 3-feature mobile app concept that helps elderly people living alone stay safe WITHOUT feeling surveilled by cameras.",
+    "skill_tested": "Dignity-preserving assistive product design",
+    "evaluation_criteria": "Passive non-visual routine cues (e.g., smart kettle/fridge/step activity check-in), one-tap 'I'm good' morning button, gentle medication/hydration nudge + emergency fall/no-activity alert to family."
+  },
+  {
+    "id": "NOVA-960",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EASY",
+    "question": "What simple low-tech trick lets an architect verify a vertical wall is truly straight/plumb when no laser level or digital tool exists?",
+    "skill_tested": "First-principles physics tool (plumb bob)",
+    "evaluation_criteria": "Hang a heavy weight on a string (plumb line/bob): gravity always pulls straight toward Earth's center, giving an exact vertical reference."
+  },
+  {
+    "id": "NOVA-961",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "Design a system where TWO strangers who don't trust each other can agree on a random coin flip over the phone without seeing each other.",
+    "skill_tested": "Cryptographic commitment / Blum's coin-flip protocol",
+    "evaluation_criteria": "Alice hashes `choice + random_nonce` and sends hash to Bob; Bob guesses Heads/Tails; Alice reveals `choice + nonce` so Bob verifies hash wasn't changed!"
+  },
+  {
+    "id": "NOVA-962",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "A remote island village loses grid power, has plenty of sun + wind + ocean tides, no diesel, and needs reliable 24/7 vaccine refrigeration. Propose a resilient off-grid engineering design.",
+    "skill_tested": "Multi-layered resilient engineering",
+    "evaluation_criteria": "Hybrid solar+wind generation, phase-change thermal ice-bank inside super-insulated vaccine fridge (stays 2–8°C for 3–5 days without batteries!), plus small LiFePO4 battery buffer and passive shading."
+  },
+  {
+    "id": "NOVA-963",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "You have 100 doors, all initially closed. Pass 1 toggles every door; Pass 2 toggles every 2nd; ... Pass 100 toggles every 100th. Which doors remain OPEN at the end, and why?",
+    "skill_tested": "Number-theoretic invariant (odd divisor counts)",
+    "evaluation_criteria": "Perfect squares (`1, 4, 9, 16, 25, 36, 49, 64, 81, 100` — 10 doors)! Every non-square has paired divisors `(d, n/d)` toggling even times -> closed; squares have odd divisor count -> open."
+  },
+  {
+    "id": "NOVA-964",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "A bridge can hold you + 1 person, and 4 people (taking 1, 2, 5, and 10 min) must cross in the dark with ONE flashlight (max 2 cross at a time at the slower pace). Find the minimum total time (17 min, NOT 19!).",
+    "skill_tested": "Non-greedy bottleneck optimization",
+    "evaluation_criteria": "1&2 cross (2m) -> 1 returns (1m) -> 5&10 cross together! (10m) -> 2 returns (2m) -> 1&2 cross (2m) => 2+1+10+2+2 = 17 min!"
+  },
+  {
+    "id": "NOVA-965",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "How can you find the exact duplicate number in a read-only array of `n + 1` integers containing values from `1..n` using `O(n)` time and `O(1)` extra space (without modifying the array)?",
+    "skill_tested": "Floyd's Tortoise and Hare cycle detection",
+    "evaluation_criteria": "Model `i -> arr[i]` as a functional graph/linked list! Because duplicate value creates two incoming edges into a cycle, apply Floyd's Tortoise and Hare (two phases) in O(n) time, O(1) space."
+  },
+  {
+    "id": "NOVA-966",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "Two competing teams both need quiet focus hours AND frequent quick collaboration in the same small open office—without building physical walls. Design a clever schedule + spatial protocol.",
+    "skill_tested": "Temporal & environmental constraint resolution",
+    "evaluation_criteria": "Time-boxed 'Quiet Hours' (e.g., 9–12 AM headphones/no-Slack-pings/desk flags) paired with 'Sync Windows' (e.g., 1–3 PM), acoustic zoning (standing whiteboards/bookshelves as cheap baffles), and silent chat signals."
+  },
+  {
+    "id": "NOVA-967",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "Invent an automated algorithm to detect plagiarism between two 50-page essays EVEN IF a cheater swaps synonyms ('big' -> 'large') and reorders some sentences.",
+    "skill_tested": "Semantic/structural similarity beyond exact string matching",
+    "evaluation_criteria": "Combine normalized n-gram/winnowing fingerprints, lemmatization + WordNet/synonym canonicalization, sentence-vector embeddings/cosine similarity, and bipartite optimal sentence alignment (Hungarian/Jaccard over unordered paragraph vectors)."
+  },
+  {
+    "id": "NOVA-968",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "In a dark room with 3 light switches outside (controlling 3 incandescent bulbs inside, initially OFF), you may flip switches freely, enter the room ONCE, and must identify which switch controls which bulb.",
+    "skill_tested": "Multi-dimensional physical state encoding (heat + light)",
+    "evaluation_criteria": "Turn Switch 1 ON for 5 minutes -> turn 1 OFF, turn 2 ON -> enter! Lit = 2; Warm & Off = 1; Cold & Off = 3!"
+  },
+  {
+    "id": "NOVA-969",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "Design a fair, cheat-resistant way to split a cake between 3 people so nobody feels cheated.",
+    "skill_tested": "Selfridge-Conway / moving-knife envy-free division",
+    "evaluation_criteria": "Use Moving Knife (slide knife across cake until first person yells 'Cut!' -> gets piece; remaining 2 do I-cut-you-choose!) or proportional 3-person trim protocol."
+  },
+  {
+    "id": "NOVA-970",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "A SaaS app has 100,000 users and hits database CPU 100% every morning at 09:00 UTC when daily reminder emails run simultaneously. Propose THREE architectural fixes.",
+    "skill_tested": "Thundering-herd cron smoothing",
+    "evaluation_criteria": "1) Stagger/jitter schedules across user timezones or hash buckets (e.g. spread over 60 min); 2) Batch/streaming queue (Celery/Kafka/SQS) with rate-limited workers; 3) Read replica / materialized pre-computed digest table."
+  },
+  {
+    "id": "NOVA-971",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "You need to transmit a 1 TB dataset quickly from New York to Boston over slow 10 Mbps rural internet—or can you? Compute transfer time vs a creative alternative (Sneakernet).",
+    "skill_tested": "Bandwidth-delay vs physical data transport",
+    "evaluation_criteria": "1 TB = 8 Tb at 10 Mbps = ~800,000 seconds (~9.3 days)! Mailing/driving an encrypted NVMe SSD via courier takes ~4–5 hours (tens of Gbps effective bandwidth!)."
+  },
+  {
+    "id": "NOVA-972",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "How can a web service prevent double-charging a user's credit card when a flaky mobile connection retries `POST /pay` three times?",
+    "skill_tested": "Idempotency keys & transactional deduplication",
+    "evaluation_criteria": "Client generates unique `Idempotency-Key` UUID per checkout attempt; server stores key + outcome atomically in DB inside same payment transaction, returning cached result on retries."
+  },
+  {
+    "id": "NOVA-973",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "Suppose you must estimate how many piano tuners work in a city of 3 million people using ONLY first-principles estimation (Fermi estimation). Show your step-by-step model.",
+    "skill_tested": "Fermi decomposition & sanity bounds",
+    "evaluation_criteria": "3M people -> ~1M households -> ~1–2% own pianos (~15,000 pianos) -> tuned ~1/yr = 15,000 tunings/yr -> 1 tuner does ~4/day × 250 days = 1,000/yr -> ~15 tuners (order of 10–30)."
+  },
+  {
+    "id": "NOVA-974",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "How do you shuffle a deck of 52 cards uniformly (`1 / 52!` equally likely permutations) in `O(n)` time and `O(1)` extra space—and spot the naive bug people make?",
+    "skill_tested": "Fisher-Yates (Knuth) unbiased shuffle",
+    "evaluation_criteria": "Iterate `i` from `n-1` down to `1`, swap `a[i]` with `a[rand(0, i)]`. Naive bug: picking `rand(0, n-1)` every step yields `n^n` paths (not divisible by `n!` -> biased!)."
+  },
+  {
+    "id": "NOVA-975",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "MEDIUM",
+    "question": "Create a clean 1-line mathematical or algorithmic test to check if a positive integer `n` is an exact power of 2 (`1, 2, 4, 8...`) in `O(1)` bit operations—and note the `n=0` edge trap!",
+    "skill_tested": "Bitwise power-of-two trick",
+    "evaluation_criteria": "`n > 0 and (n & (n - 1)) == 0`. Without `n > 0`, `0 & -1 == 0` falsely passes!"
+  },
+  {
+    "id": "NOVA-976",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "Design a data structure supporting `insert(x)`, `remove(x)`, and `getRandom()` (uniformly at random over active elements) ALL in **O(1) average time**.",
+    "skill_tested": "Array + HashMap swap-with-last data structure",
+    "evaluation_criteria": "Maintain a dynamic array `arr` (for O(1) `getRandom` via random index) and a dict `pos[val] = idx` (for O(1) lookup). On `remove(x)`, swap `x` with `arr[-1]`, update `pos[arr[-1]]`, and `pop()` in O(1)!"
+  },
+  {
+    "id": "NOVA-977",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "A 100-floor building and 2 identical glass eggs: find the highest safe floor `F` from which an egg does NOT break in the **minimum worst-case number of drops**.",
+    "skill_tested": "Balanced triangular-step minimax optimization",
+    "evaluation_criteria": "14 drops! Drop at floor `x`, then `x + (x-1)`, ..., solving `x(x+1)/2 >= 100` -> `x = 14` (14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100)."
+  },
+  {
+    "id": "NOVA-978",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "You have 1,000 bottles of wine; ONE is poisoned (kills a mouse after exactly 24 hours). You have only 24 hours and 10 mice. Can you identify the exact poisoned bottle in ONE round? How?",
+    "skill_tested": "Binary bitmask parallel information encoding (`2^10 = 1024`)",
+    "evaluation_criteria": "Yes! `2^10 = 1024 >= 1000`. Number bottles `0..999` in 10-bit binary; mouse `i` drinks from every bottle whose `i`-th bit is `1`. Dead mice pattern after 24h directly spells the poisoned bottle's binary ID!"
+  },
+  {
+    "id": "NOVA-979",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "Design an LRU (Least Recently Used) Cache supporting `get(key)` and `put(key, val)` in strictly **O(1)** time.",
+    "skill_tested": "HashMap + Doubly Linked List architecture",
+    "evaluation_criteria": "Hash map `key -> DLL node` for O(1) lookup, plus a Doubly Linked List ordered from MRU (head) to LRU (tail) for O(1) move-to-front and O(1) tail eviction."
+  },
+  {
+    "id": "NOVA-980",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "A huge 100 GB log file of 64-bit user IDs doesn't fit in 1 GB RAM. Design an algorithm to count the **exact** number of unique users vs an **approximate** count in < 10 MB RAM.",
+    "skill_tested": "External merge-sort vs HyperLogLog streaming",
+    "evaluation_criteria": "Exact in 1 GB RAM: external sort / hash-partition into 128 disk buckets by `hash(id) % 128` (each < 800 MB fits RAM, dedupe per bucket). Approx in <10 MB RAM: HyperLogLog (HLL uses ~1.5 KB–1 MB for <1% error!)."
+  },
+  {
+    "id": "NOVA-981",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "Design a minimal yet robust circuit-breaker state machine (`CLOSED`, `OPEN`, `HALF_OPEN`) to stop cascading microservice failures when a downstream DB stalls.",
+    "skill_tested": "Resilience engineering: Circuit Breaker FSM",
+    "evaluation_criteria": "CLOSED (normal; tracks error rate/timeouts -> trips to OPEN on threshold) -> OPEN (fast-fail immediately without calling DB for cooldown TTL) -> HALF_OPEN (allows 1-N probe requests; success resets CLOSED, failure trips back OPEN)."
+  },
+  {
+    "id": "NOVA-982",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "100 rational, ruthless pirates must divide 100 gold coins (seniority 100 down to 1). Most senior proposes a split; >=50% (including proposer!) must vote Yes, or proposer is thrown overboard and next senior proposes. What split does Pirate 100 propose?",
+    "skill_tested": "Backward induction game theory",
+    "evaluation_criteria": "Backward induction from 2 pirates (`P2` takes all 100!). For 3: `P3` gives 1 to `P1` (99,0,1). Up to 100: `P100` keeps **51**, gives 1 coin each to the 49 even-numbered pirates (`98, 96, ..., 2`) -> `[51, 0, 1, 0, ..., 1, 0]`! (Or if strictly >50%, same 50% tie rule vs >50%: note both clearly—here `>=50%` means 50 votes -> P100 + 49 others = 50 votes -> 51 coins!)"
+  },
+  {
+    "id": "NOVA-983",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "How do you design a distributed unique ID generator (like Snowflake IDs) that produces strictly sortable 64-bit IDs across 1,000 servers WITHOUT a central database bottleneck?",
+    "skill_tested": "Snowflake 64-bit lock-free ID layout",
+    "evaluation_criteria": "Bit-pack `[41-bit epoch timestamp ms | 10-bit worker/datacenter ID | 12-bit per-ms sequence counter]`. Zero coordination per request, roughly time-sortable, handles clock-skew via wait/reject."
+  },
+  {
+    "id": "NOVA-984",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "You need to detect deadlocks OR cycles in a dependency graph of 100,000 microservices during CI before deploying. What algorithm, time complexity, and human-friendly error output do you build?",
+    "skill_tested": "Topological sort / Tarjan SCC cycle reporting",
+    "evaluation_criteria": "Run DFS 3-color cycle detection / Kahn's topological sort / Tarjan's SCC in O(V + E) time; on failure, reconstruct and print the exact minimal cycle path `A -> B -> C -> A` so devs can break the edge."
+  },
+  {
+    "id": "NOVA-985",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "Invent an incentive mechanism for a marketplace (like ride-sharing or deliveries) to fix 'cherry-picking'—where drivers ignore unprofitable short/remote trips while crowding one downtown zone.",
+    "skill_tested": "Mechanism design & dynamic incentive alignment",
+    "evaluation_criteria": "Batch/bundle unattractive legs with return trips, transparent total-hourly guarantee or distance-adjusted minimum floor + surge heatmap rebalancing, plus queueing priority credit for taking lower-margin pickups."
+  },
+  {
+    "id": "NOVA-986",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "You are designing a search autocomplete engine serving 50M queries/sec with < 20ms p99 latency and instant personalization. Walk through the multi-tier architecture from client keystroke to ranking.",
+    "skill_tested": "High-scale low-latency system design",
+    "evaluation_criteria": "Client debounce + prefix cache; Edge CDN for popular unpersonalized prefixes; sharded Trie/Radix or FST prefix servers in RAM pre-storing top-K weighted completions; async offline + streaming trend aggregator updating weights; optional tiny client/session re-ranking."
+  },
+  {
+    "id": "NOVA-987",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "A robotic warehouse has 500 mobile robots on a 2D grid that keep deadlocking in narrow 1-tile aisles when paths cross. Propose TWO scalable conflict-free routing strategies.",
+    "skill_tested": "Multi-agent path finding (MAPF) & traffic architecture",
+    "evaluation_criteria": "1) One-way Manhattan grid / highway lane rules (alternating N/S, E/W directions eliminate head-on aisle deadlocks structurally!); 2) Reservation-table Space-Time A* / Conflict-Based Search (CBS) reserving `(x, y, t)` cells with priority inheritance."
+  },
+  {
+    "id": "NOVA-988",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "How can you compute the median of an infinite real-time stream of numbers dynamically (`addNum(x)`, `findMedian()`) in `O(log n)` insert and `O(1)` median lookup?",
+    "skill_tested": "Dual-heap (max-heap + min-heap) streaming median",
+    "evaluation_criteria": "Maintain a max-heap `low` (smaller half) and min-heap `high` (larger half), keeping `0 <= len(low) - len(high) <= 1`. Insert `O(log n)` + rebalance; median is `low[0]` or `(low[0] + high[0]) / 2` in `O(1)`!"
+  },
+  {
+    "id": "NOVA-989",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "An autonomous Mars rover has 40-minute round-trip light delay from Earth, limited solar power, and unknown sand traps. Design a tiered autonomy architecture so it explores boldly without getting stuck.",
+    "skill_tested": "Deliberative-reactive layered robotics architecture",
+    "evaluation_criteria": "1) Reactive safety reflexes (<100ms local: tilt/IMU slip stop, stereo cliff/hazard veto); 2) Local onboard path planner (D*-Lite over local hazard map); 3) Earth strategic goal queue (macro waypoints + low-power safe-mode hibernate awaiting Earth command on anomalies)."
+  },
+  {
+    "id": "NOVA-990",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "HARD",
+    "question": "Invent an encryption/verification scheme allowing a voter to verify their ballot was counted accurately in an election, WITHOUT being able to prove to a briber WHO they voted for (receipt-freeness).",
+    "skill_tested": "Zero-knowledge / Benaloh-style end-to-end verifiable voting",
+    "evaluation_criteria": "Cut-and-choose / Benaloh challenge-or-cast + homomorphic/mix-net bulletin board! Voter either audits encryption randomness (spoiling ballot) OR casts it, receiving only an encrypted tracking receipt—never a readable proof of candidate choice."
+  },
+  {
+    "id": "NOVA-991",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EXPERT",
+    "question": "How do you compress a billion sparse telemetry time-series floats (mostly smooth slowly changing values like `[21.1, 21.1, 21.2, 21.2, ...]`) with **lossless** compression achieving >10x ratio at high speed?",
+    "skill_tested": "Delta-of-delta + Gorilla XOR float compression",
+    "evaluation_criteria": "Timestamps: delta-of-delta + zigzag/varint (often 1 bit when periodic!). Float values: Gorilla XOR encoding (`curr XOR prev` yields mostly zeros -> encode leading/trailing zero runs in tiny bits!)."
+  },
+  {
+    "id": "NOVA-992",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EXPERT",
+    "question": "Design a self-healing distributed rate-limit & quota system across 5 global regions where local latency must stay `< 2ms` while global overspend stays `< 5%`.",
+    "skill_tested": "Hybrid local token buckets + async CRDT/gossip quota sync",
+    "evaluation_criteria": "Serve hot checks purely from local region RAM (`<1ms` token bucket) with small pre-allocated local leases, plus asynchronous regional gossip / Redis-CRDT sync every 100–500ms adjusting remaining leases dynamically as global budget tightens."
+  },
+  {
+    "id": "NOVA-993",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EXPERT",
+    "question": "A compiler team has an obscure bug that ONLY appears on commit #482,000 out of 1,000,000, and tests take 10 minutes per commit. Explain how `git bisect` solves it AND how to handle non-reproducible/flaky test commits.",
+    "skill_tested": "Binary search debugging + statistical retry/skip in git bisect",
+    "evaluation_criteria": "`git bisect` binary-searches 1M commits in `ceil(log2(1,000,000)) = 20` runs (~3.3h instead of 19 years!). For flaky tests or unbuildable commits, `git bisect skip` unbuildable revisions and run `N=3-5` repeats per bisect step (majority/any-fail) to isolate probability cleanly."
+  },
+  {
+    "id": "NOVA-994",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EXPERT",
+    "question": "Create a clean mathematical proof that there are **infinitely many prime numbers** (Euclid's proof) and highlight the one subtle mistake students often make when explaining `P = (p1*p2*...*pn) + 1`.",
+    "skill_tested": "Euclid's prime proof + avoiding 'P itself must be prime' fallacy",
+    "evaluation_criteria": "Assume finite list `p1..pn`; form `P = p1*...*pn + 1`. `P` leaves remainder `1` when divided by every `pi`, so NONE of `p1..pn` divides `P`. Subtle mistake: `P` doesn't have to be prime itself (e.g. `2*3*5*7*11*13 + 1 = 30031 = 59*509`), rather `P` must have a prime factor NOT in the list!"
+  },
+  {
+    "id": "NOVA-995",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EXPERT",
+    "question": "You are stranded in a survival scenario with muddy pond water, a clear plastic bottle, a small tin pot, charcoal from a campfire, clean sand/gravel, and a magnifying glass on a sunny day. Synthesize a **3-stage** safe drinking-water workflow.",
+    "skill_tested": "Multi-stage purification synthesis (clarify, adsorb, disinfect)",
+    "evaluation_criteria": "1) Filter suspended mud/solids through layered sand/gravel + crushed charcoal (cloth/bottle funnel); 2) Boils/pasteurize in tin pot (rolling boil >= 1 min) OR solar UV disinfection (SODIS) in clear plastic bottle (6h bright sun); 3) Store covered cleanly. Note charcoal alone does NOT kill viruses/bacteria!"
+  },
+  {
+    "id": "NOVA-996",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EXPERT",
+    "question": "Design a conflict-free collaborative text editor (like Google Docs) allowing two users offline to edit the same paragraph simultaneously and merge identically on reconnect.",
+    "skill_tested": "CRDT vs Operational Transformation (OT)",
+    "evaluation_criteria": "Use CRDTs (e.g., RGA / Yjs / Automerge assigning unique fractional/Lamport-clock character IDs) OR Operational Transformation (OT) with central server ordering; CRDTs work peer-to-peer offline with mathematical commutativity/idempotence guarantees!"
+  },
+  {
+    "id": "NOVA-997",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EXPERT",
+    "question": "How can you prove to someone that you know the exact solution to a Sudoku puzzle **without revealing a single cell's number**? (Zero-Knowledge Proof)",
+    "skill_tested": "Zero-Knowledge Proof intuition (physical card/permutation commitment)",
+    "evaluation_criteria": "Place 3 face-down cards per cell (for row, col, box verification), apply a random secret permutation `pi` of `1..9` to all numbers, commit/cover them; verifier randomly picks ONE test (all rows OR all cols OR all 3×3 boxes OR checking pre-filled clues match `pi(clue)`). Repeat `k` rounds until cheating probability `(1/4)^k` is negligible!"
+  },
+  {
+    "id": "NOVA-998",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EXPERT",
+    "question": "Why does adding a brand-new highway lane sometimes WORSEN city traffic (Braess's Paradox), and what counterintuitive fix can actually IMPROVE flow?",
+    "skill_tested": "Braess's Paradox / Nash equilibrium vs social optimum",
+    "evaluation_criteria": "Selfish individual drivers optimize personal travel time (Wardrop/Nash equilibrium), overcrowding the new shortcut and degrading shared bottlenecks for everyone. Counterintuitively, **closing** a strategic road/lane or adding congestion pricing can reduce everyone's commute time!"
+  },
+  {
+    "id": "NOVA-999",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EXPERT",
+    "question": "Design a lightweight offline-capable self-verification loop inside an AI reasoning engine that catches its own arithmetic, unit, and contradiction mistakes BEFORE returning a final answer.",
+    "skill_tested": "Meta-cognitive self-verification architecture",
+    "evaluation_criteria": "1) Symbolic/AST evaluator re-checks arithmetic/algebra independently of text phrasing; 2) Dimensional unit tracker checks unit cancellation; 3) Logic invariant / premise consistency checker scans candidate claims against given premises and flags uncertainty if unsupported."
+  },
+  {
+    "id": "NOVA-1000",
+    "category_number": 20,
+    "category": "CREATIVITY AND ADVANCED PROBLEM SOLVING",
+    "difficulty": "EXPERT",
+    "question": "Final Capstone: You must build a brand-new problem-solving system from scratch with NO external LLMs. Integrate Query Understanding, Knowledge Retrieval, Reasoning, Self-Checking, and Memory into ONE cohesive 5-stage pipeline and trace an example query through it.",
+    "skill_tested": "End-to-end independent computational intelligence synthesis",
+    "evaluation_criteria": "Trace concrete query (e.g. 'If I save $200/mo plus my remembered $500 bonus, can I buy a $1,200 laptop in 4 months?') through: 1. Query Understanding (intent, entities, constraints); 2. Memory/Knowledge Retrieval ($500 bonus); 3. Task Decomposition & Multi-Step Reasoning (4*200+500 = 1300 >= 1200); 4. Self-Checking (arithmetic verification + unit/contradiction check); 5. Calibrated Final Synthesis."
+  }
+]

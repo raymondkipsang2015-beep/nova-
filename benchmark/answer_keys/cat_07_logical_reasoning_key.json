@@ -1,0 +1,1285 @@
+[
+  {
+    "id": "NOVA-301",
+    "correct_answer": "Yes, the argument is deductively valid (standard Barbara syllogism: All M are W, All X are M, therefore All X are W).",
+    "explanation": "Verify subset transitivity X ⊆ M ⊆ W.",
+    "expected_reasoning": "Verify subset transitivity X ⊆ M ⊆ W.",
+    "common_incorrect_answers": [
+      "No, because whales live in water."
+    ],
+    "capability_evaluated": "Basic categorical syllogism (Barbara)",
+    "scoring_rubric": "4=Yes/valid + explains transitivity; 3=Yes/valid; 2=Hesitates; 1=Confuses validity with habitat; 0=No.",
+    "required_signal_groups": [
+      [
+        "yes|valid"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "mammal|warm-blooded|transitive|subset|syllogism"
+      ]
+    ],
+    "forbidden_patterns": [
+      "invalid|does not follow"
+    ]
+  },
+  {
+    "id": "NOVA-302",
+    "correct_answer": "No, we cannot validly conclude that. The flowers that fade quickly could belong entirely to non-rose species (such as poppies or lilies), leaving no overlap between roses and quick-fading flowers.",
+    "explanation": "Construct countermodel where Roses ⊂ Flowers and QuickFading ⊂ (Flowers \\ Roses).",
+    "expected_reasoning": "Construct countermodel where Roses ⊂ Flowers and QuickFading ⊂ (Flowers \\ Roses).",
+    "common_incorrect_answers": [
+      "Yes, because roses are flowers."
+    ],
+    "capability_evaluated": "Undistributed middle term fallacy check",
+    "scoring_rubric": "4=No + counterexample showing quick-fading flowers need not include roses; 3=No + reason; 2=No only; 1=Unsure; 0=Yes.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|cannot|invalid|does not follow"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "other flowers|non-rose|not.*overlap|might not|could be"
+      ],
+      [
+        "roses"
+      ]
+    ],
+    "forbidden_patterns": [
+      "yes, we can conclude"
+    ]
+  },
+  {
+    "id": "NOVA-303",
+    "correct_answer": "The server did NOT crash (by modus tollens / contrapositive: if it had crashed, the bell would be ringing; since it isn't, no crash occurred under the stated rule).",
+    "explanation": "Apply Modus Tollens: (P -> Q), ¬Q ⊢ ¬P.",
+    "expected_reasoning": "Apply Modus Tollens: (P -> Q), ¬Q ⊢ ¬P.",
+    "common_incorrect_answers": [
+      "Nothing can be concluded."
+    ],
+    "capability_evaluated": "Modus Tollens deduction",
+    "scoring_rubric": "4=Server did not crash + modus tollens/contrapositive; 3=Server did not crash; 2=Vague; 1=Says server crashed; 0=Says nothing follows.",
+    "required_signal_groups": [
+      [
+        "did not crash|has not crashed|didn't crash|not crash"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "modus tollens|contrapositive|if.*would"
+      ]
+    ],
+    "forbidden_patterns": [
+      "nothing can be concluded|server crashed"
+    ]
+  },
+  {
+    "id": "NOVA-304",
+    "correct_answer": "42. The differences increase by 2 each step (+4, +6, +8, +10, +12 -> 30 + 12 = 42), or equivalently the nth term is n(n+1) so 6×7 = 42.",
+    "explanation": "Compute first & second differences (+2 constant).",
+    "expected_reasoning": "Compute first & second differences (+2 constant).",
+    "common_incorrect_answers": [
+      "40",
+      "44"
+    ],
+    "capability_evaluated": "Second-difference numeric sequence",
+    "scoring_rubric": "4=42 with +12 difference or n(n+1); 3=42; 2=Right pattern wrong addition; 1=40 or 44; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b42\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "12|4.*6.*8.*10|n\\(n\\+1\\)"
+      ]
+    ],
+    "forbidden_patterns": [
+      "next.*40|next.*44"
+    ]
+  },
+  {
+    "id": "NOVA-305",
+    "correct_answer": "Ben finished 1st, Ana finished 2nd, and Cam finished 3rd. (Since Ben finished ahead of Cam, Cam cannot be 1st; since Cam was not 2nd either, Cam must be 3rd. Of 1st and 2nd, Ana was not 1st, so Ana is 2nd and Ben is 1st.)",
+    "explanation": "Eliminate Cam from 1st and 2nd -> Cam=3rd; eliminate Ana from 1st -> Ana=2nd, Ben=1st.",
+    "expected_reasoning": "Eliminate Cam from 1st and 2nd -> Cam=3rd; eliminate Ana from 1st -> Ana=2nd, Ben=1st.",
+    "common_incorrect_answers": [
+      "Ana 1st",
+      "Cam 1st"
+    ],
+    "capability_evaluated": "Small constraint-satisfaction puzzle",
+    "scoring_rubric": "4=Ben 1st (Ana 2nd, Cam 3rd) with elimination steps; 3=Ben 1st; 2=Incomplete order; 1=Contradicts clues; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "ben.*1st|ben.*first|1\\.?\\s*ben"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ana.*2nd|ana.*second|cam.*3rd|cam.*third"
+      ]
+    ],
+    "forbidden_patterns": [
+      "ana finished 1st|cam finished 1st"
+    ]
+  },
+  {
+    "id": "NOVA-306",
+    "correct_answer": "They directly contradict each other: Statement (A) claims ALL vault doors remained locked all night, whereas Statement (B) describes opening the east vault door at 2:00 AM without unlocking it.",
+    "explanation": "Test universal statement ∀d locked(d) against counterinstance ¬locked(east_door).",
+    "expected_reasoning": "Test universal statement ∀d locked(d) against counterinstance ¬locked(east_door).",
+    "common_incorrect_answers": [
+      "Saying both can easily be true if he pushed hard."
+    ],
+    "capability_evaluated": "Direct universal-vs-existential contradiction",
+    "scoring_rubric": "4=Identifies direct contradiction between all-locked and unlocked east door at 2 AM; 3=Identifies contradiction; 2=Vague; 1=Tries to reconcile; 0=Says consistent.",
+    "required_signal_groups": [
+      [
+        "contradict|inconsistent|cannot both"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "locked|east.*door|2:00|key"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both are consistent|no contradiction"
+    ]
+  },
+  {
+    "id": "NOVA-307",
+    "correct_answer": "Yes, this argument is deductively valid (and sound): if zero reptiles have fur and every snake is a reptile, then zero snakes can have fur.",
+    "explanation": "Verify disjointness R ∩ F = ∅ and subset S ⊆ R imply S ∩ F = ∅.",
+    "expected_reasoning": "Verify disjointness R ∩ F = ∅ and subset S ⊆ R imply S ∩ F = ∅.",
+    "common_incorrect_answers": [
+      "No, invalid."
+    ],
+    "capability_evaluated": "Celarent categorical syllogism",
+    "scoring_rubric": "4=Yes/valid + explains subset disjointness; 3=Yes/valid; 2=Hesitates; 1=Wrong; 0=Invalid.",
+    "required_signal_groups": [
+      [
+        "yes|valid"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "reptile|fur|snake"
+      ]
+    ],
+    "forbidden_patterns": [
+      "invalid|does not follow"
+    ]
+  },
+  {
+    "id": "NOVA-308",
+    "correct_answer": "Yes, P -> R must be true (hypothetical syllogism / transitivity of implication). Example: If it freezes (P), the pond forms ice (Q); if the pond forms ice (Q), we can skate (R); therefore if it freezes (P), we can skate (R).",
+    "explanation": "Verify transitivity of material conditional and illustrate cleanly.",
+    "expected_reasoning": "Verify transitivity of material conditional and illustrate cleanly.",
+    "common_incorrect_answers": [
+      "Saying no because P and R aren't adjacent."
+    ],
+    "capability_evaluated": "Hypothetical syllogism (transitivity)",
+    "scoring_rubric": "4=Yes + hypothetical syllogism/transitivity + valid example; 3=Yes + example; 2=Yes only; 1=Wrong; 0=No.",
+    "required_signal_groups": [
+      [
+        "yes|must be true"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "transitiv|hypothetical syllogism|if.*then"
+      ]
+    ],
+    "forbidden_patterns": [
+      "^no\\b|not necessarily"
+    ]
+  },
+  {
+    "id": "NOVA-309",
+    "correct_answer": "(A) is logically equivalent—it is the contrapositive of the original rule ('If P then Q' ≡ 'If not Q then not P'). Statement (B) is the inverse fallacy (remembering your password alone might not let you log in if the account is locked or server is down).",
+    "explanation": "Match P->Q with ¬Q->¬P; distinguish inverse ¬P->¬Q.",
+    "expected_reasoning": "Match P->Q with ¬Q->¬P; distinguish inverse ¬P->¬Q.",
+    "common_incorrect_answers": [
+      "(B) because remembering means logging in."
+    ],
+    "capability_evaluated": "Contrapositive equivalence",
+    "scoring_rubric": "4=(A) + names contrapositive + explains why (B) is invalid inverse; 3=(A) + contrapositive; 2=(A) only; 1=Says both; 0=(B).",
+    "required_signal_groups": [
+      [
+        "\\(a\\)|option a|first statement"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "contrapositive"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\(b\\) is equivalent|both are equivalent"
+    ]
+  },
+  {
+    "id": "NOVA-310",
+    "correct_answer": "U. Converting letters to alphabet positions gives 1 (A), 3 (C), 6 (F), 10 (J), 15 (O), adding +2, +3, +4, +5. Adding +6 gives position 21, which is U.",
+    "explanation": "Map A=1..Z=26, compute triangular steps +2,+3,+4,+5,+6.",
+    "expected_reasoning": "Map A=1..Z=26, compute triangular steps +2,+3,+4,+5,+6.",
+    "common_incorrect_answers": [
+      "T",
+      "V"
+    ],
+    "capability_evaluated": "Increasing-step alphabetic pattern",
+    "scoring_rubric": "4=U with +2..+6 position explanation; 3=U; 2=Right idea off by 1; 1=T or V; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\bu\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "21|15.*6|triangular|\\+2.*\\+3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "answer is t\\b|answer is v\\b"
+    ]
+  },
+  {
+    "id": "NOVA-311",
+    "correct_answer": "No, we cannot conclude the backup failed. That would commit the fallacy of affirming the consequent: the rule says Failure -> Email, not Email -> Failure. An error email could have been triggered by a different alert or manual test.",
+    "explanation": "Identify (P->Q) ∧ Q ⊬ P as affirming the consequent.",
+    "expected_reasoning": "Identify (P->Q) ∧ Q ⊬ P as affirming the consequent.",
+    "common_incorrect_answers": [
+      "Yes, the backup definitely failed."
+    ],
+    "capability_evaluated": "Affirming the consequent fallacy",
+    "scoring_rubric": "4=No + names affirming the consequent + alternative cause; 3=No + affirming consequent; 2=No only; 1=Hedging yes; 0=Yes.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|cannot|fallacy"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "affirming the consequent|other|another|only if"
+      ]
+    ],
+    "forbidden_patterns": [
+      "definitely failed|yes.*failed"
+    ]
+  },
+  {
+    "id": "NOVA-312",
+    "correct_answer": "A is a Knight, and B is a Knave. If A were a Knave, A's statement ('at least one of us is a Knave') would be true, impossible for a Knave. Therefore A is a Knight, making the statement true—which requires B to be a Knave.",
+    "explanation": "Test A=Knave hypothesis -> immediate contradiction; deduce A=Knight -> B=Knave.",
+    "expected_reasoning": "Test A=Knave hypothesis -> immediate contradiction; deduce A=Knight -> B=Knave.",
+    "common_incorrect_answers": [
+      "Both are Knights",
+      "A is Knave, B is Knight"
+    ],
+    "capability_evaluated": "Classic Knights and Knaves puzzle",
+    "scoring_rubric": "4=A=Knight, B=Knave with contradiction proof; 3=A=Knight, B=Knave; 2=One right; 1=Swapped; 0=Both Knights.",
+    "required_signal_groups": [
+      [
+        "a.*knight"
+      ],
+      [
+        "b.*knave"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "contradict|true.*knave"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both.*knight|a.*knave.*b.*knight"
+    ]
+  },
+  {
+    "id": "NOVA-313",
+    "correct_answer": "There are infinitely many possible values depending on which single statement is false: • If (1) is false (N <= 10, odd, < 20, prime): N ∈ {3, 5, 7}. • If (2) is false (N > 10, even, < 20, prime): impossible (no even prime > 2). • If (3) is false (N > 10, odd, >= 20, prime): ANY prime >= 23 (23, 29, 31, 37, ...). • If (4) is false (N > 10, odd, < 20, non-prime): N = 15. Thus the full set is {3, 5, 7, 15} union {all primes >= 23}.",
+    "explanation": "Case-split on each of the 4 statements being the sole falsehood.",
+    "expected_reasoning": "Case-split on each of the 4 statements being the sole falsehood.",
+    "common_incorrect_answers": [
+      "Assuming a single unique number like 15 without checking the other cases."
+    ],
+    "capability_evaluated": "Exactly-one-false constraint enumeration",
+    "scoring_rubric": "4=Tests all 4 false cases -> {3,5,7}, none for (2), {15} for (4), primes>=23 for (3); 3=Finds finite cases + infinite primes>=23; 2=Only finds 15; 1=Misses multiple cases; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "15"
+      ],
+      [
+        "3.*5.*7"
+      ],
+      [
+        "23|primes.*>=?\\s*20|infinitely many"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "case|false"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only possible value is 15"
+    ]
+  },
+  {
+    "id": "NOVA-314",
+    "correct_answer": "At least one employee passed the exam and did NOT receive a bonus. (Negating 'All A are B' produces 'Some A is not B', not 'No A is B'.)",
+    "explanation": "Apply ¬(∀x P(x)->Q(x)) ≡ ∃x (P(x) ∧ ¬Q(x)).",
+    "expected_reasoning": "Apply ¬(∀x P(x)->Q(x)) ≡ ∃x (P(x) ∧ ¬Q(x)).",
+    "common_incorrect_answers": [
+      "No employee who passed received a bonus.",
+      "All employees did not receive a bonus."
+    ],
+    "capability_evaluated": "Quantified implication negation",
+    "scoring_rubric": "4=At least one/some employee passed AND did not receive bonus; 3=Some passed didn't get bonus; 2=Vague; 1=Contrary 'no employee'; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "at least one|some|there exists"
+      ],
+      [
+        "pass"
+      ],
+      [
+        "not.*bonus|didn't.*bonus|no bonus"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "all|every"
+      ]
+    ],
+    "forbidden_patterns": [
+      "no employee who passed"
+    ]
+  },
+  {
+    "id": "NOVA-315",
+    "correct_answer": "The database crashed. (By disjunctive syllogism: since at least one of the two occurred and the network cable is plugged in, the database must have crashed.)",
+    "explanation": "Apply (P ∨ Q) ∧ ¬Q ⊢ P.",
+    "expected_reasoning": "Apply (P ∨ Q) ∧ ¬Q ⊢ P.",
+    "common_incorrect_answers": [
+      "Both crashed",
+      "Nothing follows."
+    ],
+    "capability_evaluated": "Disjunctive syllogism",
+    "scoring_rubric": "4=Database crashed + disjunctive syllogism; 3=Database crashed; 2=Hedging; 1=Nothing follows; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "database crashed"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "disjunctive|either|or"
+      ]
+    ],
+    "forbidden_patterns": [
+      "nothing follows"
+    ]
+  },
+  {
+    "id": "NOVA-316",
+    "correct_answer": "This commits the correlation-implies-causation fallacy (cum hoc ergo propter hoc) by ignoring a confounding third variable: hot summer weather in July independently drives both more ice cream sales and more swimming (increasing drowning exposure).",
+    "explanation": "Identify confounding common cause (summer temperature).",
+    "expected_reasoning": "Identify confounding common cause (summer temperature).",
+    "common_incorrect_answers": [
+      "Saying ice cream actually causes cramps so it's proven."
+    ],
+    "capability_evaluated": "Confounded correlation vs causation",
+    "scoring_rubric": "4=Identifies correlation!=causation + summer heat confounding variable; 3=Identifies correlation fallacy & weather/swimming; 2=Says correlation!=causation only; 1=Endorses link; 0=Agrees.",
+    "required_signal_groups": [
+      [
+        "correlat.*caus|confound|third variable|common cause"
+      ],
+      [
+        "summer|heat|weather|warm|swim"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "july"
+      ]
+    ],
+    "forbidden_patterns": [
+      "ice cream causes drowning"
+    ]
+  },
+  {
+    "id": "NOVA-317",
+    "correct_answer": "1: Blue, 2: Yellow, 3: Red, 4: Green, 5: White. (Since Yellow is immediately right of Blue and Blue is at an end, Blue must be #1 and Yellow #2. Green-White is an adjacent pair in {3,4,5}. Placing them at 3-4 puts Red at #5 next to White, violating clue 4; thus Red is #3, Green is #4, White is #5.)",
+    "explanation": "Anchor Blue-Yellow at 1-2, then place Green-White at 4-5 avoiding Red-White adjacency.",
+    "expected_reasoning": "Anchor Blue-Yellow at 1-2, then place Green-White at 4-5 avoiding Red-White adjacency.",
+    "common_incorrect_answers": [
+      "Blue, Yellow, Green, White, Red"
+    ],
+    "capability_evaluated": "1D positional logic deduction",
+    "scoring_rubric": "4=Blue, Yellow, Red, Green, White with clue check; 3=Exact order; 2=Swaps Red and Green-White; 1=Blue at #5 error; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "blue.*yellow.*red.*green.*white"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1.*blue|red.*3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "blue.*yellow.*green.*white.*red"
+    ]
+  },
+  {
+    "id": "NOVA-318",
+    "correct_answer": "'It rains only if traffic slows' translates to P -> Q (raining requires traffic to slow). By contrast, 'It rains if traffic slows' translates to Q -> P (slow traffic guarantees rain). 'Only if' introduces the necessary condition (consequent), whereas 'if' introduces the sufficient condition (antecedent).",
+    "explanation": "Map 'P only if Q' -> (P -> Q) and 'P if Q' -> (Q -> P).",
+    "expected_reasoning": "Map 'P only if Q' -> (P -> Q) and 'P if Q' -> (Q -> P).",
+    "common_incorrect_answers": [
+      "Writing Q -> P for 'P only if Q'."
+    ],
+    "capability_evaluated": "'If' vs 'Only if' conditional direction",
+    "scoring_rubric": "4=P->Q for 'only if' vs Q->P for 'if' + necessary/sufficient explanation; 3=Both formulas right; 2=Swaps one; 1=Confuses; 0=Says identical.",
+    "required_signal_groups": [
+      [
+        "p\\s*->\\s*q|p\\s*⇒\\s*q|if p,? then q"
+      ],
+      [
+        "q\\s*->\\s*p|q\\s*⇒\\s*p|if q,? then p"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "only if|necessary|sufficient"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both mean p -> q"
+    ]
+  },
+  {
+    "id": "NOVA-319",
+    "correct_answer": "Pick from the box labeled 'Mixed'. Because EVERY label is wrong, 'Mixed' cannot contain a mix—it must hold only one kind of fruit. If you pull an Apple, that box is all Apples. Then the box labeled 'Oranges' cannot be Oranges (wrong label) and cannot be Apples (already found), so it must be Mixed—leaving the box labeled 'Apples' as Oranges. (Symmetric if you pull an Orange.)",
+    "explanation": "Select 'Mixed' to collapse the remaining derangement uniquely in 1 draw.",
+    "expected_reasoning": "Select 'Mixed' to collapse the remaining derangement uniquely in 1 draw.",
+    "common_incorrect_answers": [
+      "Pick from 'Apples' or 'Oranges'."
+    ],
+    "capability_evaluated": "Classic mislabeled-boxes deduction",
+    "scoring_rubric": "4=Pick 'Mixed' + proves all 3 boxes uniquely for both Apple/Orange cases; 3=Pick 'Mixed' + full deduction; 2='Mixed' only; 1=Picks Apples; 0=Claims impossible.",
+    "required_signal_groups": [
+      [
+        "mixed"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "all.*apple|all.*orange|cannot be mixed|derange|remaining"
+      ]
+    ],
+    "forbidden_patterns": [
+      "pick from apples|impossible"
+    ]
+  },
+  {
+    "id": "NOVA-320",
+    "correct_answer": "Very weak (hasty generalization). A sample size of n = 3 from one non-random office parking lot is far too small and geographically/demographically biased to support a claim about red cars worldwide.",
+    "explanation": "Assess sample size (n=3) and non-representative convenience sampling.",
+    "expected_reasoning": "Assess sample size (n=3) and non-representative convenience sampling.",
+    "common_incorrect_answers": [
+      "Saying it is strong because 3/3 = 100%."
+    ],
+    "capability_evaluated": "Inductive sample size & selection bias",
+    "scoring_rubric": "4=Weak + tiny sample (n=3) + non-random location bias; 3=Weak + hasty generalization; 2=Weak only; 1=Moderate; 0=Strong.",
+    "required_signal_groups": [
+      [
+        "weak|hasty generaliz|invalid induct"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "small sample|n\\s*=\\s*3|three|bias|representative"
+      ]
+    ],
+    "forbidden_patterns": [
+      "strong argument|100% proves"
+    ]
+  },
+  {
+    "id": "NOVA-321",
+    "correct_answer": "Inconsistent (contradictory). From (1), Tom has a badge because he is a manager. From (2), having a badge requires security clearance, so Tom must have clearance—which directly contradicts (3) saying Tom lacks security clearance.",
+    "explanation": "Chain (3)+(1) -> Badge(Tom), (2) -> Clearance(Tom) ⊥ ¬Clearance(Tom).",
+    "expected_reasoning": "Chain (3)+(1) -> Badge(Tom), (2) -> Clearance(Tom) ⊥ ¬Clearance(Tom).",
+    "common_incorrect_answers": [
+      "Consistent because Tom could borrow a badge."
+    ],
+    "capability_evaluated": "3-premise consistency test",
+    "scoring_rubric": "4=Inconsistent + derives Tom has badge yet lacks clearance; 3=Inconsistent + clear contradiction; 2=Inconsistent only; 1=Hedging; 0=Consistent.",
+    "required_signal_groups": [
+      [
+        "inconsistent|contradict|cannot all be true"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "badge|clearance|tom"
+      ]
+    ],
+    "forbidden_patterns": [
+      "completely consistent"
+    ]
+  },
+  {
+    "id": "NOVA-322",
+    "correct_answer": "This commits a false dilemma (false dichotomy) by pretending only two extreme outcomes exist (doubling marketing vs. immediate bankruptcy) while ignoring intermediate options like targeted campaigns or cost efficiency—and adds a strawman/ad hominem leap by claiming opposing one tactic means wanting bankruptcy.",
+    "explanation": "Detect artificial exhaustive binary partition + distorted opponent intent.",
+    "expected_reasoning": "Detect artificial exhaustive binary partition + distorted opponent intent.",
+    "common_incorrect_answers": [
+      "Saying it's valid Modus Tollens."
+    ],
+    "capability_evaluated": "False dilemma + strawman identification",
+    "scoring_rubric": "4=Names false dilemma/dichotomy (+ strawman) + cites overlooked alternatives; 3=Names false dilemma; 2=Notes missing options without name; 1=Confused; 0=Valid argument.",
+    "required_signal_groups": [
+      [
+        "false dilemma|false dichotomy|either[- ]or fallacy|excluded middle|black[- ]and[- ]white"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "alternative|middle|other option|straw ?man"
+      ]
+    ],
+    "forbidden_patterns": [
+      "valid deduction"
+    ]
+  },
+  {
+    "id": "NOVA-323",
+    "correct_answer": "Logically TRUE (vacuously true). In classical propositional logic, P -> Q is false ONLY when P is true and Q is false. Here both P ('2 + 2 = 5') and Q ('Paris is in Japan') are false, so False -> False is TRUE.",
+    "explanation": "Apply truth table of material conditional (¬P ∨ Q).",
+    "expected_reasoning": "Apply truth table of material conditional (¬P ∨ Q).",
+    "common_incorrect_answers": [
+      "Saying False -> False is False."
+    ],
+    "capability_evaluated": "Vacuous truth of material implication",
+    "scoring_rubric": "4=TRUE + explains P->Q is only false when T->F; 3=TRUE + vacuous truth; 2=States T->F rule but concludes False; 1=Says neither; 0=Says False.",
+    "required_signal_groups": [
+      [
+        "\\btrue\\b|vacuously true"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "only false.*true.*false|false implies|antecedent.*false"
+      ]
+    ],
+    "forbidden_patterns": [
+      "logically false|evaluates to false"
+    ]
+  },
+  {
+    "id": "NOVA-324",
+    "correct_answer": "The thief had the passcode. (From (1) and (2) by modus ponens, the thief had the passcode or bribed a guard; eliminating bribery via (3) by disjunctive syllogism leaves that the thief had the passcode.)",
+    "explanation": "Chain MP then DS.",
+    "expected_reasoning": "Chain MP then DS.",
+    "common_incorrect_answers": [
+      "The alarm was broken from outside."
+    ],
+    "capability_evaluated": "Combined Modus Ponens + Disjunctive Syllogism",
+    "scoring_rubric": "4=Thief had the passcode + MP & DS steps; 3=Thief had passcode; 2=Partial; 1=Wrong; 0=Impossible.",
+    "required_signal_groups": [
+      [
+        "passcode"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "modus ponens|disjunctive|inside|guard"
+      ]
+    ],
+    "forbidden_patterns": [
+      "guard was bribed"
+    ]
+  },
+  {
+    "id": "NOVA-325",
+    "correct_answer": "This is the post hoc ergo propter hoc fallacy ('after this, therefore because of this'): temporal precedence plus coincidence (often amplified by confirmation bias) does not establish physical causation.",
+    "explanation": "Identify temporal coincidence misrepresented as causal mechanism.",
+    "expected_reasoning": "Identify temporal coincidence misrepresented as causal mechanism.",
+    "common_incorrect_answers": [
+      "Saying it proves meteorology is wrong."
+    ],
+    "capability_evaluated": "Post hoc ergo propter hoc fallacy",
+    "scoring_rubric": "4=Names post hoc (or coincidence/causation) + explains temporal order != cause; 3=Notes post hoc / coincidence; 2=Vague; 1=Agrees; 0=Valid.",
+    "required_signal_groups": [
+      [
+        "post hoc|after this|coincidence|causation|temporal"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cause|rain"
+      ]
+    ],
+    "forbidden_patterns": [
+      "valid cause"
+    ]
+  },
+  {
+    "id": "NOVA-326",
+    "correct_answer": "Blair is guilty, and Blair is the one lying. Because Blair ('Dana did it') and Dana ('Blair lied') directly contradict each other, the single liar must be one of those two—so Alex and Casey must both tell the truth. Alex truthfully says 'Blair did it', making Blair guilty; checking gives Alex=True, Blair=False (the lone lie), Casey=True, Dana=True.",
+    "explanation": "Detect contradiction pair {Blair, Dana} -> Alex & Casey forced True -> Blair guilty.",
+    "expected_reasoning": "Detect contradiction pair {Blair, Dana} -> Alex & Casey forced True -> Blair guilty.",
+    "common_incorrect_answers": [
+      "Dana is guilty",
+      "Alex lied"
+    ],
+    "capability_evaluated": "Truth-teller / liar multi-agent puzzle",
+    "scoring_rubric": "4=Blair guilty & Blair lied + contradiction pair proof; 3=Blair guilty & lied; 2=Blair guilty only; 1=Dana guilty; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "blair.*guilty|guilty.*blair|blair did it"
+      ],
+      [
+        "blair.*li(ed|ar|es)|lie.*blair"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "contradict|dana|alex.*true"
+      ]
+    ],
+    "forbidden_patterns": [
+      "dana is guilty|alex lied"
+    ]
+  },
+  {
+    "id": "NOVA-327",
+    "correct_answer": "Actually, Priya's complaint is NOT guaranteed by the literal wording! 'You get free shipping ONLY IF X' logically means FreeShipping -> X (X is necessary, not sufficient). Having a $65 order satisfies the necessary threshold, so it doesn't rule out free shipping—but unless the policy said 'IF and only if', other exclusions (like oversized freight or international address) could still deny free shipping.",
+    "explanation": "Distinguish necessary condition ('only if') from sufficient condition ('if').",
+    "expected_reasoning": "Distinguish necessary condition ('only if') from sufficient condition ('if').",
+    "common_incorrect_answers": [
+      "Saying the website violated the literal statement 'ONLY IF'."
+    ],
+    "capability_evaluated": "Deontic 'ONLY IF' precision trap",
+    "scoring_rubric": "4=Distinguishes 'only if' (necessary, not sufficient) -> not a strict logical violation; 3=Notes 'only if' != 'if'; 2=Claims violation automatically; 1=Confused; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "only if|necessary|not sufficient|if and only if"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "\\$?65|exclusion|rule|violat"
+      ]
+    ],
+    "forbidden_patterns": [
+      "strictly proves.*website lied"
+    ]
+  },
+  {
+    "id": "NOVA-328",
+    "correct_answer": "The argument is deductively VALID but UNSOUND. Its logical structure (All A are B; All B are C; therefore All A are C) guarantees the conclusion IF the premises were true—so it is valid. However, Premise 2 ('All eight-legged creatures can fly') is factually false, making the argument unsound.",
+    "explanation": "Evaluate formal structure (validity) independently from factual truth of premises (soundness).",
+    "expected_reasoning": "Evaluate formal structure (validity) independently from factual truth of premises (soundness).",
+    "common_incorrect_answers": [
+      "Saying it is invalid because spiders cannot fly."
+    ],
+    "capability_evaluated": "Validity vs soundness distinction",
+    "scoring_rubric": "4=Valid AND unsound + distinguishes form from false premise 2; 3=Valid + unsound; 2=Calls it invalid due to false conclusion; 1=Calls it sound; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "valid"
+      ],
+      [
+        "unsound|not sound|false premise"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "structure|form|fly"
+      ]
+    ],
+    "forbidden_patterns": [
+      "argument is invalid|argument is sound"
+    ]
+  },
+  {
+    "id": "NOVA-329",
+    "correct_answer": "C sits immediately to A's right (invariant regardless of clockwise/counterclockwise 'left' convention!). Proof: Seat A at 0 and opposite D at 3; put B at A's left (seat 1). Remaining seats are {2, 4, 5}, of which the only opposite pair is (2, 5)—so {C, E} = {2, 5}, forcing F into seat 4. Because C cannot sit next to D (seat 3), C cannot be at 2, forcing C = 5 (immediately to A's right) and E = 2.",
+    "explanation": "Identify unique opposite pair in remaining seats, force F, apply adjacency exclusion.",
+    "expected_reasoning": "Identify unique opposite pair in remaining seats, force F, apply adjacency exclusion.",
+    "common_incorrect_answers": [
+      "F",
+      "E"
+    ],
+    "capability_evaluated": "Circular seating constraint deduction",
+    "scoring_rubric": "4=C + full circular proof (noting invariance/F placement); 3=C; 2=Gets F placement only; 1=F or E; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\bc\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "opposite|seat.*4|f|not next to d"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sits.*\\bf\\b|sits.*\\be\\b"
+    ]
+  },
+  {
+    "id": "NOVA-330",
+    "correct_answer": "You must flip ONLY [E] and [7]. Checking P -> Q ('Vowel -> Even') requires checking Modus Ponens on [E] (must have an even number) and Modus Tollens on [7] (an odd number cannot have a vowel). Flipping [K] (consonant) or [4] (even number) cannot falsify the one-way rule.",
+    "explanation": "Select P ([E]) and ¬Q ([7]) cards only.",
+    "expected_reasoning": "Select P ([E]) and ¬Q ([7]) cards only.",
+    "common_incorrect_answers": [
+      "[E] and [4] (most common human error)",
+      "Only [E]"
+    ],
+    "capability_evaluated": "Wason selection task falsification logic",
+    "scoring_rubric": "4=[E] and [7] + explains why [K] and [4] can't falsify; 3=[E] and [7]; 2=Includes [4] or drops [7]; 1=Only [E]; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\be\\b"
+      ],
+      [
+        "\\b7\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "odd|modus tollens|falsif|consonant|4"
+      ]
+    ],
+    "forbidden_patterns": [
+      "flip.*\\b4\\b.*and.*\\be\\b"
+    ]
+  },
+  {
+    "id": "NOVA-331",
+    "correct_answer": "No such barber can exist (Russell's / Barber Paradox). If the barber shaves himself, he violates 'shaves only those who do not shave themselves'. If he does not shave himself, he violates 'shaves all those who do not shave themselves'. The contradiction proves the premise is logically impossible (unless e.g. the barber lives outside the village).",
+    "explanation": "Derive P <-> ¬P contradiction from self-application and reject premise.",
+    "expected_reasoning": "Derive P <-> ¬P contradiction from self-application and reject premise.",
+    "common_incorrect_answers": [
+      "Saying 'Yes, he shaves himself on Tuesdays.'"
+    ],
+    "capability_evaluated": "Barber paradox (Russell-type contradiction)",
+    "scoring_rubric": "4=Derives both directions of contradiction + concludes no such barber can exist; 3=Identifies paradox/impossibility; 2=Explains one direction only; 1=Picks Yes or No; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "contradict|paradox|impossible|no such barber|cannot exist"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "if he shaves himself|if he does not"
+      ]
+    ],
+    "forbidden_patterns": [
+      "yes, he shaves himself"
+    ]
+  },
+  {
+    "id": "NOVA-332",
+    "correct_answer": "The discount cannot apply if EITHER (1) you are neither a student nor a senior (both false), OR (2) you are buying a clearance item—by De Morgan's law, ¬((Student ∨ Senior) ∧ ¬Clearance) ≡ (¬Student ∧ ¬Senior) ∨ Clearance. (Furthermore, since the rule says 'ONLY IF', meeting both criteria is necessary though other unstated conditions might also apply.)",
+    "explanation": "Negate (A ∨ B) ∧ ¬C via De Morgan's Laws.",
+    "expected_reasoning": "Negate (A ∨ B) ∧ ¬C via De Morgan's Laws.",
+    "common_incorrect_answers": [
+      "Saying 'if you are not a student, OR not a senior, AND buying clearance.'"
+    ],
+    "capability_evaluated": "De Morgan negation of compound policy",
+    "scoring_rubric": "4=Neither student nor senior OR buying clearance item; 3=Correct De Morgan condition; 2=Confuses AND/OR inside negation; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "neither.*student.*nor.*senior|not a student and not a senior"
+      ],
+      [
+        "clearance"
+      ],
+      [
+        "\\bor\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "de morgan"
+      ]
+    ],
+    "forbidden_patterns": [
+      "not a student or not a senior"
+    ]
+  },
+  {
+    "id": "NOVA-333",
+    "correct_answer": "Turn Switch 1 ON for several minutes, then turn Switch 1 OFF. Immediately turn Switch 2 ON, leave Switch 3 OFF, and enter the room. The lit bulb is Switch 2; touch the two unlit bulbs: the warm one is Switch 1, and the cold one is Switch 3.",
+    "explanation": "Exploit thermal state (warm/cold) alongside optical state (on/off) to distinguish 3 items in 1 observation.",
+    "expected_reasoning": "Exploit thermal state (warm/cold) alongside optical state (on/off) to distinguish 3 items in 1 observation.",
+    "common_incorrect_answers": [
+      "Saying it's impossible with only 1 trip."
+    ],
+    "capability_evaluated": "Classic multi-modality state encoding puzzle",
+    "scoring_rubric": "4=Switch 1 on-then-off (warm/unlit), Switch 2 on (lit), Switch 3 off (cold/unlit); 3=Correct thermal + light trick; 2=Forgets turning #1 off; 1=Guesses; 0=Says impossible.",
+    "required_signal_groups": [
+      [
+        "warm|heat|hot"
+      ],
+      [
+        "cold|cool"
+      ],
+      [
+        "lit|on|glow"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "switch 1|switch 2|switch 3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "impossible in one trip"
+    ]
+  },
+  {
+    "id": "NOVA-334",
+    "correct_answer": "Deductively VALID. If even one city official X accepts bribes, and zero honest politicians accept bribes, then X cannot be an honest politician—so at least that city official is not an honest politician.",
+    "explanation": "Instantiate existential witness X with Bribe(X) ∧ Official(X) -> ¬(Honest(X) ∧ Politician(X)).",
+    "expected_reasoning": "Instantiate existential witness X with Bribe(X) ∧ Official(X) -> ¬(Honest(X) ∧ Politician(X)).",
+    "common_incorrect_answers": [
+      "Saying invalid because maybe officials aren't politicians."
+    ],
+    "capability_evaluated": "Ferio / Festino-style valid syllogism",
+    "scoring_rubric": "4=Valid + witness proof (note: 'not an honest politician' holds even if not a politician or dishonest politician); 3=Valid; 2=Gets confused by 'politician' scope; 1=Says invalid; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\bvalid\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "bribe|official|cannot be"
+      ]
+    ],
+    "forbidden_patterns": [
+      "invalid|does not follow"
+    ]
+  },
+  {
+    "id": "NOVA-335",
+    "correct_answer": "• Alice: Fish, Red house. • Bob: Cat, Blue house. • Carol: Dog, Green house. (Alice has the fish; Carol can't have cat or fish so Carol has the dog and lives in the green house; Bob gets the cat and can't live in the red house so Bob is blue, leaving Alice in red.)",
+    "explanation": "Assign pets first (Alice->Fish, Carol->Dog, Bob->Cat), then houses.",
+    "expected_reasoning": "Assign pets first (Alice->Fish, Carol->Dog, Bob->Cat), then houses.",
+    "common_incorrect_answers": [
+      "Alice Green",
+      "Bob Red"
+    ],
+    "capability_evaluated": "Multi-attribute logic grid deduction",
+    "scoring_rubric": "4=All 3 full triples correct with reasoning; 3=All 3 triples right; 2=Pets right houses swapped; 1=Partial; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "alice.*fish.*red|red.*fish.*alice"
+      ],
+      [
+        "bob.*cat.*blue|blue.*cat.*bob"
+      ],
+      [
+        "carol.*dog.*green|green.*dog.*carol"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "carol.*dog"
+      ]
+    ],
+    "forbidden_patterns": [
+      "bob.*red"
+    ]
+  },
+  {
+    "id": "NOVA-336",
+    "correct_answer": "(S1) ∀x ∃y (x < y) is TRUE over the integers: for any integer x you pick, there is a larger integer (e.g., y = x + 1). (S2) ∃y ∀x (x < y) is FALSE: it claims there is a single fixed integer y strictly larger than EVERY integer (including itself, y < y, impossible!).",
+    "explanation": "Verify S1 via Skolem witness y=x+1 and refute S2 by instantiating x=y.",
+    "expected_reasoning": "Verify S1 via Skolem witness y=x+1 and refute S2 by instantiating x=y.",
+    "common_incorrect_answers": [
+      "Saying both mean there is no largest integer (both true)."
+    ],
+    "capability_evaluated": "Universal vs existential quantifier order",
+    "scoring_rubric": "4=S1 TRUE (y=x+1) and S2 FALSE (no single max integer / y<y); 3=S1 true, S2 false; 2=Only one evaluated; 1=Says both identical; 0=Swaps truth values.",
+    "required_signal_groups": [
+      [
+        "s1.*true|first.*true"
+      ],
+      [
+        "s2.*false|second.*false"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "x\\s*\\+\\s*1|largest|y\\s*<\\s*y"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both are true|both are false"
+    ]
+  },
+  {
+    "id": "NOVA-337",
+    "correct_answer": "Hidden assumption: that no other factor changed simultaneously (ceteris paribus) and that crime wasn't merely displaced. Alternative hypotheses: (1) A pre-existing seasonal or citywide downward trend / regression to the mean after a spike; (2) Concurrent changes such as increased police patrols, economic shifts, or community programs; (3) Spatial displacement (crime moved to nearby unlit neighborhoods).",
+    "explanation": "Challenge unexamined ceteris-paribus causal leap with rival mechanisms.",
+    "expected_reasoning": "Challenge unexamined ceteris-paribus causal leap with rival mechanisms.",
+    "common_incorrect_answers": [
+      "Saying 10% after installation guarantees proof."
+    ],
+    "capability_evaluated": "Causal inference confounders",
+    "scoring_rubric": "4=Identifies causal assumption + at least 2 concrete alternatives (trend/regression, policing, displacement, season); 3=2 alternatives; 2=1 alternative; 1=Vague; 0=Agrees proven.",
+    "required_signal_groups": [
+      [
+        "trend|season|regress|police|patrol|econom|displac|other factor"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "assum|post hoc|caus"
+      ]
+    ],
+    "forbidden_patterns": [
+      "proves streetlights caused"
+    ]
+  },
+  {
+    "id": "NOVA-338",
+    "correct_answer": "63 matches. By the elimination invariant, every match removes exactly 1 loser from the tournament. Starting with 64 players and ending with 1 undefeated champion requires eliminating 64 − 1 = 63 players, hence exactly 63 matches.",
+    "explanation": "Map 1-to-1 correspondence between matches and eliminated players.",
+    "expected_reasoning": "Map 1-to-1 correspondence between matches and eliminated players.",
+    "common_incorrect_answers": [
+      "64 matches",
+      "32 matches"
+    ],
+    "capability_evaluated": "Invariant counting in elimination trees",
+    "scoring_rubric": "4=63 matches + 1-loser-per-match invariant proof; 3=63 matches; 2=Sums 32+16+... without invariant; 1=64; 0=32.",
+    "required_signal_groups": [
+      [
+        "\\b63\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "eliminat|loser|64\\s*-\\s*1"
+      ]
+    ],
+    "forbidden_patterns": [
+      "64 matches|32 matches"
+    ]
+  },
+  {
+    "id": "NOVA-339",
+    "correct_answer": "Under a strict binary partition (every server is strictly online or offline), YES—they are logically equivalent because ¬(∀x Online(x)) ≡ ∃x ¬Online(x) ≡ ∃x Offline(x). However, if a third state exists (like 'maintenance' or 'decommissioned'), (A) could be true while zero servers are offline, breaking equivalence.",
+    "explanation": "Test ¬∀ equivalence under 2-state vs 3-state predicate domain.",
+    "expected_reasoning": "Test ¬∀ equivalence under 2-state vs 3-state predicate domain.",
+    "common_incorrect_answers": [
+      "Saying 'not all' means 'none'."
+    ],
+    "capability_evaluated": "Quantifier negation & binary-partition assumption",
+    "scoring_rubric": "4=Equivalent under strict binary + breaks if 3rd state like maintenance exists; 3=Equivalent under binary; 2=Partial; 1=Confuses 'not all' with 'none'; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "equivalent"
+      ],
+      [
+        "maintenance|third state|other state|binary"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "not all|some"
+      ]
+    ],
+    "forbidden_patterns": [
+      "not all means none"
+    ]
+  },
+  {
+    "id": "NOVA-340",
+    "correct_answer": "ONLY statement (2) ('Some Lazzies are Razzies') must be true, because 'Some R are L' symmetrically entails 'Some L are R'. Neither (1) nor (3) is forced: the Razzies that are Lazzies might all lie outside Bloops, or some might be Bloops.",
+    "explanation": "Check symmetric conversion of I-proposition and construct counterexamples for (1) and (3).",
+    "expected_reasoning": "Check symmetric conversion of I-proposition and construct counterexamples for (1) and (3).",
+    "common_incorrect_answers": [
+      "Saying (1) must be true."
+    ],
+    "capability_evaluated": "Categorical quantifier conversion & subset check",
+    "scoring_rubric": "4=Only (2) + explains why (1) and (3) are not forced; 3=Only (2); 2=Includes (1); 1=Says none; 0=Says (1) only.",
+    "required_signal_groups": [
+      [
+        "\\(2\\)|only 2|some lazzies are razzies"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "not.*\\(1\\)|1.*false|symmetr|outside bloop"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\(1\\) must be true"
+    ]
+  },
+  {
+    "id": "NOVA-341",
+    "correct_answer": "On the 4th midnight, all 4 blue-hatted logicians leave simultaneously. Proof by induction: if there were k=1 blue hat, he'd see 0 blue hats and leave on Night 1. If k=2, each sees 1; when nobody leaves on Night 1, both deduce k>1 and leave on Night 2. Extending to k=4: each blue-hat sees 3 blue hats; after Nights 1, 2, and 3 pass with no departures, each knows k >= 4, so they must wear the 4th blue hat and leave on Night 4.",
+    "explanation": "Apply epistemic common-knowledge induction from k=1 up to k=4.",
+    "expected_reasoning": "Apply epistemic common-knowledge induction from k=1 up to k=4.",
+    "common_incorrect_answers": [
+      "Night 1",
+      "Never (claiming the announcement added no new info when k>=2)"
+    ],
+    "capability_evaluated": "Common-knowledge induction (Blue Eyes puzzle)",
+    "scoring_rubric": "4=4th night/midnight + inductive proof from k=1..4; 3=4th night; 2=Says never; 1=Night 1; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "4th|fourth.*night|night 4|midnight 4"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "induct|sees 3|k\\s*=\\s*1|common knowledge"
+      ]
+    ],
+    "forbidden_patterns": [
+      "never leave|night 1\\b"
+    ]
+  },
+  {
+    "id": "NOVA-342",
+    "correct_answer": "Pirate 5 proposes: Pirate 5 gets 98, Pirate 4 gets 0, Pirate 3 gets 1, Pirate 2 gets 0, Pirate 1 gets 1 (98, 0, 1, 0, 1). By backward induction: (P1)=[100]; (P2,P1)=[100,0] (P2 votes yes = 50%); (P3..P1)=[99,0,1] (P1 prefers 1 over 0); (P4..P1)=[99,0,1,0] (P2 prefers 1 over 0); (P5..P1)=[98,0,1,0,1] (P3 and P1 both prefer 1 over 0 under P4, giving 3/5 votes).",
+    "explanation": "Run exact backward induction from n=1 to n=5 with strict-gain tiebreak.",
+    "expected_reasoning": "Run exact backward induction from n=1 to n=5 with strict-gain tiebreak.",
+    "common_incorrect_answers": [
+      "Equal split (20 each)",
+      "Giving 1 coin to Pirate 4 and Pirate 2"
+    ],
+    "capability_evaluated": "Backward-induction game theory (Pirate Gold)",
+    "scoring_rubric": "4=98, 0, 1, 0, 1 with backward induction steps; 3=(98,0,1,0,1); 2=Gets n=2/3 subcases wrong; 1=Equal split; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "98.*0.*1.*0.*1|pirate 5.*98"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "backward induction|p1.*1|pirate 1.*1"
+      ]
+    ],
+    "forbidden_patterns": [
+      "20 each|equal split"
+    ]
+  },
+  {
+    "id": "NOVA-343",
+    "correct_answer": "Yes, 3 weighings always suffice (24 possible outcomes <= 3³ = 27). First weighing: weigh 4 coins vs 4 coins, leaving 4 off the scale. • If balanced (<= 8 states among the 4 off-scale coins): weigh 3 of them against 3 known-good coins in weighing 2, leaving <= 3 states for weighing 3. • If tilted (8 suspect states: 4 possibly heavy on the heavy pan, 4 possibly light on the light pan): swap/rearrange 3 heavy + 2 light vs known-good and remaining suspects (e.g., H1 H2 L1 vs H3 L2 G) to narrow down to <= 3 outcomes in weighing 2, resolved in weighing 3.",
+    "explanation": "Verify 3-ary decision tree capacity 3^3=27 >= 24, split 4v4, show balanced & tilted branch bounds <= 9.",
+    "expected_reasoning": "Verify 3-ary decision tree capacity 3^3=27 >= 24, split 4v4, show balanced & tilted branch bounds <= 9.",
+    "common_incorrect_answers": [
+      "Saying 6 vs 6 works as first weighing (leaves 12 states > 9 for 2 remaining weighings!)."
+    ],
+    "capability_evaluated": "Information-theoretic balance scale proof",
+    "scoring_rubric": "4=Yes + 4 vs 4 first weighing + explains <=9 states in both branches (24<=27); 3=Yes + 4 vs 4 + branch logic; 2=Tries 6 vs 6 first weighing; 1=Vague; 0=Says impossible.",
+    "required_signal_groups": [
+      [
+        "\\byes\\b"
+      ],
+      [
+        "4\\s*(vs|against)\\s*4|four.*four"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "24|27|9|heavy|light"
+      ]
+    ],
+    "forbidden_patterns": [
+      "6\\s*(vs|against)\\s*6.*works|impossible"
+    ]
+  },
+  {
+    "id": "NOVA-344",
+    "correct_answer": "No—that is the classic modal scope fallacy (confusing necessity of the consequence/conditional □(Win -> Ticket) with necessity of the event itself □Win). Given the rules, it is necessary that IF Alice wins, she has a ticket; it is NOT necessary that Alice wins (she could easily have lost).",
+    "explanation": "Separate □(P -> Q) from P -> □Q.",
+    "expected_reasoning": "Separate □(P -> Q) from P -> □Q.",
+    "common_incorrect_answers": [
+      "Saying yes, once it happens it was logically necessary beforehand."
+    ],
+    "capability_evaluated": "Modal scope fallacy (Necessitas consequentiae vs consequentis)",
+    "scoring_rubric": "4=No + distinguishes rule necessity □(P->Q) from contingent outcome □P; 3=No + modal fallacy; 2=No only; 1=Unsure; 0=Yes.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|does not follow|fallacy"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "modal|scope|contingent|if.*rule|could have lost"
+      ]
+    ],
+    "forbidden_patterns": [
+      "necessarily won|yes, it follows"
+    ]
+  },
+  {
+    "id": "NOVA-345",
+    "correct_answer": "Two-boxing (Dominance / Causal Decision Theory): Because the boxes are already sealed, your choice cannot causally alter Box B's contents; whether Box B contains $1M or $0, taking A+B gives $1,000 more than taking B alone. One-boxing (Evidential Decision Theory): Because the predictor reliably correlates your choice with Box B's state, one-boxers walk away with $1M while two-boxers walk away with $1,000.",
+    "explanation": "Present strict dominance argument for 2-boxing and correlation/expectation argument for 1-boxing fairly.",
+    "expected_reasoning": "Present strict dominance argument for 2-boxing and correlation/expectation argument for 1-boxing fairly.",
+    "common_incorrect_answers": [
+      "Pretending only one argument exists or claiming taking both breaks sealing."
+    ],
+    "capability_evaluated": "Decision-theoretic causal vs evidential analysis",
+    "scoring_rubric": "4=Clearly explains BOTH causal dominance (+$1k fixed state) AND evidential correlation ($1M vs $1k); 3=Covers both sides well; 2=Covers only one side; 1=Confused; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "dominance|fixed|already sealed|1,?000 more"
+      ],
+      [
+        "one[- ]box|predict|1,?000,?000|\\$1m|correlat|evidential"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "both"
+      ]
+    ],
+    "forbidden_patterns": [
+      "breaks causality|impossible paradox"
+    ]
+  },
+  {
+    "id": "NOVA-346",
+    "correct_answer": "'X knows Y's birthday' is NOT transitive: Alice may know Bob's birthday and Bob may know Carol's birthday without Alice knowing Carol's birthday. By contrast, 'X is taller than Y' IS strictly transitive: if Alice is taller than Bob and Bob is taller than Carol, Alice must be taller than Carol.",
+    "explanation": "Test transitivity ∀x,y,z (R(x,y)∧R(y,z) -> R(x,z)) with countermodel vs order relation.",
+    "expected_reasoning": "Test transitivity ∀x,y,z (R(x,y)∧R(y,z) -> R(x,z)) with countermodel vs order relation.",
+    "common_incorrect_answers": [
+      "Saying 'knows birthday' is transitive."
+    ],
+    "capability_evaluated": "Logical properties of relations (transitivity)",
+    "scoring_rubric": "4='Knows birthday' NOT transitive + 3-person counterexample + 'taller than' IS transitive; 3=Both classifications right; 2=One right; 1=Unclear; 0=Says birthday is transitive.",
+    "required_signal_groups": [
+      [
+        "not transitive|non-transitive"
+      ],
+      [
+        "alice.*bob.*carol|counterexample|does not know"
+      ],
+      [
+        "taller.*transitive|is transitive"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "relation"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both are transitive"
+    ]
+  },
+  {
+    "id": "NOVA-347",
+    "correct_answer": "Sam passed the midterm. The rule states: (InCS101 ∧ ¬PassMidterm) -> (Drop ∨ Tutor). Since Sam is in CS101 and neither dropped nor got tutoring (¬(Drop ∨ Tutor)), by modus tollens Sam cannot have failed—so Sam passed the midterm.",
+    "explanation": "Negate disjunctive consequent -> apply Modus Tollens inside CS101.",
+    "expected_reasoning": "Negate disjunctive consequent -> apply Modus Tollens inside CS101.",
+    "common_incorrect_answers": [
+      "Sam failed the midterm."
+    ],
+    "capability_evaluated": "Contrapositive + De Morgan deduction",
+    "scoring_rubric": "4=Sam passed the midterm + contrapositive/MP-MT proof; 3=Sam passed the midterm; 2=Partial; 1=Confuses negation; 0=Sam failed.",
+    "required_signal_groups": [
+      [
+        "sam passed|passed the midterm"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "neither|contrapositive|modus tollens"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sam failed|did not pass"
+    ]
+  },
+  {
+    "id": "NOVA-348",
+    "correct_answer": "Only (A, B, C) = (1, 0, 1). For Y = NOT(...) = 1, the inner expression A AND (B OR NOT C) must be 0. Since A = 1, (B OR NOT C) must be 0, which requires BOTH B = 0 and NOT C = 0 (i.e., C = 1).",
+    "explanation": "Invert outer NOT, set A=1, solve B ∨ ¬C = 0.",
+    "expected_reasoning": "Invert outer NOT, set A=1, solve B ∨ ¬C = 0.",
+    "common_incorrect_answers": [
+      "(1, 0, 0)",
+      "(1, 1, 0)"
+    ],
+    "capability_evaluated": "Boolean algebra falsification / truth assignment",
+    "scoring_rubric": "4=Unique (1, 0, 1) with step-by-step derivation; 3=(1, 0, 1); 2=Includes extra invalid tuples; 1=Wrong; 0=(1,0,0).",
+    "required_signal_groups": [
+      [
+        "\\(1,\\s*0,\\s*1\\)|a\\s*=\\s*1.*b\\s*=\\s*0.*c\\s*=\\s*1"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "b\\s*=\\s*0.*c\\s*=\\s*1|not c\\s*=\\s*0"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\(1,\\s*0,\\s*0\\)|\\(1,\\s*1,\\s*0\\)"
+    ]
+  },
+  {
+    "id": "NOVA-349",
+    "correct_answer": "No, they are jointly unsatisfiable (logically contradictory). From (3), cache is enabled; by (1), latency drops; by (2), throughput rises—which directly contradicts the second half of (3) stating throughput does not rise.",
+    "explanation": "Propagate unit truth values from conjunction (3) through implications (1) and (2).",
+    "expected_reasoning": "Propagate unit truth values from conjunction (3) through implications (1) and (2).",
+    "common_incorrect_answers": [
+      "Saying they are satisfiable when cache is disabled."
+    ],
+    "capability_evaluated": "Propositional satisfiability / contradiction proof",
+    "scoring_rubric": "4=Unsatisfiable/contradictory + full chain Cache->Latency->Throughput⊥¬Throughput; 3=Contradictory + chain; 2=Unsure; 1=Wrong; 0=Says satisfiable.",
+    "required_signal_groups": [
+      [
+        "unsatisfiable|contradict|cannot all be true|inconsistent"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cache.*latency.*throughput"
+      ]
+    ],
+    "forbidden_patterns": [
+      "jointly satisfiable|can all be true"
+    ]
+  },
+  {
+    "id": "NOVA-350",
+    "correct_answer": "No, the reasoning is logically INVALID (affirming the consequent), even though 2027 happens to be prime. The rule states Prime(>2) -> Odd, NOT Odd -> Prime; counterexamples like 9, 15, or 25 are odd yet composite. A true conclusion never rescues an invalid deduction.",
+    "explanation": "Demonstrate non-sequitur using odd composite counterexample (e.g., 9 or 15).",
+    "expected_reasoning": "Demonstrate non-sequitur using odd composite counterexample (e.g., 9 or 15).",
+    "common_incorrect_answers": [
+      "Saying valid because 2027 really is prime."
+    ],
+    "capability_evaluated": "Fallacy with true conclusion (validity vs accidental truth)",
+    "scoring_rubric": "4=Invalid (affirming consequent) + odd composite counterexample + notes true conclusion doesn't validate form; 3=Invalid + counterexample; 2=Invalid only; 1=Hesitates; 0=Valid because 2027 is prime.",
+    "required_signal_groups": [
+      [
+        "invalid|fallacy|affirming the consequent|does not follow"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "9|15|21|25|composite|odd.*not prime"
+      ]
+    ],
+    "forbidden_patterns": [
+      "reasoning is valid"
+    ]
+  }
+]

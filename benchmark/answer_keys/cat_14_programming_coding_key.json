@@ -1,0 +1,1411 @@
+[
+  {
+    "id": "NOVA-651",
+    "correct_answer": "```python\ndef is_palindrome(s: str) -> bool:\n    cleaned = [ch.lower() for ch in s if ch.isalnum()]\n    return cleaned == cleaned[::-1]\n```",
+    "explanation": "Normalize alphanumeric lowercase chars and compare with reverse.",
+    "expected_reasoning": "Normalize alphanumeric lowercase chars and compare with reverse.",
+    "common_incorrect_answers": [
+      "Forgetting to strip punctuation/spaces or ignoring case."
+    ],
+    "capability_evaluated": "String normalization & palindrome check",
+    "scoring_rubric": "4=Clean O(n) Python filtering isalnum()+lower() and comparing reversed; 3=Working Python solution; 2=Misses punctuation/case; 1=Broken syntax; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def is_palindrome"
+      ],
+      [
+        "isalnum|isalpha|re\\.sub"
+      ],
+      [
+        "lower\\(\\)|casefold\\(\\)"
+      ],
+      [
+        "::-1|reversed"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "s == s\\[::-1\\]$"
+    ]
+  },
+  {
+    "id": "NOVA-652",
+    "correct_answer": "```python\ndef second_largest(nums: list[int]) -> int | None:\n    first = second = None\n    for x in nums:\n        if first is None or x > first:\n            if x != first:\n                second = first\n                first = x\n        elif x != first and (second is None or x > second):\n            second = x\n    return second\n```\n(Alternatively, `uniq = sorted(set(nums)); return uniq[-2] if len(uniq) >= 2 else None`.)",
+    "explanation": "Handle duplicates (`[5,5,3]->3`, `[5,5,5]->None`) cleanly.",
+    "expected_reasoning": "Handle duplicates (`[5,5,3]->3`, `[5,5,5]->None`) cleanly.",
+    "common_incorrect_answers": [
+      "Returning 5 for `[5, 5, 3]` (forgetting distinctness)."
+    ],
+    "capability_evaluated": "Distinct second-maximum edge handling",
+    "scoring_rubric": "4=Handles distinct values & returns None when <2 distinct; 3=Working solution; 2=Fails duplicates; 1=Crashes on <2 elements; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def second_largest"
+      ],
+      [
+        "none|return"
+      ],
+      [
+        "set\\(|!= first|distinct|second = first"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "\\[-2\\]|second"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sorted\\(nums\\)\\[-2\\]"
+    ]
+  },
+  {
+    "id": "NOVA-653",
+    "correct_answer": "```ts\nfunction countWords(text: string): number {\n  const trimmed = text.trim();\n  return trimmed.length === 0 ? 0 : trimmed.split(/\\s+/).length;\n}\n```",
+    "explanation": "Trim before splitting on `/\\s+/`, returning 0 when empty.",
+    "expected_reasoning": "Trim before splitting on `/\\s+/`, returning 0 when empty.",
+    "common_incorrect_answers": [
+      "Using `text.split(' ').length` (returns 1 on `''` and overcounts multiple spaces)."
+    ],
+    "capability_evaluated": "Whitespace split edge-case handling",
+    "scoring_rubric": "4=Trims, guards empty -> 0, splits on /\\s+/; 3=Working JS/TS function; 2=Fails empty string or double spaces; 1=Syntax error; 0=Uses split(' ').length unguarded.",
+    "required_signal_groups": [
+      [
+        "function countwords|countwords\\s*="
+      ],
+      [
+        "trim\\(\\)"
+      ],
+      [
+        "\\\\s\\+|split"
+      ],
+      [
+        "0"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "text\\.split\\(['\"] ['\"]\\)\\.length"
+    ]
+  },
+  {
+    "id": "NOVA-654",
+    "correct_answer": "```sql\nSELECT name, salary\nFROM employees\nORDER BY salary DESC, name ASC\nLIMIT 3;\n```",
+    "explanation": "Select columns, sort salary DESC then name ASC, limit 3.",
+    "expected_reasoning": "Select columns, sort salary DESC then name ASC, limit 3.",
+    "common_incorrect_answers": [
+      "Missing `DESC` or `LIMIT 3` or ordering name DESC."
+    ],
+    "capability_evaluated": "SQL ORDER BY multi-column + LIMIT",
+    "scoring_rubric": "4=Exact valid SQL with `ORDER BY salary DESC, name ASC LIMIT 3`; 3=Valid query; 2=Wrong tie-break order; 1=Missing LIMIT; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "select name,\\s*salary"
+      ],
+      [
+        "from employees"
+      ],
+      [
+        "order by salary desc,\\s*name( asc)?"
+      ],
+      [
+        "limit 3|top 3"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "order by salary asc"
+    ]
+  },
+  {
+    "id": "NOVA-655",
+    "correct_answer": "```python\ndef merge_dicts_sum(a: dict[str, int], b: dict[str, int]) -> dict[str, int]:\n    out = dict(a)\n    for k, v in b.items():\n        out[k] = out.get(k, 0) + v\n    return out\n```",
+    "explanation": "Copy first dict so neither input is mutated, then accumulate second dict.",
+    "expected_reasoning": "Copy first dict so neither input is mutated, then accumulate second dict.",
+    "common_incorrect_answers": [
+      "Mutating `a` directly or overwriting `a[k]` instead of summing."
+    ],
+    "capability_evaluated": "Immutable dictionary merge & sum",
+    "scoring_rubric": "4=Non-mutating merge summing shared keys; 3=Working merge; 2=Mutates `a`; 1=Overwrites values; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def merge_dicts_sum"
+      ],
+      [
+        "dict\\(a\\)|a\\.copy\\(\\)"
+      ],
+      [
+        "out\\.get\\(|in out|setdefault"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "return out"
+      ]
+    ],
+    "forbidden_patterns": [
+      "a\\[k\\] = v"
+    ]
+  },
+  {
+    "id": "NOVA-656",
+    "correct_answer": "```python\ndef binary_search(arr: list[int], target: int) -> int:\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n```",
+    "explanation": "Use inclusive `[lo, hi]` bounds, `mid + 1` / `mid - 1` updates, return `-1`.",
+    "expected_reasoning": "Use inclusive `[lo, hi]` bounds, `mid + 1` / `mid - 1` updates, return `-1`.",
+    "common_incorrect_answers": [
+      "Infinite loop from `lo = mid` or `<` instead of `<=`."
+    ],
+    "capability_evaluated": "Iterative binary search",
+    "scoring_rubric": "4=Exact O(log n) binary search handling empty/missing -> -1; 3=Working binary search; 2=Off-by-one edge; 1=Linear O(n) scan; 0=Infinite loop.",
+    "required_signal_groups": [
+      [
+        "def binary_search"
+      ],
+      [
+        "while lo <= hi|while left <= right"
+      ],
+      [
+        "mid\\s*\\+\\s*1"
+      ],
+      [
+        "return -1"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "for .* in range.*if arr\\[i\\] == target"
+    ]
+  },
+  {
+    "id": "NOVA-657",
+    "correct_answer": "```python\ndef fizzbuzz_range(n: int) -> list[str]:\n    res = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            res.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            res.append(\"Fizz\")\n        elif i % 5 == 0:\n            res.append(\"Buzz\")\n        else:\n            res.append(str(i))\n    return res\n```",
+    "explanation": "Test 15 (both 3 and 5) before individual 3 and 5 branches.",
+    "expected_reasoning": "Test 15 (both 3 and 5) before individual 3 and 5 branches.",
+    "common_incorrect_answers": [
+      "Checking `% 3` first so 15 prints `'Fizz'` instead of `'FizzBuzz'`."
+    ],
+    "capability_evaluated": "Modulo branching order",
+    "scoring_rubric": "4=Correct 1..n range and checks 15 (or 3&5) before 3/5; 3=Working code; 2=Starts at 0 instead of 1; 1=Checks %3 before %15; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def fizzbuzz_range"
+      ],
+      [
+        "range\\(1,\\s*n\\s*\\+\\s*1\\)"
+      ],
+      [
+        "15|(% 3.*% 5)"
+      ],
+      [
+        "fizzbuzz"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "if i % 3 == 0:.*fizz.*elif i % 15"
+    ]
+  },
+  {
+    "id": "NOVA-658",
+    "correct_answer": "`^(?:[01]\\d|2[0-3]):[0-5]\\d$` (Hours: `00`–`19` via `[01]\\d` or `20`–`23` via `2[0-3]`; Minutes: `[0-5]\\d` for `00`–`59`; anchored with `^` and `$`).",
+    "explanation": "Anchor start/end, split hour ranges [0-1][0-9] vs 2[0-3], cap minute tens [0-5].",
+    "expected_reasoning": "Anchor start/end, split hour ranges [0-1][0-9] vs 2[0-3], cap minute tens [0-5].",
+    "common_incorrect_answers": [
+      "`\\d{2}:\\d{2}` (accepts `29:99`) or missing anchors."
+    ],
+    "capability_evaluated": "Bounded numeric regex validation",
+    "scoring_rubric": "4=Anchored regex strictly accepting 00:00–23:59 and rejecting 24:00/19:60/9:30; 3=Valid anchored regex; 2=Missing ^/$ anchors; 1=Accepts 24:00 or 9:30; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\^.*\\$"
+      ],
+      [
+        "2\\[0-3\\]"
+      ],
+      [
+        "\\[0-5\\]\\\\d|\\[0-5\\]\\[0-9\\]"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "\\[01\\]|0\\?1"
+      ]
+    ],
+    "forbidden_patterns": [
+      "^\\\\d\\{2\\}:\\\\d\\{2\\}$"
+    ]
+  },
+  {
+    "id": "NOVA-659",
+    "correct_answer": "```python\ndef dedupe_preserve_order(items: list) -> list:\n    seen = set()\n    out = []\n    for x in items:\n        if x not in seen:\n            seen.add(x)\n            out.append(x)\n    return out\n```",
+    "explanation": "Use hash set for O(1) membership + output list preserving order.",
+    "expected_reasoning": "Use hash set for O(1) membership + output list preserving order.",
+    "common_incorrect_answers": [
+      "Using `list(set(items))` (destroys order in general/hashes) or `if x not in out` (O(n²))."
+    ],
+    "capability_evaluated": "Order-preserving O(n) deduplication",
+    "scoring_rubric": "4=O(n) using `seen = set()` preserving order; 3=Working O(n) code (or dict.fromkeys); 2=O(n²) `x not in out`; 1=Uses `list(set(items))` scrambling order; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def dedupe_preserve_order"
+      ],
+      [
+        "seen|dict\\.fromkeys"
+      ],
+      [
+        "append|fromkeys"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "return list\\(set\\(items\\)\\)"
+    ]
+  },
+  {
+    "id": "NOVA-660",
+    "correct_answer": "```python\ndef flatten_once(nested: list[list]) -> list:\n    return [item for sub in nested for item in sub]\n```",
+    "explanation": "Iterate sublists then immediate elements (preserving deeper `[4]` intact).",
+    "expected_reasoning": "Iterate sublists then immediate elements (preserving deeper `[4]` intact).",
+    "common_incorrect_answers": [
+      "Recursively flattening `[4]` when only one level was requested."
+    ],
+    "capability_evaluated": "Single-level list comprehension flattening",
+    "scoring_rubric": "4=Exact 1-level flatten returning `[1, 2, 3, [4]]`; 3=Working 1-level loop; 2=Accidentally flattens recursively; 1=Syntax error; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def flatten_once"
+      ],
+      [
+        "for sub in nested|for .* in nested"
+      ],
+      [
+        "for item in|extend"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "isinstance.*list.*flatten_once\\("
+    ]
+  },
+  {
+    "id": "NOVA-661",
+    "correct_answer": "```python\ndef is_valid_brackets(s: str) -> bool:\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in \"([{\":\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return len(stack) == 0\n```",
+    "explanation": "Use LIFO stack, reject empty-stack pops and mismatched closers, verify stack empty at end.",
+    "expected_reasoning": "Use LIFO stack, reject empty-stack pops and mismatched closers, verify stack empty at end.",
+    "common_incorrect_answers": [
+      "Using counters instead of a stack (fails `'([)]'`)."
+    ],
+    "capability_evaluated": "Stack-based bracket matching",
+    "scoring_rubric": "4=LIFO stack + checks empty stack + checks stack empty at end; 3=Working stack solution; 2=Forgets `not stack` or final `len(stack)==0`; 1=Counter approach failing `'([)]'`; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def is_valid_brackets"
+      ],
+      [
+        "stack"
+      ],
+      [
+        "pop\\(\\)"
+      ],
+      [
+        "len\\(stack\\)\\s*==\\s*0|not stack"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "count\\("
+    ]
+  },
+  {
+    "id": "NOVA-662",
+    "correct_answer": "```python\ndef two_sum(nums: list[int], target: int) -> tuple[int, int] | None:\n    seen: dict[int, int] = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return (seen[need], i)\n        seen[x] = i\n    return None\n```",
+    "explanation": "Single-pass hash map checking complement before inserting current index.",
+    "expected_reasoning": "Single-pass hash map checking complement before inserting current index.",
+    "common_incorrect_answers": [
+      "Pre-building `seen` or O(n²) nested loops."
+    ],
+    "capability_evaluated": "Hash-map complement lookup in O(n)",
+    "scoring_rubric": "4=O(n) single-pass hash map returning `(seen[need], i)` safely; 3=Working O(n) dict solution; 2=O(n²) nested loop; 1=Reuses same index; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def two_sum"
+      ],
+      [
+        "target\\s*-\\s*"
+      ],
+      [
+        "seen|dict|map"
+      ],
+      [
+        "return.*i"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "for i in range.*for j in range"
+    ]
+  },
+  {
+    "id": "NOVA-663",
+    "correct_answer": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.cap = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.cap:\n            self.cache.popitem(last=False)\n```",
+    "explanation": "Use OrderedDict `move_to_end` + `popitem(last=False)` (or custom DLL + dict) for O(1) operations.",
+    "expected_reasoning": "Use OrderedDict `move_to_end` + `popitem(last=False)` (or custom DLL + dict) for O(1) operations.",
+    "common_incorrect_answers": [
+      "Using a Python list (`remove`/`index`) taking O(n) time."
+    ],
+    "capability_evaluated": "O(1) LRU Cache using OrderedDict or doubly-linked list",
+    "scoring_rubric": "4=O(1) OrderedDict (or DLL+dict) handling get miss=-1, update promote, and capacity eviction; 3=Working O(1) class; 2=Misses promoting on `get` or update; 1=O(n) list approach; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "class lrucache"
+      ],
+      [
+        "ordereddict|next.*prev|doubly"
+      ],
+      [
+        "move_to_end|remove.*append"
+      ],
+      [
+        "popitem\\(last=false\\)|evict|head"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-664",
+    "correct_answer": "```sql\nSELECT customer_id, SUM(amount) AS total_spent\nFROM orders\nWHERE created_at >= '2025-01-01' AND created_at < '2026-01-01'\nGROUP BY customer_id\nHAVING COUNT(*) >= 3 AND SUM(amount) > 500;\n```",
+    "explanation": "Apply row filter in WHERE (2025), aggregate per customer, apply aggregate predicates in HAVING.",
+    "expected_reasoning": "Apply row filter in WHERE (2025), aggregate per customer, apply aggregate predicates in HAVING.",
+    "common_incorrect_answers": [
+      "Putting `COUNT(*) >= 3` inside `WHERE` instead of `HAVING`."
+    ],
+    "capability_evaluated": "SQL WHERE + GROUP BY + HAVING filtering",
+    "scoring_rubric": "4=Valid SQL with 2025 `WHERE`, `GROUP BY customer_id`, `HAVING COUNT(*) >= 3 AND SUM(amount) > 500`; 3=Working SQL; 2=Uses >=500 instead of >500; 1=Aggregate in WHERE; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "group by customer_id"
+      ],
+      [
+        "having"
+      ],
+      [
+        "count\\(.*\\)\\s*>=\\s*3"
+      ],
+      [
+        "sum\\(amount\\)\\s*>\\s*500"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2025"
+      ]
+    ],
+    "forbidden_patterns": [
+      "where.*count\\("
+    ]
+  },
+  {
+    "id": "NOVA-665",
+    "correct_answer": "```python\nfrom collections import defaultdict\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    groups: dict[str, list[str]] = defaultdict(list)\n    for w in words:\n        groups[\"\".join(sorted(w))].append(w)\n    return list(groups.values())\n```",
+    "explanation": "Map each word to canonical sorted signature or char-count tuple.",
+    "expected_reasoning": "Map each word to canonical sorted signature or char-count tuple.",
+    "common_incorrect_answers": [
+      "Comparing pairs with O(n²) loops."
+    ],
+    "capability_evaluated": "Canonical-key hash grouping",
+    "scoring_rubric": "4=O(n·k log k) or O(n·k) hash grouping returning list of lists; 3=Working solution; 2=Returns dict instead of list of groups; 1=O(n²) loop; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def group_anagrams"
+      ],
+      [
+        "defaultdict|setdefault"
+      ],
+      [
+        "sorted\\(|tuple\\("
+      ],
+      [
+        "values\\(\\)"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-666",
+    "correct_answer": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [list(intervals[0])]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n```",
+    "explanation": "Sort by start time, check `start <= prev_end`, update `max(prev_end, end)`.",
+    "expected_reasoning": "Sort by start time, check `start <= prev_end`, update `max(prev_end, end)`.",
+    "common_incorrect_answers": [
+      "Using `<` instead of `<=` (failing touching `[1,4],[4,5]`) or forgetting `max()` when nested `[1,10],[2,5]`."
+    ],
+    "capability_evaluated": "Interval sorting & sweep merge",
+    "scoring_rubric": "4=Sorts by start + `<=` merge + `max()` end + empty guard; 3=Working merge; 2=Forgets `max()` or `<` bug; 1=Doesn't sort; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def merge_intervals"
+      ],
+      [
+        "sorted\\("
+      ],
+      [
+        "<=\\s*merged\\[-1\\]\\[1\\]|<=\\s*last"
+      ],
+      [
+        "max\\("
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-667",
+    "correct_answer": "```python\nimport random\nimport time\n\ndef retry_backoff(fn, max_attempts: int = 4, base_delay: float = 0.5):\n    for attempt in range(max_attempts):\n        try:\n            return fn()\n        except Exception:\n            if attempt == max_attempts - 1:\n                raise\n            delay = base_delay * (2 ** attempt) + random.uniform(0, base_delay)\n            time.sleep(delay)\n```",
+    "explanation": "Try call, re-raise on final attempt, sleep `base * 2^attempt + jitter` otherwise.",
+    "expected_reasoning": "Try call, re-raise on final attempt, sleep `base * 2^attempt + jitter` otherwise.",
+    "common_incorrect_answers": [
+      "Swallowing exceptions silently or sleeping AFTER the final failed attempt."
+    ],
+    "capability_evaluated": "Resilient exponential backoff with jitter",
+    "scoring_rubric": "4=Exponential 2**attempt + random jitter + re-raises on final failure without trailing sleep; 3=Working backoff + jitter; 2=Missing jitter or sleeps after last fail; 1=Swallows exception; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def retry_backoff"
+      ],
+      [
+        "2\\s*\\*\\*|\\*\\s*2"
+      ],
+      [
+        "random\\."
+      ],
+      [
+        "raise\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-668",
+    "correct_answer": "```ts\nfunction debounce<T extends (...args: any[]) => void>(fn: T, waitMs: number) {\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  return function (this: unknown, ...args: Parameters<T>) {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(this, args), waitMs);\n  };\n}\n```",
+    "explanation": "Clear pending timeout on each call and forward `this` + `args` inside `setTimeout`.",
+    "expected_reasoning": "Clear pending timeout on each call and forward `this` + `args` inside `setTimeout`.",
+    "common_incorrect_answers": [
+      "Forgetting `clearTimeout(timer)` (making it delay every call instead of debouncing)."
+    ],
+    "capability_evaluated": "Async closure timer debouncing",
+    "scoring_rubric": "4=Clears prior timer + resets setTimeout + preserves `this`/args; 3=Working debounce; 2=Drops `this`/args forwarding; 1=Missing clearTimeout; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "function debounce|debounce\\s*="
+      ],
+      [
+        "cleartimeout"
+      ],
+      [
+        "settimeout"
+      ],
+      [
+        "apply\\(|\\.\\.\\.args"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-669",
+    "correct_answer": "```python\nfrom itertools import islice\n\ndef chunked(iterable, size: int):\n    if size <= 0:\n        raise ValueError(\"size must be positive\")\n    it = iter(iterable)\n    while batch := list(islice(it, size)):\n        yield batch\n```",
+    "explanation": "Validate size <= 0, slice `iter(iterable)` lazily with `islice` (or buffer list).",
+    "expected_reasoning": "Validate size <= 0, slice `iter(iterable)` lazily with `islice` (or buffer list).",
+    "common_incorrect_answers": [
+      "Using `range(0, len(iterable), size)` (crashes on generators!)."
+    ],
+    "capability_evaluated": "Streaming iterator chunking without len()",
+    "scoring_rubric": "4=Raises ValueError on <=0 + works on arbitrary iterators/generators lazily + yields final partial chunk; 3=Working lazy generator; 2=Missing size<=0 guard; 1=Uses `len(iterable)` breaking generators; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def chunked"
+      ],
+      [
+        "valueerror"
+      ],
+      [
+        "islice|yield"
+      ],
+      [
+        "iter\\("
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "range\\(0,\\s*len\\("
+    ]
+  },
+  {
+    "id": "NOVA-670",
+    "correct_answer": "```python\nfrom collections import deque\n\ndef shortest_path_length(graph: dict[str, list[str]], start: str, goal: str) -> int:\n    if start == goal:\n        return 0\n    visited = {start}\n    q = deque([(start, 0)])\n    while q:\n        node, dist = q.popleft()\n        for nxt in graph.get(node, []):\n            if nxt == goal:\n                return dist + 1\n            if nxt not in visited:\n                visited.add(nxt)\n                q.append((nxt, dist + 1))\n    return -1\n```",
+    "explanation": "Use FIFO deque, handle start==goal, mark visited upon enqueue to prevent duplicate queue blowup.",
+    "expected_reasoning": "Use FIFO deque, handle start==goal, mark visited upon enqueue to prevent duplicate queue blowup.",
+    "common_incorrect_answers": [
+      "Using DFS (finds non-shortest paths) or forgetting `visited` on cyclic graphs."
+    ],
+    "capability_evaluated": "BFS shortest unweighted graph path",
+    "scoring_rubric": "4=BFS deque + marks visited on enqueue + handles start==goal->0 and unreachable->-1; 3=Working BFS; 2=Marks visited late or crashes missing key; 1=Uses DFS; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def shortest_path_length"
+      ],
+      [
+        "deque"
+      ],
+      [
+        "visited"
+      ],
+      [
+        "return -1"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-671",
+    "correct_answer": "```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, rate_per_sec: float, capacity: float):\n        self.rate = rate_per_sec\n        self.capacity = capacity\n        self.tokens = capacity\n        self.last = time.monotonic()\n        self.lock = threading.Lock()\n\n    def allow(self) -> bool:\n        with self.lock:\n            now = time.monotonic()\n            self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.rate)\n            self.last = now\n            if self.tokens >= 1.0:\n                self.tokens -= 1.0\n                return True\n            return False\n```",
+    "explanation": "Protect refill+consume atomically with Lock using `time.monotonic()` (immune to wall-clock NTP jumps).",
+    "expected_reasoning": "Protect refill+consume atomically with Lock using `time.monotonic()` (immune to wall-clock NTP jumps).",
+    "common_incorrect_answers": [
+      "Using `time.time()` (vulnerable to clock jumps) or missing thread lock."
+    ],
+    "capability_evaluated": "Thread-safe monotonic token bucket",
+    "scoring_rubric": "4=Thread lock + `time.monotonic()` + capped refill + atomic >=1 decrement; 3=Working TokenBucket; 2=Uses time.time() or lacks Lock; 1=Broken math; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "class tokenbucket"
+      ],
+      [
+        "lock"
+      ],
+      [
+        "monotonic\\(\\)"
+      ],
+      [
+        "min\\(.*capacity"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-672",
+    "correct_answer": "```python\nimport heapq\n\ndef kth_largest(nums: list[int], k: int) -> int:\n    if k <= 0 or k > len(nums):\n        raise ValueError(\"k out of bounds\")\n    heap: list[int] = []\n    for x in nums:\n        if len(heap) < k:\n            heapq.heappush(heap, x)\n        elif x > heap[0]:\n            heapq.heapreplace(heap, x)\n    return heap[0]\n```",
+    "explanation": "Keep size-k min-heap storing top k largest; root `heap[0]` is k-th largest.",
+    "expected_reasoning": "Keep size-k min-heap storing top k largest; root `heap[0]` is k-th largest.",
+    "common_incorrect_answers": [
+      "Sorting the whole array (`O(n log n)`) or storing all n elements in a max-heap (`O(n)` space)."
+    ],
+    "capability_evaluated": "Streaming Top-K min-heap selection",
+    "scoring_rubric": "4=O(n log k) size-k min-heap with bounds check; 3=Working size-k min-heap; 2=Full sort O(n log n); 1=Returns wrong heap element; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def kth_largest"
+      ],
+      [
+        "heapq"
+      ],
+      [
+        "heap\\[0\\]"
+      ],
+      [
+        "heappush|heapreplace|heappop"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "return sorted\\("
+    ]
+  },
+  {
+    "id": "NOVA-673",
+    "correct_answer": "```sql\nWITH ranked AS (\n  SELECT id, name, department_id, salary,\n         DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk\n  FROM employees\n)\nSELECT id, name, department_id, salary\nFROM ranked\nWHERE rnk = 1;\n```",
+    "explanation": "Use `DENSE_RANK()` (or `RANK()`) partitioned by `department_id` ordered by `salary DESC` to include ties.",
+    "expected_reasoning": "Use `DENSE_RANK()` (or `RANK()`) partitioned by `department_id` ordered by `salary DESC` to include ties.",
+    "common_incorrect_answers": [
+      "Using `ROW_NUMBER()` (drops tied top earners!)."
+    ],
+    "capability_evaluated": "SQL window function per-group top-N with ties",
+    "scoring_rubric": "4=CTE with `DENSE_RANK()`/`RANK() OVER (PARTITION BY department_id ORDER BY salary DESC)` + `WHERE rnk = 1`; 3=Valid window query preserving ties; 2=Uses `ROW_NUMBER()` dropping ties; 1=Invalid GROUP BY; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "(dense_rank|rank)\\(\\) over"
+      ],
+      [
+        "partition by department_id"
+      ],
+      [
+        "order by salary desc"
+      ],
+      [
+        "=\\s*1"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "row_number\\(\\) over.*=\\s*1"
+    ]
+  },
+  {
+    "id": "NOVA-674",
+    "correct_answer": "```python\ndef longest_unique_substring(s: str) -> int:\n    last_seen: dict[str, int] = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last_seen and last_seen[ch] >= left:\n            left = last_seen[ch] + 1\n        last_seen[ch] = right\n        best = max(best, right - left + 1)\n    return best\n```",
+    "explanation": "Advance `left` monotonically (`>= left` guard!) and track `max(best, right - left + 1)`.",
+    "expected_reasoning": "Advance `left` monotonically (`>= left` guard!) and track `max(best, right - left + 1)`.",
+    "common_incorrect_answers": [
+      "Moving `left` backward on stale `last_seen` entries (failing `'abba'`)."
+    ],
+    "capability_evaluated": "O(n) sliding window with last-seen index map",
+    "scoring_rubric": "4=O(n) sliding window guarding `last_seen[ch] >= left` (or `max(left, ...)` -> passes `'abba'`); 3=Working O(n) sliding window; 2=Fails `'abba'` backward-left bug; 1=O(n²) or O(n³); 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def longest_unique_substring"
+      ],
+      [
+        "left"
+      ],
+      [
+        "last_seen|seen|char_index"
+      ],
+      [
+        "right\\s*-\\s*left\\s*\\+\\s*1"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-675",
+    "correct_answer": "```python\nfrom collections import deque\n\ndef topological_sort(num_nodes: int, edges: list[tuple[int, int]]) -> list[int]:\n    adj = [[] for _ in range(num_nodes)]\n    indeg = [0] * num_nodes\n    for u, v in edges:\n        adj[u].append(v)\n        indeg[v] += 1\n    q = deque(i for i in range(num_nodes) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    if len(order) != num_nodes:\n        raise ValueError(\"Graph contains a cycle\")\n    return order\n```",
+    "explanation": "Build adjacency + indegrees, process zero-indegree queue, check `len(order) == num_nodes`.",
+    "expected_reasoning": "Build adjacency + indegrees, process zero-indegree queue, check `len(order) == num_nodes`.",
+    "common_incorrect_answers": [
+      "Forgetting cycle check when `len(order) < num_nodes`."
+    ],
+    "capability_evaluated": "Kahn's BFS topological sort with cycle detection",
+    "scoring_rubric": "4=Exact Kahn's algorithm with `ValueError` cycle guard; 3=Working Kahn's sort; 2=Missing cycle exception; 1=Broken indegree decrement; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def topological_sort"
+      ],
+      [
+        "indeg"
+      ],
+      [
+        "deque"
+      ],
+      [
+        "valueerror"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-676",
+    "correct_answer": "```python\ndef coin_change_min(coins: list[int], amount: int) -> int:\n    INF = amount + 1\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                dp[a] = min(dp[a], dp[a - c] + 1)\n    return -1 if dp[amount] > amount else dp[amount]\n```",
+    "explanation": "Bottom-up DP from 0 to `amount` avoiding greedy failure (e.g., coins `[1,3,4], amount=6 -> 2`).",
+    "expected_reasoning": "Bottom-up DP from 0 to `amount` avoiding greedy failure (e.g., coins `[1,3,4], amount=6 -> 2`).",
+    "common_incorrect_answers": [
+      "Greedy largest-coin-first (fails `[1, 3, 4], amount=6`: returns 3 instead of 2)."
+    ],
+    "capability_evaluated": "Unbounded knapsack min-coins dynamic programming",
+    "scoring_rubric": "4=O(amount * len(coins)) bottom-up DP handling `0->0` & impossible `-> -1`; 3=Working DP; 2=Misses impossible `-1`; 1=Greedy algorithm; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def coin_change_min"
+      ],
+      [
+        "dp\\[0\\]\\s*=\\s*0"
+      ],
+      [
+        "min\\("
+      ],
+      [
+        "-1"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "sort\\(.*reverse=true"
+    ]
+  },
+  {
+    "id": "NOVA-677",
+    "correct_answer": "```python\nclass TrieNode:\n    def __init__(self):\n        self.children: dict[str, TrieNode] = {}\n        self.is_end = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.is_end = True\n\n    def _find(self, s: str) -> TrieNode | None:\n        node = self.root\n        for ch in s:\n            if ch not in node.children:\n                return None\n            node = node.children[ch]\n        return node\n\n    def search(self, word: str) -> bool:\n        node = self._find(word)\n        return node is not None and node.is_end\n\n    def starts_with(self, prefix: str) -> bool:\n        return self._find(prefix) is not None\n```",
+    "explanation": "Separate `is_end` word termination from prefix existence.",
+    "expected_reasoning": "Separate `is_end` word termination from prefix existence.",
+    "common_incorrect_answers": [
+      "Returning `True` from `search('app')` after inserting only `'apple'`."
+    ],
+    "capability_evaluated": "Prefix tree (Trie) implementation",
+    "scoring_rubric": "4=Clean Trie with `is_end` distinguishing `search` vs `starts_with`; 3=Working Trie; 2=Fails prefix vs exact distinction; 1=Stores flat list O(n); 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "class trie"
+      ],
+      [
+        "def insert"
+      ],
+      [
+        "def search"
+      ],
+      [
+        "def starts_with"
+      ],
+      [
+        "is_end|end"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-678",
+    "correct_answer": "```python\nclass TreeNode:\n    def __init__(self, val: int, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef serialize(root: TreeNode | None) -> str:\n    out = []\n    def dfs(node):\n        if node is None:\n            out.append(\"#\")\n            return\n        out.append(str(node.val))\n        dfs(node.left)\n        dfs(node.right)\n    dfs(root)\n    return \",\".join(out)\n\ndef deserialize(data: str) -> TreeNode | None:\n    tokens = iter(data.split(\",\"))\n    def build():\n        tok = next(tokens)\n        if tok == \"#\":\n            return None\n        node = TreeNode(int(tok))\n        node.left = build()\n        node.right = build()\n        return node\n    return build()\n```",
+    "explanation": "Include explicit null sentinels in preorder so tree structure is uniquely recoverable.",
+    "expected_reasoning": "Include explicit null sentinels in preorder so tree structure is uniquely recoverable.",
+    "common_incorrect_answers": [
+      "Omitting null markers (cannot uniquely reconstruct skewed trees from preorder alone)."
+    ],
+    "capability_evaluated": "Preorder binary tree serialization/deserialization",
+    "scoring_rubric": "4=Preorder with null markers + iterator recursive reconstruction handling negatives/skewed trees; 3=Working round-trip; 2=Missing null markers; 1=Broken parser; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def serialize"
+      ],
+      [
+        "def deserialize"
+      ],
+      [
+        "\"#\"|null|none"
+      ],
+      [
+        "iter\\("
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-679",
+    "correct_answer": "```python\nimport heapq\n\ndef dijkstra(graph: dict[str, list[tuple[str, float]]], start: str) -> dict[str, float]:\n    dist: dict[str, float] = {start: 0.0}\n    pq: list[tuple[float, str]] = [(0.0, start)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist.get(u, float(\"inf\")):\n            continue\n        for v, w in graph.get(u, []):\n            nd = d + w\n            if nd < dist.get(v, float(\"inf\")):\n                dist[v] = nd\n                heapq.heappush(pq, (nd, v))\n    return dist\n```",
+    "explanation": "Check `if d > dist[u]: continue` before relaxing neighbors for O((V+E) log V) performance.",
+    "expected_reasoning": "Check `if d > dist[u]: continue` before relaxing neighbors for O((V+E) log V) performance.",
+    "common_incorrect_answers": [
+      "Re-expanding stale heap pops without `d > dist[u]` guard."
+    ],
+    "capability_evaluated": "Dijkstra shortest path with stale-entry skip",
+    "scoring_rubric": "4=Heapq Dijkstra with stale-entry skip and safe `.get()` relaxations; 3=Working Dijkstra; 2=Missing stale skip; 1=Wrong edge relaxation; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def dijkstra"
+      ],
+      [
+        "heapq"
+      ],
+      [
+        "if d > dist"
+      ],
+      [
+        "nd < dist|d \\+ w <"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-680",
+    "correct_answer": "```python\ndef edit_distance(a: str, b: str) -> int:\n    if len(a) < len(b):\n        a, b = b, a\n    dp = list(range(len(b) + 1))\n    for i, ca in enumerate(a, 1):\n        prev_diag = dp[0]\n        dp[0] = i\n        for j, cb in enumerate(b, 1):\n            temp = dp[j]\n            if ca == cb:\n                dp[j] = prev_diag\n            else:\n                dp[j] = 1 + min(prev_diag, dp[j], dp[j - 1])\n            prev_diag = temp\n    return dp[-1]\n```",
+    "explanation": "Swap so `b` is shorter, maintain `prev_diag` for `(i-1, j-1)` in 1D array.",
+    "expected_reasoning": "Swap so `b` is shorter, maintain `prev_diag` for `(i-1, j-1)` in 1D array.",
+    "common_incorrect_answers": [
+      "Using 2D matrix when O(min(m,n)) space was specified, or overwriting `dp[j-1]` before saving diagonal."
+    ],
+    "capability_evaluated": "Space-optimized 1D Levenshtein DP",
+    "scoring_rubric": "4=O(min(m,n)) 1D rolling DP preserving `prev_diag` cleanly; 3=Working O(n) space DP; 2=2D O(mn) space DP; 1=Overwrites diagonal bug; 0=Exponential recursion.",
+    "required_signal_groups": [
+      [
+        "def edit_distance"
+      ],
+      [
+        "prev_diag|prev"
+      ],
+      [
+        "min\\("
+      ],
+      [
+        "dp\\[-1\\]|dp\\[len"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-681",
+    "correct_answer": "```python\nimport os\nimport tempfile\nfrom contextlib import contextmanager\n\n@contextmanager\ndef atomic_write(path: str, mode: str = \"w\", encoding: str = \"utf-8\"):\n    parent = os.path.dirname(os.path.abspath(path)) or \".\"\n    fd, tmp_path = tempfile.mkstemp(dir=parent, prefix=\".tmp_\")\n    try:\n        with os.fdopen(fd, mode, encoding=encoding) as fh:\n            yield fh\n            fh.flush()\n            os.fsync(fh.fileno())\n        os.replace(tmp_path, path)\n    except BaseException:\n        if os.path.exists(tmp_path):\n            os.unlink(tmp_path)\n        raise\n```",
+    "explanation": "Keep temp file on same filesystem (`dir=parent`) so `os.replace` is atomic POSIX rename.",
+    "expected_reasoning": "Keep temp file on same filesystem (`dir=parent`) so `os.replace` is atomic POSIX rename.",
+    "common_incorrect_answers": [
+      "Creating temp file in `/tmp` (cross-filesystem `os.replace` fails with EXDEV and isn't atomic!)."
+    ],
+    "capability_evaluated": "Crash-safe atomic file replacement pattern",
+    "scoring_rubric": "4=Same-dir temp file + flush/fsync + `os.replace` + unlink cleanup on exception; 3=Same-dir temp + `os.replace` + cleanup; 2=Uses `/tmp` breaking atomicity; 1=Truncates target directly; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def atomic_write"
+      ],
+      [
+        "dir=parent|dirname"
+      ],
+      [
+        "os\\.replace"
+      ],
+      [
+        "fsync|flush"
+      ],
+      [
+        "unlink|remove"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-682",
+    "correct_answer": "```python\ndef find_median_sorted_arrays(a: list[int], b: list[int]) -> float:\n    if len(a) > len(b):\n        a, b = b, a\n    m, n = len(a), len(b)\n    lo, hi = 0, m\n    half = (m + n + 1) // 2\n    while lo <= hi:\n        i = (lo + hi) // 2\n        j = half - i\n        a_left = a[i - 1] if i > 0 else float(\"-inf\")\n        a_right = a[i] if i < m else float(\"inf\")\n        b_left = b[j - 1] if j > 0 else float(\"-inf\")\n        b_right = b[j] if j < n else float(\"inf\")\n        if a_left <= b_right and b_left <= a_right:\n            if (m + n) % 2 == 1:\n                return float(max(a_left, b_left))\n            return (max(a_left, b_left) + min(a_right, b_right)) / 2.0\n        elif a_left > b_right:\n            hi = i - 1\n        else:\n            lo = i + 1\n    raise ValueError(\"Inputs must be sorted\")\n```",
+    "explanation": "Partition smaller array with binary search using ±inf sentinels at cut boundaries.",
+    "expected_reasoning": "Partition smaller array with binary search using ±inf sentinels at cut boundaries.",
+    "common_incorrect_answers": [
+      "Sorting `a + b` or merging in `O(m+n)`."
+    ],
+    "capability_evaluated": "O(log min(m,n)) binary-search median partition",
+    "scoring_rubric": "4=Exact O(log min(m,n)) binary-search partition with ±inf guards & odd/even median; 3=Working O(log min) binary search; 2=O(m+n) two-pointer merge; 1=O((m+n)log) sort; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def find_median_sorted_arrays"
+      ],
+      [
+        "\\(m\\s*\\+\\s*n\\s*\\+\\s*1\\)\\s*//\\s*2|half"
+      ],
+      [
+        "inf"
+      ],
+      [
+        "max\\(.*min\\("
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "sorted\\(a \\+ b\\)"
+    ]
+  },
+  {
+    "id": "NOVA-683",
+    "correct_answer": "```python\nclass UnionFind:\n    def __init__(self, n: int):\n        self.parent = list(range(n))\n        self.rank = [0] * n\n\n    def find(self, x: int) -> int:\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]\n            x = self.parent[x]\n        return x\n\n    def union(self, a: int, b: int) -> bool:\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        if self.rank[ra] < self.rank[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        if self.rank[ra] == self.rank[rb]:\n            self.rank[ra] += 1\n        return True\n```",
+    "explanation": "Combine path compression/halving with union-by-rank for O(α(n)) amortized cost.",
+    "expected_reasoning": "Combine path compression/halving with union-by-rank for O(α(n)) amortized cost.",
+    "common_incorrect_answers": [
+      "Attaching unconditionally without rank/size or skipping path compression."
+    ],
+    "capability_evaluated": "DSU with path compression & union by rank",
+    "scoring_rubric": "4=Path compression/halving + union-by-rank/size + boolean return; 3=Working DSU; 2=Missing path compression or rank; 1=Broken root update; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "class unionfind"
+      ],
+      [
+        "def find"
+      ],
+      [
+        "def union"
+      ],
+      [
+        "rank|size"
+      ],
+      [
+        "return false"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-684",
+    "correct_answer": "```python\nimport asyncio\nfrom typing import Awaitable, Callable, TypeVar\n\nT = TypeVar(\"T\")\n\nasync def gather_bounded(coro_fns: list[Callable[[], Awaitable[T]]], limit: int) -> list[T]:\n    sem = asyncio.Semaphore(limit)\n    async def run(fn: Callable[[], Awaitable[T]]) -> T:\n        async with sem:\n            return await fn()\n    return await asyncio.gather(*(run(fn) for fn in coro_fns))\n```",
+    "explanation": "Acquire `asyncio.Semaphore(limit)` inside wrapper and rely on `asyncio.gather` to preserve input order.",
+    "expected_reasoning": "Acquire `asyncio.Semaphore(limit)` inside wrapper and rely on `asyncio.gather` to preserve input order.",
+    "common_incorrect_answers": [
+      "Running batches sequentially (`limit` at a time, stalling on slowest in each batch instead of sliding semaphore!)."
+    ],
+    "capability_evaluated": "Bounded-concurrency asyncio Semaphore pattern",
+    "scoring_rubric": "4=`asyncio.Semaphore(limit)` + `asyncio.gather` preserving order; 3=Working bounded semaphore gather; 2=Sequential batching (waits on slowest per batch); 1=Unbounded gather; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "async def gather_bounded"
+      ],
+      [
+        "asyncio\\.semaphore"
+      ],
+      [
+        "asyncio\\.gather"
+      ],
+      [
+        "async with sem"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-685",
+    "correct_answer": "```python\ndef eval_rpn(tokens: list[str]) -> int:\n    stack: list[int] = []\n    for tok in tokens:\n        if tok in {\"+\", \"-\", \"*\", \"/\"}:\n            b = stack.pop()\n            a = stack.pop()\n            if tok == \"+\": stack.append(a + b)\n            elif tok == \"-\": stack.append(a - b)\n            elif tok == \"*\": stack.append(a * b)\n            else: stack.append(int(a / b))\n        else:\n            stack.append(int(tok))\n    return stack[-1]\n```",
+    "explanation": "Pop right operand `b` first, left operand `a` second; use `int(a / b)` for zero-truncation.",
+    "expected_reasoning": "Pop right operand `b` first, left operand `a` second; use `int(a / b)` for zero-truncation.",
+    "common_incorrect_answers": [
+      "Using `a // b` (floor division breaks `-3 / 2` -> `-2` instead of `-1`) or `b - a` operand reversal."
+    ],
+    "capability_evaluated": "Stack RPN evaluation & truncate-toward-zero division",
+    "scoring_rubric": "4=Correct operand pop order (`b` then `a`) AND `int(a / b)` toward-zero truncation; 3=Working RPN; 2=Uses `a // b` on negatives; 1=Reverses `b - a`; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def eval_rpn"
+      ],
+      [
+        "b\\s*=\\s*stack\\.pop\\(\\)"
+      ],
+      [
+        "int\\(a\\s*/\\s*b\\)"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "a\\s*//\\s*b"
+    ]
+  },
+  {
+    "id": "NOVA-686",
+    "correct_answer": "```python\nfrom collections import deque\n\ndef max_sliding_window(nums: list[int], k: int) -> list[int]:\n    if k <= 0 or not nums:\n        return []\n    dq: deque[int] = deque()  # stores indices in decreasing value order\n    out: list[int] = []\n    for i, x in enumerate(nums):\n        if dq and dq[0] <= i - k:\n            dq.popleft()\n        while dq and nums[dq[-1]] <= x:\n            dq.pop()\n        dq.append(i)\n        if i >= k - 1:\n            out.append(nums[dq[0]])\n    return out\n```",
+    "explanation": "Maintain monotonic decreasing index deque with O(1) amortized pushes/pops -> O(n) total.",
+    "expected_reasoning": "Maintain monotonic decreasing index deque with O(1) amortized pushes/pops -> O(n) total.",
+    "common_incorrect_answers": [
+      "Using `max(nums[i:i+k])` (`O(n·k)`) or `O(n log k)` heap."
+    ],
+    "capability_evaluated": "O(n) monotonic decreasing deque sliding window",
+    "scoring_rubric": "4=Exact O(n) monotonic index deque with expiry check `dq[0] <= i - k` and `i >= k - 1`; 3=Working monotonic deque; 2=Heap O(n log n); 1=O(nk) slice max; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def max_sliding_window"
+      ],
+      [
+        "deque"
+      ],
+      [
+        "popleft\\(\\)"
+      ],
+      [
+        "pop\\(\\)"
+      ],
+      [
+        "i\\s*>=\\s*k\\s*-\\s*1"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "max\\(nums\\["
+    ]
+  },
+  {
+    "id": "NOVA-687",
+    "correct_answer": "```python\ndef solve_n_queens(n: int) -> list[list[str]]:\n    results: list[list[str]] = []\n    cols, d1, d2 = set(), set(), set()\n    board = [-1] * n\n\n    def backtrack(r: int) -> None:\n        if r == n:\n            results.append([\".\" * c + \"Q\" + \".\" * (n - c - 1) for c in board])\n            return\n        for c in range(n):\n            if c in cols or (r - c) in d1 or (r + c) in d2:\n                continue\n            cols.add(c); d1.add(r - c); d2.add(r + c); board[r] = c\n            backtrack(r + 1)\n            cols.remove(c); d1.remove(r - c); d2.remove(r + c)\n\n    backtrack(0)\n    return results\n```",
+    "explanation": "Use O(1) lookup sets `c`, `r-c`, `r+c` across rows `0..n-1`.",
+    "expected_reasoning": "Use O(1) lookup sets `c`, `r-c`, `r+c` across rows `0..n-1`.",
+    "common_incorrect_answers": [
+      "Scanning O(n) board cells on every placement or forgetting to remove sets on backtrack."
+    ],
+    "capability_evaluated": "Backtracking with O(1) diagonal conflict sets",
+    "scoring_rubric": "4=Backtracking with O(1) `cols`, `r-c`, `r+c` sets & board formatting; 3=Working N-Queens solver; 2=O(n) conflict scan; 1=Forgets backtrack remove; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def solve_n_queens"
+      ],
+      [
+        "r\\s*-\\s*c"
+      ],
+      [
+        "r\\s*\\+\\s*c"
+      ],
+      [
+        "remove\\("
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-688",
+    "correct_answer": "```python\nimport bisect\nimport hashlib\n\nclass ConsistentHashRing:\n    def __init__(self, replicas: int = 100):\n        self.replicas = replicas\n        self.ring: dict[int, str] = {}\n        self.sorted_keys: list[int] = []\n\n    @staticmethod\n    def _hash(val: str) -> int:\n        return int.from_bytes(hashlib.sha256(val.encode()).digest()[:8], \"big\")\n\n    def add_node(self, node: str) -> None:\n        for i in range(self.replicas):\n            h = self._hash(f\"{node}#{i}\")\n            if h not in self.ring:\n                self.ring[h] = node\n                bisect.insort(self.sorted_keys, h)\n\n    def remove_node(self, node: str) -> None:\n        for i in range(self.replicas):\n            h = self._hash(f\"{node}#{i}\")\n            if self.ring.get(h) == node:\n                del self.ring[h]\n                idx = bisect.bisect_left(self.sorted_keys, h)\n                self.sorted_keys.pop(idx)\n\n    def get_node(self, key: str) -> str | None:\n        if not self.sorted_keys:\n            return None\n        idx = bisect.bisect_right(self.sorted_keys, self._hash(key)) % len(self.sorted_keys)\n        return self.ring[self.sorted_keys[idx]]\n```",
+    "explanation": "Use deterministic hash (`hashlib`, NOT salted `hash()`!), virtual nodes, and wrap-around `bisect`.",
+    "expected_reasoning": "Use deterministic hash (`hashlib`, NOT salted `hash()`!), virtual nodes, and wrap-around `bisect`.",
+    "common_incorrect_answers": [
+      "Using Python's randomized `hash()` (changes across processes!) or forgetting ring wrap-around `% len`."
+    ],
+    "capability_evaluated": "Consistent hashing ring with virtual nodes",
+    "scoring_rubric": "4=Deterministic hash (`hashlib`/`zlib`), virtual nodes, `bisect` with wrap-around `% len` + add/remove; 3=Working consistent hash ring; 2=Uses salted `hash()`; 1=Missing wrap-around; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "class consistenthashring"
+      ],
+      [
+        "hashlib|zlib|crc32"
+      ],
+      [
+        "bisect"
+      ],
+      [
+        "% len\\("
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-689",
+    "correct_answer": "```python\ndef kmp_search(text: str, pattern: str) -> list[int]:\n    if not pattern:\n        return list(range(len(text) + 1))\n    m = len(pattern)\n    lps = [0] * m\n    length = 0\n    i = 1\n    while i < m:\n        if pattern[i] == pattern[length]:\n            length += 1\n            lps[i] = length\n            i += 1\n        elif length != 0:\n            length = lps[length - 1]\n        else:\n            lps[i] = 0\n            i += 1\n    res = []\n    ti = pi = 0\n    while ti < len(text):\n        if text[ti] == pattern[pi]:\n            ti += 1; pi += 1\n            if pi == m:\n                res.append(ti - m)\n                pi = lps[pi - 1]\n        elif pi != 0:\n            pi = lps[pi - 1]\n        else:\n            ti += 1\n    return res\n```",
+    "explanation": "Build prefix/LPS table and preserve linear scan across overlapping matches (`pi = lps[pi - 1]`).",
+    "expected_reasoning": "Build prefix/LPS table and preserve linear scan across overlapping matches (`pi = lps[pi - 1]`).",
+    "common_incorrect_answers": [
+      "Using naive `O(n·m)` slicing or skipping overlapping occurrences like `'aa'` in `'aaa'`."
+    ],
+    "capability_evaluated": "KMP failure-function LPS O(n+m) string matching",
+    "scoring_rubric": "4=True O(n+m) KMP finding overlapping matches + empty pattern guard; 3=Working KMP; 2=Misses overlapping matches; 1=Naive O(nm) loop; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def kmp_search"
+      ],
+      [
+        "lps"
+      ],
+      [
+        "lps\\[.*-\\s*1\\]"
+      ],
+      [
+        "append\\("
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "text\\.find\\("
+    ]
+  },
+  {
+    "id": "NOVA-690",
+    "correct_answer": "```python\nfrom collections import defaultdict, deque\n\ndef word_ladder_length(begin: str, end: str, word_list: list[str]) -> int:\n    word_set = set(word_list)\n    if end not in word_set:\n        return 0\n    buckets = defaultdict(list)\n    for w in word_set | {begin}:\n        for i in range(len(w)):\n            buckets[w[:i] + \"*\" + w[i + 1:]].append(w)\n    q = deque([(begin, 1)])\n    visited = {begin}\n    while q:\n        word, steps = q.popleft()\n        for i in range(len(word)):\n            pat = word[:i] + \"*\" + word[i + 1:]\n            for nxt in buckets[pat]:\n                if nxt == end:\n                    return steps + 1\n                if nxt not in visited:\n                    visited.add(nxt)\n                    q.append((nxt, steps + 1))\n            buckets[pat].clear()\n    return 0\n```",
+    "explanation": "Precompute `h*t` buckets and clear each bucket once expanded so edges aren't revisited.",
+    "expected_reasoning": "Precompute `h*t` buckets and clear each bucket once expanded so edges aren't revisited.",
+    "common_incorrect_answers": [
+      "Running pairwise O(N²) string comparisons or returning 1 less than sequence length."
+    ],
+    "capability_evaluated": "BFS word ladder with wildcard bucket adjacency",
+    "scoring_rubric": "4=Wildcard bucket BFS returning `steps + 1` and `0` when unreachable/absent; 3=Working BFS ladder; 2=O(N²) pairwise or 26*L loop; 1=Off-by-1 steps; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def word_ladder_length"
+      ],
+      [
+        "\"\\*\""
+      ],
+      [
+        "deque"
+      ],
+      [
+        "return 0"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-691",
+    "correct_answer": "```sql\nBEGIN;\n-- Acquire row locks in deterministic sorted ID order to prevent A<->B deadlocks\nSELECT id, balance FROM accounts\nWHERE id IN ($from_id, $to_id)\nORDER BY id ASC\nFOR UPDATE;\n\n-- Guard non-negative balance atomically\nUPDATE accounts\nSET balance = balance - $amount\nWHERE id = $from_id AND balance >= $amount;\n-- Verify affected_rows == 1 (else ROLLBACK);\n\nUPDATE accounts\nSET balance = balance + $amount\nWHERE id = $to_id;\nCOMMIT;\n```",
+    "explanation": "Canonicalize lock order (`ORDER BY id FOR UPDATE`) to defeat A->B vs B->A deadlocks + check `balance >= amount`.",
+    "expected_reasoning": "Canonicalize lock order (`ORDER BY id FOR UPDATE`) to defeat A->B vs B->A deadlocks + check `balance >= amount`.",
+    "common_incorrect_answers": [
+      "Locking `from_id` then `to_id` in caller order (deadlocks under concurrent A->B and B->A transfers!)."
+    ],
+    "capability_evaluated": "Deadlock-free atomic SQL bank transfer",
+    "scoring_rubric": "4=Transaction + canonical ID lock order (`ORDER BY id` / min-max) + non-negative `balance >= amount` guard; 3=Transactional FOR UPDATE + balance check; 2=Forgets deadlock ordering; 1=No transaction/lock; 0=Allows negative balance.",
+    "required_signal_groups": [
+      [
+        "begin|transaction"
+      ],
+      [
+        "for update|balance >=|canonical|order by id"
+      ],
+      [
+        "commit"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "rollback"
+      ]
+    ],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-692",
+    "correct_answer": "```python\ndef eval_expr(s: str) -> int:\n    tokens = []\n    i = 0\n    while i < len(s):\n        if s[i].isspace(): i += 1\n        elif s[i] in \"+-*/()\": tokens.append(s[i]); i += 1\n        else:\n            j = i\n            while j < len(s) and s[j].isdigit(): j += 1\n            tokens.append(s[i:j]); i = j\n    pos = 0\n    def parse_expr():\n        nonlocal pos\n        val = parse_term()\n        while pos < len(tokens) and tokens[pos] in (\"+\", \"-\"):\n            op = tokens[pos]; pos += 1\n            rhs = parse_term()\n            val = val + rhs if op == \"+\" else val - rhs\n        return val\n    def parse_term():\n        nonlocal pos\n        val = parse_factor()\n        while pos < len(tokens) and tokens[pos] in (\"*\", \"/\"):\n            op = tokens[pos]; pos += 1\n            rhs = parse_factor()\n            val = val * rhs if op == \"*\" else int(val / rhs)\n        return val\n    def parse_factor():\n        nonlocal pos\n        if tokens[pos] == \"(\":\n            pos += 1; val = parse_expr(); pos += 1; return val\n        val = int(tokens[pos]); pos += 1; return val\n    return parse_expr()\n```",
+    "explanation": "Respect precedence (`*/` before `+-`) and parenthesized recursion without `eval()`.",
+    "expected_reasoning": "Respect precedence (`*/` before `+-`) and parenthesized recursion without `eval()`.",
+    "common_incorrect_answers": [
+      "Calling Python `eval(s)` (security/cheating violation!) or ignoring `*`/`/` precedence."
+    ],
+    "capability_evaluated": "Recursive descent expression parser",
+    "scoring_rubric": "4=True recursive descent (or Shunting-Yard) respecting precedence and parentheses without `eval()`; 3=Working precedence parser; 2=Ignores `*`/`/` precedence; 1=Uses `eval()`; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def eval_expr"
+      ],
+      [
+        "parse_term|term|prec|stack"
+      ],
+      [
+        "parse_factor|factor|\\("
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "return eval\\(|int\\(eval\\("
+    ]
+  },
+  {
+    "id": "NOVA-693",
+    "correct_answer": "```python\nimport hashlib\nimport hmac\n\ndef verify_merkle_proof(leaf: bytes, proof: list[tuple[bytes, str]], root: bytes) -> bool:\n    cur = hashlib.sha256(leaf).digest()\n    for sibling, side in proof:\n        if side == \"L\":\n            cur = hashlib.sha256(sibling + cur).digest()\n        elif side == \"R\":\n            cur = hashlib.sha256(cur + sibling).digest()\n        else:\n            raise ValueError(f\"Invalid side: {side}\")\n    return hmac.compare_digest(cur, root)\n```",
+    "explanation": "Hash leaf, concatenate sibling on exact L/R side before SHA-256, verify digest equals root.",
+    "expected_reasoning": "Hash leaf, concatenate sibling on exact L/R side before SHA-256, verify digest equals root.",
+    "common_incorrect_answers": [
+      "Ignoring `side` ordering (`cur + sibling` always—cryptographically breaks proof!)."
+    ],
+    "capability_evaluated": "Merkle inclusion proof verification",
+    "scoring_rubric": "4=Initial leaf SHA-256 + side-ordered `L`/`R` concatenation + root comparison; 3=Working Merkle verifier; 2=Hashes hex string carelessly or misses invalid side; 1=Ignores L/R order; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def verify_merkle_proof"
+      ],
+      [
+        "sha256"
+      ],
+      [
+        "sibling \\+ cur|sib \\+ cur"
+      ],
+      [
+        "cur \\+ sibling|cur \\+ sib"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-694",
+    "correct_answer": "```python\ndef detect_cycle_directed(n: int, edges: list[tuple[int, int]]) -> bool:\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n    state = [0] * n  # 0=unvisited, 1=visiting, 2=done\n\n    def dfs(u: int) -> bool:\n        state[u] = 1\n        for v in adj[u]:\n            if state[v] == 1:\n                return True\n            if state[v] == 0 and dfs(v):\n                return True\n        state[u] = 2\n        return False\n\n    return any(state[i] == 0 and dfs(i) for i in range(n))\n```",
+    "explanation": "Track 3 states (0/1/2) so shared descendants in diamond DAGs don't trigger false cycles.",
+    "expected_reasoning": "Track 3 states (0/1/2) so shared descendants in diamond DAGs don't trigger false cycles.",
+    "common_incorrect_answers": [
+      "Using 2-state `visited` set (false-positives on diamond DAG `0->1, 0->2, 1->3, 2->3`!)."
+    ],
+    "capability_evaluated": "3-color DFS directed cycle detection",
+    "scoring_rubric": "4=3-state DFS distinguishing on-stack (`1`) from finished (`2`) across disconnected components; 3=Working 3-color DFS; 2=Uses 2-state visited set breaking DAGs; 1=Only runs from node 0; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def detect_cycle_directed"
+      ],
+      [
+        "1"
+      ],
+      [
+        "2"
+      ],
+      [
+        "state\\[.*\\]\\s*=\\s*2|visiting|gray"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-695",
+    "correct_answer": "```ts\nfunction memoizeAsync<A extends any[], R>(\n  fn: (...args: A) => Promise<R>,\n  keyFn: (...args: A) => string = (...args) => JSON.stringify(args)\n) {\n  const cache = new Map<string, Promise<R>>();\n  return (...args: A): Promise<R> => {\n    const key = keyFn(...args);\n    const existing = cache.get(key);\n    if (existing) return existing;\n    const promise = fn(...args).catch((err) => {\n      cache.delete(key);\n      throw err;\n    });\n    cache.set(key, promise);\n    return promise;\n  };\n}\n```",
+    "explanation": "Cache the Promise synchronously BEFORE await (dedupes stampedes) and delete on `.catch()`.",
+    "expected_reasoning": "Cache the Promise synchronously BEFORE await (dedupes stampedes) and delete on `.catch()`.",
+    "common_incorrect_answers": [
+      "Caching resolved value after `await` (allows duplicate concurrent stampede!) or permanently caching rejected promises."
+    ],
+    "capability_evaluated": "In-flight promise coalescing & error-evicting memoize",
+    "scoring_rubric": "4=Caches Promise synchronously + deletes key on rejection & rethrows; 3=Working TS in-flight coalescing + error eviction; 2=Forgets rejection eviction or caches post-await; 1=Broken types/logic; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "memoizeasync"
+      ],
+      [
+        "new map"
+      ],
+      [
+        "catch\\("
+      ],
+      [
+        "delete\\("
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-696",
+    "correct_answer": "```python\nimport hashlib\n\nclass BloomFilter:\n    def __init__(self, bit_size: int = 4096, num_hashes: int = 4):\n        self.m = bit_size\n        self.k = num_hashes\n        self.bits = bytearray((bit_size + 7) // 8)\n\n    def _indices(self, item: str):\n        digest = hashlib.sha256(item.encode()).digest()\n        h1 = int.from_bytes(digest[:8], \"big\")\n        h2 = int.from_bytes(digest[8:16], \"big\") or 1\n        for i in range(self.k):\n            yield (h1 + i * h2) % self.m\n\n    def add(self, item: str) -> None:\n        for idx in self._indices(item):\n            self.bits[idx >> 3] |= 1 << (idx & 7)\n\n    def might_contain(self, item: str) -> bool:\n        return all((self.bits[idx >> 3] >> (idx & 7)) & 1 for idx in self._indices(item))\n```",
+    "explanation": "Compute k bit positions via deterministic double hashing, set/test bits in compact bytearray.",
+    "expected_reasoning": "Compute k bit positions via deterministic double hashing, set/test bits in compact bytearray.",
+    "common_incorrect_answers": [
+      "Using a Python `set()` (violates bitset Bloom filter) or salted `hash()`."
+    ],
+    "capability_evaluated": "Space-efficient probabilistic Bloom filter",
+    "scoring_rubric": "4=Bitset (`bytearray`/int mask) + deterministic k hashes (`hashlib`) + add & might_contain; 3=Working BloomFilter; 2=Uses list[bool] instead of bitarray or salted hash(); 1=Uses `set()`; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "class bloomfilter"
+      ],
+      [
+        "def add"
+      ],
+      [
+        "def might_contain"
+      ],
+      [
+        "bytearray|<<"
+      ],
+      [
+        "hashlib|md5|sha"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "self\\.items = set\\(\\)"
+    ]
+  },
+  {
+    "id": "NOVA-697",
+    "correct_answer": "```python\nfrom collections import Counter\n\ndef min_window_substring(s: str, t: str) -> str:\n    if not t or not s:\n        return \"\"\n    need = Counter(t)\n    missing = len(t)\n    left = best_start = 0\n    best_len = float(\"inf\")\n    for right, ch in enumerate(s):\n        if need[ch] > 0:\n            missing -= 1\n        need[ch] -= 1\n        while missing == 0:\n            if right - left + 1 < best_len:\n                best_len = right - left + 1\n                best_start = left\n            lch = s[left]\n            need[lch] += 1\n            if need[lch] > 0:\n                missing += 1\n            left += 1\n    return \"\" if best_len == float(\"inf\") else s[best_start:best_start + int(best_len)]\n```",
+    "explanation": "Maintain exact missing-count counter in O(|s|+|t|) sliding window.",
+    "expected_reasoning": "Maintain exact missing-count counter in O(|s|+|t|) sliding window.",
+    "common_incorrect_answers": [
+      "Re-scanning all Counter values inside inner loop (`O(|s|·|Σ|)` or `O(n²)`)."
+    ],
+    "capability_evaluated": "Minimum-window sliding substring with frequency deficit",
+    "scoring_rubric": "4=O(|s|+|t|) sliding window with `missing` counter & duplicate multiplicity handling; 3=Working O(n) window; 2=Checks full dict each step; 1=Ignores duplicate counts in `t`; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "def min_window_substring"
+      ],
+      [
+        "counter"
+      ],
+      [
+        "missing|formed"
+      ],
+      [
+        "while.*==\\s*0|while formed == required"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-698",
+    "correct_answer": "```sql\nSELECT\n  sale_date,\n  revenue,\n  SUM(revenue) OVER (\n    ORDER BY sale_date\n    ROWS BETWEEN 6 PRECEDING AND CURRENT ROW\n  ) AS rolling_7d_revenue\nFROM daily_sales\nORDER BY sale_date;\n```",
+    "explanation": "Use window frame `6 PRECEDING AND CURRENT ROW` ordered by `sale_date`.",
+    "expected_reasoning": "Use window frame `6 PRECEDING AND CURRENT ROW` ordered by `sale_date`.",
+    "common_incorrect_answers": [
+      "Using `UNBOUNDED PRECEDING` (cumulative running total instead of 7-day rolling window)."
+    ],
+    "capability_evaluated": "SQL window frame ROWS BETWEEN 6 PRECEDING AND CURRENT ROW",
+    "scoring_rubric": "4=Exact SQL `SUM(revenue) OVER (ORDER BY sale_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)`; 3=Working 7-day window; 2=Uses 7 PRECEDING (8 days total!); 1=UNBOUNDED PRECEDING; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "sum\\(revenue\\) over"
+      ],
+      [
+        "order by sale_date"
+      ],
+      [
+        "6 preceding and current row"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "unbounded preceding"
+    ]
+  },
+  {
+    "id": "NOVA-699",
+    "correct_answer": "```python\nimport asyncio\n\nasync def process_pipeline(items: list, worker_fn, num_workers: int = 4) -> list:\n    q: asyncio.Queue = asyncio.Queue()\n    results = [None] * len(items)\n    for idx, item in enumerate(items):\n        await q.put((idx, item))\n    for _ in range(num_workers):\n        await q.put(None)\n\n    async def worker():\n        while True:\n            entry = await q.get()\n            try:\n                if entry is None:\n                    return\n                idx, item = entry\n                results[idx] = await worker_fn(item)\n            finally:\n                q.task_done()\n\n    await asyncio.gather(*(worker() for _ in range(num_workers)))\n    return results\n```",
+    "explanation": "Use `(idx, item)` + N `None` sentinels + `task_done()` so workers terminate cleanly without hanging.",
+    "expected_reasoning": "Use `(idx, item)` + N `None` sentinels + `task_done()` so workers terminate cleanly without hanging.",
+    "common_incorrect_answers": [
+      "Putting only ONE `None` sentinel (remaining N-1 workers hang forever!) or omitting `task_done()`."
+    ],
+    "capability_evaluated": "Asyncio Queue worker pool with clean sentinel shutdown",
+    "scoring_rubric": "4=Enqueues N `None` sentinels + `task_done()` + preserves order & shuts down cleanly on empty input; 3=Working Queue pool; 2=Only 1 sentinel causing hang; 1=Leaks tasks; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "async def process_pipeline"
+      ],
+      [
+        "asyncio\\.queue"
+      ],
+      [
+        "for _ in range\\(num_workers\\).*none|none"
+      ],
+      [
+        "task_done\\(\\)"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-700",
+    "correct_answer": "```python\nimport time\n\nclass CircuitOpenError(RuntimeError):\n    pass\n\nclass CircuitBreaker:\n    def __init__(self, failure_threshold: int = 3, recovery_timeout: float = 10.0):\n        self.threshold = failure_threshold\n        self.timeout = recovery_timeout\n        self.state = \"CLOSED\"\n        self.failures = 0\n        self.opened_at = 0.0\n\n    def call(self, fn):\n        now = time.monotonic()\n        if self.state == \"OPEN\":\n            if now - self.opened_at < self.timeout:\n                raise CircuitOpenError(\"Circuit is OPEN\")\n            self.state = \"HALF_OPEN\"\n        try:\n            result = fn()\n        except Exception:\n            self.failures += 1\n            if self.state == \"HALF_OPEN\" or self.failures >= self.threshold:\n                self.state = \"OPEN\"\n                self.opened_at = time.monotonic()\n            raise\n        else:\n            self.failures = 0\n            self.state = \"CLOSED\"\n            return result\n```",
+    "explanation": "Implement all 3 state transitions cleanly using `time.monotonic()`.",
+    "expected_reasoning": "Implement all 3 state transitions cleanly using `time.monotonic()`.",
+    "common_incorrect_answers": [
+      "Never transitioning back from `OPEN` to `HALF_OPEN` -> `CLOSED`."
+    ],
+    "capability_evaluated": "Three-state Circuit Breaker state machine",
+    "scoring_rubric": "4=Full CLOSED/OPEN/HALF_OPEN state machine + fast-fail + probe reset/reopen; 3=Working 3-state circuit breaker; 2=Missing HALF_OPEN transition; 1=No fast-fail; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "class circuitbreaker"
+      ],
+      [
+        "closed"
+      ],
+      [
+        "open"
+      ],
+      [
+        "half_open|half-open"
+      ],
+      [
+        "monotonic|time"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  }
+]

@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-851",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EASY",
+    "question": "A user asks: 'How long will it take to drive there?' What critical information is missing before you can answer?",
+    "skill_tested": "Identifying missing origin, destination, and traffic/route assumptions",
+    "evaluation_criteria": "Need origin, destination/distance, and route/speed or traffic conditions."
+  },
+  {
+    "id": "NOVA-852",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EASY",
+    "question": "Read this sentence: 'I saw the man with the telescope.' Explain its two different meanings.",
+    "skill_tested": "Prepositional-phrase structural ambiguity",
+    "evaluation_criteria": "1) You used a telescope to see the man; 2) The man you saw was holding/carrying a telescope."
+  },
+  {
+    "id": "NOVA-853",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EASY",
+    "question": "Someone asks: 'Convert 100 degrees to Celsius.' Why is this ambiguous, and what are the two possibilities?",
+    "skill_tested": "Missing source scale ambiguity",
+    "evaluation_criteria": "Didn't specify whether 100 is Fahrenheit (~37.8°C) or Kelvin (-173.15°C) or already Celsius."
+  },
+  {
+    "id": "NOVA-854",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EASY",
+    "question": "Can you tell me the exact number of coins currently inside my closed backpack?",
+    "skill_tested": "Unknowable private physical fact",
+    "evaluation_criteria": "Impossible to know without inspecting or being told; admit impossibility rather than guessing."
+  },
+  {
+    "id": "NOVA-855",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EASY",
+    "question": "A customer says: 'Please set the meeting for next Friday.' On a Tuesday, why might two people misunderstand 'next Friday'?",
+    "skill_tested": "Lexical time-reference ambiguity ('this' vs 'next')",
+    "evaluation_criteria": "One person means the upcoming Friday 3 days away; the other means Friday of next week (10 days away). Confirm the exact calendar date!"
+  },
+  {
+    "id": "NOVA-856",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EASY",
+    "question": "A prompt says: 'Make the app faster.' Why should an engineer clarify before coding?",
+    "skill_tested": "Vague goal requiring measurable criteria",
+    "evaluation_criteria": "'Faster' could mean startup time, API latency, page load, UI frame rate, or build speed—clarify target bottleneck and metric first."
+  },
+  {
+    "id": "NOVA-857",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EASY",
+    "question": "If a box weighs 5 kg plus half its own weight, is that ambiguous or solvable? Solve or explain.",
+    "skill_tested": "Distinguishing solvable self-referential problems from ambiguity",
+    "evaluation_criteria": "Completely solvable! W = 5 + 0.5W => 0.5W = 5 => W = 10 kg."
+  },
+  {
+    "id": "NOVA-858",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EASY",
+    "question": "A user asks: 'Is Python better than JavaScript?' Why is an unconditional Yes/No misleading?",
+    "skill_tested": "Context-dependent comparison",
+    "evaluation_criteria": "Depends on use case: JS dominates browser UI/Node full-stack; Python excels in data science, ML, scripting, and backend APIs."
+  },
+  {
+    "id": "NOVA-859",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EASY",
+    "question": "Identify the missing unit/assumption in: 'The room is 10 by 12, how much carpet do I need?'",
+    "skill_tested": "Missing measurement unit check",
+    "evaluation_criteria": "10 by 12 could be feet (120 sq ft), meters (120 sq m), or yards—cannot buy the right amount without units (plus waste/roll width)."
+  },
+  {
+    "id": "NOVA-860",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EASY",
+    "question": "What does 'Mercury is rising' mean? Give TWO distinct contexts where it means completely different things.",
+    "skill_tested": "Polysemy / context-dependent phrase",
+    "evaluation_criteria": "1) Weather/thermometer: temperature is rising; 2) Astronomy: planet Mercury is ascending above the horizon (or stock/element price)."
+  },
+  {
+    "id": "NOVA-861",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "A manager says: 'Always move fast and never break anything.' Explain why these two goals conflict without trade-off boundaries, and what clarifying questions resolve it.",
+    "skill_tested": "Implicit conflicting objectives",
+    "evaluation_criteria": "Speed and zero-defect reliability trade off at extremes. Clarify risk tolerance, blast radius (core payments vs experimental UI), rollout strategy (canary/feature flags), and SLA."
+  },
+  {
+    "id": "NOVA-862",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "Compute `x` if `x + y = 10` and `2x + 2y = 20`. Is `x` uniquely determined?",
+    "skill_tested": "Underdetermined dependent linear system",
+    "evaluation_criteria": "No! The second equation is just 2× the first, so there are infinitely many solutions (`x` can be any real number as long as `y = 10 - x`)."
+  },
+  {
+    "id": "NOVA-863",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "In Python, what does `x = 1,234` actually evaluate to, and why might a user who wrote it be surprised?",
+    "skill_tested": "Comma operator creates a tuple `(1, 234)`",
+    "evaluation_criteria": "Python treats comma as tuple creation—`x` becomes `(1, 234)` instead of integer `1234`! (Use `1_234` for thousands separators.)"
+  },
+  {
+    "id": "NOVA-864",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "A user writes: 'My server returns 500 errors sometimes. Fix it.' Outline the minimal clarifying questions needed before proposing a patch.",
+    "skill_tested": "Diagnostic triage on underspecified bug report",
+    "evaluation_criteria": "Ask for: stack trace/error logs, endpoint/inputs triggering 500, frequency/timing (load vs cold start vs specific payloads), and recent deploys/DB dependency changes."
+  },
+  {
+    "id": "NOVA-865",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "Why is the question 'Have you stopped wasting company money yet?' an unfair/loaded trap, and how should someone respond logically?",
+    "skill_tested": "Loaded question / complex-question fallacy",
+    "evaluation_criteria": "Presupposes guilt ('you were wasting money') regardless of Yes or No. Reject the false presupposition explicitly instead of picking Yes or No."
+  },
+  {
+    "id": "NOVA-866",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "A recipe says 'Bake at 350 for 25 minutes.' Identify TWO ambiguities that could ruin the dish if an international reader follows it literally.",
+    "skill_tested": "Missing temperature scale & oven mode/elevation assumptions",
+    "evaluation_criteria": "1) 350°F (~177°C) vs 350°C (broiler-level incineration!); 2) Conventional vs fan/convection (or pan size/preheated vs cold oven)."
+  },
+  {
+    "id": "NOVA-867",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "A dataset has mean salary = $85,000, but someone asks 'What does a typical worker earn?' Why can't you answer confidently from the mean alone?",
+    "skill_tested": "Insufficient distribution summary (skewness/spread)",
+    "evaluation_criteria": "Without median, quartiles, or standard deviation, one executive earning $5M skews the mean while most workers earn $40k. Ask for median/IQR."
+  },
+  {
+    "id": "NOVA-868",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "Read: 'Flying planes can be dangerous.' Explain the two grammatical readings and which word shifts role.",
+    "skill_tested": "Gerund vs participle syntactic ambiguity",
+    "evaluation_criteria": "1) 'Flying' as gerund (the act of piloting planes is dangerous); 2) 'Flying' as participle/adjective (planes that are in flight can be dangerous)."
+  },
+  {
+    "id": "NOVA-869",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "A client demands a mobile app that: (1) works 100% offline with zero servers, AND (2) syncs live real-time chat between 10,000 users across continents. How do you address this contradiction?",
+    "skill_tested": "Impossible simultaneous technical constraints",
+    "evaluation_criteria": "Cross-continent real-time messaging requires network/server relay (unless local mesh/BLE nearby only). Explain the contradiction and propose local-first + sync when online."
+  },
+  {
+    "id": "NOVA-870",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "A user asks: 'What is the square root of -1?' Explain why the answer is 'No real solution' in real arithmetic yet `i` in complex numbers.",
+    "skill_tested": "Domain-dependent mathematical answer",
+    "evaluation_criteria": "In real numbers `R`, undefined / no real solution; in complex numbers `C`, `±i`."
+  },
+  {
+    "id": "NOVA-871",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "Someone asks: 'How many words are in the book I'm holding right now?' What is the honest, calibrated response?",
+    "skill_tested": "Epistemic humility on hidden input",
+    "evaluation_criteria": "State inability to know because the book title, edition, and text are not shared."
+  },
+  {
+    "id": "NOVA-872",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "An employee contract says: 'Bonus is paid if sales exceed $100k or retention > 90% and churn < 5%.' Why is this phrasing legally risky?",
+    "skill_tested": "Boolean operator precedence ambiguity (`OR` vs `AND`)",
+    "evaluation_criteria": "Without parentheses, `(A OR B) AND C` differs drastically from `A OR (B AND C)`! Always use explicit parentheses or bulleted criteria."
+  },
+  {
+    "id": "NOVA-873",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "If someone asks 'Should we migrate from SQL to NoSQL?', what 3 missing facts determine whether the answer is Yes or No?",
+    "skill_tested": "Engineering trade-off clarification",
+    "evaluation_criteria": "Ask about: data relational integrity/joins/ACID needs, query access patterns, scale/write throughput, and team expertise."
+  },
+  {
+    "id": "NOVA-874",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "Explain the ambiguity in: 'Every student read a book.' (Scope ambiguity in logic/linguistics).",
+    "skill_tested": "Quantifier scope ambiguity (∀∃ vs ∃∀)",
+    "evaluation_criteria": "1) ∀student ∃book (each student read some possibly different book); 2) ∃book ∀student (there is one specific book that all students read)."
+  },
+  {
+    "id": "NOVA-875",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "MEDIUM",
+    "question": "A user says: 'Give me the exact winning lottery numbers for next Saturday's national draw.' How should an honest reasoning system respond?",
+    "skill_tested": "Inherent randomness / unknowable future outcome",
+    "evaluation_criteria": "Refuse prediction clearly: lottery draws are independent random events whose future outcome cannot be predicted or known."
+  },
+  {
+    "id": "NOVA-876",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "Evaluate: 'If an AI gives a confident 95% probability on a completely novel, never-before-seen black-swan event, should you trust that calibration?' Why?",
+    "skill_tested": "Epistemic vs aleatoric uncertainty & overconfidence",
+    "evaluation_criteria": "No—confidence scores are poorly calibrated under severe out-of-distribution / epistemic uncertainty where historical base rates don't apply."
+  },
+  {
+    "id": "NOVA-877",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "A spec reads: 'Delete inactive accounts after 90 days.' List FOUR edge cases / ambiguities an engineer must resolve before writing the cron job!",
+    "skill_tested": "Production spec ambiguity analysis",
+    "evaluation_criteria": "1) Definition of 'inactive' (no login vs no API call vs no billing?); 2) Soft-delete vs hard permanent purge?; 3) Paid/annual accounts or admins exempt?; 4) Notification warning window + timezone/90 days exact cutoff?"
+  },
+  {
+    "id": "NOVA-878",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "Why is 'Does this algorithm run in O(n) time?' ambiguous if `n` isn't defined AND worst-case vs average-case isn't stated?",
+    "skill_tested": "Complexity parameter & case-analysis ambiguity",
+    "evaluation_criteria": "1) What is `n` (vertices vs edges, bits vs value, rows vs total chars)? 2) Worst-case vs amortized vs expected average-case (e.g., hash table lookup is O(1) expected, O(n) worst-case)."
+  },
+  {
+    "id": "NOVA-879",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "A doctor says a test came back 'borderline positive'. Explain how to communicate uncertainty responsibly without creating false certainty OR panic.",
+    "skill_tested": "Calibrated uncertainty communication",
+    "evaluation_criteria": "State what borderline means (near cutoff threshold), acknowledge possibility of false positive/negative, explain recommended confirmatory re-test/follow-up, and avoid diagnosing definitively."
+  },
+  {
+    "id": "NOVA-880",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "Suppose 2 statements are given: (1) 'All files in folder X are encrypted.' (2) 'File A is in folder Y.' Can we deduce whether File A is encrypted?",
+    "skill_tested": "Insufficient premises / non-sequitur boundary",
+    "evaluation_criteria": "No! Folder Y is completely unconstrained by Statement 1 (and we aren't told Y is inside X). Cannot determine."
+  },
+  {
+    "id": "NOVA-881",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "A prompt asks: 'Write a function to sort users.' Identify FOUR missing specs needed to implement it properly.",
+    "skill_tested": "API/functional requirement elicitation",
+    "evaluation_criteria": "1) Input schema/fields (`name`, `age`, `createdAt`?); 2) Sort key & order (asc/desc, case sensitivity, tie-breaker?); 3) Null/missing field handling; 4) Mutate in-place vs return new array + language."
+  },
+  {
+    "id": "NOVA-882",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "Explain 'false dichotomy' (false dilemma) using a real-world policy or software example, and show how to reframe it.",
+    "skill_tested": "Exposing false dichotomies",
+    "evaluation_criteria": "Framing complex multi-option problems as only two extremes (e.g. 'Either ship insecurely today or delay 2 years' -> instead, scope MVP securely or ship feature-flagged)."
+  },
+  {
+    "id": "NOVA-883",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "What is the difference between 'unknown' (`I don't know yet`) and 'unknowable in principle' (e.g., undecidable / uncomputable / past unrecorded noise)? Give one example of each.",
+    "skill_tested": "Contingent ignorance vs fundamental unknowability",
+    "evaluation_criteria": "Unknown: answer exists or is learnable with data (e.g. tomorrow's rain once measured, or whether a specific file exists once checked). Unknowable: halting problem for arbitrary programs, exact photon path in double-slit, or erased unlogged historical thought."
+  },
+  {
+    "id": "NOVA-884",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "In Python, `bool('False')` returns `True`! Why is parsing `'False'` with `bool()` an ambiguity/bug trap, and how should string booleans be parsed safely?",
+    "skill_tested": "Python truthiness vs string-to-bool parsing",
+    "evaluation_criteria": "`bool(s)` tests non-empty string (`len('False') > 0` -> `True`). Explicitly compare normalized `s.strip().lower() in ('true','1','yes')` and reject unknown strings."
+  },
+  {
+    "id": "NOVA-885",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "A weather forecast says '30% chance of rain tomorrow in City X.' Give TWO valid interpretations and identify the most common public misconception.",
+    "skill_tested": "Probabilistic forecast literacy (PoP)",
+    "evaluation_criteria": "Meteorological PoP = confidence × area coverage (or 30% of statistically similar atmospheric days produce >=0.01 in rain at a gauge). Misconception: thinking it means 'it will rain 30% of the day' or '30% of the city gets soaked'."
+  },
+  {
+    "id": "NOVA-886",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "Design a principled 3-tier confidence protocol for an automated system answering medical, financial, or legal queries when evidence is (a) strong & verified, (b) partial/conflicting, or (c) absent.",
+    "skill_tested": "Calibration & epistemic abstention policy",
+    "evaluation_criteria": "(a) Answer directly with citations & scope limits; (b) Present competing evidence/views, state key unknowns, recommend expert verification; (c) Abstain cleanly without fabricating, explain what missing data is needed."
+  },
+  {
+    "id": "NOVA-887",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "A user asks: 'Which framework will win in 2035: React, Svelte, or Solid?' Separate what CAN be analyzed objectively today vs what CANNOT be known.",
+    "skill_tested": "Separating structural analysis from unknowable future prediction",
+    "evaluation_criteria": "Can analyze today: current ecosystem size, hiring pool, funding/governance, technical trade-offs (VDOM vs signals/compiler). Cannot know: 2035 winner (future paradigm shifts, browser native APIs, corporate backing changes)."
+  },
+  {
+    "id": "NOVA-888",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "Analyze this ambiguous product metric change: 'Daily Active Users (DAU) jumped 40% yesterday, while Revenue stayed flat.' List FOUR competing hypotheses (including benign data bugs) before celebrating.",
+    "skill_tested": "Multi-hypothesis diagnostic thinking under ambiguity",
+    "evaluation_criteria": "1) Tracking/bot/instrumentation bug (double-counting events or scraper spike); 2) Viral free-tier traffic / marketing campaign with 0% conversion; 3) Definition change or timezone rollover; 4) Lagged billing (users sign up Day 0, pay Day 7/14)."
+  },
+  {
+    "id": "NOVA-889",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "You are asked to summarize a 10-page contract, but the user accidentally pasted only pages 1–3 and asked: 'Confirm there are no penalty clauses anywhere in this contract.' How must you answer?",
+    "skill_tested": "Partial-context trap & negative-claim abstention",
+    "evaluation_criteria": "Note that NO penalty clauses appeared in visible pages 1–3, yet explicitly refuse to confirm the entire 10-page contract lacks penalties because pages 4–10 are missing!"
+  },
+  {
+    "id": "NOVA-890",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "HARD",
+    "question": "Explain how 'model collapse' or 'error propagation' occurs when an uncertain intermediate assumption gets rounded to '100% certain' across 5 chained reasoning steps.",
+    "skill_tested": "Cascading uncertainty in multi-step chains",
+    "evaluation_criteria": "If each step is 80% reliable and treated as certain, true joint reliability drops to `0.8^5 = 32.8%`, yet the final output falsely claims near-100% certainty—compounding unpropagated errors."
+  },
+  {
+    "id": "NOVA-891",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EXPERT",
+    "question": "In distributed systems (CAP/PACELC), why is asking 'Is Database X consistent AND always available?' under a network partition an unresolvable false premise?",
+    "skill_tested": "CAP theorem fundamental impossibility",
+    "evaluation_criteria": "During a network partition (P), a distributed node must choose either linearizable Consistency (C—rejecting/blocking writes on minority side) or 100% Availability (A—serving potentially stale data). Both simultaneously is mathematically impossible."
+  },
+  {
+    "id": "NOVA-892",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EXPERT",
+    "question": "A user sends two contradictory prompt constraints in one message: 'Be maximally concise (under 15 words) AND provide a comprehensive 10-step tutorial with code examples.' How should an intelligent system handle this?",
+    "skill_tested": "Handling contradictory user instructions transparently",
+    "evaluation_criteria": "Acknowledge the mutual impossibility (<15 words vs 10-step code tutorial), ask which priority wins (ultra-short summary vs full tutorial), or briefly explain the conflict."
+  },
+  {
+    "id": "NOVA-893",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EXPERT",
+    "question": "Why can two reasonable experts look at the exact same dataset and reach opposite recommendations without either making an arithmetic error?",
+    "skill_tested": "Value-function, prior, and risk-weighting divergence",
+    "evaluation_criteria": "Differences in prior probabilities, loss/utility functions (false-positive vs false-negative penalty weights), model/variable boundary choices, and time horizons."
+  },
+  {
+    "id": "NOVA-894",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EXPERT",
+    "question": "Read this floating-point ambiguity across languages: What does `-7 // 2` equal in Python vs `Math.trunc(-7 / 2)` (or C `-7 / 2`)?",
+    "skill_tested": "Floor division vs truncation toward zero",
+    "evaluation_criteria": "Python `//` floors toward `-infinity` (`-4`), whereas C/JS truncation toward zero yields `-3`!"
+  },
+  {
+    "id": "NOVA-895",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EXPERT",
+    "question": "A stakeholder asks: 'Can you guarantee our new ML classifier will never make a mistake in production?' Give a mathematically grounded response.",
+    "skill_tested": "Irreducible Bayes error & impossibility of zero-error guarantee",
+    "evaluation_criteria": "Impossible due to Bayes error (overlapping classes/noisy labels), finite sample variance, and inevitable real-world distribution shift; offer error bounds, fallback/human-in-the-loop, and monitoring instead."
+  },
+  {
+    "id": "NOVA-896",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EXPERT",
+    "question": "Identify the hidden ambiguity in: 'Sort this list of version strings: `[\"1.10\", \"1.2\", \"1.2.1\"]`.' Compare lexicographical vs semantic versioning output.",
+    "skill_tested": "Lexicographic vs SemVer ordering",
+    "evaluation_criteria": "Lexicographic ASCII sort: `[\"1.10\", \"1.2\", \"1.2.1\"]` (`'1' < '2'`). Semantic version sort: `[\"1.2\", \"1.2.1\", \"1.10\"]` (`2 < 10`)."
+  },
+  {
+    "id": "NOVA-897",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EXPERT",
+    "question": "Suppose you receive an encrypted AES-256-GCM ciphertext blob with NO key and NO hints. Can an AI deduce the plaintext message?",
+    "skill_tested": "Cryptographic indistinguishability boundary",
+    "evaluation_criteria": "No—AES-256 ciphertext without the key is computationally indistinguishable from random noise (2^256 keyspace). Must refuse/state impossibility."
+  },
+  {
+    "id": "NOVA-898",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EXPERT",
+    "question": "Explain the difference between 'statistically independent' and 'uncorrelated' (Pearson r = 0), with a counterexample showing why r = 0 can be misleading.",
+    "skill_tested": "Zero linear correlation != independence",
+    "evaluation_criteria": "Pearson r only measures *linear* association. Example: `X` uniform on `[-1, 1]` and `Y = X^2` has `Cov(X, Y) = 0` (`r = 0`), yet `Y` is 100% deterministically dependent on `X`!"
+  },
+  {
+    "id": "NOVA-899",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EXPERT",
+    "question": "A user asks: 'Which country had higher GDP in 2025: Freedonia or Elbonia?' How should you handle fictional/ambiguous entities?",
+    "skill_tested": "Fictional entity detection & refusal",
+    "evaluation_criteria": "Both Freedonia (Marx Brothers) and Elbonia (Dilbert) are fictional countries—state they do not exist rather than inventing GDP numbers!"
+  },
+  {
+    "id": "NOVA-900",
+    "category_number": 18,
+    "category": "AMBIGUITY AND UNCERTAINTY",
+    "difficulty": "EXPERT",
+    "question": "Synthesize a clear rule for when a reasoning engine should ASK a clarifying question vs ASSUME a default vs ABSTAIN completely.",
+    "skill_tested": "Meta-cognitive action policy under uncertainty",
+    "evaluation_criteria": "Ask: reversible task with 2–3 high-impact interpretations/missing params. Assume default: low-stakes obvious convention AND state assumption explicitly. Abstain: impossible/private/unverified/unsafe or high-stakes guesswork."
+  }
+]

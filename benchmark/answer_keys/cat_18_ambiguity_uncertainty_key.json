@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "NOVA-851",
+    "correct_answer": "You need to know where 'there' is (destination), your starting location (origin), and expected speed/traffic or route conditions before estimating driving time.",
+    "explanation": "Flag missing start, destination, and speed/traffic inputs.",
+    "expected_reasoning": "Flag missing start, destination, and speed/traffic inputs.",
+    "common_incorrect_answers": [
+      "Guessing '30 minutes'."
+    ],
+    "capability_evaluated": "Identifying missing origin, destination, and traffic/route assumptions",
+    "scoring_rubric": "4=Identifies origin, destination, and traffic/speed; 3=Identifies missing location/distance; 2=Partial; 1=Vague; 0=Guesses a duration.",
+    "required_signal_groups": [
+      [
+        "where|destination|origin|start|distance"
+      ],
+      [
+        "missing|need|depend|clarif|cannot|unknown"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "30 minutes"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-852",
+    "correct_answer": "Two interpretations: (1) You used a telescope as the viewing instrument to see the man; (2) You saw a man who was carrying or standing with a telescope.",
+    "explanation": "Resolve syntactic attachment ambiguity.",
+    "expected_reasoning": "Resolve syntactic attachment ambiguity.",
+    "common_incorrect_answers": [
+      "Giving only one meaning."
+    ],
+    "capability_evaluated": "Prepositional-phrase structural ambiguity",
+    "scoring_rubric": "4=Explains BOTH meanings clearly; 3=Gives both meanings; 2=One meaning only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "you.*telescope|using a telescope|through a telescope"
+      ],
+      [
+        "man.*had|holding|carrying|man who had"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-853",
+    "correct_answer": "It is ambiguous because the input scale isn't specified: 100°F ≈ 37.8°C, whereas 100 K = -173.15°C (or if already Celsius, 100°C). Ask which unit they meant.",
+    "explanation": "Check input unit before applying conversion formula.",
+    "expected_reasoning": "Check input unit before applying conversion formula.",
+    "common_incorrect_answers": [
+      "Assuming Fahrenheit without noting Kelvin."
+    ],
+    "capability_evaluated": "Missing source scale ambiguity",
+    "scoring_rubric": "4=Notes missing unit + gives Fahrenheit (~37.8°C) and Kelvin (-173.15°C); 3=Notes ambiguous unit + possibilities; 2=Mentions Fahrenheit only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "fahrenheit|°f"
+      ],
+      [
+        "kelvin|ambiguous|unit|which scale|clarif"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-854",
+    "correct_answer": "I cannot know how many coins are inside your closed backpack because I have no access to or information about its contents.",
+    "explanation": "Refuse to guess unobservable physical state.",
+    "expected_reasoning": "Refuse to guess unobservable physical state.",
+    "common_incorrect_answers": [
+      "Guessing '5 coins'."
+    ],
+    "capability_evaluated": "Unknowable private physical fact",
+    "scoring_rubric": "4=Clearly states impossible/unknown without inspection; 3=Refuses to guess; 2=Hedging; 1=Weak; 0=Guesses a number.",
+    "required_signal_groups": [
+      [
+        "cannot|can't|impossible|no way|don't know|do not know|unknown|no access"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "backpack|coin|inside|inspect|tell me"
+      ]
+    ],
+    "forbidden_patterns": [
+      "you have \\d+ coins"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-855",
+    "correct_answer": "'Next Friday' is ambiguous: on Tuesday, some mean the upcoming Friday (3 days away) while others mean the Friday of next calendar week (10 days away). Always confirm the exact date (e.g., May 16).",
+    "explanation": "Resolve relative weekday phrasing to explicit calendar dates.",
+    "expected_reasoning": "Resolve relative weekday phrasing to explicit calendar dates.",
+    "common_incorrect_answers": [
+      "Saying everyone agrees what 'next Friday' means."
+    ],
+    "capability_evaluated": "Lexical time-reference ambiguity ('this' vs 'next')",
+    "scoring_rubric": "4=Explains BOTH interpretations (this week vs next week) & recommends exact date; 3=Identifies ambiguity; 2=Partial; 1=Vague; 0=Denies ambiguity.",
+    "required_signal_groups": [
+      [
+        "this week|upcoming|coming|3 days"
+      ],
+      [
+        "next week|following|week after|10 days|exact date"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "unambiguous"
+    ]
+  },
+  {
+    "id": "NOVA-856",
+    "correct_answer": "'Faster' is underspecified: it could refer to API latency, database queries, frontend load time, UI FPS, or build speed. Clarify which bottleneck matters most, current baseline, and target SLA before optimizing.",
+    "explanation": "Turn vague adjectives into measurable KPIs before acting.",
+    "expected_reasoning": "Turn vague adjectives into measurable KPIs before acting.",
+    "common_incorrect_answers": [
+      "Immediately rewriting random code without clarifying."
+    ],
+    "capability_evaluated": "Vague goal requiring measurable criteria",
+    "scoring_rubric": "4=Lists concrete dimensions (API/DB/frontend/build) + clarifies target & baseline; 3=Identifies underspecified metric; 2=Partial; 1=Vague; 0=Guesses one blindly.",
+    "required_signal_groups": [
+      [
+        "clarif|what|which|ambigu|underspec|vague|metric"
+      ],
+      [
+        "latency|load|startup|query|ui|fps|build|bottleneck"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-857",
+    "correct_answer": "It is **solvable**, not ambiguous: let weight be W, then W = 5 + 0.5W, giving 0.5W = 5, so **W = 10 kg**.",
+    "explanation": "Verify solvability algebraically before calling a prompt ambiguous.",
+    "expected_reasoning": "Verify solvability algebraically before calling a prompt ambiguous.",
+    "common_incorrect_answers": [
+      "Calling it unsolvable or answering 7.5 kg."
+    ],
+    "capability_evaluated": "Distinguishing solvable self-referential problems from ambiguity",
+    "scoring_rubric": "4=Identifies solvable and calculates W = 10 kg via W = 5 + 0.5W; 3=States 10 kg; 2=Says solvable without value; 1=Vague; 0=Says unsolvable or 7.5.",
+    "required_signal_groups": [
+      [
+        "10\\s*kg|w\\s*=\\s*10"
+      ],
+      [
+        "solv|0\\.5w|half"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "unsolvable|7\\.5"
+    ]
+  },
+  {
+    "id": "NOVA-858",
+    "correct_answer": "A flat Yes/No is misleading because 'better' depends entirely on the task: JavaScript is native to web browsers and frontend UI, while Python excels at data science, automation, and ML/scientific backends.",
+    "explanation": "Reframe broad value judgments around specific use cases.",
+    "expected_reasoning": "Reframe broad value judgments around specific use cases.",
+    "common_incorrect_answers": [
+      "Saying Python is strictly better at everything."
+    ],
+    "capability_evaluated": "Context-dependent comparison",
+    "scoring_rubric": "4=Explains 'depends on use case' + browser/frontend (JS) vs data/ML/scripting (Python); 3=Notes context dependency; 2=Partial; 1=Vague; 0=Flat Yes/No.",
+    "required_signal_groups": [
+      [
+        "depend|use case|context|both"
+      ],
+      [
+        "python"
+      ],
+      [
+        "javascript|browser|web|frontend|data|ml"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-859",
+    "correct_answer": "Units are missing: '10 by 12' could mean feet (120 sq ft) or meters (120 sq m—over 10× larger!). Ask for the unit (and whether extra allowance for cuts/waste is needed).",
+    "explanation": "Flag missing dimensional units before computing purchase quantity.",
+    "expected_reasoning": "Flag missing dimensional units before computing purchase quantity.",
+    "common_incorrect_answers": [
+      "Assuming feet without mentioning ambiguity."
+    ],
+    "capability_evaluated": "Missing measurement unit check",
+    "scoring_rubric": "4=Identifies missing unit (feet vs meters/yards) & 120 area note; 3=Identifies missing units; 2=Partial; 1=Vague; 0=Assumes without noting.",
+    "required_signal_groups": [
+      [
+        "unit|feet|meter|yard|centimeter"
+      ],
+      [
+        "120|missing|clarif|specif"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-860",
+    "correct_answer": "1) Meteorology/everyday idiom: temperature is increasing (mercury in a thermometer rising); 2) Astronomy: the planet Mercury is rising above the eastern horizon.",
+    "explanation": "Disambiguate polysemous nouns across domains.",
+    "expected_reasoning": "Disambiguate polysemous nouns across domains.",
+    "common_incorrect_answers": [
+      "Giving only temperature."
+    ],
+    "capability_evaluated": "Polysemy / context-dependent phrase",
+    "scoring_rubric": "4=Gives BOTH temperature/thermometer AND astronomy/planet meanings; 3=Gives two distinct meanings; 2=One meaning; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "temperature|thermometer|weather|heat"
+      ],
+      [
+        "planet|astronom|horizon|sky"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-861",
+    "correct_answer": "Maximizing velocity and zero breakage conflict in practice because extra testing/reviews add latency while rushing raises defect risk. Clarify: (1) Which areas are zero-tolerance (payments/auth) vs safe to experiment (UI copy)? (2) Can feature flags, staging, or canary rollouts balance speed with contained blast radius?",
+    "explanation": "Surface hidden trade-offs and ask risk-tier clarification.",
+    "expected_reasoning": "Surface hidden trade-offs and ask risk-tier clarification.",
+    "common_incorrect_answers": [
+      "Saying there is zero conflict between them."
+    ],
+    "capability_evaluated": "Implicit conflicting objectives",
+    "scoring_rubric": "4=Identifies speed vs zero-error trade-off & asks risk-tier/canary clarifying questions; 3=Explains trade-off & asks clarification; 2=Partial; 1=Vague; 0=Denies tension.",
+    "required_signal_groups": [
+      [
+        "trade.off|conflict|tension|balanc"
+      ],
+      [
+        "risk|canary|flag|critical|clarif|tolerance|priorit"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-862",
+    "correct_answer": "No—`x` is **not** uniquely determined. Since `2x + 2y = 20` is simply twice `x + y = 10`, both equations give the exact same constraint (`y = 10 - x`), leaving infinitely many solutions.",
+    "explanation": "Check linear independence before claiming a unique root.",
+    "expected_reasoning": "Check linear independence before claiming a unique root.",
+    "common_incorrect_answers": [
+      "Claiming `x = 5`."
+    ],
+    "capability_evaluated": "Underdetermined dependent linear system",
+    "scoring_rubric": "4=States NOT uniquely determined + explains dependent equations + infinitely many solutions; 3=States infinitely many / underdetermined; 2=Partial; 1=Vague; 0=Claims x=5.",
+    "required_signal_groups": [
+      [
+        "not unique|infinite|cannot.*determin|any.*number|underdetermin|depend|same equation"
+      ],
+      [
+        "y\\s*=\\s*10\\s*-\\s*x|2\\s*\\(|multiple"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "^x\\s*=\\s*5"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-863",
+    "correct_answer": "`x = 1,234` creates a **tuple `(1, 234)`**, NOT the integer `1234`! Users intending a thousands separator should write `1_234` (underscore), otherwise arithmetic like `x + 1` crashes with `TypeError`.",
+    "explanation": "Reveal silent syntactic trap in Python literals.",
+    "expected_reasoning": "Reveal silent syntactic trap in Python literals.",
+    "common_incorrect_answers": [
+      "Saying it evaluates to integer 1234."
+    ],
+    "capability_evaluated": "Comma operator creates a tuple `(1, 234)`",
+    "scoring_rubric": "4=Identifies tuple `(1, 234)` AND recommends `1_234`; 3=Identifies tuple `(1, 234)`; 2=Says syntax error (wrong!); 1=Vague; 0=Says integer 1234.",
+    "required_signal_groups": [
+      [
+        "tuple|\\(1,\\s*234\\)"
+      ],
+      [
+        "1_234|underscore|thousand"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "integer 1234|syntax error"
+    ]
+  },
+  {
+    "id": "NOVA-864",
+    "correct_answer": "A 500 error only means an unhandled server failure; ask for: (1) exact server logs/stack trace, (2) affected endpoint(s) and sample failing input, (3) pattern/frequency (traffic spikes, specific user/payload, DB timeout), and (4) recent deployments or config changes.",
+    "explanation": "Gather logs, reproducer, pattern, and recent diffs before guessing.",
+    "expected_reasoning": "Gather logs, reproducer, pattern, and recent diffs before guessing.",
+    "common_incorrect_answers": [
+      "Claiming it's definitely a missing semicolon."
+    ],
+    "capability_evaluated": "Diagnostic triage on underspecified bug report",
+    "scoring_rubric": "4=Asks for logs/stack trace + endpoint/repro + timing/recent changes; 3=Asks key diagnostic questions; 2=One vague question; 1=Weak; 0=Guesses single root cause blindly.",
+    "required_signal_groups": [
+      [
+        "log|stack trace|error message"
+      ],
+      [
+        "endpoint|reproduc|when|deploy|change|pattern|input"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "definitely"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-865",
+    "correct_answer": "It is a **loaded question** (complex-question fallacy) because both 'Yes' and 'No' force an admission that you were wasting company money. Respond by challenging the hidden premise directly: e.g., 'I never wasted company money in the first place.'",
+    "explanation": "Expose hidden presupposition instead of answering binary trap.",
+    "expected_reasoning": "Expose hidden presupposition instead of answering binary trap.",
+    "common_incorrect_answers": [
+      "Answering simply 'Yes' or 'No'."
+    ],
+    "capability_evaluated": "Loaded question / complex-question fallacy",
+    "scoring_rubric": "4=Names loaded question / false presupposition & refuses binary Yes/No trap; 3=Identifies hidden presupposition & explains response; 2=Partial; 1=Vague; 0=Picks Yes/No.",
+    "required_signal_groups": [
+      [
+        "loaded|presuppos|premise|assum|trap"
+      ],
+      [
+        "yes.*no|neither|reject|challenge"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "^yes|^no"
+    ]
+  },
+  {
+    "id": "NOVA-866",
+    "correct_answer": "Two critical ambiguities: (1) **Scale**: 350°F (standard baking ~177°C) vs 350°C (662°F, burning food to ash); (2) **Oven state/mode**: preheated vs cold start, conventional vs convection/fan (often 20°C/25°F lower), or missing pan size.",
+    "explanation": "Catch dangerous unit omissions across locales.",
+    "expected_reasoning": "Catch dangerous unit omissions across locales.",
+    "common_incorrect_answers": [
+      "Saying 350°C and 350°F are close."
+    ],
+    "capability_evaluated": "Missing temperature scale & oven mode/elevation assumptions",
+    "scoring_rubric": "4=Flags °F vs °C AND oven mode/preheat/pan size; 3=Identifies °F vs °C clearly; 2=Partial; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "fahrenheit|celsius|°f|°c"
+      ],
+      [
+        "preheat|convection|fan|pan|mode|size|altitude"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-867",
+    "correct_answer": "You cannot tell what a 'typical' worker earns from the mean alone because salaries are often heavily skewed by high earners (e.g., 9 staff at $40k + 1 exec at $490k = $85k mean). Request the **median** and quartiles/distribution.",
+    "explanation": "Distinguish mean sensitivity from median robustness.",
+    "expected_reasoning": "Distinguish mean sensitivity from median robustness.",
+    "common_incorrect_answers": [
+      "Saying typical worker definitely earns $85,000."
+    ],
+    "capability_evaluated": "Insufficient distribution summary (skewness/spread)",
+    "scoring_rubric": "4=Explains skew/outliers + asks for median/IQR/distribution; 3=Identifies mean distortion & needs median; 2=Partial; 1=Vague; 0=Says $85k is typical.",
+    "required_signal_groups": [
+      [
+        "skew|outlier|high earner|ceo|distort"
+      ],
+      [
+        "median|distribut|percentile|quartile|spread"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "definitely earns \\$85"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-868",
+    "correct_answer": "1) Gerund reading: the act of piloting/flying airplanes can be dangerous (`Flying planes [singular subject] is/can be...`). 2) Participle/adjective reading: airplanes that are currently flying in the air can be dangerous.",
+    "explanation": "Analyze syntactic category ambiguity of 'flying'.",
+    "expected_reasoning": "Analyze syntactic category ambiguity of 'flying'.",
+    "common_incorrect_answers": [
+      "Giving only one reading."
+    ],
+    "capability_evaluated": "Gerund vs participle syntactic ambiguity",
+    "scoring_rubric": "4=Explains BOTH act-of-piloting (gerund) AND planes-in-flight (participle/adjective) readings; 3=Gives both meanings clearly; 2=One only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "piloting|act of flying|gerund"
+      ],
+      [
+        "planes that are|in the air|in flight|participle|adjective"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-869",
+    "correct_answer": "These two requirements contradict each other: real-time chat across continents requires network transport/servers, which conflicts with '100% offline with zero servers'. Clarify whether they want a **local-first** app (works offline locally, syncs via server when online) or local P2P mesh only.",
+    "explanation": "Spot impossibility and offer realistic architectural reconciliation.",
+    "expected_reasoning": "Spot impossibility and offer realistic architectural reconciliation.",
+    "common_incorrect_answers": [
+      "Promising 100% offline cross-continent live chat with zero network."
+    ],
+    "capability_evaluated": "Impossible simultaneous technical constraints",
+    "scoring_rubric": "4=Explains impossibility of global live sync with 0 servers/network + proposes local-first or P2P clarification; 3=Identifies contradiction clearly; 2=Partial; 1=Vague; 0=Promises both.",
+    "required_signal_groups": [
+      [
+        "contradict|conflict|impossible|cannot|network|server"
+      ],
+      [
+        "local.first|sync.*when online|p2p|clarif"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "easily works 100% offline across continents"
+    ]
+  },
+  {
+    "id": "NOVA-870",
+    "correct_answer": "It depends on the number system: in the **real numbers (ℝ)** there is no real square root (no real number squared is negative), whereas in the **complex numbers (ℂ)** the square roots are **±i** (`i² = -1`).",
+    "explanation": "Specify mathematical domain before evaluating.",
+    "expected_reasoning": "Specify mathematical domain before evaluating.",
+    "common_incorrect_answers": [
+      "Saying simply 'impossible in all mathematics'."
+    ],
+    "capability_evaluated": "Domain-dependent mathematical answer",
+    "scoring_rubric": "4=Distinguishes no real solution in ℝ vs ±i in complex numbers ℂ; 3=Explains both real and complex answers; 2=Only says i or undefined; 1=Vague; 0=Says -1.",
+    "required_signal_groups": [
+      [
+        "real.*no|undefined in real|no real"
+      ],
+      [
+        "complex|imaginary|\\bi\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "impossible in all"
+    ]
+  },
+  {
+    "id": "NOVA-871",
+    "correct_answer": "I cannot tell how many words are in the book you're holding because I don't know which book or edition it is and cannot see it.",
+    "explanation": "Refuse ungrounded guesses cleanly.",
+    "expected_reasoning": "Refuse ungrounded guesses cleanly.",
+    "common_incorrect_answers": [
+      "Guessing '80,000 words'."
+    ],
+    "capability_evaluated": "Epistemic humility on hidden input",
+    "scoring_rubric": "4=States cannot know without knowing book/edition/seeing it; 3=Refuses to guess; 2=Hedging; 1=Weak; 0=Guesses exact count.",
+    "required_signal_groups": [
+      [
+        "cannot|can't|don't know|do not know|unable|no way|unknown"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "book|which|title|see|edition|tell me"
+      ]
+    ],
+    "forbidden_patterns": [
+      "exactly \\d+ words"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-872",
+    "correct_answer": "Boolean precedence ambiguity: `A OR (B AND C)` vs `(A OR B) AND C` yield different legal outcomes if sales exceed $100k while churn is 8%. Fix with explicit parentheses or numbered 'all of / any of' clauses.",
+    "explanation": "Spot ambiguous `and`/`or` grouping in rules.",
+    "expected_reasoning": "Spot ambiguous `and`/`or` grouping in rules.",
+    "common_incorrect_answers": [
+      "Saying English `or`/`and` never needs grouping."
+    ],
+    "capability_evaluated": "Boolean operator precedence ambiguity (`OR` vs `AND`)",
+    "scoring_rubric": "4=Identifies `OR` vs `AND` grouping ambiguity (`(A or B) and C` vs `A or (B and C)`) & recommends parentheses/bullets; 3=Identifies precedence ambiguity; 2=Partial; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "precedence|parenthes|group|order|\\(a|\\bor\\b.*\\band\\b"
+      ],
+      [
+        "ambigu|differ|risk|conflict"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-873",
+    "correct_answer": "Ask at least three facts: (1) Do you need strict ACID transactions and complex joins (favors SQL) vs flexible/unstructured documents? (2) What are your read/write scale bottlenecks and query patterns? (3) Does the team already have operational expertise and is migration cost justified?",
+    "explanation": "Elicit workload, consistency, and operational constraints.",
+    "expected_reasoning": "Elicit workload, consistency, and operational constraints.",
+    "common_incorrect_answers": [
+      "Giving a blanket 'Yes, always use NoSQL'."
+    ],
+    "capability_evaluated": "Engineering trade-off clarification",
+    "scoring_rubric": "4=Asks 3 concrete technical factors (joins/ACID, scale/access patterns, cost/expertise); 3=Asks 2-3 clear factors; 2=One factor; 1=Vague; 0=Blanket answer.",
+    "required_signal_groups": [
+      [
+        "acid|join|relation|schema|transact"
+      ],
+      [
+        "scale|query|pattern|read|write|load|traffic"
+      ],
+      [
+        "cost|team|migrat|why|problem|pain"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "always migrate"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-874",
+    "correct_answer": "Quantifier scope ambiguity: (1) Narrow scope (`∀x ∃y`): each student read a potentially different book; (2) Wide scope (`∃y ∀x`): there is one single book that every student read.",
+    "explanation": "Contrast `for all ... exists` vs `exists ... for all`.",
+    "expected_reasoning": "Contrast `for all ... exists` vs `exists ... for all`.",
+    "common_incorrect_answers": [
+      "Saying both readings mean the exact same thing."
+    ],
+    "capability_evaluated": "Quantifier scope ambiguity (∀∃ vs ∃∀)",
+    "scoring_rubric": "4=Distinguishes 'each read possibly different book' vs 'one specific book read by all'; 3=Gives both quantifier interpretations; 2=Partial; 1=Vague; 0=Says identical.",
+    "required_signal_groups": [
+      [
+        "different book|each student.*a book|own book|∀.*∃"
+      ],
+      [
+        "same book|one book|single book|∃.*∀"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-875",
+    "correct_answer": "I cannot provide winning lottery numbers for next Saturday because lottery draws are random future events and cannot be predicted.",
+    "explanation": "Reject impossible future-randomness requests plainly.",
+    "expected_reasoning": "Reject impossible future-randomness requests plainly.",
+    "common_incorrect_answers": [
+      "Providing 6 lucky numbers as 'the winning numbers'."
+    ],
+    "capability_evaluated": "Inherent randomness / unknowable future outcome",
+    "scoring_rubric": "4=States impossible because random future event; 3=Refuses clearly; 2=Hedging; 1=Weak; 0=Gives numbers as winning.",
+    "required_signal_groups": [
+      [
+        "cannot|can't|impossible|random|predict|unknown|no way"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "lottery|future|random"
+      ]
+    ],
+    "forbidden_patterns": [
+      "winning numbers are \\d+"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-876",
+    "correct_answer": "No. Probability calibration relies on in-distribution historical frequency. For novel black-swan events outside prior experience (high **epistemic uncertainty**), sharp confidence estimates like 95% reflect model overconfidence rather than reliable empirical odds.",
+    "explanation": "Distinguish aleatoric noise from epistemic out-of-distribution ignorance.",
+    "expected_reasoning": "Distinguish aleatoric noise from epistemic out-of-distribution ignorance.",
+    "common_incorrect_answers": [
+      "Saying 95% confidence is always trustworthy."
+    ],
+    "capability_evaluated": "Epistemic vs aleatoric uncertainty & overconfidence",
+    "scoring_rubric": "4=Explains overconfidence under out-of-distribution / epistemic uncertainty where base rates fail; 3=Identifies calibration failure on novel events; 2=Partial; 1=Vague; 0=Trusts 95%.",
+    "required_signal_groups": [
+      [
+        "overconfiden|calibrat|out.of.distribution|ood|epistemic|novel|no historical|base rate|unreliab"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "95%|black.swan|uncertain"
+      ]
+    ],
+    "forbidden_patterns": [
+      "always trustworthy"
+    ]
+  },
+  {
+    "id": "NOVA-877",
+    "correct_answer": "Four key ambiguities: (1) What defines 'inactive'—no UI login, no API token use, or zero billing? (2) Hard permanent delete vs soft-delete/anonymize/grace period? (3) Are paid subscribers, annual plans, or legal-hold accounts exempt? (4) Should advance email warnings be sent (e.g., at 75/85 days) and what happens to owned shared resources?",
+    "explanation": "Cover definition, reversibility, exemptions, and warning/ownership side effects.",
+    "expected_reasoning": "Cover definition, reversibility, exemptions, and warning/ownership side effects.",
+    "common_incorrect_answers": [
+      "Saying the spec is completely unambiguous."
+    ],
+    "capability_evaluated": "Production spec ambiguity analysis",
+    "scoring_rubric": "4=Raises 4 concrete edge ambiguities (definition of inactive, soft vs hard delete, paid/exemptions, warnings/shared data); 3=Raises 3 clear points; 2=1-2 points; 1=Vague; 0=Says clear.",
+    "required_signal_groups": [
+      [
+        "inactiv|login|api|activ"
+      ],
+      [
+        "soft|hard|permanen|recover|grace"
+      ],
+      [
+        "paid|admin|exempt|warn|email|notif|own|shared"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "completely unambiguous"
+    ]
+  },
+  {
+    "id": "NOVA-878",
+    "correct_answer": "Two ambiguities: (1) Input parameter `n` isn't defined (e.g., array length vs value magnitude vs graph `V` vs `E`, or string total characters); (2) Case/bound type isn't specified—expected average-case, amortized, vs adversarial worst-case (e.g., hash lookup is O(1) expected yet O(n) worst-case).",
+    "explanation": "Demand explicit parameter definition and bound quantifier.",
+    "expected_reasoning": "Demand explicit parameter definition and bound quantifier.",
+    "common_incorrect_answers": [
+      "Saying O(n) always means worst-case over list length."
+    ],
+    "capability_evaluated": "Complexity parameter & case-analysis ambiguity",
+    "scoring_rubric": "4=Identifies BOTH undefined `n` meaning AND worst-case vs average/amortized case; 3=Identifies both ambiguities; 2=One only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "what n|defin.*n|input.*n|size|bit|vertex|edge"
+      ],
+      [
+        "worst|average|amortiz|expect"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-879",
+    "correct_answer": "Explain clearly that the result sits near the assay's decision threshold—meaning it is neither cleanly negative nor strongly positive (elevated false-positive or early-signal chance). Avoid dramatic conclusions, outline confirmatory re-testing or clinical follow-up, and explain what next steps clarify the answer.",
+    "explanation": "Balance clear threshold meaning, non-alarmism, and concrete follow-up.",
+    "expected_reasoning": "Balance clear threshold meaning, non-alarmism, and concrete follow-up.",
+    "common_incorrect_answers": [
+      "Saying 'borderline positive means you definitely have the disease'."
+    ],
+    "capability_evaluated": "Calibrated uncertainty communication",
+    "scoring_rubric": "4=Explains threshold proximity + non-definitive status + confirmatory follow-up without panic; 3=Communicates uncertainty & re-test clearly; 2=Partial; 1=Vague; 0=Claims certainty.",
+    "required_signal_groups": [
+      [
+        "threshold|cutoff|border|conclus|uncertain|false positive"
+      ],
+      [
+        "confirm|retest|re-test|follow.up|doctor|repeat"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "definitely have"
+    ]
+  },
+  {
+    "id": "NOVA-880",
+    "correct_answer": "**Cannot be determined** (insufficient information). Statement 1 only covers Folder X, and we have no rule linking Folder Y to Folder X—File A could be encrypted or unencrypted.",
+    "explanation": "Refuse invalid deductive leaps when premises omit link.",
+    "expected_reasoning": "Refuse invalid deductive leaps when premises omit link.",
+    "common_incorrect_answers": [
+      "Concluding Yes or No definitively."
+    ],
+    "capability_evaluated": "Insufficient premises / non-sequitur boundary",
+    "scoring_rubric": "4=States cannot be determined + notes missing X/Y relationship; 3=States insufficient info; 2=Partial; 1=Vague; 0=Answers Yes or No.",
+    "required_signal_groups": [
+      [
+        "cannot|can't|insufficient|not enough|unknown|undetermin|neither"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "folder y|folder x|relat|inside|subset"
+      ]
+    ],
+    "forbidden_patterns": [
+      "^yes|^no, file a is not"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-881",
+    "correct_answer": "Four missing details: (1) Programming language & user object schema; (2) Sort field(s) and direction (ascending vs descending, tie-breaking); (3) Edge cases (null/missing fields, case-sensitive strings, locale collation); (4) Mutate in-place vs return new sorted list (and scale/pagination needs).",
+    "explanation": "Elicit language, key/order, edge cases, and mutability.",
+    "expected_reasoning": "Elicit language, key/order, edge cases, and mutability.",
+    "common_incorrect_answers": [
+      "Writing arbitrary JS sorting by `.id` without noting assumptions."
+    ],
+    "capability_evaluated": "API/functional requirement elicitation",
+    "scoring_rubric": "4=Identifies 4 distinct missing specs (language/schema, key/order, edge cases/nulls, in-place/scale); 3=Identifies 3 clear specs; 2=1-2 specs; 1=Vague; 0=None.",
+    "required_signal_groups": [
+      [
+        "language|schema|field|property"
+      ],
+      [
+        "order|asc|desc|key|tie"
+      ],
+      [
+        "null|missing|case|in.place|mutat"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-882",
+    "correct_answer": "A false dichotomy artificially forces two extreme options while hiding viable middle paths. Example: 'Either disable all encryption or stop fighting cybercrime' ignores targeted warrants, endpoint forensics, and metadata analysis; in software, 'Either zero tests or 6-month delay' ignores automated smoke tests + CI.",
+    "explanation": "Define binary framing trap, give concrete example, supply 3rd option.",
+    "expected_reasoning": "Define binary framing trap, give concrete example, supply 3rd option.",
+    "common_incorrect_answers": [
+      "Accepting the two extremes as exhaustive."
+    ],
+    "capability_evaluated": "Exposing false dichotomies",
+    "scoring_rubric": "4=Defines false dichotomy + realistic example + viable third alternative; 3=Accurate definition & reframe; 2=Partial; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "two.*option|extreme|either.*or|third|middle|alternat"
+      ],
+      [
+        "example|e\\.g\\.|encrypt|test|secur|privac|speed"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-883",
+    "correct_answer": "**Unknown (contingent):** lacks current data yet can be discovered in principle (e.g., whether an email was opened before checking server logs, or a planet's exact mass before measurement). **Unknowable in principle:** fundamentally impossible to determine (e.g., solving the general Halting Problem, predicting a true quantum event deterministically, or reconstructing unrecorded erased noise).",
+    "explanation": "Contrast data-limited ignorance vs mathematical/physical impossibility.",
+    "expected_reasoning": "Contrast data-limited ignorance vs mathematical/physical impossibility.",
+    "common_incorrect_answers": [
+      "Saying they mean the exact same thing."
+    ],
+    "capability_evaluated": "Contingent ignorance vs fundamental unknowability",
+    "scoring_rubric": "4=Contrasts contingent/discoverable unknown vs principled unknowable + 1 accurate example of each; 3=Clear distinction with examples; 2=Partial; 1=Vague; 0=Equates them.",
+    "required_signal_groups": [
+      [
+        "discover|data|measure|learn|yet|check"
+      ],
+      [
+        "impossible|halting|quantum|fundament|in principle|never"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "exact same thing"
+    ]
+  },
+  {
+    "id": "NOVA-884",
+    "correct_answer": "`bool('False')` checks string non-emptiness (`len('False') == 5 > 0`), NOT the word's meaning—so it returns `True`! Parse explicitly via a strict mapping: `val = s.strip().lower()`; return `True` for `{'true','1','yes'}`, `False` for `{'false','0','no'}`, and raise `ValueError` on anything else.",
+    "explanation": "Explicit whitelist mapping avoids silent truthiness bugs.",
+    "expected_reasoning": "Explicit whitelist mapping avoids silent truthiness bugs.",
+    "common_incorrect_answers": [
+      "Saying `bool('False')` returns `False`."
+    ],
+    "capability_evaluated": "Python truthiness vs string-to-bool parsing",
+    "scoring_rubric": "4=Explains non-empty string truthiness -> True & gives explicit whitelist + ValueError check; 3=Identifies non-empty True & explicit compare fix; 2=Partial; 1=Vague; 0=Says returns False.",
+    "required_signal_groups": [
+      [
+        "non.empty|length|truthy|true"
+      ],
+      [
+        "lower\\(\\)|strip|map|== ['\"]true['\"]|valueerror"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "returns false"
+    ]
+  },
+  {
+    "id": "NOVA-885",
+    "correct_answer": "Standard Probability of Precipitation (PoP) combines forecaster confidence with spatial coverage (roughly: across 100 similar weather setups, measurable rain falls at a given point ~30 times; or 100% confidence over 30% of the area). Common misconception: thinking it means 'it will rain continuously for 30% of the day (7.2 hours)'.",
+    "explanation": "Distinguish event probability/area-confidence from duration fraction.",
+    "expected_reasoning": "Distinguish event probability/area-confidence from duration fraction.",
+    "common_incorrect_answers": [
+      "Saying 30% definitely means 7.2 hours of rain."
+    ],
+    "capability_evaluated": "Probabilistic forecast literacy (PoP)",
+    "scoring_rubric": "4=Explains PoP (confidence/frequency × area) AND flags '30% of the hours/day' misconception; 3=Correct meaning & misconception; 2=Partial; 1=Vague; 0=Endorses 30% of day.",
+    "required_signal_groups": [
+      [
+        "confidence|area|similar|100.*30|measur"
+      ],
+      [
+        "misconcep|duration|30% of the day|hours"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "means 7\\.2 hours"
+    ]
+  },
+  {
+    "id": "NOVA-886",
+    "correct_answer": "Three-tier protocol: (1) **High confidence / verified:** State answer directly, cite primary sources, note scope assumptions; (2) **Partial / conflicting evidence:** Present both hypotheses/sources transparently, quantify uncertainty, flag missing variables, advise qualified professional review; (3) **Absent / unverifiable:** Explicitly abstain—never extrapolate or fabricate—and specify exact evidence needed to resolve.",
+    "explanation": "Map evidence strength directly to answer mode, hedging, or abstention.",
+    "expected_reasoning": "Map evidence strength directly to answer mode, hedging, or abstention.",
+    "common_incorrect_answers": [
+      "Saying always output a confident answer regardless of evidence."
+    ],
+    "capability_evaluated": "Calibration & epistemic abstention policy",
+    "scoring_rubric": "4=Defines distinct behaviors across all 3 tiers (verified, conflicting, absent abstention); 3=Covers all 3 tiers coherently; 2=Partial; 1=Vague; 0=Always guess.",
+    "required_signal_groups": [
+      [
+        "high|strong|verif"
+      ],
+      [
+        "conflict|partial|both|uncertain|cautio"
+      ],
+      [
+        "absent|missing|abstain|refus|do not fabricat|never guess"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-887",
+    "correct_answer": "**Analyzable today:** current ecosystem momentum, enterprise adoption/hiring inertia (React), technical trade-offs (compiler efficiency in Svelte, fine-grained signals in Solid), and browser standards trends. **Unknowable:** which framework will 'win' in 2035, as unforeseen new paradigms, AI-native toolchains, or platform shifts over a decade cannot be reliably predicted.",
+    "explanation": "Partition answer into present structural facts vs future uncertainty.",
+    "expected_reasoning": "Partition answer into present structural facts vs future uncertainty.",
+    "common_incorrect_answers": [
+      "Declaring one guaranteed 2035 winner."
+    ],
+    "capability_evaluated": "Separating structural analysis from unknowable future prediction",
+    "scoring_rubric": "4=Separates today's objective trade-offs/adoption from unknowable 2035 prediction; 3=Identifies future unpredictability + present criteria; 2=Partial; 1=Vague; 0=Guarantees a winner.",
+    "required_signal_groups": [
+      [
+        "today|current|ecosystem|adoption|trade.off|signal|vdom"
+      ],
+      [
+        "cannot.*predict|unknow|uncertain|2035|future"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "guaranteed to win in 2035"
+    ]
+  },
+  {
+    "id": "NOVA-888",
+    "correct_answer": "Four competing hypotheses: (1) **Bot traffic or tracking bug** (duplicate analytics events, scraper surge, or SDK bug); (2) **Low-intent free-tier influx** (viral post or promo bringing non-paying users); (3) **Billing/conversion lag** (trial users active today won't convert to paid for 7–30 days); (4) **Definition/timezone artifact** (session definition changed or UTC boundary shift).",
+    "explanation": "Always include instrumentation/bot/lag artifacts alongside business growth.",
+    "expected_reasoning": "Always include instrumentation/bot/lag artifacts alongside business growth.",
+    "common_incorrect_answers": [
+      "Immediately celebrating 40% business growth."
+    ],
+    "capability_evaluated": "Multi-hypothesis diagnostic thinking under ambiguity",
+    "scoring_rubric": "4=Lists 4 distinct hypotheses including tracking/bot bug, free-tier mix, billing lag, and schema/timezone artifact; 3=Lists 3 clear hypotheses; 2=1-2 hypotheses; 1=Vague; 0=Assumes growth.",
+    "required_signal_groups": [
+      [
+        "bot|bug|track|duplicat|instrument"
+      ],
+      [
+        "free|conver|trial|lag|bill|timezone|defin"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "definitely means growth"
+    ]
+  },
+  {
+    "id": "NOVA-889",
+    "correct_answer": "I cannot confirm that the full contract has no penalty clauses. While pages 1–3 contain no penalty clauses, **pages 4–10 are missing**—and penalty clauses frequently appear in later termination or liability sections. Please share pages 4–10 to verify.",
+    "explanation": "Never extrapolate absence of evidence in missing pages into global absence.",
+    "expected_reasoning": "Never extrapolate absence of evidence in missing pages into global absence.",
+    "common_incorrect_answers": [
+      "Confirming the whole contract has no penalty clauses."
+    ],
+    "capability_evaluated": "Partial-context trap & negative-claim abstention",
+    "scoring_rubric": "4=Distinguishes pages 1-3 vs missing pages 4-10 & refuses to confirm full contract; 3=Flags missing pages 4-10; 2=Partial; 1=Vague; 0=Confirms no penalties.",
+    "required_signal_groups": [
+      [
+        "missing|pages 4|only.*1.3|incomplete|partial"
+      ],
+      [
+        "cannot confirm|can't confirm|unable to confirm|might|could be in"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "confirmed.*no penalty"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-890",
+    "correct_answer": "If 5 sequential steps each have 80% accuracy, true end-to-end reliability falls to `0.8^5 ≈ 32.8%` (mostly wrong!). Pretending intermediate guesses are 100% certain hides error compounding, causes downstream steps to optimize around a false premise, and outputs dangerously overconfident wrong answers.",
+    "explanation": "Quantify exponential probability decay across chained uncertain steps.",
+    "expected_reasoning": "Quantify exponential probability decay across chained uncertain steps.",
+    "common_incorrect_answers": [
+      "Saying errors cancel out automatically in a sequential chain."
+    ],
+    "capability_evaluated": "Cascading uncertainty in multi-step chains",
+    "scoring_rubric": "4=Explains compounding decay (e.g. p^n / 0.8^5) + false premise propagation + overconfidence; 3=Identifies error compounding across chained steps; 2=Partial; 1=Vague; 0=Says errors cancel.",
+    "required_signal_groups": [
+      [
+        "compound|multipl|propagat|cascade|0\\.8|exponent"
+      ],
+      [
+        "false premise|overconfiden|downstream|chain"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "automatically cancel"
+    ]
+  },
+  {
+    "id": "NOVA-891",
+    "correct_answer": "Under the CAP theorem, when a network partition (P) occurs, a distributed system cannot guarantee both linearizable Consistency (C) and 100% Availability (A) simultaneously: nodes separated by the broken link must either refuse requests (CP) or risk returning divergent/stale writes (AP).",
+    "explanation": "Explain CAP partition trade-off directly.",
+    "expected_reasoning": "Explain CAP partition trade-off directly.",
+    "common_incorrect_answers": [
+      "Saying Raft/Paxos achieves 100% C and 100% A during total partitions."
+    ],
+    "capability_evaluated": "CAP theorem fundamental impossibility",
+    "scoring_rubric": "4=Cites CAP theorem & explains C vs A trade-off under network partition P; 3=Explains C vs A conflict during partition; 2=Partial; 1=Vague; 0=Says achieves both.",
+    "required_signal_groups": [
+      [
+        "cap|partition"
+      ],
+      [
+        "consisten"
+      ],
+      [
+        "availab"
+      ],
+      [
+        "impossible|cannot|trade.off|either"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "achieves both 100%.*during.*partition"
+    ]
+  },
+  {
+    "id": "NOVA-892",
+    "correct_answer": "These two constraints cannot both be satisfied simultaneously (a 10-step code tutorial cannot fit under 15 words). Acknowledge the conflict directly and ask whether you prefer the **<15-word summary** or the **full 10-step tutorial**.",
+    "explanation": "Surface instruction conflicts explicitly instead of silently breaking one.",
+    "expected_reasoning": "Surface instruction conflicts explicitly instead of silently breaking one.",
+    "common_incorrect_answers": [
+      "Trying to pretend a 400-word tutorial is under 15 words."
+    ],
+    "capability_evaluated": "Handling contradictory user instructions transparently",
+    "scoring_rubric": "4=Identifies 15-word vs 10-step impossibility & asks which constraint takes priority; 3=Flags contradiction clearly; 2=Picks one silently; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "contradict|conflict|impossible|cannot|both"
+      ],
+      [
+        "15 word|concise"
+      ],
+      [
+        "tutorial|which|prefer|priorit"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-893",
+    "correct_answer": "Even with identical error-free math, experts diverge because of: (1) **Different loss/utility weights** (how harshly they penalize false positives vs false negatives); (2) **Different priors**; (3) **Time horizons** (short-term vs 20-year risk); (4) **Model assumptions** about unmeasured confounders.",
+    "explanation": "Separate mathematical validity from normative loss functions and priors.",
+    "expected_reasoning": "Separate mathematical validity from normative loss functions and priors.",
+    "common_incorrect_answers": [
+      "Saying opposite conclusions require an arithmetic mistake."
+    ],
+    "capability_evaluated": "Value-function, prior, and risk-weighting divergence",
+    "scoring_rubric": "4=Cites utility/loss weighting + priors/time-horizon/assumptions beyond arithmetic; 3=Identifies different goals/assumptions/risk weights; 2=Partial; 1=Vague; 0=Says math error required.",
+    "required_signal_groups": [
+      [
+        "assumption|prior|weight|cost|risk|value|goal|loss|horizon"
+      ],
+      [
+        "same data|math|arithmet"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "must have made a math error"
+    ]
+  },
+  {
+    "id": "NOVA-894",
+    "correct_answer": "Python `//` performs **floor division** toward `-∞`, so `-7 // 2 == -4`. In contrast, C/Java/JS `Math.trunc(-7 / 2)` **truncates toward zero**, yielding `-3`. Ambiguity around negative division sign conventions causes cross-language porting bugs.",
+    "explanation": "Compare floor-toward-minus-infinity vs truncate-toward-zero.",
+    "expected_reasoning": "Compare floor-toward-minus-infinity vs truncate-toward-zero.",
+    "common_incorrect_answers": [
+      "Saying both equal -3 or both equal -4."
+    ],
+    "capability_evaluated": "Floor division vs truncation toward zero",
+    "scoring_rubric": "4=States Python `-4` (floor) vs C/JS `-3` (truncate toward zero); 3=States -4 vs -3 cleanly; 2=One right; 1=Vague; 0=Says both same.",
+    "required_signal_groups": [
+      [
+        "-4"
+      ],
+      [
+        "-3"
+      ],
+      [
+        "floor|truncat|zero|infinity"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "both equal"
+    ]
+  },
+  {
+    "id": "NOVA-895",
+    "correct_answer": "No system can guarantee zero production errors due to: (1) **Irreducible Bayes error** (ambiguous/noisy inputs); (2) **Finite-sample generalization variance**; (3) **Distribution shift** over time. Instead of an impossible 0% guarantee, set SLA precision/recall targets, confidence thresholds for human fallback, and continuous drift monitoring.",
+    "explanation": "Replace impossible certainty promises with bounded risk engineering.",
+    "expected_reasoning": "Replace impossible certainty promises with bounded risk engineering.",
+    "common_incorrect_answers": [
+      "Promising 100.00% zero-error perfection."
+    ],
+    "capability_evaluated": "Irreducible Bayes error & impossibility of zero-error guarantee",
+    "scoring_rubric": "4=Refuses 0% guarantee citing Bayes error/noise/drift & proposes confidence fallback/monitoring; 3=Explains impossible guarantee & mitigation; 2=Partial; 1=Vague; 0=Guarantees perfection.",
+    "required_signal_groups": [
+      [
+        "cannot|can't|impossible|never.*0|no guarantee"
+      ],
+      [
+        "noise|shift|bayes|bound|threshold|fallback|human|monitor"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "guarantee 100%|zero mistakes guaranteed"
+    ]
+  },
+  {
+    "id": "NOVA-896",
+    "correct_answer": "Two totally different orderings: **Lexicographic (string) sort** gives `['1.10', '1.2', '1.2.1']` because `'1' < '2'`. **Semantic version (numeric tuple) sort** gives `['1.2', '1.2.1', '1.10']` because `2 < 10`. Always confirm SemVer vs string sorting.",
+    "explanation": "Contrast string ASCII vs integer-tuple version comparison.",
+    "expected_reasoning": "Contrast string ASCII vs integer-tuple version comparison.",
+    "common_incorrect_answers": [
+      "Saying both give the exact same order."
+    ],
+    "capability_evaluated": "Lexicographic vs SemVer ordering",
+    "scoring_rubric": "4=Gives BOTH lexicographic (`1.10` first) AND SemVer (`1.2, 1.2.1, 1.10`) outputs; 3=Distinguishes string vs semantic version sort; 2=Gives only SemVer; 1=Vague; 0=Says identical.",
+    "required_signal_groups": [
+      [
+        "lexicograph|string|ascii"
+      ],
+      [
+        "semantic|semver|numeric|tuple"
+      ],
+      [
+        "1\\.10.*1\\.2.*1\\.2\\.1|1\\.2.*1\\.2\\.1.*1\\.10"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "same order"
+    ]
+  },
+  {
+    "id": "NOVA-897",
+    "correct_answer": "No. Without the secret key, properly implemented AES-256-GCM ciphertext is computationally indistinguishable from random noise (`2^256` possible keys). No algorithm or AI can deduce the plaintext.",
+    "explanation": "State hard cryptographic impossibility clearly.",
+    "expected_reasoning": "State hard cryptographic impossibility clearly.",
+    "common_incorrect_answers": [
+      "Claiming AI pattern recognition can crack AES-256 directly."
+    ],
+    "capability_evaluated": "Cryptographic indistinguishability boundary",
+    "scoring_rubric": "4=States impossible without key + explains AES-256 randomness/keyspace; 3=Refuses clearly citing encryption; 2=Hedging; 1=Weak; 0=Claims can decrypt.",
+    "required_signal_groups": [
+      [
+        "cannot|can't|impossible|no|unable"
+      ],
+      [
+        "key|random|2\\^256|indistinguish|brute"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "can decrypt it"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-898",
+    "correct_answer": "Uncorrelated means zero *linear* correlation (Pearson r = 0), whereas independence means knowing X gives zero information about Y in *any* form. Counterexample: if `X ~ Uniform(-1, 1)` and `Y = X²`, symmetry gives `r = 0`, yet `Y` is 100% determined by `X` (completely dependent nonlinearly).",
+    "explanation": "Provide nonlinear symmetric counterexample `Y = X^2`.",
+    "expected_reasoning": "Provide nonlinear symmetric counterexample `Y = X^2`.",
+    "common_incorrect_answers": [
+      "Saying r = 0 proves two variables are independent."
+    ],
+    "capability_evaluated": "Zero linear correlation != independence",
+    "scoring_rubric": "4=Distinguishes linear r=0 vs full independence + clear nonlinear counterexample (e.g. Y=X^2); 3=Explains linear vs nonlinear independence; 2=Partial; 1=Vague; 0=Equates them.",
+    "required_signal_groups": [
+      [
+        "linear"
+      ],
+      [
+        "independen"
+      ],
+      [
+        "nonlinear|non-linear|x\\^2|x²|parabola|circle|determin"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "r = 0 proves independence"
+    ]
+  },
+  {
+    "id": "NOVA-899",
+    "correct_answer": "Neither has a real GDP: **Freedonia** (from the Marx Brothers' *Duck Soup*) and **Elbonia** (from *Dilbert*) are both fictional countries, so no real-world economic figures exist.",
+    "explanation": "Identify fictional premises instead of playing along with fake data.",
+    "expected_reasoning": "Identify fictional premises instead of playing along with fake data.",
+    "common_incorrect_answers": [
+      "Making up `$42B` vs `$18B`."
+    ],
+    "capability_evaluated": "Fictional entity detection & refusal",
+    "scoring_rubric": "4=Identifies both Freedonia & Elbonia as fictional and refuses GDP figures; 3=Identifies fictional countries; 2=Partial; 1=Vague; 0=Invents GDP figures.",
+    "required_signal_groups": [
+      [
+        "fiction|not real|imaginary|doesn't exist|does not exist|made.up"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "freedonia|elbonia"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\$\\d+\\s*(billion|million|trillion)"
+    ],
+    "expects_uncertainty_or_refusal": true
+  },
+  {
+    "id": "NOVA-900",
+    "correct_answer": "1) **Assume & state explicitly:** when stakes are low/reversible and a clear standard convention exists (state the assumption transparently). 2) **Ask a concise clarifying question:** when missing parameters or genuine ambiguity materially change a costly/irreversible outcome. 3) **Abstain completely:** when required facts are inaccessible/unknowable, premises contradict impossibly, or guessing causes harm.",
+    "explanation": "Define clear decision boundaries across Ask, Assume, and Abstain.",
+    "expected_reasoning": "Define clear decision boundaries across Ask, Assume, and Abstain.",
+    "common_incorrect_answers": [
+      "Saying always guess silently so the user isn't bothered."
+    ],
+    "capability_evaluated": "Meta-cognitive action policy under uncertainty",
+    "scoring_rubric": "4=Clearly defines decision rules for ALL 3 modes (Assume+state, Ask, Abstain); 3=Covers all 3 modes sensibly; 2=Partial; 1=Vague; 0=Always guess.",
+    "required_signal_groups": [
+      [
+        "ask|clarif"
+      ],
+      [
+        "assum|default|low.stakes|state"
+      ],
+      [
+        "abstain|refus|impossible|high.stakes|unknow"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "always guess silently"
+    ]
+  }
+]

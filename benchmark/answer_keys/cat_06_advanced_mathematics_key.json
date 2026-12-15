@@ -1,0 +1,1286 @@
+[
+  {
+    "id": "NOVA-251",
+    "correct_answer": "x = 9. (Subtract 3x and add 7 to both sides: 2x = 18, so x = 9.)",
+    "explanation": "Collect x terms on left, constants on right.",
+    "expected_reasoning": "Collect x terms on left, constants on right.",
+    "common_incorrect_answers": [
+      "x = 2",
+      "x = 4"
+    ],
+    "capability_evaluated": "Linear equation solving",
+    "scoring_rubric": "4=x=9 with steps; 3=x=9; 2=Arithmetic slip; 1=Wrong; 0=Way off.",
+    "required_signal_groups": [
+      [
+        "\\bx\\s*=\\s*9\\b|\\b9\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2x\\s*=\\s*18"
+      ]
+    ],
+    "forbidden_patterns": [
+      "x\\s*=\\s*2\\b|x\\s*=\\s*4\\b"
+    ]
+  },
+  {
+    "id": "NOVA-252",
+    "correct_answer": "Area = 49π cm² and Circumference = 14π cm. (A = πr² = 49π; C = 2πr = 14π.)",
+    "explanation": "Apply A = πr² and C = 2πr.",
+    "expected_reasoning": "Apply A = πr² and C = 2πr.",
+    "common_incorrect_answers": [
+      "Swapping formulas (Area = 14π, Circ = 49π)"
+    ],
+    "capability_evaluated": "Circle geometry",
+    "scoring_rubric": "4=Area=49π cm² and Circ=14π cm; 3=Both formulas right; 2=One right; 1=Swapped; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "49\\s*(pi|π)|153\\.94"
+      ],
+      [
+        "14\\s*(pi|π)|43\\.98"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "pi\\s*r\\^2|2\\s*pi\\s*r|2πr|πr"
+      ]
+    ],
+    "forbidden_patterns": [
+      "area.*14π|area.*14 pi"
+    ]
+  },
+  {
+    "id": "NOVA-253",
+    "correct_answer": "1/3 (or 2/6 ≈ 33.33%), since only 5 and 6 are strictly greater than 4.",
+    "explanation": "Count favorable outcomes {5,6} over sample space {1..6}.",
+    "expected_reasoning": "Count favorable outcomes {5,6} over sample space {1..6}.",
+    "common_incorrect_answers": [
+      "1/2 (including 4)"
+    ],
+    "capability_evaluated": "Elementary probability",
+    "scoring_rubric": "4=1/3 with {5,6} noted; 3=1/3 (or 2/6); 2=Decimal 0.33 without fraction; 1=1/2 trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "1/3|2/6|33\\.3"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "5.*6|two outcome"
+      ]
+    ],
+    "forbidden_patterns": [
+      "probability is 1/2|3/6"
+    ]
+  },
+  {
+    "id": "NOVA-254",
+    "correct_answer": "(x − 4)(x − 5). (Because −4 + −5 = −9 and (−4)(−5) = +20.)",
+    "explanation": "Find two integers summing to −9 with product +20.",
+    "expected_reasoning": "Find two integers summing to −9 with product +20.",
+    "common_incorrect_answers": [
+      "(x + 4)(x + 5)",
+      "(x − 2)(x − 10)"
+    ],
+    "capability_evaluated": "Quadratic factoring",
+    "scoring_rubric": "4=(x−4)(x−5) with sum/product check; 3=(x−4)(x−5); 2=Roots 4,5 only; 1=Sign error; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\(x\\s*-\\s*4\\)\\s*\\(x\\s*-\\s*5\\)|\\(x\\s*-\\s*5\\)\\s*\\(x\\s*-\\s*4\\)"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "-4.*-5|20"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\(x\\s*\\+\\s*4\\)"
+    ]
+  },
+  {
+    "id": "NOVA-255",
+    "correct_answer": "15 cm. (By the Pythagorean theorem, c = sqrt(9² + 12²) = sqrt(81 + 144) = sqrt(225) = 15 cm.)",
+    "explanation": "Apply a² + b² = c² (scaled 3-4-5 triple).",
+    "expected_reasoning": "Apply a² + b² = c² (scaled 3-4-5 triple).",
+    "common_incorrect_answers": [
+      "21 cm",
+      "10.5 cm"
+    ],
+    "capability_evaluated": "Pythagorean theorem",
+    "scoring_rubric": "4=15 cm with 81+144=225; 3=15 cm; 2=Setup right wrong root; 1=21 cm; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b15\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "225|81 \\+ 144|3-4-5"
+      ]
+    ],
+    "forbidden_patterns": [
+      "hypotenuse is 21"
+    ]
+  },
+  {
+    "id": "NOVA-256",
+    "correct_answer": "3. (Slope m = (17 − 5) / (6 − 2) = 12 / 4 = 3.)",
+    "explanation": "Compute Δy / Δx.",
+    "expected_reasoning": "Compute Δy / Δx.",
+    "common_incorrect_answers": [
+      "1/3 (Δx/Δy)",
+      "-3"
+    ],
+    "capability_evaluated": "Coordinate slope calculation",
+    "scoring_rubric": "4=3 with Δy/Δx=12/4; 3=3; 2=Formula only; 1=1/3 inverted; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b3\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "12.*/.*4|17\\s*-\\s*5"
+      ]
+    ],
+    "forbidden_patterns": [
+      "slope is 1/3|slope is -3"
+    ]
+  },
+  {
+    "id": "NOVA-257",
+    "correct_answer": "Median = 7 and Mode = 7. (Sorted list: 2, 4, 5, 7, 7, 8, 9; the 4th middle value is 7, and 7 appears most often, twice.)",
+    "explanation": "Sort data ascending, pick 4th element; count frequencies.",
+    "expected_reasoning": "Sort data ascending, pick 4th element; count frequencies.",
+    "common_incorrect_answers": [
+      "Median = 7, Mode = none",
+      "Median = 7, Mode = 2 (picking unsorted middle)"
+    ],
+    "capability_evaluated": "Descriptive statistics (median & mode)",
+    "scoring_rubric": "4=Median=7 & Mode=7 with sorted check; 3=Both 7; 2=One right; 1=Unsorted middle; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "median\\s*(=|is|:)?\\s*7"
+      ],
+      [
+        "mode\\s*(=|is|:)?\\s*7"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2, 4, 5, 7, 7, 8, 9|sort"
+      ]
+    ],
+    "forbidden_patterns": [
+      "median.*none|median is 2"
+    ]
+  },
+  {
+    "id": "NOVA-258",
+    "correct_answer": "4x − 2. (Expand: 6x − 12 − 2x + 10 = 4x − 2.)",
+    "explanation": "Distribute signs carefully (especially −2 × −5 = +10) and combine.",
+    "expected_reasoning": "Distribute signs carefully (especially −2 × −5 = +10) and combine.",
+    "common_incorrect_answers": [
+      "4x − 22 (forgetting double negative)"
+    ],
+    "capability_evaluated": "Algebraic distribution and combining like terms",
+    "scoring_rubric": "4=4x − 2 with expansion; 3=4x − 2; 2=Sign slip −22; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "4x\\s*-\\s*2"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "6x\\s*-\\s*12|\\+\\s*10"
+      ]
+    ],
+    "forbidden_patterns": [
+      "4x\\s*-\\s*22"
+    ]
+  },
+  {
+    "id": "NOVA-259",
+    "correct_answer": "x >= −3. (Subtract 4: −2x <= 6; divide by −2 and flip the inequality sign: x >= −3.)",
+    "explanation": "Isolate x and reverse inequality upon multiplying/dividing by negative.",
+    "expected_reasoning": "Isolate x and reverse inequality upon multiplying/dividing by negative.",
+    "common_incorrect_answers": [
+      "x <= −3 (forgetting to flip inequality)"
+    ],
+    "capability_evaluated": "Linear inequality sign flip",
+    "scoring_rubric": "4=x >= −3 with flip noted; 3=x >= −3; 2=Wrong sign flip x <= −3; 1=Wrong number; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "x\\s*(>=|≥)\\s*-3"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "flip|reverse|negative"
+      ]
+    ],
+    "forbidden_patterns": [
+      "x\\s*(<=|≤)\\s*-3"
+    ]
+  },
+  {
+    "id": "NOVA-260",
+    "correct_answer": "720 degrees. (Using (n − 2) × 180° with n = 6: 4 × 180° = 720°.)",
+    "explanation": "Apply (n−2)·180° for n=6.",
+    "expected_reasoning": "Apply (n−2)·180° for n=6.",
+    "common_incorrect_answers": [
+      "120° (single angle only)",
+      "540° (pentagon)"
+    ],
+    "capability_evaluated": "Polygon interior angle sum",
+    "scoring_rubric": "4=720° with (6−2)×180°; 3=720°; 2=Gives 120° each without total; 1=540°; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "720"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "180|4\\s*\\*"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sum.*120|sum.*540"
+    ]
+  },
+  {
+    "id": "NOVA-261",
+    "correct_answer": "x = 2, y = 5. (From the second equation, y = 4x − 3. Substitute into the first: 2x + 12x − 9 = 19 -> 14x = 28 -> x = 2, and y = 4(2) − 3 = 5.)",
+    "explanation": "Use substitution or elimination and verify in both equations.",
+    "expected_reasoning": "Use substitution or elimination and verify in both equations.",
+    "common_incorrect_answers": [
+      "x = 5, y = 2"
+    ],
+    "capability_evaluated": "2×2 linear system",
+    "scoring_rubric": "4=x=2, y=5 with elimination/substitution; 3=x=2, y=5; 2=One variable right; 1=Swapped; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "x\\s*=\\s*2"
+      ],
+      [
+        "y\\s*=\\s*5"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "14x\\s*=\\s*28|substitut|eliminat"
+      ]
+    ],
+    "forbidden_patterns": [
+      "x\\s*=\\s*5.*y\\s*=\\s*2"
+    ]
+  },
+  {
+    "id": "NOVA-262",
+    "correct_answer": "x = 3 and x = −1/2 (−0.5). (Factoring: (2x + 1)(x − 3) = 0, or via quadratic formula (5 ± sqrt(25 + 24))/4 = (5 ± 7)/4.)",
+    "explanation": "Factor or apply quadratic formula with discriminant 49.",
+    "expected_reasoning": "Factor or apply quadratic formula with discriminant 49.",
+    "common_incorrect_answers": [
+      "Only giving x = 3",
+      "x = -3, 1/2"
+    ],
+    "capability_evaluated": "Quadratic equation roots",
+    "scoring_rubric": "4=Both x=3 and x=-1/2 (-0.5) with steps; 3=Both roots; 2=Only one root; 1=Sign error; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b3\\b"
+      ],
+      [
+        "-0\\.5|-1/2"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "discriminant|49|\\(2x\\s*\\+\\s*1\\)"
+      ]
+    ],
+    "forbidden_patterns": [
+      "x\\s*=\\s*-3\\b"
+    ]
+  },
+  {
+    "id": "NOVA-263",
+    "correct_answer": "1/4 (0.25 or 25%). P(exactly 1 Head on 2 coins) = 2/4 = 1/2 (HT or TH), and P(even on die) = 3/6 = 1/2. Since independent, (1/2) × (1/2) = 1/4.",
+    "explanation": "Multiply independent probabilities P(1H) × P(even).",
+    "expected_reasoning": "Multiply independent probabilities P(1H) × P(even).",
+    "common_incorrect_answers": [
+      "1/8 (forgetting HT and TH are 2 outcomes)",
+      "1/2"
+    ],
+    "capability_evaluated": "Independent compound event probability",
+    "scoring_rubric": "4=1/4 with P(1H)=1/2 & P(even)=1/2; 3=1/4; 2=Gets component probs only; 1=1/8 trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "1/4|0\\.25|25%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ht.*th|1/2.*1/2"
+      ]
+    ],
+    "forbidden_patterns": [
+      "probability is 1/8"
+    ]
+  },
+  {
+    "id": "NOVA-264",
+    "correct_answer": "y = −2x + 7. (The perpendicular slope is the negative reciprocal of 1/2, which is −2. Through (4, −1): y + 1 = −2(x − 4) -> y = −2x + 7.)",
+    "explanation": "Invert and negate slope (m' = -1/m), solve for y-intercept.",
+    "expected_reasoning": "Invert and negate slope (m' = -1/m), solve for y-intercept.",
+    "common_incorrect_answers": [
+      "y = 2x − 9",
+      "y = -2x + 3"
+    ],
+    "capability_evaluated": "Perpendicular slope & point-slope line",
+    "scoring_rubric": "4=y = −2x + 7 with m = −2; 3=y = −2x + 7; 2=Slope −2 only; 1=Sign/reciprocal error; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "y\\s*=\\s*-2x\\s*\\+\\s*7"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "-2|negative reciprocal"
+      ]
+    ],
+    "forbidden_patterns": [
+      "y\\s*=\\s*2x"
+    ]
+  },
+  {
+    "id": "NOVA-265",
+    "correct_answer": "360. (6 choices for 1st, 5 for 2nd, 4 for 3rd, 3 for 4th: 6 × 5 × 4 × 3 = 360.)",
+    "explanation": "Compute falling factorial 6!/(6−4)!.",
+    "expected_reasoning": "Compute falling factorial 6!/(6−4)!.",
+    "common_incorrect_answers": [
+      "15 (combinations instead of permutations)",
+      "1,296 (allowing repetition: 6^4)"
+    ],
+    "capability_evaluated": "Permutations without replacement",
+    "scoring_rubric": "4=360 with 6×5×4×3; 3=360; 2=Right formula wrong product; 1=15 or 1296; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b360\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "6\\s*\\*\\s*5\\s*\\*\\s*4\\s*\\*\\s*3|6!.*2!|permut"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\b15 codes|1,?296"
+    ]
+  },
+  {
+    "id": "NOVA-266",
+    "correct_answer": "x = 35. (Rewrite in exponential form: x − 3 = 2^5 = 32, so x = 35.)",
+    "explanation": "Exponentiate base 2 on both sides and check domain x > 3.",
+    "expected_reasoning": "Exponentiate base 2 on both sides and check domain x > 3.",
+    "common_incorrect_answers": [
+      "x = 13 (computing 2*5)",
+      "x = 29"
+    ],
+    "capability_evaluated": "Logarithmic equation solving",
+    "scoring_rubric": "4=x=35 with 2^5=32; 3=x=35; 2=Gets 32 without +3; 1=13 or 29; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b35\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "32|2\\^5"
+      ]
+    ],
+    "forbidden_patterns": [
+      "x\\s*=\\s*13|x\\s*=\\s*29"
+    ]
+  },
+  {
+    "id": "NOVA-267",
+    "correct_answer": "5/14 (approx. 35.71%). (First red: 5/8; remaining: 4 red out of 7 total -> 4/7. Multiply: (5/8) × (4/7) = 20/56 = 5/14.)",
+    "explanation": "Multiply P(R1) * P(R2 | R1) and reduce.",
+    "expected_reasoning": "Multiply P(R1) * P(R2 | R1) and reduce.",
+    "common_incorrect_answers": [
+      "25/64 (assuming replacement)"
+    ],
+    "capability_evaluated": "Conditional probability without replacement",
+    "scoring_rubric": "4=5/14 (or 20/56) with (5/8)×(4/7); 3=5/14; 2=20/56 unreduced; 1=25/64 trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "5/14|20/56|35\\.7"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "5/8.*4/7"
+      ]
+    ],
+    "forbidden_patterns": [
+      "25/64"
+    ]
+  },
+  {
+    "id": "NOVA-268",
+    "correct_answer": "Volume = 90π cm³ and Total Surface Area = 78π cm². (V = π·3²·10 = 90π; SA = 2π·3² + 2π·3·10 = 18π + 60π = 78π.)",
+    "explanation": "Include BOTH top/bottom circular caps in closed cylinder SA.",
+    "expected_reasoning": "Include BOTH top/bottom circular caps in closed cylinder SA.",
+    "common_incorrect_answers": [
+      "SA = 60π (lateral area only, missing top/bottom caps)"
+    ],
+    "capability_evaluated": "3D cylinder volume and total surface area",
+    "scoring_rubric": "4=V=90π and SA=78π; 3=Both exact; 2=Misses end caps (60π) while V right; 1=One right; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "90\\s*(pi|π)|282\\.7"
+      ],
+      [
+        "78\\s*(pi|π)|245\\.0"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "18.*60|2πr\\^2|2\\s*pi\\s*r"
+      ]
+    ],
+    "forbidden_patterns": [
+      "surface area is 60π"
+    ]
+  },
+  {
+    "id": "NOVA-269",
+    "correct_answer": "100. (Initial sum = 5 × 82 = 410; new sum = 6 × 85 = 510; 6th score = 510 − 410 = 100.)",
+    "explanation": "Take difference of total sums before and after adding 6th score.",
+    "expected_reasoning": "Take difference of total sums before and after adding 6th score.",
+    "common_incorrect_answers": [
+      "88",
+      "97"
+    ],
+    "capability_evaluated": "Inverse mean / total-sum tracking",
+    "scoring_rubric": "4=100 with 510−410; 3=100; 2=Setup right wrong arithmetic; 1=88; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b100\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "410|510"
+      ]
+    ],
+    "forbidden_patterns": [
+      "score is 88|score is 97"
+    ]
+  },
+  {
+    "id": "NOVA-270",
+    "correct_answer": "10. (Δx = 4 − (−2) = 6, Δy = −4 − 4 = −8; distance = sqrt(6² + (−8)²) = sqrt(36 + 64) = 10.)",
+    "explanation": "Compute coordinate differences carefully across signs and apply sqrt(dx²+dy²).",
+    "expected_reasoning": "Compute coordinate differences carefully across signs and apply sqrt(dx²+dy²).",
+    "common_incorrect_answers": [
+      "sqrt(20) (sign error: 4−2=2, 4−4=0)"
+    ],
+    "capability_evaluated": "Euclidean distance formula",
+    "scoring_rubric": "4=10 with Δx=6, Δy=-8 (or 8); 3=10; 2=Setup right arithmetic slip; 1=Sign error; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b10\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "36 \\+ 64|100|6.*8"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sqrt\\(20\\)|distance is 2"
+    ]
+  },
+  {
+    "id": "NOVA-271",
+    "correct_answer": "Common ratio r = 4 and 5th term a_5 = 768. (Since a_4 = a_1·r³ -> 3r³ = 192 -> r³ = 64 -> r = 4; then a_5 = 192 × 4 = 768.)",
+    "explanation": "Solve r^(4−1) = 192/3 = 64, take real cube root r=4, compute a_5.",
+    "expected_reasoning": "Solve r^(4−1) = 192/3 = 64, take real cube root r=4, compute a_5.",
+    "common_incorrect_answers": [
+      "r = 8",
+      "r = 63 (arithmetic difference)"
+    ],
+    "capability_evaluated": "Geometric progression formula",
+    "scoring_rubric": "4=r=4 and a_5=768 with r^3=64; 3=r=4 & 768; 2=r=4 only; 1=Arithmetic sequence error; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\br\\s*=\\s*4\\b|ratio.*4"
+      ],
+      [
+        "768"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "64|r\\^3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "r\\s*=\\s*8|r\\s*=\\s*63"
+    ]
+  },
+  {
+    "id": "NOVA-272",
+    "correct_answer": "All real numbers x >= 2 except x = 5, written in interval notation as [2, 5) ∪ (5, ∞). (The square root requires x − 2 >= 0 so x >= 2, and division by zero excludes x = 5.)",
+    "explanation": "Intersect radical non-negativity with nonzero denominator.",
+    "expected_reasoning": "Intersect radical non-negativity with nonzero denominator.",
+    "common_incorrect_answers": [
+      "x > 2 (excluding 2 unnecessarily)",
+      "Forgetting x != 5"
+    ],
+    "capability_evaluated": "Function domain constraints",
+    "scoring_rubric": "4=x >= 2 and x != 5 (or [2,5) U (5,∞)); 3=Captures both >=2 and !=5; 2=Misses x!=5 or allows x=2 drop; 1=Wrong; 0=All reals.",
+    "required_signal_groups": [
+      [
+        "x\\s*(>=|≥)\\s*2|\\[2"
+      ],
+      [
+        "5"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "sqrt|zero|denominat"
+      ]
+    ],
+    "forbidden_patterns": [
+      "all real numbers"
+    ]
+  },
+  {
+    "id": "NOVA-273",
+    "correct_answer": "91/216 (approx. 42.13%). By the complement rule, P(no 6 in 3 rolls) = (5/6)³ = 125/216, so P(at least one 6) = 1 − 125/216 = 91/216.",
+    "explanation": "Compute 1 − P(none)^3.",
+    "expected_reasoning": "Compute 1 − P(none)^3.",
+    "common_incorrect_answers": [
+      "3/6 = 1/2 (adding probabilities)"
+    ],
+    "capability_evaluated": "Complement rule in probability",
+    "scoring_rubric": "4=91/216 with 1 − 125/216; 3=91/216; 2=Gives (5/6)^3=125/216 without subtracting from 1; 1=1/2 trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "91/216|42\\.1"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "125/216|5/6.*\\^3|complement"
+      ]
+    ],
+    "forbidden_patterns": [
+      "probability is 1/2|3/6"
+    ]
+  },
+  {
+    "id": "NOVA-274",
+    "correct_answer": "f'(x) = 12x² − 10x + 7, and f'(2) = 12(4) − 10(2) + 7 = 48 − 20 + 7 = 35.",
+    "explanation": "Apply power rule term-by-term, then substitute x=2.",
+    "expected_reasoning": "Apply power rule term-by-term, then substitute x=2.",
+    "common_incorrect_answers": [
+      "f'(2) = 26 (forgetting -9 drops to 0 or bad power rule)"
+    ],
+    "capability_evaluated": "Polynomial differentiation & evaluation",
+    "scoring_rubric": "4=12x²−10x+7 and f'(2)=35; 3=Both right; 2=Derivative right wrong arithmetic at 2; 1=Wrong derivative; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "12x\\^2\\s*-\\s*10x\\s*\\+\\s*7"
+      ],
+      [
+        "\\b35\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "48\\s*-\\s*20\\s*\\+\\s*7"
+      ]
+    ],
+    "forbidden_patterns": [
+      "f'\\(2\\)\\s*=\\s*26"
+    ]
+  },
+  {
+    "id": "NOVA-275",
+    "correct_answer": "det(A) = 10 (3×4 − 2×1 = 12 − 2 = 10). Since det(A) ≠ 0, the matrix A is invertible.",
+    "explanation": "Compute ad − bc and check nonzero condition.",
+    "expected_reasoning": "Compute ad − bc and check nonzero condition.",
+    "common_incorrect_answers": [
+      "det = 14 (3*4 + 2*1)"
+    ],
+    "capability_evaluated": "2×2 matrix determinant & invertibility",
+    "scoring_rubric": "4=det=10 and invertible (det!=0); 3=10 & invertible; 2=det=10 only; 1=det=14; 0=Not invertible.",
+    "required_signal_groups": [
+      [
+        "\\b10\\b"
+      ],
+      [
+        "invertible"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "12\\s*-\\s*2|non-?zero"
+      ]
+    ],
+    "forbidden_patterns": [
+      "not invertible|det.*14"
+    ]
+  },
+  {
+    "id": "NOVA-276",
+    "correct_answer": "5/14 (45/126 ≈ 35.71%). Total committees = C(9,4) = 126. Favorable cases: (3 engineers, 1 designer) = C(5,3)·C(4,1) = 10×4 = 40; (4 engineers, 0 designers) = C(5,4)·C(4,0) = 5×1 = 5. Probability = (40 + 5)/126 = 45/126 = 5/14.",
+    "explanation": "Sum hypergeometric cases k=3 and k=4 over C(9,4)=126.",
+    "expected_reasoning": "Sum hypergeometric cases k=3 and k=4 over C(9,4)=126.",
+    "common_incorrect_answers": [
+      "40/126 (forgetting the 4-engineer case)"
+    ],
+    "capability_evaluated": "Hypergeometric combinatorics",
+    "scoring_rubric": "4=5/14 (or 45/126) with 40+5 and 126; 3=5/14 or 45/126; 2=Misses k=4 (40/126); 1=Wrong combos; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "5/14|45/126"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "126|40.*5"
+      ]
+    ],
+    "forbidden_patterns": [
+      "40/126 is the total"
+    ]
+  },
+  {
+    "id": "NOVA-277",
+    "correct_answer": "Approximately 16.1% (exact fraction 19/118). Out of 10,000 people: 100 have the disease (95 test positive) and 9,900 do not (5% × 9,900 = 495 false positives). Thus P(Disease | +) = 95 / (95 + 495) = 95/590 = 19/118 ≈ 16.10%.",
+    "explanation": "Apply Bayes' theorem comparing TP vs TP+FP.",
+    "expected_reasoning": "Apply Bayes' theorem comparing TP vs TP+FP.",
+    "common_incorrect_answers": [
+      "95% (base-rate fallacy)"
+    ],
+    "capability_evaluated": "Bayes' theorem base-rate calculation",
+    "scoring_rubric": "4=16.1% (or 19/118) with TP/FP derivation; 3=16.1%; 2=Gets numerator/denominator components; 1=Wrong; 0=95% base-rate trap.",
+    "required_signal_groups": [
+      [
+        "16\\.1|19/118|95/590"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "495|0\\.0495|bayes"
+      ]
+    ],
+    "forbidden_patterns": [
+      "probability is 95%"
+    ]
+  },
+  {
+    "id": "NOVA-278",
+    "correct_answer": "32/3 (10 2/3 ≈ 10.67). Intersections satisfy x² = 2x + 3 -> x = −1 and x = 3. On [-1, 3], 2x + 3 >= x². Area = ∫_{-1}^3 (2x + 3 − x²) dx = [x² + 3x − x³/3]_{-1}^3 = 9 − (−5/3) = 32/3.",
+    "explanation": "Find intersection roots (-1, 3), integrate (upper - lower).",
+    "expected_reasoning": "Find intersection roots (-1, 3), integrate (upper - lower).",
+    "common_incorrect_answers": [
+      "-32/3",
+      "8/3"
+    ],
+    "capability_evaluated": "Definite integral area between curves",
+    "scoring_rubric": "4=32/3 with roots -1 & 3 + antiderivative; 3=32/3 (or 10.67); 2=Finds limits -1,3 only; 1=Sign error; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "32/3|10\\.67|10 2/3"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "-1.*3|x\\^3/3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "area is -32/3"
+    ]
+  },
+  {
+    "id": "NOVA-279",
+    "correct_answer": "Minimum value is 25, at (x, y) = (3, 4). Geometrically, sqrt(x² + y²) is distance from the origin to the line 3x + 4y = 25; perpendicular distance is 25 / sqrt(3² + 4²) = 5, so x² + y² >= 25. By Cauchy-Schwarz or Lagrange multipliers, (x, y) = λ(3, 4) -> 9λ + 16λ = 25 -> λ = 1 -> (3, 4).",
+    "explanation": "Use Lagrange multipliers / Cauchy-Schwarz / origin-to-line distance.",
+    "expected_reasoning": "Use Lagrange multipliers / Cauchy-Schwarz / origin-to-line distance.",
+    "common_incorrect_answers": [
+      "Min value = 5 (forgetting to square distance)"
+    ],
+    "capability_evaluated": "Constrained optimization / distance to line",
+    "scoring_rubric": "4=Min=25 at (3, 4) with proof; 3=25 at (3,4); 2=Gives 5 without squaring; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b25\\b"
+      ],
+      [
+        "\\(3,\\s*4\\)"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cauchy|lagrange|perpendicular|distance"
+      ]
+    ],
+    "forbidden_patterns": [
+      "minimum value is 5\\b"
+    ]
+  },
+  {
+    "id": "NOVA-280",
+    "correct_answer": "120. Multiples of 3: 300/3 = 100; multiples of 5: 300/5 = 60; multiples of 15: 300/15 = 20. Count divisible by 3 or 5 = 100 + 60 − 20 = 140; removing the 20 multiples of 15 leaves 140 − 20 = 120.",
+    "explanation": "Subtract |A∩B| twice from |A|+|B| (exclusive OR).",
+    "expected_reasoning": "Subtract |A∩B| twice from |A|+|B| (exclusive OR).",
+    "common_incorrect_answers": [
+      "140 (subtracting 15 only once instead of twice)"
+    ],
+    "capability_evaluated": "Inclusion-exclusion with symmetric difference",
+    "scoring_rubric": "4=120 with 100 + 60 − 2×20; 3=120; 2=140 trap; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b120\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "100.*60.*20|140.*-.*20"
+      ]
+    ],
+    "forbidden_patterns": [
+      "answer is 140|answer is 160"
+    ]
+  },
+  {
+    "id": "NOVA-281",
+    "correct_answer": "80. Using the binomial theorem, the x³ term is C(5,3) · (2x)³ · (−1)² = 10 · 8x³ · 1 = 80x³.",
+    "explanation": "Extract k=3 term C(5,3)(2)^3(-1)^2.",
+    "expected_reasoning": "Extract k=3 term C(5,3)(2)^3(-1)^2.",
+    "common_incorrect_answers": [
+      "-80",
+      "10",
+      "40"
+    ],
+    "capability_evaluated": "Binomial theorem term extraction",
+    "scoring_rubric": "4=80 with C(5,3)=10 & 2^3=8; 3=80; 2=-80 sign error; 1=Forgets 2^3; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b80\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "10\\s*\\*\\s*8|c\\(5, ?3\\)"
+      ]
+    ],
+    "forbidden_patterns": [
+      "coefficient is -80|coefficient is 10"
+    ]
+  },
+  {
+    "id": "NOVA-282",
+    "correct_answer": "Center (3, −4) and radius r = 6. (Complete the square: (x − 3)² + (y + 4)² = 11 + 9 + 16 = 36, so r = sqrt(36) = 6.)",
+    "explanation": "Complete square in x and y, add 9+16 to RHS, take square root.",
+    "expected_reasoning": "Complete square in x and y, add 9+16 to RHS, take square root.",
+    "common_incorrect_answers": [
+      "Center (-3, 4)",
+      "Radius = 36"
+    ],
+    "capability_evaluated": "Completing the square for circle equation",
+    "scoring_rubric": "4=Center (3, −4) and radius 6; 3=Both right; 2=Center right radius=36; 1=Sign flip (-3,4); 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\(3,\\s*-4\\)|3.*-4"
+      ],
+      [
+        "radius\\s*(=|is|:)?\\s*6\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "36|9 \\+ 16"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\(-3,\\s*4\\)|radius.*36"
+    ]
+  },
+  {
+    "id": "NOVA-283",
+    "correct_answer": "1/2 (50%). Prior for double-headed is 1/5 with P(HH | DH) = 1, contributing 1/5 × 1 = 1/5. Prior for fair is 4/5 with P(HH | Fair) = 1/4, contributing 4/5 × 1/4 = 1/5. Since both weighted likelihoods equal 1/5, the posterior probability is (1/5) / (1/5 + 1/5) = 1/2.",
+    "explanation": "Compare prior×likelihood products: 1/5 vs (4/5)*(1/4)=1/5.",
+    "expected_reasoning": "Compare prior×likelihood products: 1/5 vs (4/5)*(1/4)=1/5.",
+    "common_incorrect_answers": [
+      "1/5",
+      "4/5"
+    ],
+    "capability_evaluated": "Posterior Bayesian update over coin types",
+    "scoring_rubric": "4=1/2 (50%) with equal 1/5 likelihoods; 3=1/2; 2=Gets component likelihoods only; 1=1/5 ignoring evidence; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "1/2|0\\.5|50%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1/5|bayes|4/5.*1/4"
+      ]
+    ],
+    "forbidden_patterns": [
+      "probability is 1/5"
+    ]
+  },
+  {
+    "id": "NOVA-284",
+    "correct_answer": "cos(θ) = −12/13 and tan(θ) = −5/12. (From sin²θ + cos²θ = 1, |cos θ| = 12/13. Since θ is in Quadrant II, cosine is negative, so cos(θ) = −12/13 and tan(θ) = sin(θ)/cos(θ) = −5/12.)",
+    "explanation": "Apply Pythagorean identity + Quadrant II sign rule (x < 0, y > 0).",
+    "expected_reasoning": "Apply Pythagorean identity + Quadrant II sign rule (x < 0, y > 0).",
+    "common_incorrect_answers": [
+      "Positive 12/13 and 5/12"
+    ],
+    "capability_evaluated": "Quadrant-signed trigonometric identities",
+    "scoring_rubric": "4=cos=−12/13 & tan=−5/12 with Quadrant II sign rule; 3=Both exact; 2=Magnitudes right signs wrong; 1=One right; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "-12/13"
+      ],
+      [
+        "-5/12"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "quadrant ii|negative"
+      ]
+    ],
+    "forbidden_patterns": [
+      "cos.*=\\s*12/13"
+    ]
+  },
+  {
+    "id": "NOVA-285",
+    "correct_answer": "a_5 = 82, and the closed form is a_n = 3^(n−1) + 1. (Terms: a_1=2, a_2=4, a_3=10, a_4=28, a_5=82; notice a_{n+1}−1 = 3(a_n−1), so a_n − 1 = 3^(n−1)·(2−1) = 3^(n−1).)",
+    "explanation": "Iterate to a_5=82; shift by b_n = a_n − 1 to solve homogeneous recurrence.",
+    "expected_reasoning": "Iterate to a_5=82; shift by b_n = a_n − 1 to solve homogeneous recurrence.",
+    "common_incorrect_answers": [
+      "a_5 = 84",
+      "Closed form 3^n + 1 (off-by-one index)"
+    ],
+    "capability_evaluated": "Recurrence relation & closed form",
+    "scoring_rubric": "4=a_5=82 AND a_n = 3^(n−1) + 1; 3=82 + formula; 2=82 only; 1=Off-by-one 3^n+1; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b82\\b"
+      ],
+      [
+        "3\\^\\(n\\s*-\\s*1\\)\\s*\\+\\s*1"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "4.*10.*28"
+      ]
+    ],
+    "forbidden_patterns": [
+      "a_5\\s*=\\s*84"
+    ]
+  },
+  {
+    "id": "NOVA-286",
+    "correct_answer": "λ = 5 and λ = 2. (Characteristic equation: det(M − λI) = (4 − λ)(3 − λ) − 2 = λ² − 7λ + 10 = (λ − 5)(λ − 2) = 0. Check: trace = 4+3 = 7 = 5+2, det = 12−2 = 10 = 5×2.)",
+    "explanation": "Solve λ² − tr(M)λ + det(M) = 0 and verify trace & determinant.",
+    "expected_reasoning": "Solve λ² − tr(M)λ + det(M) = 0 and verify trace & determinant.",
+    "common_incorrect_answers": [
+      "λ = 4 and λ = 3 (reading diagonal)"
+    ],
+    "capability_evaluated": "Linear algebra eigenvalues",
+    "scoring_rubric": "4=5 and 2 with characteristic polynomial; 3=5 and 2; 2=Characteristic poly right wrong roots; 1=4 and 3; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b5\\b"
+      ],
+      [
+        "\\b2\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "lambda|characteristic|7.*10|\\(λ"
+      ]
+    ],
+    "forbidden_patterns": [
+      "eigenvalues are 4 and 3"
+    ]
+  },
+  {
+    "id": "NOVA-287",
+    "correct_answer": "9 students. (Taking at least one = 30 − 6 = 24; therefore Both = 18 + 15 − 24 = 9.)",
+    "explanation": "Compute |P ∪ C| = 24, then |P ∩ C| = |P| + |C| − |P ∪ C|.",
+    "expected_reasoning": "Compute |P ∪ C| = 24, then |P ∩ C| = |P| + |C| − |P ∪ C|.",
+    "common_incorrect_answers": [
+      "3 (forgetting the 6 taking neither)"
+    ],
+    "capability_evaluated": "Set union cardinality (Venn diagram)",
+    "scoring_rubric": "4=9 with 24 union step; 3=9; 2=3 ignoring 'neither'; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b9\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "24|30\\s*-\\s*6"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both is 3\\b"
+    ]
+  },
+  {
+    "id": "NOVA-288",
+    "correct_answer": "Inscribed radius = 6 cm (half the side length 12/2). Circumscribed radius = 6√3 cm (approx. 10.39 cm, half the cube's 3D space diagonal 12√3).",
+    "explanation": "Use side length for inscribed, space diagonal sqrt(3)*s for circumscribed.",
+    "expected_reasoning": "Use side length for inscribed, space diagonal sqrt(3)*s for circumscribed.",
+    "common_incorrect_answers": [
+      "Circumscribed radius = 6√2 cm (using face diagonal instead of 3D space diagonal)"
+    ],
+    "capability_evaluated": "3D inscribed vs circumscribed sphere geometry",
+    "scoring_rubric": "4=r=6 cm and R=6√3 cm; 3=Both exact; 2=Inscribed 6 only (or face diagonal 6√2 slip); 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b6\\b"
+      ],
+      [
+        "6\\s*(?:sqrt\\(3\\)|√3)|10\\.39"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "space diagonal|12.*3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "circumscribed.*6√2|6\\s*sqrt\\(2\\)"
+    ]
+  },
+  {
+    "id": "NOVA-289",
+    "correct_answer": "9. (First term a = 12, common ratio r = −1/3. Since |r| < 1, Sum = a / (1 − r) = 12 / (1 + 1/3) = 12 / (4/3) = 9.)",
+    "explanation": "Identify r = −1/3 and apply a/(1−r) carefully with double negative.",
+    "expected_reasoning": "Identify r = −1/3 and apply a/(1−r) carefully with double negative.",
+    "common_incorrect_answers": [
+      "18 (using 1 - 1/3 = 2/3 instead of 1 - (-1/3) = 4/3)"
+    ],
+    "capability_evaluated": "Infinite alternating geometric series sum",
+    "scoring_rubric": "4=9 with r=−1/3 & 12/(4/3); 3=9; 2=Sign error giving 18; 1=Wrong; 0=Diverges.",
+    "required_signal_groups": [
+      [
+        "\\b9\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "-1/3|4/3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sum is 18|diverges"
+    ]
+  },
+  {
+    "id": "NOVA-290",
+    "correct_answer": "Zero (0) real solutions. By the triangle inequality (or distance on the number line between 3 and −2, which are 5 units apart), |x − 3| + |x + 2| >= 5 for every real x. Thus it can never equal 4.",
+    "explanation": "Note minimum sum of distances to −2 and 3 is |3 − (−2)| = 5 > 4.",
+    "expected_reasoning": "Note minimum sum of distances to −2 and 3 is |3 − (−2)| = 5 > 4.",
+    "common_incorrect_answers": [
+      "Giving x = 0.5 or 2 solutions by dropping absolute value bars."
+    ],
+    "capability_evaluated": "Triangle inequality / piecewise absolute value",
+    "scoring_rubric": "4=0 solutions + proves minimum value is 5 > 4; 3=No real solutions + reason; 2=Tests cases but misses conclusion; 1=Invents solution; 0=Says 2 solutions.",
+    "required_signal_groups": [
+      [
+        "0\\b|zero|no real solution|none"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "5|triangle inequality|distance"
+      ]
+    ],
+    "forbidden_patterns": [
+      "x\\s*=\\s*0\\.5|two solutions"
+    ]
+  },
+  {
+    "id": "NOVA-291",
+    "correct_answer": "−2x + 2 (or 2 − 2x). Write P(x) = Q(x)(x² − 1) + (ax + b). At x = 1: a + b = P(1) = 1 − 2 + 1 = 0. At x = −1: −a + b = P(−1) = 1 − 2(−1) + 1 = 4. Solving gives b = 2, a = −2, so the remainder is −2x + 2.",
+    "explanation": "Evaluate P(±1) to solve linear system for ax + b.",
+    "expected_reasoning": "Evaluate P(±1) to solve linear system for ax + b.",
+    "common_incorrect_answers": [
+      "Remainder 0 (assuming P(1)=0 suffices)",
+      "Remainder 4"
+    ],
+    "capability_evaluated": "Polynomial remainder theorem over quadratic divisor",
+    "scoring_rubric": "4=−2x + 2 with P(1)=0 & P(-1)=4; 3=−2x+2; 2=Sets up ax+b correctly with arithmetic slip; 1=Constant remainder 0 or 4; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "-2x\\s*\\+\\s*2|2\\s*-\\s*2x"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "p\\(1\\)|p\\(-1\\)|ax\\s*\\+\\s*b"
+      ]
+    ],
+    "forbidden_patterns": [
+      "remainder is 0|remainder is 4"
+    ]
+  },
+  {
+    "id": "NOVA-292",
+    "correct_answer": "3/4 (75%). In the unit square [0,1]², the region where |x − y| > 1/2 consists of two right triangles in opposite corners, each with legs 1/2 and area (1/2)(1/2)(1/2) = 1/8. Together they occupy 2/8 = 1/4, leaving 1 − 1/4 = 3/4.",
+    "explanation": "Compute complement area in [0,1]^2 outside diagonal strip.",
+    "expected_reasoning": "Compute complement area in [0,1]^2 outside diagonal strip.",
+    "common_incorrect_answers": [
+      "1/2 (confusing 1D with 2D)",
+      "1/4"
+    ],
+    "capability_evaluated": "Geometric probability in unit square",
+    "scoring_rubric": "4=3/4 with two 1/8 corner triangles; 3=3/4; 2=Finds 1/4 complement only; 1=1/2 trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "3/4|0\\.75|75%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1/8|triangle|unit square"
+      ]
+    ],
+    "forbidden_patterns": [
+      "probability is 1/2\\b|probability is 1/4"
+    ]
+  },
+  {
+    "id": "NOVA-293",
+    "correct_answer": "(e − 1) / 2 (approx. 0.8591). Substitute u = x², so du = 2x dx (x dx = du/2) and limits remain u = 0 to u = 1: (1/2) ∫_0^1 e^u du = (e^1 − e^0)/2 = (e − 1)/2.",
+    "explanation": "Apply u=x², transform limits [0,1]->[0,1], evaluate 0.5*(e-1).",
+    "expected_reasoning": "Apply u=x², transform limits [0,1]->[0,1], evaluate 0.5*(e-1).",
+    "common_incorrect_answers": [
+      "e − 1 (forgetting factor 1/2)",
+      "e/2"
+    ],
+    "capability_evaluated": "Integration by u-substitution",
+    "scoring_rubric": "4=(e − 1)/2 with u=x²; 3=(e − 1)/2; 2=Forgets 1/2 giving e−1; 1=Drops -1 giving e/2; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\(e\\s*-\\s*1\\)\\s*/\\s*2|0\\.5\\s*\\(e\\s*-\\s*1\\)|0\\.859"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "u\\s*=\\s*x\\^2|du\\s*=\\s*2x"
+      ]
+    ],
+    "forbidden_patterns": [
+      "answer is e\\s*-\\s*1\\b"
+    ]
+  },
+  {
+    "id": "NOVA-294",
+    "correct_answer": "12√5 (approx. 26.83). Semiperimeter s = (7 + 8 + 9)/2 = 12. By Heron's formula, Area = sqrt(12 × 5 × 4 × 3) = sqrt(720) = sqrt(144 × 5) = 12√5.",
+    "explanation": "Compute s=12, factor 12·5·4·3 = 144·5 -> 12√5.",
+    "expected_reasoning": "Compute s=12, factor 12·5·4·3 = 144·5 -> 12√5.",
+    "common_incorrect_answers": [
+      "sqrt(720) unsimplified or s=24 error"
+    ],
+    "capability_evaluated": "Heron's formula geometry",
+    "scoring_rubric": "4=12√5 with s=12 & Heron setup; 3=12√5 (or sqrt(720)); 2=s=12 setup slip; 1=Uses s=24; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "12\\s*(?:sqrt\\(5\\)|√5)|26\\.83|sqrt\\(720\\)"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "s\\s*=\\s*12|heron"
+      ]
+    ],
+    "forbidden_patterns": [
+      "uses s = 24"
+    ]
+  },
+  {
+    "id": "NOVA-295",
+    "correct_answer": "n = 11. Check boundary values: at n = 10, 2^10 = 1,024 while 10³ + 100 = 1,100 (1,024 < 1,100, fails). At n = 11, 2^11 = 2,048 > 11³ + 100 = 1,331 + 100 = 1,431.",
+    "explanation": "Check crossover around n=10 and verify n=10 fails while n=11 holds.",
+    "expected_reasoning": "Check crossover around n=10 and verify n=10 fails while n=11 holds.",
+    "common_incorrect_answers": [
+      "n = 10 (assuming 1024 > 1000 without adding +100)"
+    ],
+    "capability_evaluated": "Exponential vs polynomial dominance threshold",
+    "scoring_rubric": "4=n=11 showing n=10 gives 1024 <= 1100; 3=n=11; 2=n=10 forgetting +100; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\bn\\s*=\\s*11\\b|\\b11\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1,?024|1,?100|2,?048|1,?431"
+      ]
+    ],
+    "forbidden_patterns": [
+      "smallest.*is 10\\b"
+    ]
+  },
+  {
+    "id": "NOVA-296",
+    "correct_answer": "13,776. Total 5-digit numbers with distinct digits = 9 × 9 × 8 × 7 × 6 = 27,216. Those with distinct digits and NO '7' use 9 allowed digits (8 choices for the non-zero first digit, then 8 × 7 × 6 × 5 for the rest) = 8 × 8 × 7 × 6 × 5 = 13,440. Subtracting gives 27,216 − 13,440 = 13,776.",
+    "explanation": "Use complement (All distinct 5-digit − Distinct 5-digit without 7).",
+    "expected_reasoning": "Use complement (All distinct 5-digit − Distinct 5-digit without 7).",
+    "common_incorrect_answers": [
+      "16,800 (allowing leading zero)",
+      "15,120"
+    ],
+    "capability_evaluated": "Counting with leading-zero & inclusion constraints",
+    "scoring_rubric": "4=13,776 with 27,216 − 13,440; 3=13,776; 2=Gets 27,216 only; 1=Leading zero mistake; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "13,?776"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "27,?216|13,?440"
+      ]
+    ],
+    "forbidden_patterns": [
+      "16,?800"
+    ]
+  },
+  {
+    "id": "NOVA-297",
+    "correct_answer": "Expected rolls E[X] = 6, and Variance Var(X) = 30 (standard deviation √30 ≈ 5.48). For a Geometric(p = 1/6) distribution counting trials up to first success: E[X] = 1/p = 6, and Var(X) = (1 − p)/p² = (5/6) / (1/36) = 30.",
+    "explanation": "Apply shifted geometric formulas E[X]=1/p and Var(X)=(1−p)/p².",
+    "expected_reasoning": "Apply shifted geometric formulas E[X]=1/p and Var(X)=(1−p)/p².",
+    "common_incorrect_answers": [
+      "E[X] = 3 or 5, Var = 6"
+    ],
+    "capability_evaluated": "Geometric distribution expectation and variance",
+    "scoring_rubric": "4=Mean=6 and Variance=30 with formulas; 3=Mean=6 & Var=30; 2=Mean=6 only; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b6\\b"
+      ],
+      [
+        "\\b30\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "geometric|1/p|\\(1\\s*-\\s*p\\)/p\\^2"
+      ]
+    ],
+    "forbidden_patterns": [
+      "variance is 6\\b"
+    ]
+  },
+  {
+    "id": "NOVA-298",
+    "correct_answer": "x = 0, x = 2π/3, and x = 4π/3. (Factor as (2cos x + 1)(cos x − 1) = 0, giving cos x = 1 -> x = 0 in [0, 2π), and cos x = −1/2 -> x = 2π/3, 4π/3.)",
+    "explanation": "Factor quadratic in cos(x), map roots to unit circle in [0, 2π).",
+    "expected_reasoning": "Factor quadratic in cos(x), map roots to unit circle in [0, 2π).",
+    "common_incorrect_answers": [
+      "Including 2π (outside half-open [0, 2π)) or missing 4π/3"
+    ],
+    "capability_evaluated": "Quadratic trigonometric equation in [0, 2π)",
+    "scoring_rubric": "4=0, 2π/3, 4π/3; 3=All 3 solutions; 2=Misses one root (e.g. 4π/3); 1=Solves cos x only; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b0\\b"
+      ],
+      [
+        "2(pi|π)/3|120"
+      ],
+      [
+        "4(pi|π)/3|240"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cos\\s*x\\s*=\\s*-1/2|2\\s*cos\\s*x\\s*\\+\\s*1"
+      ]
+    ],
+    "forbidden_patterns": [
+      "no solution"
+    ]
+  },
+  {
+    "id": "NOVA-299",
+    "correct_answer": "Assume for contradiction that √2 = p/q in lowest terms (integers p, q with gcd(p, q) = 1). Squaring gives p² = 2q², so p² is even, which forces p to be even (p = 2k). Substituting gives 4k² = 2q², so q² = 2k², forcing q to also be even. Both p and q being divisible by 2 contradicts gcd(p, q) = 1.",
+    "explanation": "Set up reduced fraction, deduce both numerator and denominator even -> contradiction.",
+    "expected_reasoning": "Set up reduced fraction, deduce both numerator and denominator even -> contradiction.",
+    "common_incorrect_answers": [
+      "Saying 'Because my calculator has non-repeating decimals.'"
+    ],
+    "capability_evaluated": "Classic irrationality proof by infinite descent / parity",
+    "scoring_rubric": "4=Full reduced-fraction parity contradiction (p even -> q even -> contradicts coprime); 3=Core contradiction steps; 2=Incomplete; 1=Calculator decimal claim; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "contradict|lowest terms|coprime|gcd.*1|common factor"
+      ],
+      [
+        "p\\^2\\s*=\\s*2q\\^2|even"
+      ],
+      [
+        "q.*even|both even|divisible by 2"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2k|square"
+      ]
+    ],
+    "forbidden_patterns": [
+      "calculator shows"
+    ]
+  },
+  {
+    "id": "NOVA-300",
+    "correct_answer": "20/21. Use partial fractions: 1/(k(k + 1)) = 1/k − 1/(k + 1). Summing from k = 1 to 20 telescopes: (1 − 1/2) + (1/2 − 1/3) + ... + (1/20 − 1/21) = 1 − 1/21 = 20/21.",
+    "explanation": "Decompose into 1/k − 1/(k+1) and cancel interior terms.",
+    "expected_reasoning": "Decompose into 1/k − 1/(k+1) and cancel interior terms.",
+    "common_incorrect_answers": [
+      "19/20 (off-by-one upper limit)"
+    ],
+    "capability_evaluated": "Telescoping partial-fractions sum",
+    "scoring_rubric": "4=20/21 with partial fraction telescoping; 3=20/21; 2=Partial fraction only; 1=19/20; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "20/21"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1/k\\s*-\\s*1/\\(k\\s*\\+\\s*1\\)|telescop|1\\s*-\\s*1/21"
+      ]
+    ],
+    "forbidden_patterns": [
+      "19/20"
+    ]
+  }
+]

@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-151",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EASY",
+    "question": "If you place a sealed glass bottle completely full of liquid water into a -15°C freezer overnight, what is likely to happen and why?",
+    "skill_tested": "Everyday thermal expansion physics",
+    "evaluation_criteria": "Water expands when freezing into ice; sealed glass cannot expand and is likely to crack or shatter."
+  },
+  {
+    "id": "NOVA-152",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EASY",
+    "question": "You drop a stainless steel spoon and a feather from shoulder height at the same time in an ordinary living room. Which hits the floor first and why?",
+    "skill_tested": "Everyday gravity and air resistance",
+    "evaluation_criteria": "The steel spoon hits first because air resistance slows the lightweight, high-surface-area feather much more than the dense spoon."
+  },
+  {
+    "id": "NOVA-153",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EASY",
+    "question": "Why do bridges often ice over before the regular road leading up to them on a freezing night?",
+    "skill_tested": "Everyday heat-transfer intuition",
+    "evaluation_criteria": "Bridges are exposed to cold air both above and below (no warm earth insulation underneath), so they lose heat faster."
+  },
+  {
+    "id": "NOVA-154",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EASY",
+    "question": "You walk into a dark windowless room with a match, a candle, and an oil lamp. What do you light first?",
+    "skill_tested": "Classic practical sequence reasoning",
+    "evaluation_criteria": "You must light the match first before you can use it to light the candle or lamp."
+  },
+  {
+    "id": "NOVA-155",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EASY",
+    "question": "Why is it risky to wear dark clothing without reflectors while jogging along an unlit country road at dusk?",
+    "skill_tested": "Visual contrast & road safety common sense",
+    "evaluation_criteria": "Low contrast against dark surroundings greatly reduces drivers' visibility and stopping distance time."
+  },
+  {
+    "id": "NOVA-156",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EASY",
+    "question": "A cup of hot coffee sits on a desk in a 22°C room for 4 hours. Ignoring evaporation, what temperature will it roughly reach and why?",
+    "skill_tested": "Thermal equilibrium in everyday life",
+    "evaluation_criteria": "Around 22°C (room temperature), because heat flows from hotter objects to cooler surroundings until thermal equilibrium."
+  },
+  {
+    "id": "NOVA-157",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EASY",
+    "question": "You are trying to loosen a stuck jar lid made of metal on a glass jar. Why does running hot water briefly over ONLY the metal lid often help?",
+    "skill_tested": "Differential thermal expansion",
+    "evaluation_criteria": "Metal expands faster/more than glass when heated, slightly loosening the grip around the jar neck."
+  },
+  {
+    "id": "NOVA-158",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EASY",
+    "question": "Why shouldn't you leave a dog inside a parked car with closed windows on a sunny 25°C (77°F) afternoon, even for 20 minutes?",
+    "skill_tested": "Greenhouse heating in enclosed vehicles",
+    "evaluation_criteria": "Sunlight passes through glass and traps heat inside, raising cabin temperatures quickly to fatal levels (>40°C)."
+  },
+  {
+    "id": "NOVA-159",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EASY",
+    "question": "If a tree falls in a forest while its base stays attached by a strip of bark, why is a partially uprooted 'hung-up' tree dangerous to walk under?",
+    "skill_tested": "Stored mechanical tension hazard",
+    "evaluation_criteria": "Stored tension/weight in bent branches or leaning trunk can snap or roll unpredictably without warning."
+  },
+  {
+    "id": "NOVA-160",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EASY",
+    "question": "You plug a toaster in and nothing happens—no heat, no glowing coils. List three common-sense checks to narrow down whether the problem is the toaster or the outlet.",
+    "skill_tested": "Diagnostic isolation by substitution",
+    "evaluation_criteria": "Test another working appliance in that outlet, test the toaster in a known-working outlet, and check breaker/GFCI reset."
+  },
+  {
+    "id": "NOVA-161",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "A hiker puts a compass on top of a steel picnic table to find north, and the needle keeps swinging weirdly whenever she moves it across the table. Why shouldn't she trust the reading there?",
+    "skill_tested": "Magnetic interference common sense",
+    "evaluation_criteria": "Steel contains ferromagnetic iron that distorts the local magnetic field; move away from metal objects."
+  },
+  {
+    "id": "NOVA-162",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Two identical wet shirts are hung to dry at the same time in identical 20°C rooms: Shirt A is crumpled in a tight ball on a chair; Shirt B is spread flat on a hanger near an open window. Which dries first and why (give two physical factors)?",
+    "skill_tested": "Evaporation surface area and airflow",
+    "evaluation_criteria": "Shirt B dries much faster due to greater exposed surface area and better airflow/lower local humidity."
+  },
+  {
+    "id": "NOVA-163",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "A store advertises: 'Buy 1 at full price, get 1 half off!' vs '30% off every item!' If all shirts cost the exact same price ($40) and you want to buy TWO shirts, which deal is cheaper and by how much?",
+    "skill_tested": "Retail promotion comparison",
+    "evaluation_criteria": "BOGO 50% off on 2 identical items = 25% overall discount ($60 total); 30% off each = $56 total -> 30% off saves $4 more."
+  },
+  {
+    "id": "NOVA-164",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "You smell gas inside your kitchen when returning home. Should you turn on the ceiling light switch to inspect the stove? Explain why or why not, and what to do instead.",
+    "skill_tested": "Electrical spark hazard in gas leaks",
+    "evaluation_criteria": "No—flipping a light switch can create a tiny electrical arc/spark capable of igniting accumulated gas; leave lights untouched, evacuate, ventilate if safe, call emergency/gas utility from outside."
+  },
+  {
+    "id": "NOVA-165",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "A man pushes hard against a solid brick wall for 10 minutes until he is exhausted, yet the wall does not move at all. In everyday common-sense terms he worked hard, yet in physics did he do mechanical work on the wall? Explain the distinction.",
+    "skill_tested": "Common-sense effort vs physics definition of work",
+    "evaluation_criteria": "In physics, mechanical work = Force × displacement (W = F·d); since displacement d = 0, zero work is done on the wall (energy goes to muscle heat)."
+  },
+  {
+    "id": "NOVA-166",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Why is it usually quieter outdoors right after a heavy blanket of fresh fluffy snow falls?",
+    "skill_tested": "Acoustic absorption by porous snow",
+    "evaluation_criteria": "Fresh fluffy snow is porous with tiny air pockets that absorb sound waves rather than reflecting them like bare pavement/ground."
+  },
+  {
+    "id": "NOVA-167",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "You are moving a tall, top-heavy bookcase up a narrow flight of stairs with a friend. Should the stronger person generally walk below (supporting from the bottom) or above (pulling from the top)? Why?",
+    "skill_tested": "Gravity load distribution on stairs",
+    "evaluation_criteria": "The lower person carries most of the vertical weight due to gravity and center-of-mass tilt; stronger person belongs below."
+  },
+  {
+    "id": "NOVA-168",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "A customer leaves a 5-star review on a toaster after one day: 'Looks sleek!' Another leaves a 3-star review after 3 years of daily use: 'Toast is slightly uneven on thick bagels, but reliable.' If durability matters most to you, which review carries stronger evidence and why?",
+    "skill_tested": "Everyday evidence weighting",
+    "evaluation_criteria": "The 3-year review carries stronger durability evidence because longevity and real performance require long-term observation, whereas day-1 appearance reveals nothing about reliability."
+  },
+  {
+    "id": "NOVA-169",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Why do recipes often say 'let the steak rest for 5–10 minutes after cooking before slicing'?",
+    "skill_tested": "Culinary fluid redistribution physics",
+    "evaluation_criteria": "During cooking, outer muscle fibers contract pushing juices toward the center; resting lets temperature equalize and fibers relax so juices redistribute instead of spilling onto the cutting board."
+  },
+  {
+    "id": "NOVA-170",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "A neighbor notices his car battery died overnight, jump-starts it, drives 2 minutes around the block, turns the engine off, and finds it dead again. Why didn't the 2-minute drive fix it?",
+    "skill_tested": "Battery recharging time intuition",
+    "evaluation_criteria": "Alternators need sustained driving (typically 20–30+ minutes) to replenish a drained battery; 2 minutes barely covers the starter draw (or battery/alternator may be failing)."
+  },
+  {
+    "id": "NOVA-171",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Why do bicycles stay upright much more easily when rolling forward than when standing completely still?",
+    "skill_tested": "Dynamic steering & balance stability",
+    "evaluation_criteria": "Forward motion lets steering geometry (trail/caster effect) and rider micro-steering steer the wheels back under the falling center of mass, plus minor gyroscopic aid."
+  },
+  {
+    "id": "NOVA-172",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "You carry a sealed bag of potato chips from sea level up to a 3,000-meter mountain pass. How does the bag look when you open your backpack, and why?",
+    "skill_tested": "Atmospheric pressure differential",
+    "evaluation_criteria": "The bag puffs up tightly because outside air pressure dropped at high altitude while trapped sea-level air pressure inside remained higher."
+  },
+  {
+    "id": "NOVA-173",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Why is lifting a heavy box by bending your knees with a straight back safer than bending over at the waist with straight legs?",
+    "skill_tested": "Lever-arm biomechanics in daily life",
+    "evaluation_criteria": "Bending at the waist creates a long horizontal lever arm forcing small spinal discs and lower-back muscles to exert huge torque; squat lifting keeps load close to spine and uses strong leg muscles."
+  },
+  {
+    "id": "NOVA-174",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "A homeowner turns the thermostat down to 15°C instead of 21°C for 8 hours while at work in winter, then turns it back up to 21°C upon returning. A friend claims this wastes MORE energy because 'the furnace has to work extra hard to reheat the house.' Evaluate this common myth.",
+    "skill_tested": "Heat-loss rate physics mythbusting",
+    "evaluation_criteria": "False myth: heat loss scales with indoor-outdoor temperature difference; a cooler house loses less total heat over 8h, so reheating takes less energy than holding 21°C all day."
+  },
+  {
+    "id": "NOVA-175",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "MEDIUM",
+    "question": "You need to cool a warm soda can quickly using only a bucket of ice water and some table salt. Does adding salt to the ice water make it chill the can faster or slower? Explain.",
+    "skill_tested": "Freezing-point depression in cooling",
+    "evaluation_criteria": "Faster: salt lowers the freezing point of water, forcing ice to melt endothermically and dropping the brine bath temperature well below 0°C."
+  },
+  {
+    "id": "NOVA-176",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "You are driving on an icy highway with anti-lock brakes (ABS) when a deer steps onto the road ahead. Should you pump the brake pedal rapidly like older cars, or press firmly and steer? Explain why.",
+    "skill_tested": "ABS mechanical logic",
+    "evaluation_criteria": "Press firmly and hold (do not pump): ABS automatically pulses brakes much faster than a human foot while preserving steering control."
+  },
+  {
+    "id": "NOVA-177",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "Two identical glass tumblers are stacked one inside the other and stuck tightly together. Using thermal expansion, should you put cold water in the inner glass and hot water around the outer glass, or the reverse? Explain.",
+    "skill_tested": "Targeted differential thermal expansion",
+    "evaluation_criteria": "Cold water inside the inner glass (shrinks it slightly) and warm/hot water outside the outer glass (expands it slightly) — avoid extreme boiling thermal shock."
+  },
+  {
+    "id": "NOVA-178",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "A store sells apples for $2/kg and oranges for $3/kg, and gives free paper bags. Wait—someone tells you 'I bought fruit for $10 total, and I got more kilograms of oranges than apples, using whole kilograms of each.' Can you determine exact kilograms of each? Show why.",
+    "skill_tested": "Diophantine constraint reasoning in shopping",
+    "evaluation_criteria": "Solve 2A + 3O = 10 with integers A, O >= 0 and O > A: only O=2 (6) + A=2 (4) fails O>A; O=3 (9) leaves 1 (not even); O=4 gives 12>10 -> Wait: A=0, O=... 3O=10 impossible! No valid positive integer solution exists!"
+  },
+  {
+    "id": "NOVA-179",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "Why can a wet finger feel colder in a slight breeze even when the air temperature is the exact same as your dry other hand?",
+    "skill_tested": "Evaporative latent heat cooling",
+    "evaluation_criteria": "Evaporation absorbs latent heat from the skin; moving air speeds evaporation and heat draw from the wet finger."
+  },
+  {
+    "id": "NOVA-180",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "You pour boiling water into a thick glass mug and it cracks, whereas a thin borosilicate beaker handles it easily. Why is a THICK ordinary glass mug more prone to thermal-shock cracking than a thin glass one?",
+    "skill_tested": "Thermal gradient & thickness stress",
+    "evaluation_criteria": "Thick walls create a steeper temperature gradient (hot expanded inside vs still-cool unexpanded outside), generating tensile stress; thin walls conduct heat quickly and borosilicate has low thermal expansion."
+  },
+  {
+    "id": "NOVA-181",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "A delivery driver must drop off 3 packages along a straight highway: A at mile 2, B at mile 9, and C at mile 5, starting from depot at mile 0 and returning to mile 0. Notice any detour mistake people make, and give the optimal distance.",
+    "skill_tested": "1D shortest tour reasoning",
+    "evaluation_criteria": "Optimal 1D round-trip visits A(2)->C(5)->B(9)->depot(0) or reverse: total distance is 2 × 9 = 18 miles (visiting A->B->C->0 wastes 8 extra miles backtracking!)."
+  },
+  {
+    "id": "NOVA-182",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "Why is it dangerous to refuel a portable plastic gas can while it sits inside the carpeted bed of a pickup truck rather than placing it on the ground?",
+    "skill_tested": "Electrostatic discharge safety",
+    "evaluation_criteria": "Carpet/bedliner insulates the plastic can, allowing static charge buildup from fuel flow or clothing; touching nozzle to can can spark and ignite vapors—grounding on earth prevents charge buildup."
+  },
+  {
+    "id": "NOVA-183",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "You are making soup and accidentally add way too much salt. Someone advises dropping a raw peeled potato into the simmering pot to 'absorb all the excess salt.' How effective is this really, and what actually works?",
+    "skill_tested": "Culinary osmosis vs dilution reality",
+    "evaluation_criteria": "Potato myth: a potato absorbs liquid+salt at similar concentration, removing negligible excess salt overall; true fixes are diluting with unsalted broth/water (plus adding volume/potato/acid/fat balance)."
+  },
+  {
+    "id": "NOVA-184",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "Two routes go to the airport: Route 1 takes 30 minutes reliably every time. Route 2 averages 25 minutes, taking 20 minutes 80% of the time and 45 minutes 20% of the time. If missing your flight costs $600 and you have 35 minutes left, which route should you pick?",
+    "skill_tested": "Risk-averse variance optimization",
+    "evaluation_criteria": "Pick Route 1 (30 min guaranteed < 35 min), avoiding Route 2's 20% chance of 45 min causing a missed $600 flight despite lower average time."
+  },
+  {
+    "id": "NOVA-185",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "Why do modern airplanes fly around 10–11 km (33,000–36,000 ft) altitude rather than 2 km altitude on long flights?",
+    "skill_tested": "Aviation aerodynamics & weather trade-offs",
+    "evaluation_criteria": "Thinner air at high altitude drastically reduces aerodynamic drag (saving fuel) and puts planes above most turbulent weather, while still dense enough for jet engines and wings."
+  },
+  {
+    "id": "NOVA-186",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "You buy a cheap power strip labeled 'Max 1,500 W at 120 V'. You want to run a 1,200 W space heater and a 1,000 W hair dryer on it simultaneously. Is this safe? Show the numbers.",
+    "skill_tested": "Household electrical load arithmetic",
+    "evaluation_criteria": "Unsafe: 1,200 + 1,000 = 2,200 W (~18.3 A), exceeding the 1,500 W (12.5 A) limit by 700 W -> overheating/fire/trip hazard."
+  },
+  {
+    "id": "NOVA-187",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "A coffee shop offers a reusable cup discount of $0.25 per visit. A sturdy travel mug costs $15 and you buy coffee 3 times a week. How many weeks until the mug pays for itself, ignoring washing costs?",
+    "skill_tested": "Payback period calculation",
+    "evaluation_criteria": "15 / 0.25 = 60 visits; at 3 visits/week, 60 / 3 = 20 weeks."
+  },
+  {
+    "id": "NOVA-188",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "Why do windshields frost over on clear, calm nights when air temperature is slightly ABOVE freezing (e.g., +2°C), yet often stay frost-free under cloudy skies at the exact same +2°C air temperature?",
+    "skill_tested": "Radiative sky cooling below dew/frost point",
+    "evaluation_criteria": "On clear nights, glass radiates infrared heat directly to cold open space, cooling below 0°C even in +2°C air; clouds trap/reradiate infrared warmth back down."
+  },
+  {
+    "id": "NOVA-189",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "You are lost in a city without GPS, only knowing it is roughly 3:00 PM in northern temperate latitudes (say 45°N) and the sky is sunny. How can you estimate south and north using shadows?",
+    "skill_tested": "Solar-shadow directional common sense",
+    "evaluation_criteria": "At ~3 PM in mid-northern latitudes, the sun is in the southwest, so shadows point northeast; facing away from afternoon sun/toward morning sun... Wait: sun SW -> shadow points NE, so facing shadow puts N slightly left and E ahead; or better: stick-shadow/watch method!"
+  },
+  {
+    "id": "NOVA-190",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "HARD",
+    "question": "Suppose you need to boil 500 ml of water as fast and energy-efficiently as possible in a pot on an electric stove: should you start with cold tap water or hot tap water (ignoring drinking-water pipe lead concerns), and should you put a lid on? Explain.",
+    "skill_tested": "Energy & boiling time optimization",
+    "evaluation_criteria": "Use a lid (traps steam/cuts convective+evaporative heat loss dramatically); hot tap water has less ΔT to reach 100°C so boils faster (note safe practice for cooking is cold tap if old pipes exist)."
+  },
+  {
+    "id": "NOVA-191",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EXPERT",
+    "question": "A cyclist rides 10 km uphill at 10 km/h and then rides the exact same 10 km downhill at 30 km/h. What is the cyclist's average speed for the entire 20 km trip? (Trap warning: it is NOT 20 km/h.)",
+    "skill_tested": "Harmonic-mean average speed reasoning",
+    "evaluation_criteria": "Time up = 1 h; time down = 1/3 h; total distance = 20 km; total time = 4/3 h -> average speed = 20 / (4/3) = 15 km/h."
+  },
+  {
+    "id": "NOVA-192",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EXPERT",
+    "question": "You are designing a fire evacuation plan for a 12-story office building. Give three concrete, practical reasons why standard passenger elevators must NOT be used during a fire alarm.",
+    "skill_tested": "Multi-factor emergency engineering common sense",
+    "evaluation_criteria": "Power failure traps occupants; elevator shafts act as chimneys channeling smoke/heat; water from sprinklers/firehoses shorts electrical controls; firefighters need priority access."
+  },
+  {
+    "id": "NOVA-193",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EXPERT",
+    "question": "A tightrope walker carries a long, heavy, slightly drooping horizontal balancing pole. Explain TWO distinct mechanical reasons why a long drooping pole helps balance far better than holding nothing or a short stick.",
+    "skill_tested": "Rotational inertia & center-of-mass lowering",
+    "evaluation_criteria": "1) Large moment of inertia (I = m·r²) slows angular tipping acceleration, giving longer reaction time; 2) Drooping ends lower the combined center of mass closer to/below the wire, increasing stability."
+  },
+  {
+    "id": "NOVA-194",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EXPERT",
+    "question": "Someone tells you: 'Our new electric kettle has 200% efficiency because it heats water twice as fast as our old 1,000 W kettle!' Identify the physical/conceptual confusion in that statement.",
+    "skill_tested": "Power vs efficiency distinction",
+    "evaluation_criteria": "Efficiency cannot exceed 100% (conservation of energy); heating twice as fast just means higher wattage/power (e.g., ~2,000 W), not >100% energy efficiency."
+  },
+  {
+    "id": "NOVA-195",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EXPERT",
+    "question": "You notice two identical cardboard shipping boxes on a table: one is packed tightly with heavy books, the other is filled loosely with foam peanuts. Without lifting them, you give each a sharp horizontal flick with one finger. Which moves less, and what two distinct physical resistances explain it?",
+    "skill_tested": "Inertia vs friction in everyday objects",
+    "evaluation_criteria": "The book box moves much less due to (1) higher inertial mass (a = F/m) and (2) higher normal-force static/kinetic friction (f_max = μ·m·g)."
+  },
+  {
+    "id": "NOVA-196",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EXPERT",
+    "question": "A store guarantees 'Price Match Plus 10% of the difference!' A jacket is $120 at Store A and $100 at Store B. Store A honors the guarantee. What exact price do you pay at Store A, and what common reading error costs buyers money?",
+    "skill_tested": "Ambiguous retail promotion calculation",
+    "evaluation_criteria": "Difference = $20; 10% of difference = $2; price = $100 - $2 = $98 (buyers often mistakenly expect 10% off $100 -> $90)."
+  },
+  {
+    "id": "NOVA-197",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EXPERT",
+    "question": "Why does a wide-base pyramid-shaped camping lantern stay upright on a slightly sloped picnic table better than a tall narrow cylindrical flashlight of the exact same weight?",
+    "skill_tested": "Tipping geometry & center-of-gravity stability",
+    "evaluation_criteria": "Lower center of gravity and wider support base mean the vertical projection of the center of mass stays inside the base footprint over a much steeper tilt angle."
+  },
+  {
+    "id": "NOVA-198",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EXPERT",
+    "question": "A hiker drinks 1 litre of ice-cold 0°C mountain stream water while shivering in cold weather, while another warms the same 1 litre to body temperature (37°C) over a stove first. Why does drinking cold water cost the shivering hiker extra calories?",
+    "skill_tested": "Thermoregulation & metabolic energy cost",
+    "evaluation_criteria": "The body must burn metabolic energy (37 kcal = 37 dietary Calories) to warm 1 L of water from 0°C to 37°C, worsening cold stress."
+  },
+  {
+    "id": "NOVA-199",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EXPERT",
+    "question": "You have a regular 12-hour analog wall clock showing 3:15. What is the exact angle in degrees between the hour hand and the minute hand? (Trap: the hour hand is NOT on 3.)",
+    "skill_tested": "Analog clock hand geometry",
+    "evaluation_criteria": "Minute hand at 15 min = 90°; hour hand at 3.25 h = 3.25 × 30° = 97.5° -> angle = 7.5°."
+  },
+  {
+    "id": "NOVA-200",
+    "category_number": 4,
+    "category": "COMMON-SENSE REASONING",
+    "difficulty": "EXPERT",
+    "question": "In an emergency, you have one wool blanket and one thin emergency foil (Mylar) space blanket to survive a cold windy night outside. How should you layer them—foil on the outside or wool on the outside—and why?",
+    "skill_tested": "Conduction, convection, and radiation layering",
+    "evaluation_criteria": "Wool inside against body (traps insulating dead air and breathes slightly) + foil/Mylar on the outside (blocks wind chill/convection and reflects radiated infrared heat back inward, though careful not to trap sweat against bare skin directly—or foil inside over base layer and wool outside; wait: wind ruins wool's trapped air!). Explain trade-off clearly!"
+  }
+]

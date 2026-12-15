@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-501",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EASY",
+    "question": "You leave a metal spoon resting in a pot of boiling soup for 5 minutes and the handle becomes too hot to touch. What physical mechanism caused the handle to heat up?",
+    "skill_tested": "Thermal conduction along metal",
+    "evaluation_criteria": "Heat conduction through the metal from the hot soup up the handle."
+  },
+  {
+    "id": "NOVA-502",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EASY",
+    "question": "After a major drought destroys half of a region's wheat harvest, bread prices in local bakeries rise sharply. Trace the direct cause-and-effect chain.",
+    "skill_tested": "Supply-shock price causation",
+    "evaluation_criteria": "Drought lowers wheat yield -> reduced flour supply against unchanged demand -> higher input cost / scarcity pushes bakery bread prices up."
+  },
+  {
+    "id": "NOVA-503",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EASY",
+    "question": "Why does pouring cold water onto a red-hot cast-iron skillet straight off a burner often warp or crack the pan?",
+    "skill_tested": "Thermal shock contraction stress",
+    "evaluation_criteria": "Rapid uneven cooling causes the wet metal surface to contract suddenly while deeper/dry metal remains hot and expanded, creating severe internal stress."
+  },
+  {
+    "id": "NOVA-504",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EASY",
+    "question": "A store notices that whenever umbrella sales double on a given day, taxi rides also jump 40%. Does buying umbrellas cause people to hail taxis? Identify the true common cause.",
+    "skill_tested": "Common-cause correlation vs causation",
+    "evaluation_criteria": "No—rainy weather independently causes both higher umbrella purchases and higher demand for taxis."
+  },
+  {
+    "id": "NOVA-505",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EASY",
+    "question": "If all bees vanished suddenly from an agricultural valley, list two direct ecological and economic downstream effects on fruit orchards.",
+    "skill_tested": "Pollinator loss cascading effects",
+    "evaluation_criteria": "Pollination collapses -> fruit/seed set drops sharply -> crop yields plummet, orchard farmer revenue drops, and fruit prices rise (plus manual/alternative pollination costs)."
+  },
+  {
+    "id": "NOVA-506",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EASY",
+    "question": "An office turns off air conditioning over a humid 3-day summer weekend in a sealed building, and Monday staff notice a musty odor and spots on ceiling tiles. Trace what caused what.",
+    "skill_tested": "Humidity condensation & mold growth chain",
+    "evaluation_criteria": "No AC dehumidification -> indoor warmth + high humidity persists -> moisture condenses on cool surfaces/tiles -> mold/mildew spores grow, causing spots and musty odor."
+  },
+  {
+    "id": "NOVA-507",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EASY",
+    "question": "Why does over-tightening the lug nuts on a car wheel with an extreme impact wrench risk breaking a wheel stud or warping the brake rotor?",
+    "skill_tested": "Mechanical over-torque tensile/warping stress",
+    "evaluation_criteria": "Excess torque stretches bolts/studs past elastic yield limit (risking snap) and applies uneven clamping distortion that warps the thin brake rotor/hub flange."
+  },
+  {
+    "id": "NOVA-508",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EASY",
+    "question": "When a web database table lacks an index on `user_email`, why does user login start taking 4 seconds after the table grows from 1,000 rows to 10,000,000 rows?",
+    "skill_tested": "Algorithmic O(N) full-table scan scaling",
+    "evaluation_criteria": "Without an index, every lookup triggers an O(N) full-table scan across 10M rows (10,000× more rows/disk I/O), whereas a B-tree/hash index gives O(log N) / O(1) lookup."
+  },
+  {
+    "id": "NOVA-509",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EASY",
+    "question": "Why do people often see lightning several seconds BEFORE hearing the thunder from the exact same bolt?",
+    "skill_tested": "Light vs sound wave propagation speed",
+    "evaluation_criteria": "Light travels at ~300,000 km/s (virtually instantaneous over kilometers), while sound travels in air at only ~343 m/s (~3 seconds per km)."
+  },
+  {
+    "id": "NOVA-510",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EASY",
+    "question": "A houseplant's leaves turn yellow and mushy, and the soil at the bottom of a pot with NO drainage holes smells rotten. What most likely caused the decline?",
+    "skill_tested": "Root rot from stagnant anaerobic water",
+    "evaluation_criteria": "Lack of drainage trapped excess water -> waterlogged anaerobic soil suffocated roots and fostered fungal root rot -> roots couldn't absorb nutrients/water properly, turning leaves yellow/mushy."
+  },
+  {
+    "id": "NOVA-511",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "In 1915, military helmets were introduced for soldiers, and hospitalizations for head injuries INCREASED sharply shortly afterward. Naive observers argued helmets caused more head injuries. What is the true causal explanation (survivorship/severity shift)?",
+    "skill_tested": "Survivorship / outcome-severity shift bias",
+    "evaluation_criteria": "Previously, shrapnel/impacts caused fatal head deaths (counted as killed, not hospitalized); helmets saved lives by converting fatal injuries into non-fatal hospitalizations!"
+  },
+  {
+    "id": "NOVA-512",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "Explain the negative feedback loop of a household thermostat vs the positive (runaway) feedback loop of a microphone placed too close to its own loudspeaker.",
+    "skill_tested": "Negative stabilizing vs positive runaway feedback",
+    "evaluation_criteria": "Negative feedback (thermostat) opposes deviations to restore setpoint (too cold -> heat on -> reaches target -> heat off). Positive feedback (mic near speaker) amplifies deviations exponentially (sound -> mic -> amp -> louder sound -> mic -> deafening screech)."
+  },
+  {
+    "id": "NOVA-513",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "A mobile app team adds a 'Send 3x more push notifications per day' growth experiment. In Week 1, daily active users jump +8%. By Month 3, daily active users are −15% below baseline. Explain both the short-term direct effect and the delayed second-order effect.",
+    "skill_tested": "First-order gain vs second-order churn/habituation",
+    "evaluation_criteria": "1st-order: immediate prompts nudge dormant users to open app (+8% DAU). 2nd-order: notification fatigue/annoyance drives users to mute permissions or uninstall completely, eroding retention (−15% by Month 3)."
+  },
+  {
+    "id": "NOVA-514",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "Why can building a wider highway (adding 2 extra lanes to ease severe urban rush-hour traffic) paradoxically result in travel times returning almost to the original congested speed within 2–3 years?",
+    "skill_tested": "Induced demand / Braess-style equilibrium shift",
+    "evaluation_criteria": "Induced demand: temporarily faster commute lowers time cost -> travelers shift from transit, off-peak hours, carpools, or distant routes onto the expanded road until equilibrium congestion returns at higher total vehicle volume."
+  },
+  {
+    "id": "NOVA-515",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "In software, a single database lock contention slows down checkout API responses from 50 ms to 5 seconds. Unexpectedly, the ENTIRE site's homepage (which does NOT even touch checkout!) crashes completely 3 minutes later. Trace the exact causal chain (thread-pool exhaustion / cascading failure).",
+    "skill_tested": "Cascading thread-pool exhaustion failure",
+    "evaluation_criteria": "Slow checkout (5s vs 50ms) holds worker threads 100× longer -> shared web server worker/connection pool fills up waiting on checkout -> homepage requests queue behind exhausted threads -> timeouts & retries hit everything -> total site outage."
+  },
+  {
+    "id": "NOVA-516",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "Why does clearing all forest trees on a steep hillside frequently trigger BOTH downstream river flooding during heavy rain AND dry-season stream depletion months later?",
+    "skill_tested": "Watershed deforestation dual hydrological effect",
+    "evaluation_criteria": "Tree canopy + deep roots + forest humus act as a sponge slowing runoff and aiding soil infiltration into groundwater aquifers. Without trees, rain sheets straight off compacted soil -> flash flooding now, and minimal groundwater recharge -> dry streams later."
+  },
+  {
+    "id": "NOVA-517",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "A factory switches to a cheaper lubricant in its conveyor bearings. Electricity bills drop 1% initially? No—electricity bills stay normal for 2 weeks, then rise 12%, bearing temperatures spike +25°C, and 3 motors burn out in Week 4. Distinguish the proximate (immediate) cause of motor burnout from the root cause.",
+    "skill_tested": "Root cause vs proximate cause separation",
+    "evaluation_criteria": "Proximate cause: overheated/seized bearings forced high mechanical torque/current draw burning motor windings. Root cause: procurement switch to inferior lubricant that degraded/failed under operating load."
+  },
+  {
+    "id": "NOVA-518",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "Explain the causal chain behind why coastal cities experience smaller day-to-night temperature swings than inland desert cities at the exact same latitude.",
+    "skill_tested": "High specific heat of water & maritime moderation",
+    "evaluation_criteria": "Water has a much higher specific heat capacity than dry rock/sand (plus vertical mixing and evaporative cooling), so oceans absorb/release vast heat with minimal temperature change, buffering adjacent coastal air."
+  },
+  {
+    "id": "NOVA-519",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "A study observes that people who carry lighters in their pockets have significantly higher lung cancer rates than people who don't. Is carrying a lighter a direct cause of lung cancer, or what explains the association?",
+    "skill_tested": "Confounded proxy variable (smoker lighter -> cancer)",
+    "evaluation_criteria": "Not a direct cause—smoking is the confounding common cause (smokers carry lighters AND inhale carcinogens causing lung cancer)."
+  },
+  {
+    "id": "NOVA-520",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "Why can setting a rigid price ceiling FAR below market equilibrium on rental apartments (without new housing construction) cause BOTH severe apartment shortages AND declining building maintenance quality?",
+    "skill_tested": "Microeconomic unintended effects of price caps",
+    "evaluation_criteria": "Below-equilibrium rent raises quantity demanded while lowering landlords' return -> reduced supply/conversions + long queues (shortage), and excess demand removes competitive incentive to spend on maintenance/repairs (quality decay)."
+  },
+  {
+    "id": "NOVA-521",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "A lithium-ion phone battery drains from 80% to 10% in just 10 minutes outdoors at −20°C, then recovers to 65% once warmed back indoors. Why did the cold temporarily trigger the collapse without permanently destroying that charge?",
+    "skill_tested": "Electrochemical kinetics & internal resistance in cold",
+    "evaluation_criteria": "Sub-zero cold slows ion diffusion in the electrolyte and raises internal resistance sharply -> under load, voltage sags rapidly below the battery's cutoff threshold (reading 10%)—warming restores ion mobility and open-circuit voltage."
+  },
+  {
+    "id": "NOVA-522",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "Why does running a single database `DELETE FROM logs WHERE created_at < '2025-01-01'` covering 50 million rows in ONE giant transaction often freeze live production writes and blow up disk usage?",
+    "skill_tested": "Database lock escalation & WAL/MVCC bloat",
+    "evaluation_criteria": "Acquires massive row/table locks blocking concurrent writes, fills write-ahead/undo logs (WAL) to keep rollback/MVCC atomicity for 50M rows, saturates disk I/O and replication lag—fix is small chunked batches."
+  },
+  {
+    "id": "NOVA-523",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "Explain why an athlete who trains exclusively by running downhill only experiences surprisingly severe soreness, yet gains less aerobic endurance improvement per hour than uphill running—distinguish the muscular vs cardiovascular causes.",
+    "skill_tested": "Eccentric muscle damage vs aerobic metabolic demand",
+    "evaluation_criteria": "Downhill relies heavily on eccentric braking contractions (micro-tears in muscle fibers -> severe DOMS soreness) while gravity assists motion so heart rate/oxygen uptake (cardiovascular/aerobic load) stays much lower than uphill work."
+  },
+  {
+    "id": "NOVA-524",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "A neighborhood replaces all grass front lawns with dark asphalt driveways. Identify two direct local microclimate/hydrological effects during summer thunderstorms and heatwaves.",
+    "skill_tested": "Urban heat island & impervious runoff causation",
+    "evaluation_criteria": "1) Heatwave: dark low-albedo asphalt absorbs solar energy and eliminates plant evapotranspiration, raising daytime & nighttime local temperatures (urban heat island); 2) Thunderstorm: impervious surface blocks soil infiltration, increasing peak stormwater runoff and flash flooding."
+  },
+  {
+    "id": "NOVA-525",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "MEDIUM",
+    "question": "Why can adding a 'safety feature' (like compulsory airbags and ABS brakes) sometimes lead drivers to drive slightly faster or follow closer, partially offsetting the theoretical life-saving reduction? Name this behavioral mechanism.",
+    "skill_tested": "Risk compensation / Peltzman effect",
+    "evaluation_criteria": "Risk compensation (Peltzman effect): feeling safer lowers perceived personal risk, prompting drivers to trade part of that safety margin for speed or shorter following distance."
+  },
+  {
+    "id": "NOVA-526",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "A public school district notices that schools with larger average class sizes actually have SLIGHTLY HIGHER average standardized test scores across the district. Before concluding 'crowded classes improve learning', construct a concrete causal confounding mechanism that explains why the opposite might be true.",
+    "skill_tested": "Resource-allocation confounding / selection bias",
+    "evaluation_criteria": "Possible confounders: (1) High-performing/wealthy suburban neighborhoods attract high enrollment (larger classes) plus higher socioeconomic/tutoring resources; OR (2) Targeted remedial policy splits struggling students into tiny intervention classes while high-achieving honors classes stay larger!"
+  },
+  {
+    "id": "NOVA-527",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "In distributed systems, why does adding a naive retry loop (`for i in range(5): call_service()`) with NO exponential backoff or jitter often turn a brief 2-second service blip into a permanent multi-hour outage?",
+    "skill_tested": "Thundering-herd retry storm positive feedback",
+    "evaluation_criteria": "Immediate synchronized retries multiply request volume 5× right when the downstream service is degraded -> overwhelms recovery capacity -> triggers timeouts for next wave -> self-sustaining retry storm keeps service dead long after original blip ended."
+  },
+  {
+    "id": "NOVA-528",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "Two identical lakes suffer fertilizer runoff. Lake A gets sudden massive nitrogen+phosphorus runoff in warm summer, turning bright green with algae, and 3 weeks later THOUSANDS of fish suffocate dead—even though algae PRODUCE oxygen during photosynthesis! Trace the exact biochemical cause of fish death.",
+    "skill_tested": "Eutrophication & microbial deoxygenation chain",
+    "evaluation_criteria": "Excess nutrients -> algal bloom blocks sunlight to deeper plants & exhausts nutrients -> massive algae die-off -> aerobic bacteria decompose dead algae consuming dissolved oxygen -> severe hypoxia/anoxia suffocates fish (plus nighttime algal respiration)."
+  },
+  {
+    "id": "NOVA-529",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "Explain Goodhart's Law / perverse incentives with a real-world causal trap: A software company starts paying bonuses to QA testers based purely on '$10 per bug filed' and developers '$10 per bug fixed'. Predict the exact behavioral and code-quality consequences within 3 months.",
+    "skill_tested": "Cobra-effect incentive gaming analysis",
+    "evaluation_criteria": "Cobra effect: testers split trivial issues into dozens of micro-bugs or file frivolous reports; developers collude or intentionally write easy-to-fix buggy code to collect fix bonuses -> inflated bug counts, bloated trivial tickets, wasted engineering time, plummeting actual quality."
+  },
+  {
+    "id": "NOVA-530",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "Why can slashing interest rates sharply to zero when an economy is already at full capacity (supply-constrained factories, labor shortages) cause rapid inflation WITHOUT producing much extra real goods?",
+    "skill_tested": "Aggregate demand vs inelastic supply bottleneck",
+    "evaluation_criteria": "Easy money boosts nominal spending/demand, but at full capacity real output cannot expand quickly (supply curve near-vertical) -> extra dollars chase the same limited goods & labor, driving up wages and prices (inflation) instead of real output."
+  },
+  {
+    "id": "NOVA-531",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "In a multi-threaded program, Thread 1 acquires Lock A then waits for Lock B; simultaneously Thread 2 acquires Lock B then waits for Lock A. Both hang forever. Name the four Coffman conditions that caused this deadlock, and show how breaking just ONE of them (which is easiest here?) prevents it.",
+    "skill_tested": "Deadlock Coffman conditions & lock-ordering fix",
+    "evaluation_criteria": "Four conditions: (1) Mutual exclusion, (2) Hold and wait, (3) No preemption, (4) Circular wait. Easiest fix here: break CIRCULAR WAIT via consistent global lock ordering (both threads always acquire Lock A before Lock B)!"
+  },
+  {
+    "id": "NOVA-532",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "Why does antibiotics misuse (stopping a prescribed 10-day course at Day 3 once symptoms vanish, or feeding antibiotics constantly to livestock) accelerate antibiotic-resistant superbugs? Trace the evolutionary causal mechanism.",
+    "skill_tested": "Directional natural selection of resistant mutants",
+    "evaluation_criteria": "Partial/chronic antibiotic exposure kills susceptible bacteria first, leaving slightly resistant mutants alive with reduced competition -> resistant variants multiply and dominate (selective pressure + horizontal gene transfer), NOT that antibiotics 'make bacteria angry/learn individually'."
+  },
+  {
+    "id": "NOVA-533",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "A SaaS product has a 10% monthly churn rate. The VP Growth says 'Churn doesn't matter much—our sales team brings in 100 new customers every single month, so we'll grow forever!' Prove causally/mathematically why linear acquisition + proportional churn hits an unavoidable growth ceiling, and find the exact steady-state customer cap.",
+    "skill_tested": "Linear inflow vs proportional outflow steady-state ceiling",
+    "evaluation_criteria": "At N customers, monthly lost = 0.10·N. Growth stops when losses equal new additions: 0.10·N = 100 -> N_max = 1,000 customers! Beyond 1,000, growth stops completely!"
+  },
+  {
+    "id": "NOVA-534",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "Explain why a sudden 10% drop in the stock market can cause some leveraged hedge funds to dump EVEN HIGH-QUALITY unrelated assets (like gold or Treasury bonds), causing unrelated markets to drop simultaneously (liquidity contagion).",
+    "skill_tested": "Margin-call deleveraging contagion",
+    "evaluation_criteria": "Drop triggers margin calls -> funds need immediate cash/collateral -> illiquid or tanking assets can't be sold fast without huge slippage, so funds sell whatever is liquid & profitable (gold/Treasuries) -> drives down unrelated prices."
+  },
+  {
+    "id": "NOVA-535",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "Why do deep-ocean divers breathing regular compressed air risk fatal 'nitrogen narcosis' and 'the bends' (decompression sickness) when ascending too quickly? Trace the physical gas-law cause for BOTH conditions.",
+    "skill_tested": "Henry's Law dissolved gas & bubble nucleation",
+    "evaluation_criteria": "At high pressure (Henry's Law), extra nitrogen dissolves into blood/tissues: (1) At depth, high dissolved N2 partial pressure alters neuronal membranes causing narcosis; (2) Ascending rapidly drops ambient pressure fast so dissolved N2 comes out of solution as gas bubbles in blood/joints ('the bends'), blocking vessels."
+  },
+  {
+    "id": "NOVA-536",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "Contrast direct causation, reverse causation, and bidirectional feedback loops using the example: 'Depression and poor sleep are strongly correlated.' Show how all three causal structures could operate simultaneously.",
+    "skill_tested": "Causal DAG decomposition (direct, reverse, feedback)",
+    "evaluation_criteria": "Direct: poor sleep impairs mood-regulating neurotransmitters/prefrontal control -> worsens depression. Reverse: depression alters circadian rhythm/rumination/cortisol -> fragments sleep. Bidirectional loop: each worsens the other in a self-reinforcing cycle (plus shared confounders like chronic stress/trauma)."
+  },
+  {
+    "id": "NOVA-537",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "In distributed caches (e.g., Redis), explain what a 'cache stampede' (dogpile effect) is, what triggers it when a single popular key expires, and two ways to prevent it.",
+    "skill_tested": "Cache stampede cause & mitigation",
+    "evaluation_criteria": "Trigger: popular key expires -> hundreds/thousands of concurrent requests see cache miss simultaneously -> all slam the origin DB with identical expensive queries -> DB stalls/crashes. Fixes: (1) Singleflight / mutex lock so only 1 request recomputes; (2) Probabilistic early expiration (or background refresh-ahead / stale-while-revalidate)."
+  },
+  {
+    "id": "NOVA-538",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "A famous medical paradox (Berkson's Paradox): Among hospitalized patients, researchers observe a NEGATIVE correlation between Disease A and Disease B (having A seems 'protective' against B!), even though in the general population A and B are completely INDEPENDENT! Explain mathematically/causally why conditioning on hospitalization creates this illusory negative link.",
+    "skill_tested": "Collider bias (Berkson's paradox) causal explanation",
+    "evaluation_criteria": "Hospitalization is a COLLIDER (A -> Hospital <- B). You enter the hospital if you have A OR B (or both). Knowing a hospitalized patient does NOT have A makes it far more likely they have B (since they needed a reason to be hospitalized!), creating spurious negative correlation inside the conditioned sample!"
+  },
+  {
+    "id": "NOVA-539",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "Why can raising minimum capital/licensing barriers or strict occupational licensing requirements in an industry simultaneously raise average product/service quality among licensed firms AND hurt low-income consumers or new entrants? Trace both causal paths.",
+    "skill_tested": "Dual-effect regulatory barrier analysis",
+    "evaluation_criteria": "Path 1 (Quality floor): screens out low-skill/unsafe providers, lifting minimum quality among survivors. Path 2 (Supply restriction & price floor): cuts total provider supply and raises compliance overhead -> higher prices, fewer accessible options, and blocked entry for lower-capital/emerging workers."
+  },
+  {
+    "id": "NOVA-540",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "HARD",
+    "question": "In climate feedback dynamics, compare the ICE-ALBEDO feedback loop with the PLANCK RADIATION feedback loop: state which is positive (destabilizing) vs negative (stabilizing) and explain the exact physical mechanism of each.",
+    "skill_tested": "Climate feedback loops (Ice-Albedo vs Planck)",
+    "evaluation_criteria": "Ice-albedo = POSITIVE (amplifying): warming melts bright reflective ice -> exposes dark ocean/land (lower albedo) -> absorbs more solar energy -> further warming. Planck feedback = NEGATIVE (stabilizing): warming increases surface temperature T -> Stefan-Boltzmann outgoing thermal radiation σT⁴ rises sharply -> radiates more heat to space, resisting further warming."
+  },
+  {
+    "id": "NOVA-541",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EXPERT",
+    "question": "Why can deploying a high-efficiency optimization (e.g., making jet engines or cloud servers 30% more energy-efficient per unit of compute/mile) sometimes lead to HIGHER total energy consumption across society? Name the economic effect and explain the mechanism.",
+    "skill_tested": "Jevons Paradox (rebound effect)",
+    "evaluation_criteria": "Jevons Paradox / rebound effect: higher efficiency lowers effective marginal cost per unit of compute or travel -> triggers elastic expansion of usage, new applications, and wider adoption -> if demand growth (>+43%) outpaces per-unit efficiency gain (−30%), total energy rises!"
+  },
+  {
+    "id": "NOVA-542",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EXPERT",
+    "question": "In a modern operating system, explain why 'thrashing' causes CPU utilization to plummet near 0% even though dozens of runnable processes are queued, and trace the vicious cycle.",
+    "skill_tested": "OS virtual-memory thrashing feedback loop",
+    "evaluation_criteria": "Working sets exceed physical RAM -> constant page faults force disk swapping -> processes block waiting on slow disk I/O -> OS sees idle CPU and admits EVEN MORE processes -> increases memory pressure -> more page faults -> CPU spends all time idle/managing swaps instead of useful work."
+  },
+  {
+    "id": "NOVA-543",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EXPERT",
+    "question": "A SaaS team sees that customers who contact Customer Support 5+ times in their first month have a 90% 1-year retention rate (far higher than customers with 0 support tickets!). Should the team conclude 'confusing UX that forces support tickets improves retention'? Explain carefully.",
+    "skill_tested": "Reverse causation / engagement survivorship confounding",
+    "evaluation_criteria": "No! Reverse causation & engagement confounding: highly committed, active customers using complex workflows hit questions and invest time contacting support; inactive/uninterested users simply churn silently with 0 tickets! Active engagement drives BOTH tickets and retention."
+  },
+  {
+    "id": "NOVA-544",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EXPERT",
+    "question": "Trace the causal chain of why a sudden localized failure in ONE small electrical substation can cascade into a multi-state blackout within seconds if grid operators/relays don't shed load in time.",
+    "skill_tested": "Cascading power-grid overload mechanism",
+    "evaluation_criteria": "Line/substation trips -> power flows instantaneously reroute (Kirchhoff's laws) onto adjacent parallel lines -> adjacent lines overload past thermal/stability limits and trip automatically -> remaining lines carry even larger overload -> frequency drops below generator trip thresholds -> uncontrolled cascading collapse."
+  },
+  {
+    "id": "NOVA-545",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EXPERT",
+    "question": "In machine learning deployment, why does a credit-scoring model trained on 2019–2024 data suddenly drop in accuracy during a severe 2026 recession—distinguish COVARIATE SHIFT from CONCEPT DRIFT.",
+    "skill_tested": "Covariate shift P(X) vs Concept drift P(Y|X)",
+    "evaluation_criteria": "Covariate shift: input feature distribution P(X) shifts (e.g., more applicants with higher debt/unemployment). Concept drift: the underlying conditional relationship P(Y|X) changes (e.g., previously safe income/credit profiles default at much higher rates due to macro shock)."
+  },
+  {
+    "id": "NOVA-546",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EXPERT",
+    "question": "Why does adding a tiny amount of salt to pure water LOWER its freezing point (so icy roads melt), yet RAISE its boiling point? Give the unified thermodynamic cause (vapor pressure / chemical potential).",
+    "skill_tested": "Colligative vapor-pressure lowering mechanism",
+    "evaluation_criteria": "Dissolved salt ions dilute water concentration / reduce escaping tendency (lowering water's chemical potential / vapor pressure): (1) Lower vapor pressure requires higher temperature to reach 1 atm -> boiling point elevation; (2) Dissolved ions disrupt ice crystal lattice formation / lower liquid chemical potential -> ice must cool further below 0°C to match -> freezing point depression."
+  },
+  {
+    "id": "NOVA-547",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EXPERT",
+    "question": "A startup introduces a 30-day 'free returns, no questions asked' policy on high-end jackets. Returns triple as expected, BUT net profit ALSO rises by 25%! Trace the causal mechanism that allows higher returns to increase total profit.",
+    "skill_tested": "Risk-reversal conversion lift outweighing return cost",
+    "evaluation_criteria": "Removing buyer perceived risk dramatically boosted upfront checkout conversion and cart sizes among hesitant online shoppers; incremental gross profit from extra kept orders far exceeded reverse-logistics/restocking costs of tripled returns."
+  },
+  {
+    "id": "NOVA-548",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EXPERT",
+    "question": "Explain the 'Bullwhip Effect' in retail supply chains: why can a tiny 5% fluctuation in end-consumer shampoo demand cause wild +40% / −40% swings in orders placed at the upstream bottle manufacturer?",
+    "skill_tested": "Supply-chain bullwhip oscillation mechanics",
+    "evaluation_criteria": "Four amplifiers across tiers: (1) Demand-forecast updating (treating noise as trend); (2) Order batching (min order quantities/truckloads); (3) Lead-time multiplication of safety stock; (4) Shortage gaming / rationing panic. Each tier amplifies variance upstream."
+  },
+  {
+    "id": "NOVA-549",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EXPERT",
+    "question": "Why do randomized controlled trials (RCTs) solve confounding variables (like rich people buying more organic food AND living longer), whereas simple observational correlations cannot—and name ONE real-world limitation where even an RCT can mislead?",
+    "skill_tested": "RCT randomization vs external-validity / attrition limits",
+    "evaluation_criteria": "Randomization balances BOTH observed and unobserved confounders probabilistically across treatment/control groups so only the intervention differs systematically. Limitations: external validity (trial volunteers != real-world population), non-adherence/attrition bias, Hawthorne effect, or short duration missing rare late harms."
+  },
+  {
+    "id": "NOVA-550",
+    "category_number": 11,
+    "category": "CAUSE AND EFFECT",
+    "difficulty": "EXPERT",
+    "question": "A city bans plastic shopping bags to cut plastic waste. Six months later, plastic bag litter drops 70%, BUT purchases of thick disposable plastic trash liners jump 40%, and cotton tote production (high water/carbon footprint) surges. Evaluate this causal policy outcome cleanly.",
+    "skill_tested": "Policy substitution & lifecycle unintended consequences",
+    "evaluation_criteria": "Ban cut single-use checkout bag litter (−70%, primary target met), while causing substitution toward heavier purchased plastic trash bags (people previously reused grocery bags as bin liners!) and higher upfront manufacturing footprint for reusable cotton totes (requiring dozens/hundreds of reuses to break even environmentally)."
+  }
+]

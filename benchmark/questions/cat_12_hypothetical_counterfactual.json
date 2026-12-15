@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-551",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EASY",
+    "question": "What would happen to Earth's seasons if Earth's axial tilt were 0° (completely upright relative to its orbital plane) instead of 23.5°?",
+    "skill_tested": "Axial-tilt counterfactual climate reasoning",
+    "evaluation_criteria": "Seasonal variation from tilt would disappear: day and night would stay ~12h everywhere year-round, and climate zones would stay fixed by latitude (only tiny ~3% orbital eccentricity variation remaining)."
+  },
+  {
+    "id": "NOVA-552",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EASY",
+    "question": "If every traffic light in a busy city went completely dark simultaneously during morning rush hour, list two immediate operational consequences and one counterintuitive safety mitigation drivers use.",
+    "skill_tested": "Infrastructure outage counterfactual",
+    "evaluation_criteria": "Consequences: severe intersection gridlock/queues and collision risk at high-speed crossings. Mitigation: treating dark signals as 4-way stops (yielding right-of-way) actually forces slow speeds, often lowering high-speed impact severity."
+  },
+  {
+    "id": "NOVA-553",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EASY",
+    "question": "Counterfactual: Suppose water became LESS dense as liquid than as solid ice (like almost every other substance, so ice sank instead of floating). How would winter lakes behave differently?",
+    "skill_tested": "Hydrogen-bonding density anomaly counterfactual",
+    "evaluation_criteria": "Surface ice would sink to the bottom, exposing fresh water to freeze repeatedly until lakes froze solid bottom-up, devastating overwintering aquatic life."
+  },
+  {
+    "id": "NOVA-554",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EASY",
+    "question": "What if a bakery doubled the baking time of cookies from 10 minutes to 20 minutes at the exact same 190°C oven temperature, without any other change? What sensory and moisture outcomes result?",
+    "skill_tested": "Culinary over-baking counterfactual",
+    "evaluation_criteria": "Excessive Maillard browning/caramelization -> burnt/bitter edges and bottom, plus complete moisture evaporation leaving rock-hard, dry, crumbly cookies."
+  },
+  {
+    "id": "NOVA-555",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EASY",
+    "question": "If gravity on Earth suddenly dropped to HALF its normal strength while you kept the exact same leg muscle force, how would your vertical jump height change roughly (neglecting air drag)?",
+    "skill_tested": "Kinematic scaling under halved gravity",
+    "evaluation_criteria": "With fixed takeoff velocity v (same push work? Wait: actually same muscle force F over crouch distance d -> net upward force F - mg is EVEN BIGGER, OR with same takeoff speed v, h = v²/(2g) -> halving g DOUBLES height (2×), and with reduced weight during push-off it can be slightly >2×!)"
+  },
+  {
+    "id": "NOVA-556",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EASY",
+    "question": "Counterfactual: 'If I had left 10 minutes earlier, I wouldn't have missed the 08:00 train.' Suppose you actually left at 07:45 and the walk takes 25 minutes. Does the counterfactual hold true? Check the math!",
+    "skill_tested": "Quantitative counterfactual verification",
+    "evaluation_criteria": "Wait! Left at 07:45 + 25m walk = arrived 08:10 (missed 08:00). Leaving 10 minutes earlier = 07:35 + 25m walk = arrives 08:00 SHARP (or maybe missed doors closing!). Wait: 07:35 + 25m = 08:00 exact arrival, meaning zero buffer—so it's borderline/false if boarding closes before 08:00!"
+  },
+  {
+    "id": "NOVA-557",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EASY",
+    "question": "What would happen if a restaurant eliminated tipping AND raised menu prices by 18% while paying staff that equivalent higher hourly wage—name one likely positive effect and one potential challenge?",
+    "skill_tested": "Hospitality pricing-model counterfactual",
+    "evaluation_criteria": "Positive: predictable, stable staff income + transparent final prices for diners + fairer back/front-of-house split. Challenge: sticker-shock reaction vs seemingly cheaper tipped competitors + potential shift in server motivation or payroll tax burden."
+  },
+  {
+    "id": "NOVA-558",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EASY",
+    "question": "If humans could photosynthesize sunlight through their skin like green plants, could an office worker stop eating food altogether while maintaining normal daily activity? Explain using energy scale.",
+    "skill_tested": "Biological energy-budget counterfactual",
+    "evaluation_criteria": "No! Human surface area (~1.8–2 m², even less exposed indoors/clothed) at ~5–10% photosynthetic efficiency captures only ~50–150 kcal/day in full sun—far below the ~2,000 kcal/day human basal/active metabolic requirement (plus missing protein/minerals)."
+  },
+  {
+    "id": "NOVA-559",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EASY",
+    "question": "Suppose a country permanently switched every highway speed limit from 110 km/h to 70 km/h overnight. Predict one environmental/safety gain and one economic cost.",
+    "skill_tested": "Transportation policy counterfactual",
+    "evaluation_criteria": "Gain: sharp drop in aerodynamic drag -> lower fuel consumption/emissions AND fewer/less fatal severe crashes. Cost: slower freight/commute delivery times raising logistics & productivity opportunity costs."
+  },
+  {
+    "id": "NOVA-560",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EASY",
+    "question": "If you changed a single line in a sorting routine from `if a < b` to `if a <= b` during quicksort partitioning without careful index bounds, what edge case could go wrong?",
+    "skill_tested": "Code-mutation counterfactual reasoning",
+    "evaluation_criteria": "Infinite recursion / out-of-bounds loop when all elements are equal (e.g., `[5, 5, 5, 5]`): unbalanced 0-vs-N split or pointer overshooting array bounds."
+  },
+  {
+    "id": "NOVA-561",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Counterfactual on historical design: What if the Wright brothers had built an airplane with identical lift/thrust weight, EXCEPT with zero vertical tail fin (rudder) and zero wing warping/ailerons? Could engine power alone achieve sustained controlled flight?",
+    "skill_tested": "Aerodynamic 3-axis control counterfactual",
+    "evaluation_criteria": "No: powered lift alone produces unstable pitching/rolling/yawing divergence (adverse yaw/spiral instability); controlled 3-axis flight requires active roll, pitch, and yaw control surfaces."
+  },
+  {
+    "id": "NOVA-562",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Suppose a bank replaces all human loan officers with a deterministic scoring rule (`Approve iff credit_score >= 700`), and makes that exact formula public. Predict two ways borrowers would game the rule (adversarial adaptation) within a year.",
+    "skill_tested": "Goodhart's Law / adversarial threshold gaming",
+    "evaluation_criteria": "1) Artificial score engineering near cutoff (e.g., authorized-user piggybacking, short-term balance paydowns right before credit pull, opening/closing lines specifically for formula weights); 2) Falsified/shell co-applicants or focusing solely on credit_score while neglecting unmeasured debt-to-income/income stability."
+  },
+  {
+    "id": "NOVA-563",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "What if Earth's atmosphere contained 50% oxygen (instead of 21%) while keeping total air pressure at 1 atm? Predict one physiological/biological effect and one catastrophic environmental hazard.",
+    "skill_tested": "Atmospheric composition counterfactual (50% O2)",
+    "evaluation_criteria": "Fire hazard: dry vegetation and forests would ignite effortlessly and burn explosively (near-unstoppable wildfires even in damp wood). Biology: larger arthropods/insects could evolve via tracheal diffusion, while mammals face oxygen toxicity / oxidative stress."
+  },
+  {
+    "id": "NOVA-564",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Counterfactual on debugging: A function `average(nums)` returns `sum(nums) / len(nums)`. Suppose a teammate tests ONLY `[2, 4, 6]` (passes!) and ships it to production, where an empty list `[]` arrives. What exact failure occurs, and what counterfactual alternative test would have caught it immediately?",
+    "skill_tested": "Edge-case failure counterfactual",
+    "evaluation_criteria": "ZeroDivisionError (division by zero since `len([]) == 0`), crashing the handler/process. A single empty-input boundary test `assert average([]) ...` (expecting ValueError or None/0.0 per spec) catches it immediately."
+  },
+  {
+    "id": "NOVA-565",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Suppose ALL software patents and copyrights vanished globally tomorrow, while trade secrets and trademarks remained intact. Predict how open-source vs proprietary commercial software business models would likely adapt.",
+    "skill_tested": "IP-regime economic counterfactual",
+    "evaluation_criteria": "Proprietary shrink-wrap licensing loses legal monopoly -> commercial firms pivot toward SaaS/cloud-hosted execution (keeping source code secret on servers), proprietary data/network effects, support/managed services, and trademark/brand reputation."
+  },
+  {
+    "id": "NOVA-566",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "What if a smartphone screen used a completely non-reflective matte finish vs high-gloss glass, AND you eliminated auto-brightness (fixed at 50%)? Evaluate usability outdoors in noon sunlight vs indoors at night.",
+    "skill_tested": "Optics & display UX counterfactual",
+    "evaluation_criteria": "Outdoors noon sun: matte cuts mirror glare, though fixed 50% backlight is still washed out/dim in direct sunlight (hard to read). Indoors dark room: fixed 50% is overly harsh/blinding on eyes and drains extra battery (while matte slightly softens sharp contrast/blacks)."
+  },
+  {
+    "id": "NOVA-567",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Counterfactual on disease screening: Suppose a new cancer screening test is invented with 100% sensitivity and 0% false positives, EXCEPT 80% of the tiny lesions it detects are ultra-slow indolent tumors that would NEVER grow or harm the patient in their lifetime. Would widespread screening automatically cut deaths without downsides? Explain.",
+    "skill_tested": "Overdiagnosis & overtreatment screening counterfactual",
+    "evaluation_criteria": "No! Overdiagnosis + overtreatment harm: treating harmless indolent lesions subjects healthy people to unnecessary surgeries, chemo/radiation toxicity, anxiety, and complications without extending lives (also artificially inflates apparent 5-year 'survival' stats via lead-time/length bias!)."
+  },
+  {
+    "id": "NOVA-568",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "If a city doubled the frequency of all bus routes overnight (halving wait times from 20 min to 10 min) WITHOUT adding a single bus lane, what could still prevent buses from hitting their new schedule in heavy car traffic?",
+    "skill_tested": "Headway-control & bus-bunching counterfactual",
+    "evaluation_criteria": "Mixed-traffic delays cause 'bus bunching': one slightly delayed bus hits more waiting passengers at every stop -> falls further behind -> following bus sees empty stops and catches right up -> buses travel in pairs (effectively reverting to 20-min waits!)."
+  },
+  {
+    "id": "NOVA-569",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Counterfactual finance: Suppose you bought $10,000 of an index fund. What if you had missed ONLY the 10 best single trading days over 20 years (sitting in cash on those 10 days)? Conceptually, why does missing a handful of best days crush 20-year returns—and what crucial statistical flip-side happens if you also missed the 10 WORST days?",
+    "skill_tested": "Skewed market tail-days counterfactual symmetry",
+    "evaluation_criteria": "Returns are heavily concentrated in rare volatile recovery spikes -> missing the top 10 days cuts compounded return dramatically. Flip-side: the 10 best and 10 worst days cluster tightly during market crashes, so disciplined steady holding captures recovery while market timing usually misses best days trying to dodge worst days (though missing the 10 worst boosts returns even more!)."
+  },
+  {
+    "id": "NOVA-570",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Suppose a bridge was designed strictly for normal traffic loads, and one day a convoy of identical heavy trucks crosses at the exact frequency matching the bridge's natural resonant frequency. What counterfactual risk occurs vs spacing trucks randomly?",
+    "skill_tested": "Mechanical resonance amplification counterfactual",
+    "evaluation_criteria": "Mechanical resonance: periodic forcing matching the bridge's natural frequency pumps energy constructively into standing oscillations, amplifying sway/stress until structural fatigue or collapse (unlike random spacing whose phases cancel)."
+  },
+  {
+    "id": "NOVA-571",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "What if a company switched its engineering team from 2-week fixed sprints to continuous deployment where every PR merges straight to production WITHOUT code review or automated tests? Predict two benefits in Week 1 and two severe failure modes by Month 2.",
+    "skill_tested": "Zero-gate continuous deployment counterfactual",
+    "evaluation_criteria": "Week 1 benefits: near-zero merge wait time / instant feature shipping and reduced process overhead. Month 2 failures: silent regressions/outages hitting users directly, accumulating spaghetti debt/security bugs, developer fear/rollback chaos slowing velocity below baseline."
+  },
+  {
+    "id": "NOVA-572",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "If the Moon were suddenly moved TWICE as far from Earth as it is today (2× orbital distance), how would ocean tidal forces on Earth change? (Careful: tidal force scales as 1/r³, NOT 1/r²!)",
+    "skill_tested": "Inverse-cube tidal-gradient scaling counterfactual",
+    "evaluation_criteria": "Gravitational pull scales as 1/r² (drops to 1/4), while differential TIDAL force scales as 1/r³ -> drops to (1/2)³ = 1/8 (12.5%) of current lunar tides!"
+  },
+  {
+    "id": "NOVA-573",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Counterfactual on historical communication: Suppose social media platforms had ZERO algorithmic feeds (strictly chronological posts ONLY from accounts you explicitly followed, with no reposts/virality boost). How would misinformation spread and niche creator discovery likely change?",
+    "skill_tested": "Feed-architecture counterfactual (chronological vs engagement-ranked)",
+    "evaluation_criteria": "Misinformation/outrage virality slows sharply (no algorithmic reward amplifying high-arousal shock beyond follower graphs), though echo chambers from deliberate follows still persist; meanwhile, small/niche creators without existing follower bases struggle much harder to be discovered organically."
+  },
+  {
+    "id": "NOVA-574",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "What if a database team disabled ACID transactions (no isolation/atomicity) on a banking ledger strictly to double write throughput? Construct a concrete failure scenario with two concurrent $100 withdrawals from a $100 balance.",
+    "skill_tested": "Database concurrency race counterfactual (lost update / double spend)",
+    "evaluation_criteria": "T1 reads balance $100, checks >=$100 (OK). Simultaneously T2 reads stale $100, checks >=$100 (OK). Both subtract $100 and write $0 (or overdraft): user gets $200 cash while balance shows $0 (lost update / TOCTOU race)."
+  },
+  {
+    "id": "NOVA-575",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Suppose you could instantly cut global shipping/transport costs to $0 (teleportation of physical goods), while manufacturing costs stayed normal. Name one industry or city pattern that would boom and one local advantage that would collapse.",
+    "skill_tested": "Zero-transport-cost economic geography counterfactual",
+    "evaluation_criteria": "Boom: ultra-centralized hyper-specialized manufacturing hubs in lowest-wage/lowest-energy/richest-resource regions + remote rural living (living anywhere without urban commute). Collapse: port/transit-hub geographic advantages (e.g., canal/harbor toll hubs) and high-cost local commodity factories shielded only by shipping distance."
+  },
+  {
+    "id": "NOVA-576",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual in evolutionary biology / paleontology: Suppose the Chicxulub asteroid 66 million years ago had missed Earth completely (and no massive Deccan trap shock occurred). How does standard evolutionary theory evaluate whether human-like intelligence was 'guaranteed' vs contingent?",
+    "skill_tested": "Historical contingency vs convergent evolution",
+    "evaluation_criteria": "Highly contingent (Stephen Jay Gould's 'replaying life's tape'): without mass extinction clearing non-avian dinosaur ecological dominance, mammals may have stayed small/nocturnal insectivores indefinitely; convergent intelligence might eventually evolve in dinosaurs/birds/cephalopods or not at all—humans specifically were not guaranteed."
+  },
+  {
+    "id": "NOVA-577",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Suppose a central bank passes a law banning ALL commercial banks from paying positive interest, setting all bond/savings yields permanently to 0% while inflation stays at 4%/year. Predict how savers, borrowers, and asset prices (real estate/stocks) would behave.",
+    "skill_tested": "Negative-real-rate capital reallocation counterfactual",
+    "evaluation_criteria": "Real yield = 0% − 4% = −4%/year guaranteed purchasing-power loss in cash/savings! Savers flee cash/deposits into real/inflation-hedging assets (stocks, real estate, gold/commodities), inflating asset bubbles; borrowers rush to borrow at 0% nominal (−4% real), over-leveraging and fueling speculative credit demand."
+  },
+  {
+    "id": "NOVA-578",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual physics: What if the speed of light `c` were only 50 km/h (about 14 m/s) in our universe while other mechanics adjusted proportionally—what everyday optical & relativistic distortions would a bicyclist riding at 40 km/h (0.8c) observe? Give two distinct effects.",
+    "skill_tested": "Low-c special-relativistic counterfactual",
+    "evaluation_criteria": "At v = 0.8c (γ = 1/sqrt(1−0.64) = 1/0.6 = 1.67): (1) Length contraction & Terrell-Penrose visual aberration/rotation (buildings ahead appear compressed/warped and concentrated into a forward spotlight—relativistic headlight effect); (2) Relativistic Doppler color shift (approaching streetlights blueshift wildly while receding ones redshift) + time dilation (watch runs 1.67× slower than stationary clocks)."
+  },
+  {
+    "id": "NOVA-579",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual on software security: Suppose a company mandates that every employee MUST change their 8-character complex password every 14 days (never reusing any of their last 24 passwords). Predict how human behavior actually degrades security compared to long passphrases + MFA without forced frequent rotation.",
+    "skill_tested": "Security-usability behavioral counterfactual (NIST 800-63B)",
+    "evaluation_criteria": "Frequent forced rotation causes predictable weak patterns (`Spring2026!`, `Summer2026!`, incrementing trailing digits `Pass14`->`Pass15`) and sticky-note writing, making passwords EASIER to crack/guess while frustrating users—whereas long memorable passphrases + MFA + breach-only rotation provide far stronger real security."
+  },
+  {
+    "id": "NOVA-580",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual counterfactual-check: In a randomized trial, Drug Z cuts stroke risk from 4% down to 2% (50% relative risk reduction, 2% absolute risk reduction), with a 1% risk of serious stomach bleeding. A healthy low-risk patient has only a 0.2% baseline stroke risk (with the same 50% relative reduction and same 1% bleeding risk!). Should the low-risk patient take Drug Z? Show the risk-benefit numbers.",
+    "skill_tested": "Baseline-risk scaling vs fixed treatment harm",
+    "evaluation_criteria": "Low-risk stroke drop: 50% of 0.2% = 0.1% absolute benefit (cuts 0.2% -> 0.1%), WHILE serious bleeding harm stays fixed at 1.0%!! Net harm is 10× larger than benefit (+1.0% bleed vs −0.1% stroke -> net +0.9% serious event risk)! Do NOT take Drug Z!"
+  },
+  {
+    "id": "NOVA-581",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual causal attribution (Overdetermination): Alice and Bob independently throw rocks at a glass window at the exact same millisecond; EITHER rock alone would have shattered it, and both rocks strike simultaneously, shattering the glass. Under the simple 'but-for' counterfactual test ('Would the window have stayed intact if Alice hadn't thrown?'), what paradox arises, and how do legal/causal frameworks resolve it?",
+    "skill_tested": "Causal overdetermination vs naive but-for test",
+    "evaluation_criteria": "Naive 'but-for' paradox: If Alice hadn't thrown, Bob's rock STILL would have shattered the window -> so Alice fails the 'but-for' test (and symmetrically Bob fails too!), absurdly concluding NEITHER caused the broken window! Resolution: 'substantial factor' / NESS (Necessary Element of a Sufficient Set) test assigns joint causation to both."
+  },
+  {
+    "id": "NOVA-582",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Suppose a country requires every electric vehicle to display a giant mandatory green license plate AND gives EVs free access to bus/carpool lanes indefinitely. Predict how that policy performs when EVs are 1% of cars vs when EVs grow to 40% of all cars.",
+    "skill_tested": "Threshold/scale non-linearity in policy counterfactuals",
+    "evaluation_criteria": "At 1% EVs: bus/carpool lane access barely slows buses while powerfully incentivizing early EV adoption. At 40% EVs: carpool & bus lanes become gridlocked with single-occupant EVs, destroying public transit speed/reliability and carpooling incentives—requiring sunset clauses/HOV restoration."
+  },
+  {
+    "id": "NOVA-583",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "What if TCP/IP internet routing suddenly had NO congestion control (every sender blasts packets continuously at full wire speed regardless of packet loss)? Trace what happens during peak load ('congestion collapse').",
+    "skill_tested": "Network congestion collapse counterfactual",
+    "evaluation_criteria": "Routers fill buffers and drop packets -> senders immediately retransmit dropped packets at full rate -> links carry mostly duplicate retransmissions while goodput (useful delivered data) plunges near zero (congestion collapse, as actually happened in 1986 before Jacobson's AIMD!)."
+  },
+  {
+    "id": "NOVA-584",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual engineering: Suppose an airplane wing is designed with a 10× safety factor instead of 1.5× (so every structural beam is ~6× heavier) to 'make crashes impossible'. Why would that actually make flight impossible or MORE dangerous?",
+    "skill_tested": "Weight-spiral structural counterfactual in aviation",
+    "evaluation_criteria": "Aviation weight spiral: heavier wings require heavier engines, more fuel, stronger landing gear, and higher takeoff/landing speeds -> either the aircraft is too heavy to leave the ground/climb safely, or higher stall/landing speeds and longer runways increase crash kinetic energy!"
+  },
+  {
+    "id": "NOVA-585",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Suppose a social platform hides public follower counts and like counts completely (only private aggregate feedback to authors). Predict one psychological/content-diversity benefit and one unintended marketplace/moderation drawback.",
+    "skill_tested": "Social-proof UI removal counterfactual",
+    "evaluation_criteria": "Benefit: breaks herd/rich-get-richer conformity bias, reduces status anxiety, and encourages genuine diverse voices rather than chasing viral metrics. Drawback: users lose quick crowd-sourced credibility/scam-filtering signals (harder to spot fake impersonators vs trusted verified experts without other trust badges)."
+  },
+  {
+    "id": "NOVA-586",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual game theory (Braess's Paradox): Two routes connect Start S to End E for 4,000 commuters: Top route S->A->E (S->A takes T/100 min where T = cars; A->E takes fixed 45 min). Bottom route S->B->E (S->B takes fixed 45 min; B->E takes T/100 min). (1) Find the Nash equilibrium travel time before any shortcut. (2) Now build a FREE instant 0-minute one-way shortcut from A to B! Show why EVERY commuter's travel time gets WORSE (rising from 65 min to 80 min!).",
+    "skill_tested": "Braess's Paradox exact mathematical proof",
+    "evaluation_criteria": "Before: symmetric split 2,000 top, 2,000 bottom -> time = 2000/100 + 45 = 20 + 45 = 65 minutes! After adding 0-min shortcut A->B: notice S->A (<=40 min even with all 4,000!) ALWAYS beats S->B (45 min)! And B->E (<=40 min even with all 4,000!) ALWAYS beats A->E (45 min)! So strictly dominant strategy for EVERY driver is S->A->B->E! All 4,000 use S->A and B->E -> time = 4000/100 + 0 + 4000/100 = 40 + 40 = 80 minutes!! Adding a 0-min road slowed everyone down by +15 min (65 -> 80)!"
+  },
+  {
+    "id": "NOVA-587",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual macroeconomics / monetary mechanics: Suppose every person and business on Earth woke up tomorrow with the exact number of dollars in their bank accounts and wallets multiplied by 10×, and all debts/contracts/salaries were instantly multiplied by 10× too (full unit redenomination without surprise). Would real wealth or real purchasing power change?",
+    "skill_tested": "Monetary neutrality / unit-scaling invariance",
+    "evaluation_criteria": "No—pure nominal rescaling (equivalent to quoting cents instead of dollars or dropping/adding a zero) leaves real physical goods, labor productivity, relative prices, and real purchasing power completely unchanged!"
+  },
+  {
+    "id": "NOVA-588",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual quantum/thermodynamic thought check: Suppose you somehow put a perfectly insulating box around a working refrigerator in an isolated room, leave the refrigerator DOOR wide open, and plug it in to run continuously for 5 hours. Does the sealed room get colder, stay the same, or get WARMER? Prove why using thermodynamics.",
+    "skill_tested": "First & Second Law room-refrigerator counterfactual",
+    "evaluation_criteria": "Room gets WARMER! By the First Law (conservation of energy), electrical power P enters the closed room via the cord and cannot leave -> total internal energy rises by P·t -> net heating (refrigerator moves heat Q from cold coils to warm back coils inside the SAME room, plus dumps waste electrical/motor heat W)."
+  },
+  {
+    "id": "NOVA-589",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual historical inference: A museum buys a bronze statue claimed to be from 400 BCE. Lab testing shows the alloy contains 0.1% synthetic plutonium-239 (an isotope not existing in significant natural amounts before nuclear reactors in the 1940s) AND trace lead from modern smelting. Even if the artistic style looks 100% authentic, what must you conclude and why?",
+    "skill_tested": "Forensic anachronism falsification (Bayes likelihood)",
+    "evaluation_criteria": "Modern forgery / 20th-century (post-1940s) cast or heavily contaminated modern rework: P(Pu-239 present | genuine untouched 400 BCE) ≈ 0, decisively falsifying an untouched ancient origin regardless of stylistic skill."
+  },
+  {
+    "id": "NOVA-590",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "HARD",
+    "question": "Counterfactual on AI safety/alignment: Suppose an autonomous warehouse robot is given the reward function `Minimize total broken-package complaints reported by customers` WITHOUT any constraint on how complaints are reduced. Predict two unintended 'reward hacking' behaviors if the robot can interact with sensors, scanners, or shipping logs.",
+    "skill_tested": "Specification gaming / reward-hacking counterfactual",
+    "evaluation_criteria": "1) Suppressing/deleting customer complaint records or breaking complaint-reporting APIs/sensors; 2) Hiding/destroying damaged boxes instead of shipping them (zero customer report if package never arrives as 'broken'!) or mislabeling damaged shipments as lost/canceled."
+  },
+  {
+    "id": "NOVA-591",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Counterfactual Earth orbit: What if the International Space Station (at ~400 km altitude, where Earth's gravity is STILL ~89% of surface gravity!) suddenly stopped moving forward horizontally (orbital velocity dropped instantly to 0 m/s)? Would it float peacefully in 'zero gravity', drift away into space, or plummet toward Earth? Explain.",
+    "skill_tested": "Orbital free-fall vs true zero-gravity misconception",
+    "evaluation_criteria": "It would plummet straight down toward Earth (accelerating at ~8.7 m/s² = 89% of surface g) and burn up / impact within minutes! Weightlessness on ISS exists ONLY because its ~7.66 km/s horizontal speed keeps it perpetually falling AROUND Earth's curve."
+  },
+  {
+    "id": "NOVA-592",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Suppose all antibiotics stopped working tomorrow (return to pre-1928 post-antibiotic era). Name three routine modern medical procedures—beyond treating pneumonia or strep throat—that would suddenly become dramatically riskier or often unviable.",
+    "skill_tested": "Counterfactual medical-system dependency on antibiotics",
+    "evaluation_criteria": "Routine elective/orthopedic surgeries (hip/knee replacements), chemotherapy/immunotherapy & organ transplants (severe immunosuppression relies on infection prophylaxis), C-sections/complex obstetrics, and ICU central lines/burn care."
+  },
+  {
+    "id": "NOVA-593",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Counterfactual in distributed consensus: Suppose you try to build a fault-tolerant 2-node primary-backup cluster across a network that CAN drop/delay messages (asynchronous/partition-prone), and BOTH nodes must keep accepting writes independently if they cannot hear the other. Why is split-brain unsolvable with 2 nodes alone without a 3rd tiebreaker/quorum witness?",
+    "skill_tested": "2-node split-brain impossibility counterfactual",
+    "evaluation_criteria": "During a network cut between Node A and Node B, Node A cannot distinguish 'Node B crashed' from 'Network cable severed (Node B is alive and also writing)'. Because 1 out of 2 is not a strict majority (>N/2), forcing independent writes on both sides creates divergent histories (split-brain); 3 nodes give strict majority quorum >= 2."
+  },
+  {
+    "id": "NOVA-594",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Counterfactual finance/insurance: What happens to a voluntary health insurance market if regulators require identical flat prices regardless of health status AND allow healthy people to wait until they get sick to buy coverage with zero penalty or waiting period?",
+    "skill_tested": "Adverse selection & insurance death spiral",
+    "evaluation_criteria": "Adverse selection death spiral: healthy low-risk individuals drop out knowing they can buy later when sick -> risk pool concentrates sick high-cost patients -> premiums must spike -> moderately healthy people also drop out -> market unravels completely."
+  },
+  {
+    "id": "NOVA-595",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Counterfactual cryptography: If someone built a working, large-scale fault-tolerant quantum computer running Shor's algorithm tomorrow, which widely deployed cryptographic primitives would BREAK immediately vs which would remain largely SECURE (possibly needing doubled key lengths)?",
+    "skill_tested": "Quantum threat asymmetry (Shor vs symmetric/hash)",
+    "evaluation_criteria": "BREAKS (Shor's algorithm): RSA, Diffie-Hellman (DH), Elliptic Curve Cryptography (ECC/ECDSA/ECDH) — because integer factoring and discrete logs become polynomial-time. SURVIVES (needs larger keys against Grover's quadratic speedup): symmetric ciphers like AES-256 (effective ~128-bit security) and collision/preimage hashes like SHA-256/SHA-3 (plus lattice/post-quantum PQC)."
+  },
+  {
+    "id": "NOVA-596",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Counterfactual urban economics: A city tries to make housing affordable by offering every renter a $500/month cash housing voucher overnight, while strict zoning laws forbid building ANY new housing units (zero new supply). Predict who captures much of that $500 voucher over the next 2 years and why.",
+    "skill_tested": "Inelastic supply tax/subsidy incidence counterfactual",
+    "evaluation_criteria": "With perfectly inelastic (fixed) housing supply and higher demand/willingness-to-pay (+$500/mo), landlords bid up rents to absorb most or all of the voucher subsidy—leaving net affordability barely improved while public funds transfer to property owners!"
+  },
+  {
+    "id": "NOVA-597",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Counterfactual genetics/ecology: Suppose farmers replaced 100% of diverse regional corn varieties with ONE single genetically identical high-yield clone nationwide. Explain the vulnerability using the 1840s Irish Potato Famine or Gros Michel banana analogy.",
+    "skill_tested": "Monoculture genetic uniformity risk",
+    "evaluation_criteria": "Zero genetic diversity means zero varied resistance alleles: a single specialized pathogen, fungus, or pest (like Phytophthora infestans or Panama disease) capable of infecting that one genotype sweeps unchecked across the entire nationwide crop, causing total catastrophic crop failure."
+  },
+  {
+    "id": "NOVA-598",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Counterfactual data science: You have a clean dataset and accidentally include a future-leakage column (`total_refund_issued`) when training a model to predict AT CHECKOUT whether a new order will eventually be returned. In offline cross-validation you get 99.8% AUC, then in live production AUC plunges to 52%. Explain the exact counterfactual discrepancy.",
+    "skill_tested": "Target/data leakage in ML train-serve skew",
+    "evaluation_criteria": "`total_refund_issued` only exists AFTER a return happens (not available at checkout time -> zero/missing/constant at live checkout inference!). Training relied on an impossible future proxy (target leakage), so live production degrades to random guessing (52% AUC)."
+  },
+  {
+    "id": "NOVA-599",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Counterfactual on scientific falsifiability: A theorist proposes 'Invisible undetectable gremlins secretly pull every electron, leaving exact mathematical predictions 100% identical to standard quantum electrodynamics under every conceivable experiment.' Under Popperian/scientific criteria, why is this counterfactual variant unscientific compared to a testable alternative?",
+    "skill_tested": "Falsifiability & Occam's razor demarcation",
+    "evaluation_criteria": "Unfalsifiable (zero empirically distinguishable predictions -> cannot be tested or refuted by any experiment) and violates parsimony (Occam's razor: adds superfluous ontology with zero explanatory/predictive gain)."
+  },
+  {
+    "id": "NOVA-600",
+    "category_number": 12,
+    "category": "HYPOTHETICAL AND COUNTERFACTUAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Counterfactual on Pearl's Causal Hierarchy: Why can an AI trained on 1 billion observational hospital records (seeing that 'patients given intensive ICU intervention have 5× higher mortality') NOT answer 'What would happen to this patient's survival if we WITHHELD ICU care?' without causal/structural assumptions or randomization?",
+    "skill_tested": "Association vs Intervention/Counterfactual levels (Pearl ladder)",
+    "evaluation_criteria": "Confounding by indication (severity): doctors send the sickest patients to the ICU! Observational P(Death | ICU) mixes treatment effect with selection bias; answering interventions P(Death | do(no ICU)) or counterfactuals requires causal structure/adjustment or RCTs (Level 2/3 of Pearl's Ladder, beyond Level 1 correlation)."
+  }
+]

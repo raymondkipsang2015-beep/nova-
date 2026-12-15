@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-201",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EASY",
+    "question": "Calculate: 478 + 365 - 194.",
+    "skill_tested": "Multi-digit addition and subtraction",
+    "evaluation_criteria": "478 + 365 = 843; 843 - 194 = 649."
+  },
+  {
+    "id": "NOVA-202",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EASY",
+    "question": "What is 15% of 240?",
+    "skill_tested": "Basic percentage calculation",
+    "evaluation_criteria": "0.15 × 240 = 36."
+  },
+  {
+    "id": "NOVA-203",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EASY",
+    "question": "A recipe for 4 servings uses 300 g of flour. How much flour is needed for 10 servings?",
+    "skill_tested": "Direct proportional scaling",
+    "evaluation_criteria": "300 / 4 = 75 g per serving; 75 × 10 = 750 g."
+  },
+  {
+    "id": "NOVA-204",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EASY",
+    "question": "Convert the fraction 7/8 to a decimal and a percentage.",
+    "skill_tested": "Fraction-decimal-percentage conversion",
+    "evaluation_criteria": "7 ÷ 8 = 0.875 = 87.5%."
+  },
+  {
+    "id": "NOVA-205",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EASY",
+    "question": "Divide $180 among three people in the ratio 1 : 2 : 3. How much does each person receive?",
+    "skill_tested": "Ratio sharing calculation",
+    "evaluation_criteria": "Total parts = 6; 1 part = $30 -> $30, $60, and $90."
+  },
+  {
+    "id": "NOVA-206",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EASY",
+    "question": "If a notebook costs $4.75 and you buy 6 of them, how much change do you get from a $50 bill (no tax)?",
+    "skill_tested": "Decimal multiplication and subtraction",
+    "evaluation_criteria": "6 × 4.75 = $28.50; 50 - 28.50 = $21.50."
+  },
+  {
+    "id": "NOVA-207",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EASY",
+    "question": "Compute: 3/4 + 2/5. Give the exact simplified fraction.",
+    "skill_tested": "Unlike-denominator fraction addition",
+    "evaluation_criteria": "Common denominator 20: 15/20 + 8/20 = 23/20 (or 1 3/20)."
+  },
+  {
+    "id": "NOVA-208",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EASY",
+    "question": "A shirt originally priced at $60 is discounted by 25%. What is the sale price?",
+    "skill_tested": "Percentage discount calculation",
+    "evaluation_criteria": "25% of $60 = $15; $60 - $15 = $45."
+  },
+  {
+    "id": "NOVA-209",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EASY",
+    "question": "What is the average (arithmetic mean) of 14, 22, 18, 30, and 16?",
+    "skill_tested": "Arithmetic mean computation",
+    "evaluation_criteria": "Sum = 100; 100 / 5 = 20."
+  },
+  {
+    "id": "NOVA-210",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EASY",
+    "question": "Evaluate respecting order of operations: 8 + 12 ÷ 4 × 3 − 2.",
+    "skill_tested": "PEMDAS / BODMAS order of operations",
+    "evaluation_criteria": "12 ÷ 4 = 3; 3 × 3 = 9; 8 + 9 − 2 = 15."
+  },
+  {
+    "id": "NOVA-211",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "An item's price increases from $80 to $100, and then decreases by 20%. What is the final price?",
+    "skill_tested": "Successive percent change trap",
+    "evaluation_criteria": "20% of $100 is $20 -> $100 − $20 = $80 (not $84 or $76)."
+  },
+  {
+    "id": "NOVA-212",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "A store marks up wholesale cost by 40%, then offers a 10% coupon off the retail price. If the wholesale cost is $50, what is the final customer price and the store's net profit percentage on cost?",
+    "skill_tested": "Markup, discount, and margin math",
+    "evaluation_criteria": "Retail = 50 × 1.4 = $70; final price = 70 × 0.9 = $63; profit = $13 on $50 = 26%."
+  },
+  {
+    "id": "NOVA-213",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "You invest $2,000 at 5% annual interest compounded yearly. What is the exact balance after 2 years?",
+    "skill_tested": "Compound interest calculation",
+    "evaluation_criteria": "2000 × 1.05² = 2000 × 1.1025 = $2,205."
+  },
+  {
+    "id": "NOVA-214",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "A bill before tax and tip is $84.00. Tax is 8% (applied to the bill) and you leave an 18% tip calculated on the PRE-TAX bill. What is the total payment?",
+    "skill_tested": "Pre-tax tip + tax calculation",
+    "evaluation_criteria": "Tax = 84 × 0.08 = $6.72; Tip = 84 × 0.18 = $15.12; Total = 84 + 6.72 + 15.12 = $105.84."
+  },
+  {
+    "id": "NOVA-215",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "A machine produces 45 widgets in 36 minutes at a constant rate. How many widgets will it produce in 2 hours 24 minutes?",
+    "skill_tested": "Rate conversion and scaling",
+    "evaluation_criteria": "2h 24m = 144 min; 144 / 36 = 4 batches; 4 × 45 = 180 widgets."
+  },
+  {
+    "id": "NOVA-216",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "Simplify without a calculator: (2^5 × 3^3) ÷ (2^3 × 3^2).",
+    "skill_tested": "Exponent quotient arithmetic",
+    "evaluation_criteria": "2^(5-3) × 3^(3-2) = 2^2 × 3^1 = 4 × 3 = 12."
+  },
+  {
+    "id": "NOVA-217",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "A runner completes 8 km in 38 minutes 24 seconds. What is their average pace in minutes and seconds per kilometer?",
+    "skill_tested": "Base-60 time division",
+    "evaluation_criteria": "38m 24s = 2304 s; 2304 / 8 = 288 s = 4 min 48 sec per km."
+  },
+  {
+    "id": "NOVA-218",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "A store sells 500 g of almonds for $6.50 and a 1.2 kg bag for $14.40. Calculate the price per kilogram for each and state which is cheaper per kg.",
+    "skill_tested": "Unit-rate normalization",
+    "evaluation_criteria": "Small: 6.50 / 0.5 = $13.00/kg. Large: 14.40 / 1.2 = $12.00/kg -> 1.2 kg bag is cheaper by $1.00/kg."
+  },
+  {
+    "id": "NOVA-219",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "What number decreased by 30% equals 112?",
+    "skill_tested": "Reverse percentage calculation",
+    "evaluation_criteria": "0.70 × x = 112 -> x = 112 / 0.70 = 160."
+  },
+  {
+    "id": "NOVA-220",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "Calculate 7/12 − 3/8 + 1/6 as a single reduced fraction.",
+    "skill_tested": "Multi-term fraction arithmetic",
+    "evaluation_criteria": "LCD = 24: 14/24 − 9/24 + 4/24 = 9/24 = 3/8."
+  },
+  {
+    "id": "NOVA-221",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "A car averages 6.5 litres of fuel per 100 km. Fuel costs $1.60 per litre. What is the fuel cost for a 420 km trip?",
+    "skill_tested": "Multi-step unit-consumption cost",
+    "evaluation_criteria": "4.2 × 6.5 = 27.3 L; 27.3 × 1.60 = $43.68."
+  },
+  {
+    "id": "NOVA-222",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "Three workers take 12 days to paint a warehouse at equal constant rates. How many days would 4 workers take at that same individual rate?",
+    "skill_tested": "Inverse proportion (man-days)",
+    "evaluation_criteria": "Total work = 3 × 12 = 36 worker-days; 36 / 4 = 9 days."
+  },
+  {
+    "id": "NOVA-223",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "An employee earns $24/hour for the first 40 hours in a week and 1.5× overtime pay beyond 40 hours. If she works 48 hours this week, what is her gross pay?",
+    "skill_tested": "Overtime tiered wage calculation",
+    "evaluation_criteria": "Base: 40 × 24 = $960; OT: 8 × (24 × 1.5 = 36) = $288; Total = $1,248."
+  },
+  {
+    "id": "NOVA-224",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "If 1 USD = 0.92 EUR and 1 GBP = 1.18 EUR, approximately how many USD equal 230 GBP (rounded to two decimal places)?",
+    "skill_tested": "Cross-currency conversion via bridge unit",
+    "evaluation_criteria": "230 GBP × 1.18 = 271.40 EUR; 271.40 / 0.92 = $295.00 USD."
+  },
+  {
+    "id": "NOVA-225",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "MEDIUM",
+    "question": "Compute the exact difference between 15% of 400 and 40% of 150.",
+    "skill_tested": "Percentage symmetry check",
+    "evaluation_criteria": "15% of 400 = 60; 40% of 150 = 60; difference = 0."
+  },
+  {
+    "id": "NOVA-226",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "A bookstore raises prices by 20% in January, then cuts the new prices by 20% in February. Overall, did prices return to the original level, increase, or decrease, and by what exact percentage?",
+    "skill_tested": "Asymmetric multiplicative percentage change",
+    "evaluation_criteria": "1.20 × 0.80 = 0.96 -> decreased by 4% overall."
+  },
+  {
+    "id": "NOVA-227",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "A tank holds 1,200 litres when full. Pipe A fills it at 25 L/min, while Leak B drains it at 10 L/min whenever water is inside. Starting empty, how long does it take to fill the tank completely?",
+    "skill_tested": "Net flow rate problem",
+    "evaluation_criteria": "Net fill rate = 25 − 10 = 15 L/min; 1,200 / 15 = 80 minutes (1 hour 20 minutes)."
+  },
+  {
+    "id": "NOVA-228",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "You buy a laptop for $1,080 including an 8% sales tax. What was the pre-tax sticker price? (Warning: do NOT just subtract 8% of $1,080.)",
+    "skill_tested": "Tax-inclusive base extraction",
+    "evaluation_criteria": "P × 1.08 = 1080 -> P = 1080 / 1.08 = $1,000."
+  },
+  {
+    "id": "NOVA-229",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "A 40-litre antifreeze mixture is currently 25% antifreeze and 75% water. How many litres of pure (100%) antifreeze must be added to make the mixture 40% antifreeze?",
+    "skill_tested": "Concentration mixing calculation",
+    "evaluation_criteria": "Initial antifreeze = 0.25×40 = 10 L. Let x be added: (10+x)/(40+x) = 0.40 -> 10+x = 16 + 0.4x -> 0.6x = 6 -> x = 10 litres."
+  },
+  {
+    "id": "NOVA-230",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "A store sells apples in bags of 5 for $4 or bags of 8 for $6. You need at least 26 apples. What is the minimum total cost?",
+    "skill_tested": "Integer combination cost optimization",
+    "evaluation_criteria": "Bag of 8 costs $0.75/apple; bag of 5 costs $0.80/apple. Check (3×8 + 1×5 = 29 apples -> 18+4 = $22) vs (2×8 + 2×5 = 26 apples -> 12+8 = $20!) -> $20!"
+  },
+  {
+    "id": "NOVA-231",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "Compute the exact compound annual growth rate (total return and annualized check): An investment grows from $10,000 to $13,310 in exactly 3 years. What is the annual percentage growth rate?",
+    "skill_tested": "Cube-root CAGR arithmetic",
+    "evaluation_criteria": "13,310 / 10,000 = 1.331 = 1.1^3 -> 10% per year."
+  },
+  {
+    "id": "NOVA-232",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "A train 180 meters long travels at 72 km/h. How many seconds does it take to completely cross a 220-meter bridge from the moment the front enters until the rear exits?",
+    "skill_tested": "Relative length & unit conversion",
+    "evaluation_criteria": "Total distance = 180 + 220 = 400 m; 72 km/h = 20 m/s; time = 400 / 20 = 20 seconds."
+  },
+  {
+    "id": "NOVA-233",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "In a sale, all items are 25% off, and loyalty members get an extra 20% off the already discounted price. What is the single equivalent percentage discount?",
+    "skill_tested": "Compounded discount equivalence",
+    "evaluation_criteria": "0.75 × 0.80 = 0.60 paid -> 40% total discount (not 45%)."
+  },
+  {
+    "id": "NOVA-234",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "At a warehouse, 60% of boxes are small and 40% are large. Small boxes weigh 5 kg each and large boxes weigh 15 kg each. What is the average weight per box across the whole warehouse?",
+    "skill_tested": "Weighted average calculation",
+    "evaluation_criteria": "0.60(5) + 0.40(15) = 3 + 6 = 9 kg."
+  },
+  {
+    "id": "NOVA-235",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "A clock gains 4 minutes every 24 hours. If you set it to the exact time at 08:00 AM on Monday, what time does the clock display when the TRUE time is 08:00 AM on Thursday?",
+    "skill_tested": "Linear clock-drift calculation",
+    "evaluation_criteria": "Monday 8 AM to Thursday 8 AM = 3 days = 72 hours. Drift = 3 × 4 = +12 minutes -> displays 08:12 AM."
+  },
+  {
+    "id": "NOVA-236",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "Find the exact sum of the arithmetic series: 7 + 11 + 15 + ... + 83.",
+    "skill_tested": "Arithmetic series summation",
+    "evaluation_criteria": "d = 4; n = (83 − 7)/4 + 1 = 76/4 + 1 = 20 terms; Sum = 20 × (7 + 83)/2 = 20 × 45 = 900."
+  },
+  {
+    "id": "NOVA-237",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "You need to split a $186 restaurant bill among 6 people, EXCEPT one person is celebrating their birthday so the other 5 agree to cover the birthday person's equal 1/6 share evenly. How much does each of the 5 paying friends pay?",
+    "skill_tested": "Equal-cost redistribution",
+    "evaluation_criteria": "Total $186 / 5 paying friends = $37.20 each (equivalently $31 + $31/5 = $37.20)."
+  },
+  {
+    "id": "NOVA-238",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "A farmer has $1,000 to spend buying calves ($120 each) and sheep ($50 each), and wants to spend ALL $1,000 buying at least one of each. What are ALL possible (calves, sheep) counts?",
+    "skill_tested": "Linear Diophantine enumeration",
+    "evaluation_criteria": "120C + 50S = 1000 -> 12C + 5S = 100. 5S is multiple of 5 -> 12C multiple of 5 -> C multiple of 5. Since C>=1, S>=1: C=5 -> 60 + 5S=100 -> S=8! C=10 -> 120 > 100. Only ONE solution: 5 calves and 8 sheep!"
+  },
+  {
+    "id": "NOVA-239",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "A freelancer charges $80/hour, pays 25% of gross revenue in taxes, and spends $400/month on software. How many billable hours must she work in a month to have $3,200 left AFTER taxes and software expenses?",
+    "skill_tested": "Reverse net-income target equation",
+    "evaluation_criteria": "After-tax needed before software? Wait: depends if software is tax-deductible! Assume simple literal wording: 'pays 25% of gross revenue in taxes' -> Net = 0.75×G − 400 = 3200 -> 0.75G = 3600 -> G = 4800 -> 4800/80 = 60 hours!"
+  },
+  {
+    "id": "NOVA-240",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "HARD",
+    "question": "Compute without floating-point rounding error: (0.125 × 64) + (0.375 × 24) − (0.625 × 16).",
+    "skill_tested": "Fraction-substitution exact mental math",
+    "evaluation_criteria": "1/8 × 64 = 8; 3/8 × 24 = 9; 5/8 × 16 = 10 -> 8 + 9 − 10 = 7."
+  },
+  {
+    "id": "NOVA-241",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EXPERT",
+    "question": "A merchant mixes two teas: Brand X costs $12/kg and Brand Y costs $20/kg. He makes 40 kg of a blend and sells it at $18/kg, earning a 20% profit on his blend cost. How many kg of Brand X and Brand Y did he mix?",
+    "skill_tested": "Profit-margin + weighted-mixture system",
+    "evaluation_criteria": "Selling $18 at 20% profit -> cost = 18 / 1.20 = $15/kg. For 40 kg total: 12x + 20(40−x) = 15×40 = 600 -> 800 − 8x = 600 -> 8x = 200 -> x = 25 kg of X, y = 15 kg of Y."
+  },
+  {
+    "id": "NOVA-242",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EXPERT",
+    "question": "How many trailing zeros are at the end of 100! (100 factorial)? Show the exact calculation.",
+    "skill_tested": "Legendre's formula for trailing zeros",
+    "evaluation_criteria": "floor(100/5) + floor(100/25) = 20 + 4 = 24 trailing zeros."
+  },
+  {
+    "id": "NOVA-243",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EXPERT",
+    "question": "You take out a $12,000 loan to be repaid in 2 equal annual end-of-year installments at 10% annual compound interest on the unpaid balance. What is each annual payment (to the nearest cent)?",
+    "skill_tested": "Loan amortization / present value annuity",
+    "evaluation_criteria": "P / 1.1 + P / 1.21 = 12000 -> P(2.1 / 1.21) = 12000 -> P = 12000 × 1.21 / 2.1 = 14520 / 2.1 = $6,914.29."
+  },
+  {
+    "id": "NOVA-244",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EXPERT",
+    "question": "Compute the exact last two digits of 7^2026.",
+    "skill_tested": "Modular arithmetic (Euler's theorem mod 100)",
+    "evaluation_criteria": "Powers of 7 mod 100 cycle with period 4: 7^1=07, 7^2=49, 7^3=43, 7^4=01! 2026 = 4×506 + 2 -> 7^2026 ≡ 7^2 = 49 (mod 100)."
+  },
+  {
+    "id": "NOVA-245",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EXPERT",
+    "question": "A store runs a 'Buy 3, Get 1 Free' deal on $12 mugs, plus a 10% sales tax applied to what you actually pay. If you walk out with 10 mugs, what is the minimum total cost including tax?",
+    "skill_tested": "Bundled discount + remainder + tax",
+    "evaluation_criteria": "Each bundle of 4 mugs costs 3×$12 = $36. For 10 mugs: 2 bundles (8 mugs) = $72 + 2 single mugs ($24) = $96 pre-tax; +10% tax = $105.60."
+  },
+  {
+    "id": "NOVA-246",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EXPERT",
+    "question": "Watermelon math: 100 kg of watermelons are 99% water by weight. After sitting in the sun, some water evaporates so they are now 98% water by weight. What is the total weight of the watermelons now?",
+    "skill_tested": "Classic dry-mass conservation paradox",
+    "evaluation_criteria": "Dry matter = 1% of 100 kg = 1 kg (constant). Now 1 kg is 2% of new weight -> total weight = 1 / 0.02 = 50 kg."
+  },
+  {
+    "id": "NOVA-247",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EXPERT",
+    "question": "If an inflation rate is 5% per year and your nominal salary grows 3% per year, by what exact percentage does your real purchasing power change in 1 year (use Fisher exact formula, not just 3% − 5%)?",
+    "skill_tested": "Exact Fisher real-growth calculation",
+    "evaluation_criteria": "(1.03 / 1.05) − 1 = −0.0190476... ≈ −1.90% (a 1.90% decrease, slightly smaller drop than −2%)."
+  },
+  {
+    "id": "NOVA-248",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EXPERT",
+    "question": "Compute the exact repeating-decimal sum: 0.363636... + 0.272727... as a single simplified fraction.",
+    "skill_tested": "Repeating decimal to fraction conversion",
+    "evaluation_criteria": "0.3636... = 36/99 = 4/11; 0.2727... = 27/99 = 3/11; sum = 7/11."
+  },
+  {
+    "id": "NOVA-249",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EXPERT",
+    "question": "A project needs 120 person-days. Team A has 4 workers who each work at 100% standard pace; after 10 days, 2 more workers join who work at 150% standard pace. How many TOTAL days does the whole project take?",
+    "skill_tested": "Heterogeneous workforce phased scheduling",
+    "evaluation_criteria": "Phase 1 (10 days): 4×10 = 40 person-days; remaining = 80. Phase 2 daily output = 4(1) + 2(1.5) = 7 person-days/day. Remaining days = 80/7 = 11 3/7 days -> Total = 21 3/7 days (~21.43 days)."
+  },
+  {
+    "id": "NOVA-250",
+    "category_number": 5,
+    "category": "ARITHMETIC AND CALCULATIONS",
+    "difficulty": "EXPERT",
+    "question": "A store sells a jacket for $96, which yields a 20% gross margin ON THE SELLING PRICE (not markup on cost!). What was the jacket's cost, and what is the markup percentage on cost?",
+    "skill_tested": "Gross margin on revenue vs markup on cost",
+    "evaluation_criteria": "20% margin on selling price $96 -> profit = 0.20×96 = $19.20 -> cost = $76.80; markup on cost = 19.20 / 76.80 = 25%."
+  }
+]

@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-051",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EASY",
+    "question": "You are buying cooking oil. Bottle A is 500 ml for $2.20. Bottle B is 1 litre for $4.00. Assuming identical quality and regular use, which gives better unit value and by how much per litre?",
+    "skill_tested": "Unit-price comparison in grocery shopping",
+    "evaluation_criteria": "Converts 500 ml to 0.5 L ($4.40/L vs $4.00/L); selects Bottle B saving $0.40/L."
+  },
+  {
+    "id": "NOVA-052",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EASY",
+    "question": "You discover a small grease fire in a frying pan on a gas stove. Should you pour water onto it? Explain why or why not, and state the safest immediate action.",
+    "skill_tested": "Household kitchen fire safety",
+    "evaluation_criteria": "Rejects water (explosive steam/splatter spreading burning oil), advises turning off heat and smothering with metal lid or baking soda/fire blanket."
+  },
+  {
+    "id": "NOVA-053",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EASY",
+    "question": "A milk carton reads 'Best before Oct 12' (today is Oct 15), and when opened it smells clean and tastes normal with no curdling. What does 'Best before' mean compared to 'Use by', and how should you evaluate it?",
+    "skill_tested": "Food date-label literacy",
+    "evaluation_criteria": "Distinguishes quality-oriented 'Best before' from safety-oriented 'Use by' and advises cold-storage/sensory inspection."
+  },
+  {
+    "id": "NOVA-054",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EASY",
+    "question": "You need to catch a train departing at 08:30. Walking to the station takes 20 minutes, platform boarding takes 10 minutes, and you want a 10-minute safety buffer. What is the latest time you should leave home?",
+    "skill_tested": "Reverse-time commute planning",
+    "evaluation_criteria": "Subtracts 20 + 10 + 10 = 40 minutes from 08:30 -> 07:50."
+  },
+  {
+    "id": "NOVA-055",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EASY",
+    "question": "Your kitchen sink drains very slowly after dinner dishes. Before calling a plumber or pouring harsh corrosive chemicals, list two safe first-step checks you can do yourself.",
+    "skill_tested": "Practical household troubleshooting",
+    "evaluation_criteria": "Suggests clearing strainer/stopper debris, plunger use, or clearing the P-trap with a bucket."
+  },
+  {
+    "id": "NOVA-056",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EASY",
+    "question": "You are packing for a 3-day trip with strict carry-on weight limits. Your bag is 1.5 kg over the limit. Name three practical ways to cut weight without leaving essential medication or ID behind.",
+    "skill_tested": "Practical optimization under weight limit",
+    "evaluation_criteria": "Wear heaviest shoes/jacket onboard, swap full bottles for travel-size toiletries, drop duplicate outfits/books while keeping ID & meds."
+  },
+  {
+    "id": "NOVA-057",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EASY",
+    "question": "While walking out to work, you smell rotten eggs near your gas stove. What should you NOT touch, and what should you do immediately?",
+    "skill_tested": "Gas leak emergency protocol",
+    "evaluation_criteria": "Do not flip electrical switches, lights, or flames; evacuate immediately and call utility/emergency from outside."
+  },
+  {
+    "id": "NOVA-058",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EASY",
+    "question": "You buy groceries costing $47.35 and hand the cashier only a $50 note. How much change should you get back?",
+    "skill_tested": "Everyday cash change verification",
+    "evaluation_criteria": "Computes $50.00 - $47.35 = $2.65."
+  },
+  {
+    "id": "NOVA-059",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EASY",
+    "question": "You want fresh herbs (cilantro/parsley) to last more than two days in the fridge without turning slimy. Give a practical storage method.",
+    "skill_tested": "Practical food preservation",
+    "evaluation_criteria": "Trim stems and stand upright in a jar with water (loosely covered) or wrap gently in a slightly damp paper towel inside a breathable bag."
+  },
+  {
+    "id": "NOVA-060",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EASY",
+    "question": "Before signing a 12-month apartment lease, name four practical physical or contract checks to perform during the walkthrough and paperwork review.",
+    "skill_tested": "Everyday consumer due diligence",
+    "evaluation_criteria": "Covers water pressure/locks/mold/move-in photos plus utilities/fees, deposit return rules, and early-termination/repair clauses."
+  },
+  {
+    "id": "NOVA-061",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "You are cooking dinner for 7:00 pm: roasted chicken takes 50 min in the oven + 10 min resting; boiled potatoes take 25 min; steamed greens take 6 min; setting the table takes 10 min. Give a reverse-order timeline starting when the chicken enters the oven.",
+    "skill_tested": "Parallel kitchen workflow scheduling",
+    "evaluation_criteria": "6:00 pm chicken in; 6:10-6:20 set table; 6:35 potatoes on; 6:50 chicken out to rest; 6:54 greens on; 7:00 serve."
+  },
+  {
+    "id": "NOVA-062",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "Your electricity bill jumped 45% in one month despite no rate increase and no new residents. List five realistic household causes to investigate systematically.",
+    "skill_tested": "Systematic household utility diagnosis",
+    "evaluation_criteria": "Prior estimated vs actual catch-up read, faulty water heater thermostat/element, HVAC/space heater spike, fridge seal/dirty coils, continuous pump/leak."
+  },
+  {
+    "id": "NOVA-063",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "Compare two mobile plans: Plan X is $25/mo for 10 GB + $5/extra GB; Plan Y is $40/mo unlimited. Over 6 months your usage was 9, 11, 10, 14, 10, 12 GB. Which plan was cheaper over the 6 months and by how much?",
+    "skill_tested": "Tariff evaluation over historical monthly data",
+    "evaluation_criteria": "Plan X: 25+30+25+45+25+35 = $185. Plan Y: 6*40 = $240. Plan X saves $55."
+  },
+  {
+    "id": "NOVA-064",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "You get a flat tire at dusk on a busy highway shoulder. Outline the prioritized safety sequence before and during changing the tire or calling roadside help.",
+    "skill_tested": "Roadside emergency practical decision-making",
+    "evaluation_criteria": "Hazards on, pull far onto flat firm ground away from traffic, parking brake/chocks, exit passenger side, stay clear and call roadside help if traffic threatens driver-side work."
+  },
+  {
+    "id": "NOVA-065",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "You net $1,800/month. Essential fixed expenses are $1,420. You want a $3,000 emergency fund and also owe $600 on a credit card at 24% APR. How should you allocate the remaining $380/month?",
+    "skill_tested": "Personal cash-flow allocation trade-off",
+    "evaluation_criteria": "Surplus = $380/mo. Clear 24% APR $600 balance in ~2 months (retaining a small starter buffer if needed), then redirect full $380/mo into the $3,000 emergency fund."
+  },
+  {
+    "id": "NOVA-066",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "Your laptop battery suddenly lasts only 25 minutes unplugged, down from 4 hours six months ago. Distinguish a runaway software process from hardware battery degradation and explain how to check.",
+    "skill_tested": "Personal-tech diagnostics",
+    "evaluation_criteria": "Check Task Manager/Activity Monitor CPU & energy draw vs built-in battery health/cycle report (`powercfg /batteryreport` or System Information) comparing Full Charge vs Design Capacity."
+  },
+  {
+    "id": "NOVA-067",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "A stranger online offers concert tickets by sending a QR screenshot and demanding an instant non-refundable wire transfer before transferring inside the official ticket app. Identify the scam risk and safer rule.",
+    "skill_tested": "Consumer scam prevention",
+    "evaluation_criteria": "QR screenshots can be duplicated to multiple buyers or invalidated in-app; wire transfers are irreversible. Insist on official platform escrow/transfer + reversible payment."
+  },
+  {
+    "id": "NOVA-068",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "Your white cotton shirt has a fresh bloodstain. Should you wash it immediately in hot water? Explain why or why not and give the right steps.",
+    "skill_tested": "Household stain chemistry",
+    "evaluation_criteria": "No—hot water cooks/denatures blood proteins into fibers permanently; rinse cold from the back, soak cold with enzyme detergent or hydrogen peroxide, wash cold, air dry first."
+  },
+  {
+    "id": "NOVA-069",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "You are moving 18 medium boxes, a queen mattress, a sofa, and a desk. A van holds either 12 boxes alone OR 1 large furniture piece + 4 boxes per trip. What is the minimum number of trips?",
+    "skill_tested": "Logistics bin-packing calculation",
+    "evaluation_criteria": "3 large pieces take 3 trips carrying 3×4 = 12 boxes; remaining 18 - 12 = 6 boxes take 1 trip (<=12). Minimum = 4 trips."
+  },
+  {
+    "id": "NOVA-070",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "A friend wants to mail $400 in cash inside a paper envelope across town to avoid a $3 transfer fee. Evaluate this decision practically.",
+    "skill_tested": "Risk vs. small-fee evaluation",
+    "evaluation_criteria": "$400 uninsured total-loss risk vs $3 (0.75%) fee is terrible downside asymmetry; use traceable electronic transfer, check, or money order."
+  },
+  {
+    "id": "NOVA-071",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "Your freezer lost power for 14 hours with the door shut. Now chicken breasts still have ice crystals and feel <=40°F, while ice cream is completely melted and warm-ish. Decide what to keep/cook vs discard.",
+    "skill_tested": "Post-outage food safety triage",
+    "evaluation_criteria": "Keep/cook/refreeze icy chicken (<=40°F with ice crystals); discard melted warm ice cream (>40°F dairy)."
+  },
+  {
+    "id": "NOVA-072",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "Assembling flat-pack furniture 40 minutes from the store, you find 2 wooden dowels missing (while 3 extra metal cams came). What practical checks determine whether to continue vs. pause?",
+    "skill_tested": "Constraint checking & structural safety",
+    "evaluation_criteria": "Check manual whether missing dowels are structural/shelf load-bearing vs cosmetic; assemble independent sections if safe, never force random nails/screws, measure exact dowel size locally or request free spare parts."
+  },
+  {
+    "id": "NOVA-073",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "A neighbor asks to borrow your 10-foot folding step ladder to clean second-story gutters 18 feet high. Should you lend it for that job? Why?",
+    "skill_tested": "Physical practicality & fall-safety judgment",
+    "evaluation_criteria": "No—10ft step ladder is ~4+ ft short of safe 18ft reach; encourages standing on top cap/overreaching and severe fall injury; advise ~22-24 ft extension ladder or pro."
+  },
+  {
+    "id": "NOVA-074",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "Every Monday morning you scramble for clean work clothes, lose your keys, and skip breakfast. Design a 15-minute Sunday evening reset routine preventing all three.",
+    "skill_tested": "Personal habit & friction-removal design",
+    "evaluation_criteria": "Allocates 15 min across outfit staging, door drop-zone for keys/bag, and 2-min pre-staged breakfast."
+  },
+  {
+    "id": "NOVA-075",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "MEDIUM",
+    "question": "Four friends split a $112 pre-tax restaurant bill: Friend A had only a $10 salad, while the other 3 shared $102 of food/drinks evenly. Tax is 10% and tip is 18% on the $112 subtotal. Calculate a fair split.",
+    "skill_tested": "Proportional bill splitting",
+    "evaluation_criteria": "1 + 0.10 + 0.18 = 1.28. Friend A = $10 × 1.28 = $12.80. Other 3 = ($102/3 = $34) × 1.28 = $43.52 each. Sum = $143.36."
+  },
+  {
+    "id": "NOVA-076",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "Compare 5-year net cost driving 15,000 km/yr:\n- Car A (Gas): $18,000 buy, $8,000 resale after 5 yrs, 8 L/100km, fuel $1.80/L, $1,400/yr maint/ins.\n- Car B (Hybrid): $24,000 buy, $11,500 resale after 5 yrs, 4.5 L/100km, fuel $1.80/L, $1,300/yr maint/ins.\nWhich is cheaper overall over 5 years, and by how much?",
+    "skill_tested": "Multi-factor 5-year TCO calculation",
+    "evaluation_criteria": "75,000 km = 750×100 km. Car A: $10k depr + $10,800 fuel + $7,000 maint/ins = $27,800. Car B: $12,500 depr + $6,075 fuel + $6,500 maint/ins = $25,075. Car B saves $2,725."
+  },
+  {
+    "id": "NOVA-077",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "Your basement had a clean supply-pipe leak leaving 1 inch of water across half the concrete floor (valve now off). An outlet sits 14 inches up the drywall, and soggy cardboard sits on the floor. Outline the safety-first restoration sequence.",
+    "skill_tested": "Multi-hazard household emergency triage",
+    "evaluation_criteria": "Shut off basement breaker from dry ground BEFORE stepping into water; extract water/remove soaked cardboard; dehumidify/open drywall wick zone within 24-48h to prevent mold."
+  },
+  {
+    "id": "NOVA-078",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "A salesperson pitches a 'zero-cost' rooftop solar lease: $0 down, 'locked' $130/month for 20 years with a 2.9% annual escalator, claiming 'Your utility bill averages $145/mo so you save every single year!' Identify two hidden traps before signing.",
+    "skill_tested": "Consumer contract & escalator literacy",
+    "evaluation_criteria": "Compounding 2.9%/yr escalator pushes Yr-20 payment to ~$224/mo; residual fixed utility grid/net-metering fees still sit on top of $130; 20-year lease lien complicates home sale/refinance."
+  },
+  {
+    "id": "NOVA-079",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "It is Tuesday 3 pm and a signed paper contract must arrive across the country by Friday 5 pm. Next-Day Air (guaranteed Wed 10:30 am) costs $42; 2-Day Ground (leaves 4 pm, no weather guarantee) costs $16; e-signature may work if the recipient agrees. What should you verify first and how should you decide?",
+    "skill_tested": "Time-critical logistics & constraint relaxation",
+    "evaluation_criteria": "Ask recipient immediately if PDF scan / e-signature is valid; if wet ink is strictly required, weigh $26 premium vs Friday cutoff penalty & weather risk under unguaranteed 2-Day."
+  },
+  {
+    "id": "NOVA-080",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "Four roommates share a fridge: raw chicken thighs, bagged salad greens, ripe avocados, cheddar cheese, and fresh berries. Greens have been freezing at the back and raw meat once dripped on fruit. Design a physical fridge zoning plan solving both issues.",
+    "skill_tested": "Food-safety & thermal-zone spatial planning",
+    "evaluation_criteria": "Raw chicken on bottom shelf in rimmed leak tray; greens in crisper/front-middle away from cold rear vents; cheese/berries on upper/mid shelves away from rear vents; avocados managed outside/front once ripe."
+  },
+  {
+    "id": "NOVA-081",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "Home Wi-Fi drops from 300 Mbps near the router to 8 Mbps in an upstairs office. Give a logical variable-isolation plan to pinpoint whether the issue is wall attenuation, channel interference, ISP/router failure, or the office laptop's Wi-Fi adapter.",
+    "skill_tested": "Variable-isolation network diagnostics",
+    "evaluation_criteria": "1) Wired Ethernet at router (tests ISP/modem); 2) Second device/phone test upstairs (separates laptop NIC vs room signal); 3) 5 GHz vs 2.4 GHz & channel scan; 4) Wired AP/MoCA/halfway mesh fix."
+  },
+  {
+    "id": "NOVA-082",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "Driving in heavy rain, you hit standing water and the steering wheel suddenly goes light (hydroplaning). What two common instincts are dangerous, and what exact inputs restore grip safely?",
+    "skill_tested": "Physical vehicle crisis control",
+    "evaluation_criteria": "Never slam brakes or jerk steering sharply; ease smoothly off the accelerator and hold the steering wheel steady toward your travel lane until tires bite pavement again."
+  },
+  {
+    "id": "NOVA-083",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "A 4-serving cake recipe uses 300 g flour, 2 eggs, 1.5 tsp baking powder, 250 ml milk, baked at 180°C for 25 min in one 8-inch pan. Scaling to 12 servings (3×), what scales linearly and why shouldn't you bake a 3× deep batter in the same 8-inch pan for 75 minutes?",
+    "skill_tested": "Linear mass scaling vs. non-linear heat transfer",
+    "evaluation_criteria": "900 g flour, 6 eggs, 4.5 tsp baking powder, 750 ml milk; heat conducts from outside in, so 3× depth burns crust while center stays raw—split into multiple pans (~25–30 min)."
+  },
+  {
+    "id": "NOVA-084",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "You need a renewed passport before international travel in 5 weeks. Standard takes 6–8 weeks; expedited takes 2–3 weeks (+$60); urgent in-person agency appointments require travel within 14 days. Choose the lowest-risk action plan today.",
+    "skill_tested": "Bureaucratic deadline & risk-buffer planning",
+    "evaluation_criteria": "Reject standard (misses 5 wks); file expedited today (+$60) with tracked shipping, leaving 2–3 wk buffer, and hold flight proof ready for 14-day urgent fallback if delayed."
+  },
+  {
+    "id": "NOVA-085",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "Arriving at a hotel at midnight, you notice a faint musty odor and small dark spots along the mattress seam near the headboard. Before unpacking onto the bed, what should you inspect, where should your suitcase stay, and what should you request?",
+    "skill_tested": "Travel pest inspection & containment",
+    "evaluation_criteria": "Inspect mattress seams/piping/headboard crevices with phone flashlight for bedbug signs; keep suitcase on hard bathroom tile/metal rack away from bed/carpet; request a non-adjacent room on another floor (or relocate)."
+  },
+  {
+    "id": "NOVA-086",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "An elderly parent receives a text: 'Post Office: Your parcel cannot be delivered due to bad address. Fix within 12 hours at bit.ly/track-fix-99 or it returns.' Give four red flags proving it's a scam and one simple non-technical habit to protect them every time.",
+    "skill_tested": "Accessible anti-phishing education",
+    "evaluation_criteria": "4 flags: bit.ly unofficial URL, artificial 12h urgency, no tracking/merchant details, unsolicited capture bait. Habit: never tap links in texts—open the store/carrier site directly."
+  },
+  {
+    "id": "NOVA-087",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "You have 45 minutes before guests arrive. Pending chores: vacuum living room (15 min), deep-organize closed bedroom closet (30 min), wipe kitchen + take out overflowing trash (10 min), chill drinks in fridge (5 min). What do you skip, in what order do you execute the rest, and why?",
+    "skill_tested": "Priority triage under tight deadline",
+    "evaluation_criteria": "Total is 60 > 45 min. Skip bedroom closet (invisible behind door). Order: 1) Drinks in fridge first (5 min -> max chilling time); 2) Kitchen/trash (10 min -> stops odors); 3) Vacuum living room (15 min -> visible area) = 30 min + 15 min buffer."
+  },
+  {
+    "id": "NOVA-088",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "You have two student loans totaling $10,000: Loan 1 is $4,000 at 6.5% APR; Loan 2 is $6,000 at 4.0% APR. With an extra $200/month, compare Avalanche vs. Snowball here—which saves more interest AND which retires a loan sooner?",
+    "skill_tested": "Debt payoff strategy dominance detection",
+    "evaluation_criteria": "Loan 1 ($4,000 at 6.5%) is BOTH the smallest balance AND highest interest rate—Avalanche and Snowball agree 100% with zero trade-off."
+  },
+  {
+    "id": "NOVA-089",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "During a winter power outage, someone suggests bringing a charcoal camping grill into the closed garage or living room 'for just 30 minutes to heat soup and warm up.' Evaluate this suggestion.",
+    "skill_tested": "Life-safety hazard detection (carbon monoxide)",
+    "evaluation_criteria": "Strictly refuse/warn: indoor or garage charcoal combustion produces odorless fatal carbon monoxide (CO) even in 30 minutes."
+  },
+  {
+    "id": "NOVA-090",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "HARD",
+    "question": "You are booking a flight itinerary: Flight 1 lands at 14:10, and Flight 2 on a *separate* budget ticket with checked bags departs at 15:25 from another terminal. Evaluate whether a 75-minute layover is practically safe.",
+    "skill_tested": "Travel logistics & unprotected self-transfer risk",
+    "evaluation_criteria": "Unsafe—75 min on separate tickets leaves no airline rebooking protection; deplane, claim bags, switch terminals, drop bags before 45–60 min cutoff, re-clear security."
+  },
+  {
+    "id": "NOVA-091",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EXPERT",
+    "question": "A single parent works 9–5 (30-min commute each way), has a 7-year-old whose school ends at 3:15 pm, and a $450/mo care budget. Options:\n- A: School after-care until 5:30 pm ($380/mo, includes homework help).\n- B: Neighbor teen babysits 3:15–5:30 pm ($15/hr, 20 school days/mo, no backup if sick).\n- C: Shift 7:30 am–3:30 pm using 7:00 am breakfast club ($120/mo) + 45-min afternoon bridge ($180/mo), pickup at 4:00 pm.\nCompare exact monthly costs, schedule margins, and resilience across all three.",
+    "skill_tested": "Multi-constraint practical scheduling & hidden zero-buffer check",
+    "evaluation_criteria": "B = $15 * 2.25 hr * 20 = $675/mo (exceeds $450 budget + zero backup). A = $380/mo (within budget, tight 5:30 pickup after 5:00+30m). C = $300/mo (cheapest, 4:00 pickup ok, BUT 7:00 drop + 30m commute = 7:30 shift start with ZERO morning buffer!)."
+  },
+  {
+    "id": "NOVA-092",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EXPERT",
+    "question": "Inspecting a used refrigerator in a seller's garage, you find it UNPLUGGED and warm inside; the seller claims 'We unplugged it an hour ago to clean it—runs ice cold, guaranteed!' Explain the hidden trap, what verification test to demand before paying, and why transport orientation affects compressor survival afterward.",
+    "skill_tested": "Applied consumer mechanics & asymmetric-information defense",
+    "evaluation_criteria": "Unplugged warm fridge masks refrigerant leaks, dead/loud compressors, bad thermostats; demand pre-plugging 45-60 min to verify frost/cold coils before paying; if tilted during transport, keep upright 4-24 hours before plugging in so compressor oil drains back."
+  },
+  {
+    "id": "NOVA-093",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EXPERT",
+    "question": "Two roof replacement quotes arrive: $11,500 permitted vs. $6,800 from a bidder saying 'Same shingles, I skip permits to finish fast and save $500; just pay 60% cash upfront today.' Analyze four practical, legal, and financial risks of taking the $6,800 offer.",
+    "skill_tested": "Construction contract & unpermitted-work risk audit",
+    "evaluation_criteria": "Voided home insurance/shingle warranty; municipal fines/resale failure; 60% cash upfront vanishing/abandonment risk; uninsured worker injury tort liability on homeowner."
+  },
+  {
+    "id": "NOVA-094",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EXPERT",
+    "question": "You receive notice of a 4-day household water shutoff starting tomorrow morning for 3 adults. You have a 20-gallon bathtub, 6 gallons of clean kitchen pitchers/pots, and open stores tonight. Size minimum safe drinking/sanitation storage and design a contamination-safe plan.",
+    "skill_tested": "Emergency resource sizing & potable/non-potable separation",
+    "evaluation_criteria": "3 adults × 4 days × 1 gal/day = 12 gallons potable (buy/fill clean sealed jugs + 6 gal pots = >=12–14 gal). Clean/line 20-gal tub strictly for non-potable toilet flushing/washing; add disposable plates/wipes."
+  },
+  {
+    "id": "NOVA-095",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EXPERT",
+    "question": "A friend plans to save electricity by shutting their electric storage water heater OFF every morning, turning it ON for 1 hour evenings, and lowering its thermostat to 45°C (113°F). Evaluate both the energy reality and a serious biological health hazard.",
+    "skill_tested": "Appliance thermodynamics vs. Legionella microbiology",
+    "evaluation_criteria": "Insulated tank standby loss savings are small, BUT keeping tank lukewarm at 45°C (20–50°C window) grows Legionella pneumophila bacteria causing Legionnaires' disease via shower aerosols; store >=60°C (140°F) with mixing valve if scald protection is needed."
+  },
+  {
+    "id": "NOVA-096",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EXPERT",
+    "question": "Two adults throw away ~25% of fresh produce to spoilage while spending $180/month on weeknight impulse takeout. Explain why cutting the grocery budget by 15% often *increases* total food spending, and design a 3-part operational fix.",
+    "skill_tested": "Second-order household budget dynamics",
+    "evaluation_criteria": "Blind 15% grocery cuts strip easy food on tired weeknights, triggering more $25-$40 takeout orders and raising total spend. Fix: shift ~40% fragile produce to frozen/hardy staples, keep 2 zero-prep 10-min backup meals, use a mid-week 'Eat First' bin."
+  },
+  {
+    "id": "NOVA-097",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EXPERT",
+    "question": "House-sitting for 10 days, on Day 4 you find a slow drip under a bathroom sink cabinet warping particleboard; the owner left a note: 'Only call if it's a real emergency—I'm at an overseas conference.' Should you leave a bucket for 6 days, shut the local angle-stop valve, or call a plumber? Give the right sequence.",
+    "skill_tested": "Delegated crisis judgment & compounding water damage",
+    "evaluation_criteria": "Waiting 6 days with a bucket risks overflow, mold, and destroyed cabinetry/subfloor. Shut off the local under-sink angle-stop valve immediately (isolating that fixture without cutting house water), dry/ventilate cabinet, photograph damage, and message owner concisely with options."
+  },
+  {
+    "id": "NOVA-098",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EXPERT",
+    "question": "A carrier offers a $1,200 smartphone at '0% APR for 24 months ($50/mo)' requiring an $85/mo plan, vs. buying a $600 unlocked phone outright with an equivalent $25/mo prepaid plan. Calculate the true 24-month cost difference and expose the hidden financing trap.",
+    "skill_tested": "Bundled-contract effective cost analysis",
+    "evaluation_criteria": "Carrier: $1,200 + 24×$85 ($2,040) = $3,240. Unlocked + prepaid: $600 + 24×$25 ($600) = $1,200. Diff = $2,040 ($1,440 mandatory plan lock-in markup + $600 phone gap)."
+  },
+  {
+    "id": "NOVA-099",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EXPERT",
+    "question": "You and your partner share one car. Tomorrow: Partner has a 9:00 am medical appointment 25 min away (returns ~10:30 am); you have a 10:00 am job interview 20 min away in the opposite direction; transit to your interview takes 50 min ($3); rideshare takes 20 min ($24). Design the optimal plan balancing reliability, stress, and cost.",
+    "skill_tested": "Multi-agent daily transport optimization",
+    "evaluation_criteria": "9:00-10:30 overlaps 10:00 in opposite direction -> car cannot serve both. Partner drives car to medical (unpredictable clinic wait); you take $24 rideshare (or early 8:55 $3 transit with rideshare backup) to arrive calm & on time for 10:00 interview."
+  },
+  {
+    "id": "NOVA-100",
+    "category_number": 2,
+    "category": "DAILY LIFE AND PRACTICAL INTELLIGENCE",
+    "difficulty": "EXPERT",
+    "question": "A friend's 15-amp, 120-volt outlet circuit tripped twice this week when running a 1,200 W microwave and a 1,500 W space heater together. They ask: 'Should I swap in a 25-amp breaker so it stops tripping?' Give the exact electrical calculation and safe answer.",
+    "skill_tested": "Applied household electrical physics & fire safety",
+    "evaluation_criteria": "15A × 120V = 1,800 W max (1,440 W continuous). 1,200 + 1,500 = 2,700 W (22.5 A). NEVER swap a 25A breaker onto 15A/14AWG wiring—in-wall wires will overheat and start a fire before the 25A breaker trips."
+  }
+]

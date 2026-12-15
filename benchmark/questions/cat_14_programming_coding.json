@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-651",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EASY",
+    "question": "Write a clean Python function `is_palindrome(s: str) -> bool` that ignores spaces, punctuation, and letter case (e.g., `'A man, a plan, a canal: Panama'` -> `True`).",
+    "skill_tested": "String normalization & palindrome check",
+    "evaluation_criteria": "Filter `ch.lower()` for `ch.isalnum()`, compare `cleaned == cleaned[::-1]`."
+  },
+  {
+    "id": "NOVA-652",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EASY",
+    "question": "Write a Python function `second_largest(nums: list[int]) -> int | None` returning the second largest DISTINCT integer in `nums`, or `None` if fewer than 2 distinct integers exist (e.g. `[5, 5, 5]` -> `None`, `[5, 5, 3]` -> `3`).",
+    "skill_tested": "Distinct second-maximum edge handling",
+    "evaluation_criteria": "Track `first = second = None` in O(n) single pass (or `sorted(set(nums))[-2]`). Handle duplicates and len < 2."
+  },
+  {
+    "id": "NOVA-653",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EASY",
+    "question": "Write a JavaScript/TypeScript function `countWords(text)` that splits whitespace-delimited words safely (returning `0` on empty/whitespace-only strings instead of `1`!).",
+    "skill_tested": "Whitespace split edge-case handling",
+    "evaluation_criteria": "Check `const trimmed = text.trim(); return trimmed ? trimmed.split(/\\s+/).length : 0;`."
+  },
+  {
+    "id": "NOVA-654",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EASY",
+    "question": "Write an SQL query returning the top 3 highest-paid employees (columns `name`, `salary`) from table `employees`, breaking ties alphabetically by `name` ascending.",
+    "skill_tested": "SQL ORDER BY multi-column + LIMIT",
+    "evaluation_criteria": "`SELECT name, salary FROM employees ORDER BY salary DESC, name ASC LIMIT 3;`"
+  },
+  {
+    "id": "NOVA-655",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EASY",
+    "question": "Write a Python function `merge_dicts_sum(a: dict[str, int], b: dict[str, int]) -> dict[str, int]` that returns a new dict summing values for shared keys without mutating `a` or `b`.",
+    "skill_tested": "Immutable dictionary merge & sum",
+    "evaluation_criteria": "Copy `a` (`out = dict(a)`), iterate `b.items()`, `out[k] = out.get(k, 0) + v`."
+  },
+  {
+    "id": "NOVA-656",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EASY",
+    "question": "Write a Python function `binary_search(arr: list[int], target: int) -> int` returning the index of `target` in sorted `arr` or `-1` if absent.",
+    "skill_tested": "Iterative binary search",
+    "evaluation_criteria": "`lo, hi = 0, len(arr) - 1`; while `lo <= hi`: `mid = (lo + hi) // 2`."
+  },
+  {
+    "id": "NOVA-657",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EASY",
+    "question": "Write a Python function `fizzbuzz_range(n: int) -> list[str]` for `1..n`: `'FizzBuzz'` for multiples of 15, `'Fizz'` for 3, `'Buzz'` for 5, else `str(i)`.",
+    "skill_tested": "Modulo branching order",
+    "evaluation_criteria": "Check `% 15 == 0` (or `% 3 == 0 and % 5 == 0`) BEFORE `% 3` or `% 5`."
+  },
+  {
+    "id": "NOVA-658",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EASY",
+    "question": "Write a regular expression that matches a valid 24-hour `HH:MM` time string from `'00:00'` to `'23:59'` (rejecting `'24:00'`, `'19:60'`, `'9:30'`).",
+    "skill_tested": "Bounded numeric regex validation",
+    "evaluation_criteria": "`^(?:[01]\\d|2[0-3]):[0-5]\\d$`"
+  },
+  {
+    "id": "NOVA-659",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EASY",
+    "question": "Write a Python function `dedupe_preserve_order(items: list)` removing duplicates while preserving first-seen order in O(n) time.",
+    "skill_tested": "Order-preserving O(n) deduplication",
+    "evaluation_criteria": "Maintain `seen = set()` and append to `out` when `x not in seen`."
+  },
+  {
+    "id": "NOVA-660",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EASY",
+    "question": "Write a Python function `flatten_once(nested: list[list]) -> list` that flattens exactly ONE level of nesting (e.g. `[[1, 2], [], [3, [4]]]` -> `[1, 2, 3, [4]]`).",
+    "skill_tested": "Single-level list comprehension flattening",
+    "evaluation_criteria": "`return [item for sub in nested for item in sub]`."
+  },
+  {
+    "id": "NOVA-661",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a Python function `is_valid_brackets(s: str) -> bool` checking balanced `()`, `[]`, `{}` brackets (ignoring non-bracket chars or assuming only brackets). Handle `')('` and `'([)]'` -> `False`.",
+    "skill_tested": "Stack-based bracket matching",
+    "evaluation_criteria": "Push openers onto stack; on closer check `stack` non-empty and `stack.pop() == match[ch]`; return `not stack`."
+  },
+  {
+    "id": "NOVA-662",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a Python function `two_sum(nums: list[int], target: int) -> tuple[int, int] | None` in O(n) time returning the two indices whose elements sum to `target` (never reusing the same index twice, e.g., `[3, 3], 6 -> (0, 1)`, `[3, 2, 4], 6 -> (1, 2)`).",
+    "skill_tested": "Hash-map complement lookup in O(n)",
+    "evaluation_criteria": "Store `{val: idx}` AFTER checking `target - x in seen` so `[3], 6` never matches itself while `[3,3], 6` returns `(0,1)`."
+  },
+  {
+    "id": "NOVA-663",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Implement an LRU Cache class `LRUCache(capacity: int)` in Python with `get(key) -> int` (returning `-1` if missing) and `put(key, value) -> None` BOTH running in O(1) average time.",
+    "skill_tested": "O(1) LRU Cache using OrderedDict or doubly-linked list",
+    "evaluation_criteria": "Use `collections.OrderedDict` with `move_to_end(key)` on get/put and `popitem(last=False)` when `len > capacity`."
+  },
+  {
+    "id": "NOVA-664",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write an SQL query on `orders(id, customer_id, amount, created_at)` returning each `customer_id`'s total spent, ONLY for customers who placed at least 3 orders in 2025 AND spent strictly over $500 total in 2025.",
+    "skill_tested": "SQL WHERE + GROUP BY + HAVING filtering",
+    "evaluation_criteria": "Filter year 2025 in `WHERE` before grouping, then `GROUP BY customer_id HAVING COUNT(*) >= 3 AND SUM(amount) > 500`."
+  },
+  {
+    "id": "NOVA-665",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a Python function `group_anagrams(words: list[str]) -> list[list[str]]` grouping strings that are anagrams of each other (e.g., `['eat', 'tea', 'tan', 'ate', 'nat', 'bat']` -> `[['eat','tea','ate'], ['tan','nat'], ['bat']]`).",
+    "skill_tested": "Canonical-key hash grouping",
+    "evaluation_criteria": "Use `defaultdict(list)` keyed by `''.join(sorted(w))` (or 26-letter frequency tuple)."
+  },
+  {
+    "id": "NOVA-666",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a Python function `merge_intervals(intervals: list[list[int]]) -> list[list[int]]` that merges all overlapping `[start, end]` intervals (including touching endpoints like `[1,4],[4,5] -> [1,5]`).",
+    "skill_tested": "Interval sorting & sweep merge",
+    "evaluation_criteria": "Sort by `x[0]`; push first; if `cur[0] <= merged[-1][1]`, extend `merged[-1][1] = max(merged[-1][1], cur[1])`; else append."
+  },
+  {
+    "id": "NOVA-667",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a Python retry wrapper `retry_backoff(fn, max_attempts=4, base_delay=0.5)` that calls `fn()`, retries on exception with exponential backoff + random jitter, and re-raises the last exception if all attempts fail.",
+    "skill_tested": "Resilient exponential backoff with jitter",
+    "evaluation_criteria": "Loop `attempt in range(max_attempts)`: try `return fn()`, except Exception: if last attempt `raise`; else `time.sleep(base_delay * (2 ** attempt) + random.uniform(0, base_delay))`."
+  },
+  {
+    "id": "NOVA-668",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a JavaScript/TypeScript `debounce(fn, waitMs)` function that delays invoking `fn` until `waitMs` ms have elapsed since the last call, preserving `this` and arguments cleanly.",
+    "skill_tested": "Async closure timer debouncing",
+    "evaluation_criteria": "Hold `let timer: ReturnType<typeof setTimeout> | undefined`; `clearTimeout(timer)` on each call; `timer = setTimeout(() => fn.apply(this, args), waitMs)`."
+  },
+  {
+    "id": "NOVA-669",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a Python generator `chunked(iterable, size: int)` that yields lists (or tuples) of up to `size` items from ANY finite iterable (even a generator without `len()`), raising `ValueError` if `size <= 0`.",
+    "skill_tested": "Streaming iterator chunking without len()",
+    "evaluation_criteria": "Validate `size > 0`; use `it = iter(iterable)` + `while batch := list(islice(it, size)): yield batch` (or loop buffering to `size`)."
+  },
+  {
+    "id": "NOVA-670",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a Python BFS shortest-path function `shortest_path_length(graph: dict[str, list[str]], start: str, goal: str) -> int` for an unweighted graph, returning `-1` if unreachable (and `0` if `start == goal`).",
+    "skill_tested": "BFS shortest unweighted graph path",
+    "evaluation_criteria": "Check `start == goal -> 0`; use `collections.deque([(start, 0)])` and `visited = {start}` marking visited ON ENQUEUE (not dequeue!)."
+  },
+  {
+    "id": "NOVA-671",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a thread-safe Python `TokenBucket` rate limiter class (`allow() -> bool`) initialized with `rate_per_sec: float` and `capacity: float`, refilling tokens monotonically via `time.monotonic()`.",
+    "skill_tested": "Thread-safe monotonic token bucket",
+    "evaluation_criteria": "Lock with `threading.Lock()`, update `tokens = min(cap, tokens + (now - last) * rate)`, consume `1.0` if `>= 1.0`."
+  },
+  {
+    "id": "NOVA-672",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a Python function `kth_largest(nums: list[int], k: int) -> int` using a min-heap of size `k` (`heapq`) so it runs in `O(n log k)` time and `O(k)` memory.",
+    "skill_tested": "Streaming Top-K min-heap selection",
+    "evaluation_criteria": "Maintain `heap = []` via `heappush` and `if len(heap) > k: heappop(heap)` (or `heapreplace`); return `heap[0]`."
+  },
+  {
+    "id": "NOVA-673",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a SQL query using a window function (`ROW_NUMBER()` or `DENSE_RANK()`) to find the highest-paid employee(s) IN EACH DEPARTMENT from `employees(id, name, department_id, salary)`, including ties.",
+    "skill_tested": "SQL window function per-group top-N with ties",
+    "evaluation_criteria": "Use `DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk` in a CTE, filter `WHERE rnk = 1`."
+  },
+  {
+    "id": "NOVA-674",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a Python function `longest_unique_substring(s: str) -> int` returning the length of the longest substring without repeating characters in O(n) time using a sliding window.",
+    "skill_tested": "O(n) sliding window with last-seen index map",
+    "evaluation_criteria": "Track `last_seen = {}` and `left = 0`; when `ch in last_seen and last_seen[ch] >= left`, jump `left = last_seen[ch] + 1`; update `best = max(best, right - left + 1)`."
+  },
+  {
+    "id": "NOVA-675",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "MEDIUM",
+    "question": "Write a Python function `topological_sort(num_nodes: int, edges: list[tuple[int, int]]) -> list[int]` using Kahn's algorithm where `(u, v)` means `u` must precede `v`, raising `ValueError` if a cycle exists.",
+    "skill_tested": "Kahn's BFS topological sort with cycle detection",
+    "evaluation_criteria": "Compute `indegree` array, push zero-indegree nodes into `deque`, pop/append to `order`, decrement neighbors, check `len(order) != num_nodes -> raise ValueError`."
+  },
+  {
+    "id": "NOVA-676",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python function `coin_change_min(coins: list[int], amount: int) -> int` returning the fewest coins needed to make `amount` (or `-1` if impossible) using bottom-up 1D dynamic programming (handle `amount == 0 -> 0`).",
+    "skill_tested": "Unbounded knapsack min-coins dynamic programming",
+    "evaluation_criteria": "`dp = [amount + 1] * (amount + 1); dp[0] = 0`; iterate `a` from `1..amount`, `for c in coins: if c <= a: dp[a] = min(dp[a], dp[a - c] + 1)`; return `-1` if `dp[amount] > amount`."
+  },
+  {
+    "id": "NOVA-677",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python `Trie` class with `insert(word: str)`, `search(word: str) -> bool` (exact match), and `starts_with(prefix: str) -> bool` using clean nested node objects or dicts.",
+    "skill_tested": "Prefix tree (Trie) implementation",
+    "evaluation_criteria": "Each node has `children: dict[str, TrieNode]` and `is_end: bool`. Walk characters; return `node.is_end` for `search`, `True` for `starts_with`."
+  },
+  {
+    "id": "NOVA-678",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python function `serialize(root) -> str` and `deserialize(data: str)` for a binary tree (`TreeNode(val, left=None, right=None)`) using preorder traversal with explicit null markers (`#`) so any arbitrary tree structure (including negative values and skewed shapes) round-trips losslessly.",
+    "skill_tested": "Preorder binary tree serialization/deserialization",
+    "evaluation_criteria": "Emit `str(node.val)` or `'#'` separated by commas; deserialize using `iter(data.split(','))` consuming tokens recursively."
+  },
+  {
+    "id": "NOVA-679",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python function `dijkstra(graph: dict[str, list[tuple[str, float]]], start: str) -> dict[str, float]` computing shortest non-negative weighted distances from `start` using a priority queue (`heapq`), safely skipping stale heap entries.",
+    "skill_tested": "Dijkstra shortest path with stale-entry skip",
+    "evaluation_criteria": "Init `dist = {start: 0.0}`, push `(0.0, start)`; pop `(d, u)`: `if d > dist.get(u, inf): continue`; relax `(v, w)` and push."
+  },
+  {
+    "id": "NOVA-680",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python function `edit_distance(a: str, b: str) -> int` computing Levenshtein distance (insert, delete, replace each cost 1) in `O(len(a) * len(b))` time and `O(min(len(a), len(b)))` space (1D rolling DP!).",
+    "skill_tested": "Space-optimized 1D Levenshtein DP",
+    "evaluation_criteria": "Ensure `b` is shorter; `dp = list(range(len(b) + 1))`; track `prev_diag` across each row update."
+  },
+  {
+    "id": "NOVA-681",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python context manager `atomic_write(path: str)` (using `@contextmanager` or `__enter__`/`__exit__`) that writes safely to a temporary file in the SAME directory, flushes/fsyncs, and atomically replaces `path` via `os.replace()` only if no exception occurred—cleaning up the temp file on error.",
+    "skill_tested": "Crash-safe atomic file replacement pattern",
+    "evaluation_criteria": "Create `NamedTemporaryFile(dir=parent, delete=False)`, yield handle, flush + `os.fsync`, `os.replace(tmp, target)`; on exception `os.unlink(tmp)` and re-raise."
+  },
+  {
+    "id": "NOVA-682",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python function `find_median_sorted_arrays(a: list[int], b: list[int]) -> float` running in `O(log(min(m, n)))` time (binary search partition, NOT merging arrays in `O(m+n)`!).",
+    "skill_tested": "O(log min(m,n)) binary-search median partition",
+    "evaluation_criteria": "Ensure `len(a) <= len(b)`; binary search cut `i` in `[0, len(a)]` with `j = (m + n + 1) // 2 - i`, checking `a_left <= b_right` and `b_left <= a_right`."
+  },
+  {
+    "id": "NOVA-683",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python `UnionFind` (Disjoint Set Union) class supporting `find(x)` with path compression and `union(a, b) -> bool` with union-by-rank (returning `True` if merged, `False` if already in same component).",
+    "skill_tested": "DSU with path compression & union by rank",
+    "evaluation_criteria": "Iterative/recursive `find` flattening `parent[x] = find(parent[x])`; `union` attaches smaller-rank root under higher-rank root."
+  },
+  {
+    "id": "NOVA-684",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write an async Python coroutine `gather_bounded(coro_fns: list[Callable[[], Awaitable]], limit: int) -> list` that runs at most `limit` async tasks concurrently using `asyncio.Semaphore` while preserving input order in the returned results.",
+    "skill_tested": "Bounded-concurrency asyncio Semaphore pattern",
+    "evaluation_criteria": "Wrap each `coro_fn` in `async with sem: return await coro_fn()`, then `await asyncio.gather(*(run(fn) for fn in coro_fns))`."
+  },
+  {
+    "id": "NOVA-685",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python function `eval_rpn(tokens: list[str]) -> int` evaluating Reverse Polish Notation (`+`, `-`, `*`, `/` where division truncates toward ZERO like C/Java/LeetCode: `int(a / b)`, NOT Python floor `a // b` on negatives!).",
+    "skill_tested": "Stack RPN evaluation & truncate-toward-zero division",
+    "evaluation_criteria": "Note Python `6 // -132 == -1` whereas truncate-toward-zero `int(6 / -132) == 0`! Pop `b` then `a` (order matters for `-` and `/`!)."
+  },
+  {
+    "id": "NOVA-686",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Implement an interval-based `RateLimiter` / sliding-window log or exact `max_sliding_window(nums: list[int], k: int) -> list[int]` in STRICT `O(n)` time using a monotonic decreasing deque.",
+    "skill_tested": "O(n) monotonic decreasing deque sliding window",
+    "evaluation_criteria": "Store indices in `deque`: pop front if `dq[0] <= i - k`; pop back while `nums[dq[-1]] <= nums[i]`; append `i`; emit `nums[dq[0]]` once `i >= k - 1`."
+  },
+  {
+    "id": "NOVA-687",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python function `solve_n_queens(n: int) -> list[list[str]]` returning all distinct N-Queens board configurations using O(1) diagonal conflict sets (`cols`, `diag1 = r - c`, `diag2 = r + c`).",
+    "skill_tested": "Backtracking with O(1) diagonal conflict sets",
+    "evaluation_criteria": "Track `cols`, `d1` (`r - c`), `d2` (`r + c`) sets; place 1 queen per row `r`, backtrack cleanly."
+  },
+  {
+    "id": "NOVA-688",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python `consistent_hash_ring` class (`ConsistentHashRing(replicas=100)`) with `add_node(node)`, `remove_node(node)`, and `get_node(key) -> str | None` using virtual nodes (`bisect.bisect` over sorted SHA-256/MD5/zlib hashes).",
+    "skill_tested": "Consistent hashing ring with virtual nodes",
+    "evaluation_criteria": "Maintain sorted `keys: list[int]` and `ring: dict[int, str]`; hash `f'{node}#{i}'` for `replicas` vnodes; wrap `bisect_right` modulo `len(keys)`."
+  },
+  {
+    "id": "NOVA-689",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python function `kmp_search(text: str, pattern: str) -> list[int]` implementing Knuth-Morris-Pratt (KMP) substring search returning all starting indices of `pattern` in `text` in strict `O(n + m)` time (handling empty `pattern` cleanly).",
+    "skill_tested": "KMP failure-function LPS O(n+m) string matching",
+    "evaluation_criteria": "Compute `lps` array in O(m), then scan `text` in O(n) falling back via `j = lps[j - 1]` without ever backing up `i`."
+  },
+  {
+    "id": "NOVA-690",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "HARD",
+    "question": "Write a Python function `word_ladder_length(begin: str, end: str, word_list: list[str]) -> int` returning the shortest transformation sequence length changing 1 character at a time (all intermediate words in `word_list`; return `0` if `end not in word_list` or unreachable), using wildcard bucket preprocessing (`h*t`) for `O(N · L²)` speed instead of `O(N² · L)`.",
+    "skill_tested": "BFS word ladder with wildcard bucket adjacency",
+    "evaluation_criteria": "Build `pattern_map[w[:i]+'*'+w[i+1:]].append(w)` in O(N·L²); run BFS from `(begin, 1)` returning `steps + 1` on hitting `end`."
+  },
+  {
+    "id": "NOVA-691",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EXPERT",
+    "question": "Write a thread-safe SQL + Python transactional pattern (or SQL `INSERT ... ON CONFLICT DO UPDATE` / `SELECT ... FOR UPDATE`) to transfer `amount` between two bank accounts `from_id` and `to_id` WITHOUT deadlocks or negative balances.",
+    "skill_tested": "Deadlock-free atomic SQL bank transfer",
+    "evaluation_criteria": "Lock both rows in canonical sorted ID order (`min(from_id, to_id)` first via `SELECT ... WHERE id IN (...) ORDER BY id FOR UPDATE`) OR conditional atomic `UPDATE accounts SET balance = balance - ? WHERE id = ? AND balance >= ?` inside one transaction!"
+  },
+  {
+    "id": "NOVA-692",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EXPERT",
+    "question": "Write a Python regex/parser-free recursive descent evaluator `eval_expr(s: str) -> int` supporting non-negative integers, `+`, `-`, `*`, `/`, spaces, and arbitrarily nested parentheses `(...)` (with integer truncation toward zero).",
+    "skill_tested": "Recursive descent expression parser",
+    "evaluation_criteria": "Grammar: `expr -> term (('+'|'-') term)*`; `term -> factor (('*'|'/') factor)*`; `factor -> '(' expr ')' | number`."
+  },
+  {
+    "id": "NOVA-693",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EXPERT",
+    "question": "Write a Python `MerkleTree` leaf-verification helper `verify_merkle_proof(leaf: bytes, proof: list[tuple[bytes, str]], root: bytes) -> bool` where each proof item is `(sibling_hash, side)` with `side in {'L', 'R'}` indicating whether the sibling sits on the left or right during SHA-256 concatenation.",
+    "skill_tested": "Merkle inclusion proof verification",
+    "evaluation_criteria": "Start `cur = sha256(leaf)`; iterate `(sib, side)`: `cur = sha256(sib + cur)` if `side == 'L'` else `sha256(cur + sib)`; compare `hmac.compare_digest(cur, root)` (or `==`)."
+  },
+  {
+    "id": "NOVA-694",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EXPERT",
+    "question": "Write a Python function `detect_cycle_directed(n: int, edges: list[tuple[int, int]]) -> bool` using 3-color DFS (`0=unvisited, 1=visiting/on_stack, 2=done`) so cross-edges in DAGs are NOT misflagged as cycles.",
+    "skill_tested": "3-color DFS directed cycle detection",
+    "evaluation_criteria": "Only hitting a `1` (GRAY/visiting) ancestor node is a back-edge cycle; hitting a `2` (BLACK/done) node is merely a DAG cross/forward edge."
+  },
+  {
+    "id": "NOVA-695",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EXPERT",
+    "question": "Write a TypeScript generic `memoizeAsync<A extends any[], R>(fn: (...args: A) => Promise<R>, keyFn?: (...args: A) => string)` that deduplicates in-flight promises (coalesces concurrent identical calls!) AND evicts failed/rejected promises from cache so transient errors can be retried.",
+    "skill_tested": "In-flight promise coalescing & error-evicting memoize",
+    "evaluation_criteria": "Store `Promise<R>` directly in `Map`; attach `.catch(err => { cache.delete(key); throw err; })` so concurrent callers share 1 in-flight request while failures self-evict!"
+  },
+  {
+    "id": "NOVA-696",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EXPERT",
+    "question": "Write a Python `BloomFilter` supporting `add(item: str)` and `might_contain(item: str) -> bool` using `k` independent hash projections into a `bytearray` bitset (no external dependencies).",
+    "skill_tested": "Space-efficient probabilistic Bloom filter",
+    "evaluation_criteria": "Use Kirsch-Mitzenmacher double hashing (`h1 + i*h2 % size`) over `hashlib.sha256` into `bytearray((size + 7) // 8)`."
+  },
+  {
+    "id": "NOVA-697",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EXPERT",
+    "question": "Write a Python function `min_window_substring(s: str, t: str) -> str` finding the shortest substring of `s` containing every character of `t` (with multiplicity) in `O(|s| + |t|)` time.",
+    "skill_tested": "Minimum-window sliding substring with frequency deficit",
+    "evaluation_criteria": "Track `need = Counter(t)` and `missing = len(t)`: expand `right`, decrement `missing` only when `need[ch] > 0`, shrink `left` while `missing == 0`."
+  },
+  {
+    "id": "NOVA-698",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EXPERT",
+    "question": "Write a SQL query computing a 7-day rolling revenue total (current day + preceding 6 calendar days) for every date in `daily_sales(sale_date DATE, revenue NUMERIC)`, assuming there are NO missing dates.",
+    "skill_tested": "SQL window frame ROWS BETWEEN 6 PRECEDING AND CURRENT ROW",
+    "evaluation_criteria": "Use `SUM(revenue) OVER (ORDER BY sale_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)` (or `RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW`)."
+  },
+  {
+    "id": "NOVA-699",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EXPERT",
+    "question": "Write a Python `async` producer-consumer pipeline `process_pipeline(items: list, worker_fn, num_workers: int = 4) -> list` using `asyncio.Queue` with sentinel (`None`) shutdown so workers exit cleanly with zero leaked tasks even if `items` is empty.",
+    "skill_tested": "Asyncio Queue worker pool with clean sentinel shutdown",
+    "evaluation_criteria": "Enqueue `(idx, item)` + `num_workers` `None` sentinels; workers store into pre-allocated `results[idx]` or join queue cleanly; `await asyncio.gather(*workers)`."
+  },
+  {
+    "id": "NOVA-700",
+    "category_number": 14,
+    "category": "PROGRAMMING AND CODING",
+    "difficulty": "EXPERT",
+    "question": "Write a Python `CircuitBreaker` class (`call(fn)`) implementing `CLOSED`, `OPEN`, and `HALF_OPEN` states: opens after `failure_threshold` consecutive failures, fast-fails during `recovery_timeout` seconds, allows 1 probe in `HALF_OPEN` (closing on success, reopening immediately on failure).",
+    "skill_tested": "Three-state Circuit Breaker state machine",
+    "evaluation_criteria": "Track `state` (`CLOSED`/`OPEN`/`HALF_OPEN`), `failures`, `opened_at` (`time.monotonic()`). In `OPEN`, raise fast until `now - opened_at >= recovery_timeout`, then transition to `HALF_OPEN` for probe."
+  }
+]

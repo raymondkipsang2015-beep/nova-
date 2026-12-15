@@ -1,0 +1,1193 @@
+[
+  {
+    "id": "NOVA-951",
+    "correct_answer": "Drop it from **2 meters** (the egg travels 1 meter without hitting the floor and cracking—though wait, concrete floors are also hard to crack!). Classic riddle answers: (1) Concrete floors are very hard, so dropping an egg won't crack *the concrete floor*; or (2) Drop it from 2 meters—after falling 1 meter it hasn't cracked yet!",
+    "explanation": "Challenge unexamined linguistic/physical assumptions cleanly.",
+    "expected_reasoning": "Challenge unexamined linguistic/physical assumptions cleanly.",
+    "common_incorrect_answers": [
+      "Saying concrete shatters easily."
+    ],
+    "capability_evaluated": "Lateral thinking / reframing assumptions",
+    "scoring_rubric": "4=Gives classic lateral solution (concrete won't crack / drop >1m before impact); 3=Solves riddle creatively; 2=Partial; 1=Vague; 0=Says impossible.",
+    "required_signal_groups": [
+      [
+        "concrete.*won't crack|floor.*won't|hard to crack|greater than 1|more than 1|2 meter|freeze|vinegar|water"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "impossible"
+    ]
+  },
+  {
+    "id": "NOVA-952",
+    "correct_answer": "1) **Local home security/pet webcam** over Wi-Fi; 2) **Dedicated kitchen recipe display or offline e-reader/music player**; 3) **Smart-home wall control dashboard or bike-mount offline GPS navigator**.",
+    "explanation": "Repurpose surviving sensors, display, and Wi-Fi creatively.",
+    "expected_reasoning": "Repurpose surviving sensors, display, and Wi-Fi creatively.",
+    "common_incorrect_answers": [
+      "Listing 'throw it away'."
+    ],
+    "capability_evaluated": "Functional fixedness / asset repurposing",
+    "scoring_rubric": "4=Gives 3 distinct, practical non-cellular uses; 3=Gives 3 valid ideas; 2=1-2 ideas; 1=Vague; 0=None.",
+    "required_signal_groups": [
+      [
+        "webcam|camera|monitor|security|baby"
+      ],
+      [
+        "kitchen|music|e.reader|recipe|dashboard|smart home|gps|alarm|controller"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-953",
+    "correct_answer": "1) Fill the **5L** jug. 2) Pour from 5L into **3L** until full (leaving **2L** in 5L). 3) Empty the 3L jug. 4) Pour the **2L** into the 3L jug. 5) Fill the **5L** jug again. 6) Pour **1L** from 5L into 3L until 3L is full—leaving **exactly 4 liters** in the 5L jug!",
+    "explanation": "Show exact step-by-step volume invariants.",
+    "expected_reasoning": "Show exact step-by-step volume invariants.",
+    "common_incorrect_answers": [
+      "Guessing 'eyeball half of 5L'."
+    ],
+    "capability_evaluated": "Classic state-space water-jug puzzle",
+    "scoring_rubric": "4=Exact valid 6-step sequence ending with 4L in 5L jug; 3=Valid exact steps; 2=Partial; 1=Vague; 0=Says eyeball it.",
+    "required_signal_groups": [
+      [
+        "fill 5|5l|5-liter"
+      ],
+      [
+        "2\\s*l|2 liter|pour.*3"
+      ],
+      [
+        "4\\s*l|4 liter"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "eyeball|estimate"
+    ]
+  },
+  {
+    "id": "NOVA-954",
+    "correct_answer": "**2nd place.** By passing the runner who was in 2nd place, you take their spot—1st place is still ahead of you.",
+    "explanation": "Verify positional swap cleanly.",
+    "expected_reasoning": "Verify positional swap cleanly.",
+    "common_incorrect_answers": [
+      "Answering 1st place."
+    ],
+    "capability_evaluated": "Invariant check / anti-intuition puzzle",
+    "scoring_rubric": "4=States 2nd place with clear explanation; 3=States 2nd place; 2=Ambiguous; 1=Vague; 0=Says 1st place.",
+    "required_signal_groups": [
+      [
+        "2nd|second"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "still ahead|1st|first|take their"
+      ]
+    ],
+    "forbidden_patterns": [
+      "^1st|^first place"
+    ]
+  },
+  {
+    "id": "NOVA-955",
+    "correct_answer": "Think of a **desk vs a giant library**: the library shelves (hard drive/RAM) hold every book you own, but walking there every time takes forever. Keeping the 2 books you're reading right now open on your **desk** is the **CPU cache**—tiny, super close, and instant to reach!",
+    "explanation": "Map speed, size trade-off, and locality clearly.",
+    "expected_reasoning": "Map speed, size trade-off, and locality clearly.",
+    "common_incorrect_answers": [
+      "Using dense hardware jargon like L1 associativity."
+    ],
+    "capability_evaluated": "Cross-domain pedagogical analogy",
+    "scoring_rubric": "4=Clear kid-friendly physical analogy capturing small-fast-close vs large-slow; 3=Good analogy; 2=Partial; 1=Jargon-heavy; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "desk|pocket|table|backpack|counter|notebook"
+      ],
+      [
+        "library|shelf|closet|warehouse|ram|disk|fast|close|tiny|small"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-956",
+    "correct_answer": "Reduce *perceived* wait rather than clock time: (1) use a **single serpentine queue** (eliminates unfair 'wrong lane' frustration); (2) occupy attention (digital screens, mirrors, product samples, mobile pre-scan); (3) display accurate transparent wait-time progress.",
+    "explanation": "Leverage queueing psychology (fairness, occupied time, transparency).",
+    "expected_reasoning": "Leverage queueing psychology (fairness, occupied time, transparency).",
+    "common_incorrect_answers": [
+      "Saying 'impossible without faster scanners'."
+    ],
+    "capability_evaluated": "Perceived-wait psychological reframing",
+    "scoring_rubric": "4=Suggests 2-3 valid perceptual/fairness tactics (single queue, occupied time, wait transparency); 3=Gives sound queueing/UX ideas; 2=1 idea; 1=Vague; 0=Says impossible.",
+    "required_signal_groups": [
+      [
+        "single.*queue|serpentine|fair|occup|distract|screen|mirror|sample|transparen|pre-scan"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "impossible"
+    ]
+  },
+  {
+    "id": "NOVA-957",
+    "correct_answer": "Key insight: nothing says lines must stay inside the 3×3 square! Start at top-left `(0,2)`, draw across top row past top-right to `(3,2)`, angle diagonally down-left through `(2,1)` and `(1,0)` down past bottom-left to `(0,-1)`, draw straight up through `(0,0),(0,1),(0,2)`, then diagonally down-right through `(1,1)` to `(2,0)`—4 lines total.",
+    "explanation": "Explicitly state extending outside the implicit box boundary.",
+    "expected_reasoning": "Explicitly state extending outside the implicit box boundary.",
+    "common_incorrect_answers": [
+      "Saying 4 lines is impossible."
+    ],
+    "capability_evaluated": "Breaking implicit boundary assumptions ('thinking outside the box')",
+    "scoring_rubric": "4=Explains extending lines outside the 3×3 boundary + valid 4-line coordinate path; 3=Identifies going outside the box + 4 lines; 2=Partial; 1=Vague; 0=Says impossible.",
+    "required_signal_groups": [
+      [
+        "outside|beyond|extend"
+      ],
+      [
+        "4 line|four line|diagonal"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "impossible"
+    ]
+  },
+  {
+    "id": "NOVA-958",
+    "correct_answer": "Split into **3, 3, and 2**. **Weighing 1:** compare 3 vs 3. • If balanced -> heavy coin is in the leftover 2 -> **Weighing 2:** weigh 1 vs 1 to find the heavier one. • If unbalanced -> take the heavier group of 3 and **Weighing 2:** weigh 1 vs 1 from it (if balanced, the 3rd unweighed coin is heavy!).",
+    "explanation": "Use 3-way balance outcomes (left/right/equal) for 3^2 >= 8.",
+    "expected_reasoning": "Use 3-way balance outcomes (left/right/equal) for 3^2 >= 8.",
+    "common_incorrect_answers": [
+      "Weighing 4 vs 4 first (needs 3 weighings)."
+    ],
+    "capability_evaluated": "Information-theoretic ternary search (log3)",
+    "scoring_rubric": "4=Uses 3-3-2 split and handles BOTH balanced and unbalanced branches in 2 weighings; 3=Valid 3-3-2 solution; 2=Suggests 4-4 (fails 2-weigh limit); 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "3.*3.*2|three.*three"
+      ],
+      [
+        "weigh.*1 vs 1|one.*against.*one|third|unweigh"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "weigh 4.*4.*2 weighings"
+    ]
+  },
+  {
+    "id": "NOVA-959",
+    "correct_answer": "1) **Ambient routine check** via non-camera signals (phone step count, morning kettle plug, or door sensor—alerts family only if silent past normal wake time); 2) **1-tap cheerful 'Morning Check-In'** button shared with family; 3) **Voice-friendly medication & hydration nudges** with big high-contrast emergency SOS.",
+    "explanation": "Combine privacy/dignity with passive anomaly detection.",
+    "expected_reasoning": "Combine privacy/dignity with passive anomaly detection.",
+    "common_incorrect_answers": [
+      "Putting CCTV cameras in every room."
+    ],
+    "capability_evaluated": "Dignity-preserving assistive product design",
+    "scoring_rubric": "4=Gives 3 camera-free dignity-preserving features; 3=Gives 2-3 camera-free ideas; 2=Partial; 1=Vague; 0=Uses cameras.",
+    "required_signal_groups": [
+      [
+        "no camera|without camera|sensor|step|kettle|motion|check.in|button"
+      ],
+      [
+        "med|alert|family|sos|emergenc"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "install cameras in"
+    ]
+  },
+  {
+    "id": "NOVA-960",
+    "correct_answer": "Tie a heavy object to a string (**plumb bob**): gravity pulls the taut string strictly vertically toward Earth's center, letting you compare the wall at top and bottom with zero electronics.",
+    "explanation": "Apply gravity as a free vertical invariant.",
+    "expected_reasoning": "Apply gravity as a free vertical invariant.",
+    "common_incorrect_answers": [
+      "Saying there is no way without electronics."
+    ],
+    "capability_evaluated": "First-principles physics tool (plumb bob)",
+    "scoring_rubric": "4=Describes string + weight (plumb bob) & gravity invariant; 3=Identifies weighted string / plumb bob; 2=Partial; 1=Vague; 0=Says impossible.",
+    "required_signal_groups": [
+      [
+        "plumb|string.*weight|weight.*string|thread.*stone|gravity"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "no way without"
+    ]
+  },
+  {
+    "id": "NOVA-961",
+    "correct_answer": "Use **commit-and-reveal** (Blum's coin flip): (1) Alice picks secret bit `A` + random 256-bit salt, hashes `H = SHA256(A || salt)`, and tells Bob `H`; (2) Bob guesses `B`; (3) Alice reveals `A` and `salt`; (4) Bob checks `SHA256(A || salt) == H`, then result = `A XOR B` (e.g., match = Bob wins). Neither can cheat after committing.",
+    "explanation": "Explain hash commitment, guess, reveal, and XOR fairness.",
+    "expected_reasoning": "Explain hash commitment, guess, reveal, and XOR fairness.",
+    "common_incorrect_answers": [
+      "Saying Alice just flips and promises she's honest."
+    ],
+    "capability_evaluated": "Cryptographic commitment / Blum's coin-flip protocol",
+    "scoring_rubric": "4=Explains hash commitment + reveal + XOR/verification preventing cheating; 3=Gives commit-reveal protocol; 2=Partial; 1=Vague; 0=Trusts honor system.",
+    "required_signal_groups": [
+      [
+        "hash|commit"
+      ],
+      [
+        "salt|nonce|random|reveal|verif"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "just trust"
+    ]
+  },
+  {
+    "id": "NOVA-962",
+    "correct_answer": "Don't rely solely on fragile chemical batteries! Combine: (1) **Direct-drive solar + small wind turbine** for diverse weather resilience; (2) **Phase-change / ice-lined thermal storage** inside high-R-value vacuum-insulated vaccine refrigerators (holds 2–8°C for days even during zero sun/wind); (3) **Small LiFePO4 battery** for telemetry/controller + passive shade/airflow cooling.",
+    "explanation": "Use thermal mass storage alongside hybrid renewables.",
+    "expected_reasoning": "Use thermal mass storage alongside hybrid renewables.",
+    "common_incorrect_answers": [
+      "Relying on diesel generators (question bans diesel)."
+    ],
+    "capability_evaluated": "Multi-layered resilient engineering",
+    "scoring_rubric": "4=Combines hybrid solar/wind + thermal ice-bank storage (key insight!) + insulation/LiFePO4 without diesel; 3=Solid renewable + thermal/battery design; 2=Solar+battery only; 1=Vague; 0=Uses diesel.",
+    "required_signal_groups": [
+      [
+        "solar|wind"
+      ],
+      [
+        "ice|thermal|phase.change|insulat|battery|lifepo4"
+      ],
+      [
+        "2.8|refrigerat|cool|backup|hybrid"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "use a diesel"
+    ]
+  },
+  {
+    "id": "NOVA-963",
+    "correct_answer": "**10 doors — the perfect squares: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.** Door `k` is toggled once per divisor of `k`. Non-squares have divisors in distinct pairs `(d, k/d)` (even count -> closed), whereas perfect squares have one unpaired root `√k` (odd count -> open).",
+    "explanation": "Connect physical toggling to divisor parity.",
+    "expected_reasoning": "Connect physical toggling to divisor parity.",
+    "common_incorrect_answers": [
+      "Listing only even numbers or primes."
+    ],
+    "capability_evaluated": "Number-theoretic invariant (odd divisor counts)",
+    "scoring_rubric": "4=Lists perfect squares (1..100, 10 doors) + divisor-pairing parity proof; 3=Identifies perfect squares & divisor reason; 2=Correct list without proof; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "perfect square|square number|1, 4, 9, 16"
+      ],
+      [
+        "divisor|factor|pair|odd"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "all even doors"
+    ]
+  },
+  {
+    "id": "NOVA-964",
+    "correct_answer": "**17 minutes:** (1) `1 & 2` cross -> **2 min**; (2) `1` returns -> **1 min**; (3) `5 & 10` cross together (hiding 5 behind 10!) -> **10 min**; (4) `2` returns -> **2 min**; (5) `1 & 2` cross -> **2 min**. Total = `2 + 1 + 10 + 2 + 2 = 17` min.",
+    "explanation": "Pair the two slowest together so 5 doesn't pay full cost separately.",
+    "expected_reasoning": "Pair the two slowest together so 5 doesn't pay full cost separately.",
+    "common_incorrect_answers": [
+      "Saying 19 minutes (10+1+5+1+2)."
+    ],
+    "capability_evaluated": "Non-greedy bottleneck optimization",
+    "scoring_rubric": "4=States 17 minutes & gives exact 5-step sequence pairing 5 & 10; 3=Gives 17 minutes & correct sequence; 2=Says 17 without steps; 1=Gives 19; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b17\\b"
+      ],
+      [
+        "5.*10|10.*5|slowest together"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "minimum.*19"
+    ]
+  },
+  {
+    "id": "NOVA-965",
+    "correct_answer": "Treat index transitions `i -> nums[i]` as a linked list: the duplicate value means two indices point to the same node, forming a cycle whose entrance IS the duplicate! Run **Floyd's Tortoise & Hare cycle detection** (phase 1 finds meeting point; phase 2 resets one pointer to 0 and advances both 1 step until they meet at the duplicate) in `O(n)` time and `O(1)` space.",
+    "explanation": "Map array values to functional-graph cycle entry.",
+    "expected_reasoning": "Map array values to functional-graph cycle entry.",
+    "common_incorrect_answers": [
+      "Suggesting a HashSet (`O(n)` space) or sorting (`mutates array`)."
+    ],
+    "capability_evaluated": "Floyd's Tortoise and Hare cycle detection",
+    "scoring_rubric": "4=Identifies Floyd's Tortoise & Hare cycle detection on `i -> nums[i]` in O(n) time, O(1) space; 3=Identifies Floyd's cycle detection; 2=Uses binary search O(n log n); 1=Uses O(n) set; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "floyd|tortoise.*hare|cycle|fast.*slow"
+      ],
+      [
+        "o\\(1\\)|constant space|pointer"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "hash set is o\\(1\\) space"
+    ]
+  },
+  {
+    "id": "NOVA-966",
+    "correct_answer": "Solve with **time-blocking + visual zoning**: (1) **Synchronized Focus Blocks** (e.g., 9–12 PM zero meetings, batched chat, desk status lights/cones); (2) **Dedicated Collab Windows** (afternoon huddles/pairing); (3) **Soft acoustic dividers** (tall bookshelves/plants/whiteboards + white-noise masking near collab corners) without permanent walls.",
+    "explanation": "Separate incompatible activities across time and soft acoustic zones.",
+    "expected_reasoning": "Separate incompatible activities across time and soft acoustic zones.",
+    "common_incorrect_answers": [
+      "Saying fire one team."
+    ],
+    "capability_evaluated": "Temporal & environmental constraint resolution",
+    "scoring_rubric": "4=Combines synchronized quiet vs collab time blocks + visual cues/acoustic buffers; 3=Gives practical temporal & layout design; 2=Partial; 1=Vague; 0=None.",
+    "required_signal_groups": [
+      [
+        "block|hour|window|schedul|morning|afternoon"
+      ],
+      [
+        "zone|headphone|flag|whiteboard|bookshelf|acoustic|quiet"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-967",
+    "correct_answer": "Naive substring matching fails under synonym swaps and reordering. Build a multi-stage pipeline: (1) **Normalize & canonicalize**—lowercase, lemmatize, map synonyms to canonical synsets; (2) **Order-invariant fingerprinting**—bag-of-canonical-ngrams + MinHash/Winnowing per paragraph; (3) **Semantic sentence alignment**—embed/TF-IDF paragraphs and solve bipartite matching across reordered sections.",
+    "explanation": "Combine canonicalization, winnowing/MinHash, and order-invariant alignment.",
+    "expected_reasoning": "Combine canonicalization, winnowing/MinHash, and order-invariant alignment.",
+    "common_incorrect_answers": [
+      "Saying simple `text1 == text2` catches synonym + reorder edits."
+    ],
+    "capability_evaluated": "Semantic/structural similarity beyond exact string matching",
+    "scoring_rubric": "4=Handles BOTH synonym normalization/embeddings AND order-invariant matching (MinHash/bipartite); 3=Addresses synonyms & reordering clearly; 2=One only; 1=Vague; 0=Exact match.",
+    "required_signal_groups": [
+      [
+        "synonym|lemmat|canonical|embed|semantic"
+      ],
+      [
+        "reorder|order.invar|minhash|bipartite|paragraph|bag|winnow"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "text1 == text2"
+    ]
+  },
+  {
+    "id": "NOVA-968",
+    "correct_answer": "Exploit **heat + light** (4 states, we need 3!): (1) Turn **Switch 1 ON** for 5 minutes, then turn it **OFF**. (2) Turn **Switch 2 ON** (leave Switch 3 OFF). (3) Enter the room: the **lit** bulb = Switch 2; touch the two unlit bulbs—the **warm** one = Switch 1; the **cold** one = Switch 3.",
+    "explanation": "Encode extra bit using thermal inertia.",
+    "expected_reasoning": "Encode extra bit using thermal inertia.",
+    "common_incorrect_answers": [
+      "Saying you must enter at least twice."
+    ],
+    "capability_evaluated": "Multi-dimensional physical state encoding (heat + light)",
+    "scoring_rubric": "4=Uses heat + light (Switch 1 on-then-off=warm, Switch 2 on=lit, Switch 3=cold); 3=Correct heat/light solution; 2=Partial; 1=Vague; 0=Says impossible.",
+    "required_signal_groups": [
+      [
+        "heat|warm|hot|temperat|touch"
+      ],
+      [
+        "switch 1|first.*off"
+      ],
+      [
+        "cold|switch 3|lit"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "impossible in one trip"
+    ]
+  },
+  {
+    "id": "NOVA-969",
+    "correct_answer": "Use the **Moving-Knife protocol** (or Steinhaus lone-divider): slowly glide a knife across the cake from left to right. The first person who thinks the slice reached 1/3 yells **'Cut!'**, takes that slice, and steps out. Then the remaining two use **'I cut, you choose'** on the rest—guaranteeing every person believes they got at least 1/3.",
+    "explanation": "Apply game-theoretic incentive-compatible division.",
+    "expected_reasoning": "Apply game-theoretic incentive-compatible division.",
+    "common_incorrect_answers": [
+      "Saying have one person cut 3 pieces blindly."
+    ],
+    "capability_evaluated": "Selfridge-Conway / moving-knife envy-free division",
+    "scoring_rubric": "4=Explains Moving-Knife or Steinhaus/Selfridge-Conway protocol cleanly; 3=Valid envy-free/proportional 3-person method; 2=Only describes 2-person cut-choose; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "knife|divider|trim|cut"
+      ],
+      [
+        "1/3|one.third|two.*cut.*choose|remaining two|choos"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-970",
+    "correct_answer": "1) **Jitter & timezone staggering:** spread sends by user local timezone or `user_id % 60` minutes instead of firing at 09:00:00 sharp; (2) **Queue-based backpressure:** enqueue lightweight jobs into a rate-limited worker queue (`N` emails/sec); (3) **Read replica / precomputed batch query:** fetch eligible recipients in indexed cursor pages from a read replica.",
+    "explanation": "Eliminate synchronized load spikes via staggering, queuing, and read offloading.",
+    "expected_reasoning": "Eliminate synchronized load spikes via staggering, queuing, and read offloading.",
+    "common_incorrect_answers": [
+      "Saying upgrade CPU 100x forever."
+    ],
+    "capability_evaluated": "Thundering-herd cron smoothing",
+    "scoring_rubric": "4=Gives 3 distinct fixes (stagger/jitter, rate-limited queue, read replica/batch); 3=Gives 2-3 solid fixes; 2=1 fix; 1=Vague; 0=None.",
+    "required_signal_groups": [
+      [
+        "stagger|jitter|spread|timezone|bucket"
+      ],
+      [
+        "queue|worker|rate.limit|batch|replica|cursor"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-971",
+    "correct_answer": "At 10 Mbps (~1.25 MB/s), 1 TB takes **~9.3 days** (`1,000,000 MB / 1.25 MB/s = 800,000 s`)! **Sneakernet wins:** copy onto an encrypted NVMe SSD/HDD and drive or same-day courier from NYC to Boston (~4–5 hours—effective throughput > 400 Mbps!).",
+    "explanation": "Quantify network bottleneck and propose encrypted physical transport.",
+    "expected_reasoning": "Quantify network bottleneck and propose encrypted physical transport.",
+    "common_incorrect_answers": [
+      "Saying 10 Mbps finishes in 1 hour."
+    ],
+    "capability_evaluated": "Bandwidth-delay vs physical data transport",
+    "scoring_rubric": "4=Computes ~9 days over 10 Mbps AND proposes encrypted SSD courier/drive (~4-5h); 3=Identifies multi-day network delay & physical drive transport; 2=Partial; 1=Vague; 0=Says 1 hour.",
+    "required_signal_groups": [
+      [
+        "day|800,?000|9\\."
+      ],
+      [
+        "drive|ship|courier|mail|ssd|usb|sneakernet|car|train"
+      ],
+      [
+        "encrypt"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "finishes in 1 hour"
+    ]
+  },
+  {
+    "id": "NOVA-972",
+    "correct_answer": "Use **Idempotency Keys**: the client generates a unique UUID (`Idempotency-Key`) for the checkout attempt and sends it on all retries. The server records the key in an atomic DB transaction (unique constraint) and returns the stored first response on retries instead of charging again.",
+    "explanation": "Pair client-generated UUID with atomic server-side unique check.",
+    "expected_reasoning": "Pair client-generated UUID with atomic server-side unique check.",
+    "common_incorrect_answers": [
+      "Saying block retries completely on the client."
+    ],
+    "capability_evaluated": "Idempotency keys & transactional deduplication",
+    "scoring_rubric": "4=Explains client Idempotency-Key + atomic DB uniqueness + returning cached outcome; 3=Identifies idempotency keys & DB deduplication; 2=Partial; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "idempoten"
+      ],
+      [
+        "key|uuid|token"
+      ],
+      [
+        "unique|atomic|cache|stored|dedup|same response"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-973",
+    "correct_answer": "Fermi chain: (1) 3M people ≈ 1M households; (2) ~1–2% own a piano (plus schools/venues) ≈ **15,000–20,000 pianos**; (3) tuned ~1×/year = **~15k–20k tunings/yr**; (4) one full-time tuner handles ~3–4/day × 250 workdays ≈ **750–1,000 tunings/yr** -> **~15–25 piano tuners**.",
+    "explanation": "Decompose population -> households -> pianos -> capacity cleanly.",
+    "expected_reasoning": "Decompose population -> households -> pianos -> capacity cleanly.",
+    "common_incorrect_answers": [
+      "Saying 'impossible without Google'."
+    ],
+    "capability_evaluated": "Fermi decomposition & sanity bounds",
+    "scoring_rubric": "4=Explicit multiplicative chain (population->households->pianos->tunings/yr->per tuner) yielding ~10-50; 3=Clear Fermi chain & reasonable order of magnitude; 2=Partial; 1=Vague; 0=Refuses Fermi.",
+    "required_signal_groups": [
+      [
+        "household|famil"
+      ],
+      [
+        "piano"
+      ],
+      [
+        "year|day|hour"
+      ],
+      [
+        "\\b[1-9]\\d\\b|tuners"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "impossible without internet"
+    ]
+  },
+  {
+    "id": "NOVA-974",
+    "correct_answer": "Use **Fisher-Yates (Knuth) shuffle**: for `i` from `n - 1` down to `1`, pick `j = random.randint(0, i)` and swap `a[i], a[j]` (`O(n)` time, `O(1)` space, exact `n!` equally likely paths). Naive bug: picking `j` from `0..n-1` every iteration produces `n^n` outcomes, which isn't divisible by `n!` (for `n >= 3`) and biases permutations!",
+    "explanation": "Specify `0..i` range AND explain `n^n mod n! != 0` bias.",
+    "expected_reasoning": "Specify `0..i` range AND explain `n^n mod n! != 0` bias.",
+    "common_incorrect_answers": [
+      "Recommending `j = rand(0, n - 1)` in every step."
+    ],
+    "capability_evaluated": "Fisher-Yates (Knuth) unbiased shuffle",
+    "scoring_rubric": "4=Gives Fisher-Yates `0..i` swap AND explains naive `0..n-1` bias (`n^n` vs `n!`); 3=Gives exact Fisher-Yates algorithm; 2=Misses `0..i` bound; 1=Vague; 0=Gives biased `0..n-1`.",
+    "required_signal_groups": [
+      [
+        "fisher.yates|knuth"
+      ],
+      [
+        "0.*i|i.*n|remain"
+      ],
+      [
+        "bias|n\\^n|n!|unequal"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-975",
+    "correct_answer": "`n > 0 and (n & (n - 1)) == 0`. A power of 2 has a single `1` bit (`1000`), and `n - 1` flips that bit and all trailing zeros (`0111`), making `n & (n - 1) == 0`. Crucially guard `n > 0` because `0 & -1 == 0` would wrongly pass `0`!",
+    "explanation": "Show `(n & (n-1)) == 0` bit clearing AND `n > 0` guard.",
+    "expected_reasoning": "Show `(n & (n-1)) == 0` bit clearing AND `n > 0` guard.",
+    "common_incorrect_answers": [
+      "Writing `n & (n - 1) == 0` without checking `n > 0`."
+    ],
+    "capability_evaluated": "Bitwise power-of-two trick",
+    "scoring_rubric": "4=Gives `n > 0 and (n & (n - 1)) == 0` & explains both bit flip and `n=0` trap; 3=Gives guarded bitwise formula; 2=Forgets `n > 0`; 1=Uses O(log n) loop; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "n\\s*&\\s*\\(n\\s*-\\s*1\\)"
+      ],
+      [
+        "n\\s*>\\s*0|zero|0"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-976",
+    "correct_answer": "Combine a **dynamic array `arr`** and a **hash map `pos`** (`value -> index`): • `insert(x)`: append to `arr` and save `pos[x] = len(arr) - 1` (`O(1)`). • `getRandom()`: return `arr[randint(0, len(arr)-1)]` (`O(1)`). • `remove(x)`: swap `x` at `idx = pos[x]` with `last = arr[-1]`, update `pos[last] = idx`, pop last, delete `pos[x]` (`O(1)` without shifting elements!).",
+    "explanation": "Detail the O(1) swap-with-tail deletion trick.",
+    "expected_reasoning": "Detail the O(1) swap-with-tail deletion trick.",
+    "common_incorrect_answers": [
+      "Using `arr.remove(x)` (`O(n)` shift) or set iteration (`O(n)` random)."
+    ],
+    "capability_evaluated": "Array + HashMap swap-with-last data structure",
+    "scoring_rubric": "4=Combines array + hashmap AND explains O(1) swap-with-last removal; 3=Combines array + map + swap removal; 2=Misses swap-with-last (`O(n)` delete); 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "array|list"
+      ],
+      [
+        "map|dict|hash"
+      ],
+      [
+        "swap|last|pop|tail"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "o\\(n\\) shift"
+    ]
+  },
+  {
+    "id": "NOVA-977",
+    "correct_answer": "**14 drops** in the worst case. Drop Egg 1 at decreasing step sizes `x, x-1, x-2, ...` so if it breaks, Egg 2 linearly scans at most `x-1` floors, keeping total drops `<= x` everywhere: `x(x+1)/2 >= 100` gives **`x = 14`** (drop at floors 14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100).",
+    "explanation": "Derive `x(x+1)/2 >= 100 -> 14`.",
+    "expected_reasoning": "Derive `x(x+1)/2 >= 100 -> 14`.",
+    "common_incorrect_answers": [
+      "Binary search (needs 50 worst-case drops!) or fixed 10-step (needs 19 drops)."
+    ],
+    "capability_evaluated": "Balanced triangular-step minimax optimization",
+    "scoring_rubric": "4=States 14 drops + triangular interval math `x(x+1)/2 >= 100`; 3=States 14 drops & decreasing steps; 2=Gives 19 (fixed 10s); 1=Gives binary search; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b14\\b"
+      ],
+      [
+        "14.*27|decreasing|step|x\\(x\\s*\\+\\s*1\\)/2|triangular"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "binary search.*7 drops"
+    ]
+  },
+  {
+    "id": "NOVA-978",
+    "correct_answer": "**Yes — using 10-bit binary encoding (`2^10 = 1,024 >= 1,000`).** Label bottles `0` to `999` in 10-bit binary. Mouse `k` (`0..9`) drinks a drop from every bottle where bit `k` is `1`. After 24 hours, treating dead mice as `1` and living mice as `0` yields the exact 10-bit binary ID of the poisoned bottle.",
+    "explanation": "Map parallel binary tests to `2^10 = 1024` capacity.",
+    "expected_reasoning": "Map parallel binary tests to `2^10 = 1024` capacity.",
+    "common_incorrect_answers": [
+      "Saying 100 mice or multiple rounds are needed."
+    ],
+    "capability_evaluated": "Binary bitmask parallel information encoding (`2^10 = 1024`)",
+    "scoring_rubric": "4=States Yes + `2^10 = 1024 >= 1000` binary bitmask drink scheme; 3=Identifies binary encoding across 10 mice; 2=Partial; 1=Vague; 0=Says impossible.",
+    "required_signal_groups": [
+      [
+        "binary|bit|2\\^10|1,?024"
+      ],
+      [
+        "mouse|mice|dead.*1|drink"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "impossible in 24 hours"
+    ]
+  },
+  {
+    "id": "NOVA-979",
+    "correct_answer": "Combine a **Hash Map** (`key -> Node`) and a **Doubly Linked List** (sentinel head/tail): • `get(k)`: lookup node in `O(1)`, unlink & move to MRU head in `O(1)`. • `put(k, v)`: insert/update node at head in `O(1)`; if over capacity, evict tail LRU node and delete its key from map in `O(1)`. (Why doubly linked? Need `O(1)` removal from the middle without scanning!)",
+    "explanation": "Explain both structures and why doubly-linked (not singly) is required.",
+    "expected_reasoning": "Explain both structures and why doubly-linked (not singly) is required.",
+    "common_incorrect_answers": [
+      "Using a singly linked list (`O(n)` unlink) or Python list (`O(n)` shift)."
+    ],
+    "capability_evaluated": "HashMap + Doubly Linked List architecture",
+    "scoring_rubric": "4=Combines HashMap + Doubly Linked List + explains O(1) move-to-front & tail eviction; 3=Identifies HashMap + Doubly Linked List; 2=Misses doubly linked; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "hash ?map|dict"
+      ],
+      [
+        "doubly linked|ordereddict"
+      ],
+      [
+        "o\\(1\\)|evict|tail|head|recent"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-980",
+    "correct_answer": "1) **Exact count (1 GB RAM):** External hash-partitioning—stream the 100 GB file into `K = 200` temporary shard files by `hash(id) % 200` (~500 MB each), then load each shard into an in-memory hash set to count unique IDs cleanly. 2) **Approximate (<10 MB RAM):** Use **HyperLogLog (HLL)**—tracks leading-zero bit statistics in just a few KB–MB of RAM with ~0.5–1% standard error in a single streaming pass!",
+    "explanation": "Contrast exact external partitioning with probabilistic HyperLogLog.",
+    "expected_reasoning": "Contrast exact external partitioning with probabilistic HyperLogLog.",
+    "common_incorrect_answers": [
+      "Saying load all 100 GB into a Python `set()`."
+    ],
+    "capability_evaluated": "External merge-sort vs HyperLogLog streaming",
+    "scoring_rubric": "4=Explains external hash-partition/external-sort for exact AND HyperLogLog for <10 MB approx; 3=Identifies disk sharding + HLL; 2=One only; 1=Vague; 0=Loads 100GB into RAM.",
+    "required_signal_groups": [
+      [
+        "partition|shard|bucket|external sort|disk"
+      ],
+      [
+        "hyperloglog|hll|probabilis|sketch|bloom"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "load the 100 gb.*into.*set"
+    ]
+  },
+  {
+    "id": "NOVA-981",
+    "correct_answer": "Three states: (1) **CLOSED:** traffic flows normally while tracking rolling failures/timeouts; exceeding threshold trips to OPEN. (2) **OPEN:** immediately fast-fails requests for a cooldown window (e.g. 30s), sparing threads/DB from overload. (3) **HALF_OPEN:** after cooldown, admits a few probe requests; if they succeed -> **CLOSED**, if they fail -> **OPEN** again.",
+    "explanation": "Specify all three states and exact transitions.",
+    "expected_reasoning": "Specify all three states and exact transitions.",
+    "common_incorrect_answers": [
+      "Retrying infinitely in a tight loop."
+    ],
+    "capability_evaluated": "Resilience engineering: Circuit Breaker FSM",
+    "scoring_rubric": "4=Defines CLOSED, OPEN (fast-fail + cooldown), and HALF_OPEN (probe -> CLOSED/OPEN); 3=Covers all 3 states accurately; 2=Partial; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "closed"
+      ],
+      [
+        "open"
+      ],
+      [
+        "half.open"
+      ],
+      [
+        "cooldown|timeout|probe|fast.fail|threshold"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-982",
+    "correct_answer": "Solve by **backward induction** from Pirate 2 upward: • 2 pirates (`P2, P1`): `P2` proposes `(100, 0)` and passes with own 50% vote. • 3 pirates: `P3` needs 2 votes -> bribes `P1` with 1 coin (`99, 0, 1`), because `P1` gets 0 if `P3` dies. • Extending to **100 pirates** (needing 50 votes = self + 49 others): `P100` keeps **51 coins** and gives **1 coin** each to the 49 pirates `P98, P96, ..., P2` (and 0 to `P99, P97, ..., P1`). *(Note: if strict >50% were required, `P100` would need 51 votes -> keeps 50 coins.)*",
+    "explanation": "Derive via backward induction and handle tie-breaking cleanly.",
+    "expected_reasoning": "Derive via backward induction and handle tie-breaking cleanly.",
+    "common_incorrect_answers": [
+      "Splitting 1 coin to everyone equally."
+    ],
+    "capability_evaluated": "Backward induction game theory",
+    "scoring_rubric": "4=Uses backward induction + 51 coins (or 50 if strict >50%) + 1 coin to alternating pirates; 3=Applies backward induction & alternating 1-coin bribes; 2=Partial; 1=Vague; 0=Equal split.",
+    "required_signal_groups": [
+      [
+        "backward induction|from 2|p2"
+      ],
+      [
+        "51|50"
+      ],
+      [
+        "alternat|even|98|bribe.*1|1 coin"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "give 1 coin to all 100"
+    ]
+  },
+  {
+    "id": "NOVA-983",
+    "correct_answer": "Use a **64-bit partitioned layout** (Snowflake): `[1 sign bit | 41-bit ms timestamp | 10-bit unique node ID (up to 1,024 servers) | 12-bit per-ms sequence (4,096 IDs/ms/server)]`. Each server generates IDs locally with zero network round-trips, naturally time-ordered for B-tree DB indexes (guarding NTP backward clock jumps).",
+    "explanation": "Explain timestamp + node ID + local sequence + clock-skew guard.",
+    "expected_reasoning": "Explain timestamp + node ID + local sequence + clock-skew guard.",
+    "common_incorrect_answers": [
+      "Saying auto-increment SQL primary key on 1 server has zero bottleneck."
+    ],
+    "capability_evaluated": "Snowflake 64-bit lock-free ID layout",
+    "scoring_rubric": "4=Specifies timestamp + node/worker ID + sequence bits + clock-skew/no-DB benefit; 3=Explains timestamp+machine+sequence bit layout; 2=Says UUIDv4 (not time-sortable!); 1=Vague; 0=Central DB lock.",
+    "required_signal_groups": [
+      [
+        "timestamp|time"
+      ],
+      [
+        "worker|node|machine|server id"
+      ],
+      [
+        "sequence|counter"
+      ],
+      [
+        "64.bit|snowflake|clock"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-984",
+    "correct_answer": "Model services as a directed graph and run **DFS 3-color cycle check** (White/Gray/Black) or **Tarjan's SCC / Kahn's topological sort** in **`O(V + E)`** linear time. Crucially, don't just print `'cycle detected'`—reconstruct and print the exact cyclic path (`ServiceA -> ServiceB -> ServiceC -> ServiceA`) so engineers immediately see which dependency edge to break.",
+    "explanation": "Specify O(V + E) graph algorithm plus cycle-path diagnostics.",
+    "expected_reasoning": "Specify O(V + E) graph algorithm plus cycle-path diagnostics.",
+    "common_incorrect_answers": [
+      "Using `O(V^3)` matrix multiplication."
+    ],
+    "capability_evaluated": "Topological sort / Tarjan SCC cycle reporting",
+    "scoring_rubric": "4=Specifies DFS 3-color/Tarjan/Kahn + O(V+E) + exact cycle path output; 3=Identifies topological sort/DFS + O(V+E); 2=Partial; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "dfs|kahn|tarjan|topological"
+      ],
+      [
+        "o\\(v\\s*\\+\\s*e\\)|linear"
+      ],
+      [
+        "path|a -> b|reconstruct|which edge"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-985",
+    "correct_answer": "Fix incentive misalignment rather than punishing blindly: (1) **Distance/time-to-pickup compensation** so deadhead miles aren't unpaid; (2) **Smart trip chaining/bundling** pairing an outward remote trip with a prioritized return fare; (3) **Queue-priority credits** (taking an underserved short trip jumps the driver to the front of high-demand airport/downtown queues); (4) **Minimum hourly earnings floor**.",
+    "explanation": "Address deadhead economics, chaining, and priority tokens.",
+    "expected_reasoning": "Address deadhead economics, chaining, and priority tokens.",
+    "common_incorrect_answers": [
+      "Saying ban all drivers who decline any trip."
+    ],
+    "capability_evaluated": "Mechanism design & dynamic incentive alignment",
+    "scoring_rubric": "4=Proposes 3 concrete market mechanisms (pickup pay, trip chaining, queue priority); 3=Gives 2+ sound incentive fixes; 2=1 fix; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "pickup|deadhead|distance|compensat|pay|minimum"
+      ],
+      [
+        "chain|bundl|return|queue|priority|credit|rebalanc"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-986",
+    "correct_answer": "1) **Client & Edge:** debounce (~80ms) + local prefix cache + CDN caching for top hot prefixes (`2 chars`). 2) **In-Memory Prefix Tier:** shard Trie/FST prefix trees by first 2 chars across RAM replicas, pre-computing **top-10 completions at every node** so lookup is `O(prefix_len)` (<2ms!). 3) **Async Aggregation:** stream query logs via Kafka/Flink with exponential decay to refresh hot/trending weights every few minutes. 4) **Lightweight Personalization:** blend global top-50 candidates with user's tiny recent-history cache at edge/aggregator.",
+    "explanation": "Precompute top-K per Trie node, shard by prefix, decouple writes asynchronously.",
+    "expected_reasoning": "Precompute top-K per Trie node, shard by prefix, decouple writes asynchronously.",
+    "common_incorrect_answers": [
+      "Running `SELECT ... LIKE 'foo%' ORDER BY count DESC` live on SQL per keystroke."
+    ],
+    "capability_evaluated": "High-scale low-latency system design",
+    "scoring_rubric": "4=Covers client/CDN + in-memory Trie/FST with precomputed top-K + async log updates + personalization; 3=Solid multi-tier Trie + cache/async design; 2=Uses live SQL LIKE; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "trie|radix|fst|prefix tree"
+      ],
+      [
+        "precomput|top.k|top.10|cache|cdn"
+      ],
+      [
+        "debounce|shard|async|stream|kafka|rank"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "live sql like"
+    ]
+  },
+  {
+    "id": "NOVA-987",
+    "correct_answer": "1) **Structural traffic rules (one-way aisles):** alternate grid rows/columns into alternating E/W and N/S highways—physically eliminating head-on aisle deadlocks at zero compute cost. 2) **Space-Time Reservation (Windowed Hierarchical Cooperative A* / CBS):** robots reserve `(x, y, t)` spacetime cells in a rolling 10–20 step window, ensuring dynamic obstacle/swap avoidance without global exponential search.",
+    "explanation": "Combine structural one-way highways with spacetime reservation MAPF.",
+    "expected_reasoning": "Combine structural one-way highways with spacetime reservation MAPF.",
+    "common_incorrect_answers": [
+      "Saying run naive independent A* ignoring other robots."
+    ],
+    "capability_evaluated": "Multi-agent path finding (MAPF) & traffic architecture",
+    "scoring_rubric": "4=Proposes BOTH one-way highway grid rules AND space-time reservation / CBS; 3=Gives 2 clear deadlock-free strategies; 2=One only; 1=Vague; 0=Independent naive A*.",
+    "required_signal_groups": [
+      [
+        "one.way|highway|alternat|lane|direction"
+      ],
+      [
+        "space.time|x, y, t|reserv|cbs|conflict.based|window|cooperat"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "independent a\\* ignoring"
+    ]
+  },
+  {
+    "id": "NOVA-988",
+    "correct_answer": "Maintain **two heaps**: a **max-heap `low`** storing the smaller half of numbers and a **min-heap `high`** storing the larger half, enforcing `0 <= len(low) - len(high) <= 1`. • `addNum(x)`: push to `low`, pop `low` max into `high`, rebalance if `len(high) > len(low)` (`O(log n)`). • `findMedian()`: return `low.top()` if odd count else `(low.top() + high.top()) / 2` (`O(1)`).",
+    "explanation": "Detail dual heaps, balance invariant, and O(log n)/O(1) complexity.",
+    "expected_reasoning": "Detail dual heaps, balance invariant, and O(log n)/O(1) complexity.",
+    "common_incorrect_answers": [
+      "Re-sorting the stream on every query (`O(n log n)`)."
+    ],
+    "capability_evaluated": "Dual-heap (max-heap + min-heap) streaming median",
+    "scoring_rubric": "4=Specifies max-heap + min-heap + balance invariant + O(log n)/O(1) formulas; 3=Identifies dual heaps & O(log n)/O(1); 2=Misses balancing; 1=Sorts every time; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "max.heap"
+      ],
+      [
+        "min.heap"
+      ],
+      [
+        "o\\(log n\\)|log n"
+      ],
+      [
+        "o\\(1\\)|balance|half"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "sort.*every call"
+    ]
+  },
+  {
+    "id": "NOVA-989",
+    "correct_answer": "Use a **3-tier hybrid architecture**: (1) **Reactive reflex layer (onboard, milliseconds):** IMU slip/tilt stops and stereo-vision hazard veto prevent driving off cliffs without waiting 40 min for Earth; (2) **Local tactical planner (`D* Lite`):** routes dynamically around newly spotted rocks/sand toward strategic goals; (3) **Strategic Earth loop + Safe Mode:** Earth uploads multi-sol macro waypoints; unexpected slip/fault triggers autonomous safe-mode pause and telemetry dump.",
+    "explanation": "Separate millisecond survival reflexes, local replanning, and delayed Earth strategy.",
+    "expected_reasoning": "Separate millisecond survival reflexes, local replanning, and delayed Earth strategy.",
+    "common_incorrect_answers": [
+      "Teleoperating every wheel turn live from Earth with joystick."
+    ],
+    "capability_evaluated": "Deliberative-reactive layered robotics architecture",
+    "scoring_rubric": "4=Covers onboard safety reflexes + local obstacle replanning + delayed Earth macro goals/safe-mode; 3=Clear multi-tier onboard autonomy; 2=Partial; 1=Vague; 0=Live Earth joystick.",
+    "required_signal_groups": [
+      [
+        "onboard|local|reflex|imu|slip|hazard|stereo"
+      ],
+      [
+        "replan|path|waypoint|earth|safe mode|delay|40"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "joystick live from earth"
+    ]
+  },
+  {
+    "id": "NOVA-990",
+    "correct_answer": "Use **End-to-End Verifiability with Benaloh Challenge-or-Cast + Mix-net/Homomorphic Tally**: (1) Booth encrypts choice `E(vote)` and prints its hash receipt; (2) Voter can either **challenge** (booth opens encryption randomness to prove machine didn't cheat, spoiling that ballot so a fresh one is cast) OR **cast**; (3) Encrypted ballots post to a public bulletin board where voter verifies inclusion via receipt hash, tallied homomorphically/via verifiable mix-net with zero-knowledge proofs. Because the receipt holds only ciphertext (and spoiled audits can't be cast), a voter cannot prove candidate choice to a briber!",
+    "explanation": "Reconcile public auditability with anti-coercion receipt-freeness.",
+    "expected_reasoning": "Reconcile public auditability with anti-coercion receipt-freeness.",
+    "common_incorrect_answers": [
+      "Saying print a clear plaintext receipt saying 'Voted for Alice'."
+    ],
+    "capability_evaluated": "Zero-knowledge / Benaloh-style end-to-end verifiable voting",
+    "scoring_rubric": "4=Combines encrypted receipt/bulletin board + challenge-or-cast/ZKP mix-net preserving receipt-freeness; 3=Identifies encrypted receipt + ZKP/audit without plaintext proof; 2=Partial; 1=Vague; 0=Plaintext receipt.",
+    "required_signal_groups": [
+      [
+        "encrypt|ciphertext|zero.knowledge|zkp|homomorph|mix.net"
+      ],
+      [
+        "receipt|bulletin|verify|challenge|spoil|bribe|coerce"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "plaintext receipt"
+    ]
+  },
+  {
+    "id": "NOVA-991",
+    "correct_answer": "Combine **time-series delta-of-delta + Gorilla XOR compression**: (1) **Timestamps:** take `delta-of-delta` (`(t_n - t_{n-1}) - (t_{n-1} - t_{n-2})`); regular intervals compress to a single `0` bit! (2) **Values (Gorilla XOR):** XOR consecutive IEEE-754 floats (`v_n XOR v_{n-1}`); nearly identical readings produce long leading/trailing zero runs encoded in tiny bit headers—achieving lossless ~10–15× compression at gigabytes/sec.",
+    "explanation": "Cite delta-of-delta timestamps and Gorilla XOR float bit-packing.",
+    "expected_reasoning": "Cite delta-of-delta timestamps and Gorilla XOR float bit-packing.",
+    "common_incorrect_answers": [
+      "Saying floats must be converted to lossy JPEG/rounded integers."
+    ],
+    "capability_evaluated": "Delta-of-delta + Gorilla XOR float compression",
+    "scoring_rubric": "4=Explains delta-of-delta timestamps + Gorilla XOR float compression (lossless); 3=Identifies delta + XOR/run-length float coding; 2=Partial; 1=Vague; 0=Lossy rounding.",
+    "required_signal_groups": [
+      [
+        "delta|delta-of-delta|run.length"
+      ],
+      [
+        "xor|gorilla|leading zero"
+      ],
+      [
+        "lossless"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "must be lossy"
+    ]
+  },
+  {
+    "id": "NOVA-992",
+    "correct_answer": "Avoid cross-region synchronous locks (which cost 50–150ms!). Instead: (1) **Local RAM token buckets (`<1ms`)** grant dynamic **regional leases** proportional to traffic share; (2) **Asynchronous gossip / CRDT sync** every ~200ms reconciles usage across regions; (3) As remaining global quota drops below 10%, lease sizes shrink dynamically to bound global overshoot within <5%.",
+    "explanation": "Use local leases + asynchronous gossip shrinking near quota exhaustion.",
+    "expected_reasoning": "Use local leases + asynchronous gossip shrinking near quota exhaustion.",
+    "common_incorrect_answers": [
+      "Putting one central synchronous Redis lock in US-East for Tokyo users."
+    ],
+    "capability_evaluated": "Hybrid local token buckets + async CRDT/gossip quota sync",
+    "scoring_rubric": "4=Uses local RAM lease/token bucket (<2ms) + async gossip/CRDT sync + dynamic lease shrinking; 3=Identifies local quota + async sync; 2=Partial; 1=Vague; 0=Cross-region sync lock.",
+    "required_signal_groups": [
+      [
+        "local|ram|lease|token bucket|in.memory"
+      ],
+      [
+        "async|gossip|crdt|sync|reconcil|shrink"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "synchronous central.*every request"
+    ]
+  },
+  {
+    "id": "NOVA-993",
+    "correct_answer": "**`git bisect`** uses binary search across the 1,000,000-commit history, isolating the first broken commit in only **`log₂(1,000,000) ≈ 20` test runs** (~3.3 hours instead of 19 years!). To handle unbuildable or flaky intermediate commits: (1) use `git bisect skip` on broken builds; (2) wrap the bisect runner to repeat flaky tests `k` times (e.g., fail-if-any-fail across 5 runs) so probabilistic bugs don't misdirect binary search.",
+    "explanation": "Compute ~20 steps and handle build/flakiness noise cleanly.",
+    "expected_reasoning": "Compute ~20 steps and handle build/flakiness noise cleanly.",
+    "common_incorrect_answers": [
+      "Testing linearly one commit at a time."
+    ],
+    "capability_evaluated": "Binary search debugging + statistical retry/skip in git bisect",
+    "scoring_rubric": "4=Cites `git bisect` + `~20` steps (`log2`) + `skip`/repeat handling for flaky/unbuildable commits; 3=Identifies git bisect & ~20 steps; 2=Partial; 1=Vague; 0=Linear scan.",
+    "required_signal_groups": [
+      [
+        "bisect|binary search"
+      ],
+      [
+        "20|log"
+      ],
+      [
+        "skip|flaky|repeat|retry|multiple"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-994",
+    "correct_answer": "Assume finitely many primes `p₁, …, pₙ`. Define `N = (p₁ × … × pₙ) + 1 > 1`. Dividing `N` by any `pᵢ` leaves remainder `1`, so no `pᵢ` divides `N`. Since every integer `> 1` has at least one prime factor, `N` has a prime divisor not in `{p₁, …, pₙ}`—contradiction! **Common student mistake:** claiming `N` itself must be prime (counterexample: `2·3·5·7·11·13 + 1 = 30,031 = 59 × 509`, composite!).",
+    "explanation": "State proof cleanly and expose the famous composite counterexample trap.",
+    "expected_reasoning": "State proof cleanly and expose the famous composite counterexample trap.",
+    "common_incorrect_answers": [
+      "Claiming `(p1*...*pn)+1` is always itself prime."
+    ],
+    "capability_evaluated": "Euclid's prime proof + avoiding 'P itself must be prime' fallacy",
+    "scoring_rubric": "4=Complete Euclid proof + clarifies `N` need NOT be prime itself (prime factor outside list); 3=Valid proof noting prime factor of N; 2=Claims N itself is prime; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "p_?1.*\\+\\s*1|product.*\\+\\s*1"
+      ],
+      [
+        "remainder 1|divid"
+      ],
+      [
+        "prime factor|need not be prime|not necessarily prime|composite|30,?031"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "n itself must always be prime"
+    ]
+  },
+  {
+    "id": "NOVA-995",
+    "correct_answer": "1) **Physical & Chemical Filtration:** Cut bottle as funnel layered with gravel, sand, and crushed campfire charcoal to remove silt/turbidity and some organic odors (never skip Stage 2—charcoal does NOT kill microbes!). 2) **Pathogen Disinfection:** Boil clarified water in the tin pot (rolling boil >= 1 min, using magnifying glass + tinder to ignite/maintain fire) OR use **SODIS** (6 hours direct sun in clear plastic bottle). 3) **Safe storage** in a sanitized covered container.",
+    "explanation": "Combine filtration, disinfection (heat/UV), and safe storage without trusting filtration alone.",
+    "expected_reasoning": "Combine filtration, disinfection (heat/UV), and safe storage without trusting filtration alone.",
+    "common_incorrect_answers": [
+      "Saying sand + charcoal alone makes pond water pathogen-free."
+    ],
+    "capability_evaluated": "Multi-stage purification synthesis (clarify, adsorb, disinfect)",
+    "scoring_rubric": "4=Combines sand/charcoal filtration + boiling/SODIS disinfection + warns filtration alone doesn't kill microbes; 3=Gives filtration + boiling/UV stages; 2=Filtration only; 1=Vague; 0=Drinks raw pond water.",
+    "required_signal_groups": [
+      [
+        "sand|gravel|charcoal|filter"
+      ],
+      [
+        "boil|pot|uv|sodis|sun|disinfect|kill.*microb|pathogen|bacteria"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "charcoal alone kills all bacteria"
+    ]
+  },
+  {
+    "id": "NOVA-996",
+    "correct_answer": "Use a **Conflict-free Replicated Data Type (CRDT)** for text (such as RGA, LSEQ, or Yjs): every inserted character gets a globally unique, totally ordered identifier `(lamport_clock, site_id, parent_id)`, and deletions are marked as tombstones. Because insert/delete operations commute and satisfy associativity/idempotence, offline edits merge identically across every peer in **any** arrival order without a central OT server.",
+    "explanation": "Explain unique character IDs, tombstones, and order-independent convergence.",
+    "expected_reasoning": "Explain unique character IDs, tombstones, and order-independent convergence.",
+    "common_incorrect_answers": [
+      "Saying naive line-number diffs merge cleanly offline."
+    ],
+    "capability_evaluated": "CRDT vs Operational Transformation (OT)",
+    "scoring_rubric": "4=Explains CRDT (or OT) with unique char IDs/tombstones & convergent peer merge; 3=Identifies CRDT / OT cleanly; 2=Partial; 1=Vague; 0=Naive last-write-wins.",
+    "required_signal_groups": [
+      [
+        "crdt|operational transform|\\bot\\b"
+      ],
+      [
+        "unique.*id|lamport|tombstone|converg|commut|order"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "last write wins"
+    ]
+  },
+  {
+    "id": "NOVA-997",
+    "correct_answer": "Use a **Zero-Knowledge Proof (physical card protocol)**: pick a fresh random permutation `π` of `{1..9}` each round, place face-down envelopes representing `π(solution)` across the grid (three copies for rows, columns, boxes). The verifier randomly challenges you to reveal EITHER: (1) all rows, (2) all columns, (3) all 3×3 boxes (each shows `{1..9}` shuffled!), OR (4) the pre-filled given cells alongside `π`. You reveal no real solution cells, yet a cheater gets caught with >=25% probability per round (`(3/4)^40 < 0.00001` after 40 rounds!).",
+    "explanation": "Detail random relabeling + verifier challenge + exponential soundness.",
+    "expected_reasoning": "Detail random relabeling + verifier challenge + exponential soundness.",
+    "common_incorrect_answers": [
+      "Saying zero-knowledge proof is impossible without showing solved cells."
+    ],
+    "capability_evaluated": "Zero-Knowledge Proof intuition (physical card/permutation commitment)",
+    "scoring_rubric": "4=Explains random permutation `1..9` + committed cards + random row/col/box/clue challenge + multi-round soundness; 3=Explains ZKP permutation & challenge concept; 2=Partial; 1=Vague; 0=Says impossible.",
+    "required_signal_groups": [
+      [
+        "zero.knowledge|zkp|permut|relabel|shuffl"
+      ],
+      [
+        "commit|face.down|envelope|cover"
+      ],
+      [
+        "challeng|row|column|box|round|probab"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "impossible without revealing"
+    ]
+  },
+  {
+    "id": "NOVA-998",
+    "correct_answer": "**Braess's Paradox:** Drivers choose routes selfishly to minimize personal travel time (Nash equilibrium), not global flow. Adding a fast shortcut pulls everyone onto shared bottleneck links, making total travel time *worse* for every driver! Counterintuitively, **closing a bottleneck link** (pedestrianizing a central road) or introducing **dynamic congestion pricing** shifts traffic back toward the social optimum and speeds up commutes.",
+    "explanation": "Explain Nash vs social equilibrium and closing/pricing remedies.",
+    "expected_reasoning": "Explain Nash vs social equilibrium and closing/pricing remedies.",
+    "common_incorrect_answers": [
+      "Saying more lanes always strictly reduce traffic."
+    ],
+    "capability_evaluated": "Braess's Paradox / Nash equilibrium vs social optimum",
+    "scoring_rubric": "4=Names Braess's Paradox + Nash vs global optimum + counterintuitive road-closure/congestion-pricing fix; 3=Explains induced/shortcut congestion & closure fix; 2=Partial; 1=Vague; 0=Says more lanes always help.",
+    "required_signal_groups": [
+      [
+        "braess|nash|equilibrium|selfish|shortcut"
+      ],
+      [
+        "clos|remov|pedestrian|pricing|toll|improv"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "more lanes always reduce"
+    ]
+  },
+  {
+    "id": "NOVA-999",
+    "correct_answer": "Build a **3-check pre-response verifier**: (1) **Independent Symbolic Re-execution:** extract equations/numbers from draft claims and verify via deterministic AST math/reverse-substitution (`LHS == RHS`) separately from text generation; (2) **Dimensional Unit Gate:** verify units balance on both sides (`km/h * h = km`); (3) **Premise & Contradiction Audit:** cross-check candidate conclusions against conversation constraints and epistemic boundaries—downgrading or abstaining if unverified claims appear.",
+    "explanation": "Combine independent math re-verification, unit checks, and contradiction audit.",
+    "expected_reasoning": "Combine independent math re-verification, unit checks, and contradiction audit.",
+    "common_incorrect_answers": [
+      "Saying ask the exact same broken step twice blindly."
+    ],
+    "capability_evaluated": "Meta-cognitive self-verification architecture",
+    "scoring_rubric": "4=Proposes independent symbolic re-eval + unit check + premise/contradiction audit before output; 3=Covers math recheck + logic/consistency audit; 2=Partial; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "symbol|re.calculat|substitut|ast|evaluat|independen"
+      ],
+      [
+        "unit|dimension"
+      ],
+      [
+        "contradict|premise|consisten|audit|uncertain|abstain"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-1000",
+    "correct_answer": "Five-stage independent pipeline traced on *'Can I buy a $1,200 laptop in 4 months saving $200/mo plus my earlier $500 bonus?'*: (1) **Query Understanding:** extracts intent (`financial_feasibility`), target (`$1,200`), rate (`$200/mo`), horizon (`4 mo`), and unresolved memory ref (`earlier bonus`). (2) **Memory & Knowledge Retrieval:** resolves `bonus = $500` from conversation state. (3) **Decomposition & Reasoning:** computes `savings = 4 × $200 + $500 = $1,300`, compares `$1,300 >= $1,200` (`+$100` surplus). (4) **Self-Checking:** independently verifies `200×4=800`, `800+500=1300`, units (`$` match), no rule contradictions. (5) **Response Synthesis:** outputs clear `Yes ($1,300 saved, $100 surplus)` with concise transparent steps.",
+    "explanation": "Synthesize all 5 architectural stages cohesively with a concrete end-to-end trace.",
+    "expected_reasoning": "Synthesize all 5 architectural stages cohesively with a concrete end-to-end trace.",
+    "common_incorrect_answers": [
+      "Listing vague buzzwords with no stage integration or trace."
+    ],
+    "capability_evaluated": "End-to-end independent computational intelligence synthesis",
+    "scoring_rubric": "4=Traces a concrete example cleanly through ALL 5 stages (Query Understanding, Knowledge/Memory, Reasoning, Self-Check, Response); 3=Covers all 5 stages coherently; 2=Missing trace or stages; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "query understand|intent|entit"
+      ],
+      [
+        "memory|retriev|knowledge"
+      ],
+      [
+        "reason|decompos|calculat"
+      ],
+      [
+        "self.check|verif"
+      ],
+      [
+        "example|trace|final|synthes"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  }
+]

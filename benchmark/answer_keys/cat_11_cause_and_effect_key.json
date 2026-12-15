@@ -1,0 +1,1360 @@
+[
+  {
+    "id": "NOVA-501",
+    "correct_answer": "Thermal conduction: heat transferred molecule-by-molecule along the metal spoon from the boiling soup to the handle (metals are good thermal conductors).",
+    "explanation": "Identify solid-state thermal conduction.",
+    "expected_reasoning": "Identify solid-state thermal conduction.",
+    "common_incorrect_answers": [
+      "Saying radiation from overhead lights heated it."
+    ],
+    "capability_evaluated": "Thermal conduction along metal",
+    "scoring_rubric": "4=Thermal conduction through metal from soup; 3=Conduction; 2=Vague 'heat rises'; 1=Wrong mechanism; 0=Overhead light.",
+    "required_signal_groups": [
+      [
+        "conduct"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "metal|soup|heat transfer"
+      ]
+    ],
+    "forbidden_patterns": [
+      "overhead light"
+    ]
+  },
+  {
+    "id": "NOVA-502",
+    "correct_answer": "Drought -> crop failure and lower wheat supply -> higher grain/flour input costs and scarcity relative to consumer demand -> bakeries raise bread prices to cover costs and clear limited supply.",
+    "explanation": "Connect physical drought -> supply drop -> input price & scarcity -> retail bread price.",
+    "expected_reasoning": "Connect physical drought -> supply drop -> input price & scarcity -> retail bread price.",
+    "common_incorrect_answers": [
+      "Saying bakers just randomly raised prices unrelated to wheat."
+    ],
+    "capability_evaluated": "Supply-shock price causation",
+    "scoring_rubric": "4=Full chain drought -> lower wheat/flour supply -> higher costs/scarcity -> higher bread prices; 3=Supply drop raises prices; 2=Vague; 1=Denies link; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "supply|scarc|shortage|less wheat|yield"
+      ],
+      [
+        "cost|price.*ris|flour|demand"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "drought"
+      ]
+    ],
+    "forbidden_patterns": [
+      "unrelated to wheat"
+    ]
+  },
+  {
+    "id": "NOVA-503",
+    "correct_answer": "Thermal shock: cold water rapidly cools and contracts the surface it touches while surrounding metal stays hot and expanded, creating intense internal mechanical stress that can warp or crack cast iron.",
+    "explanation": "Link sudden ΔT gradient -> differential contraction -> fracture/warp.",
+    "expected_reasoning": "Link sudden ΔT gradient -> differential contraction -> fracture/warp.",
+    "common_incorrect_answers": [
+      "Saying water dissolves iron."
+    ],
+    "capability_evaluated": "Thermal shock contraction stress",
+    "scoring_rubric": "4=Thermal shock / uneven rapid contraction vs hot metal -> stress cracks/warps; 3=Thermal shock / rapid cooling; 2=Partial; 1=Rust immediately cracks it; 0=Dissolves.",
+    "required_signal_groups": [
+      [
+        "thermal shock|uneven|rapid.*cool|contract"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "stress|expand|crack|warp"
+      ]
+    ],
+    "forbidden_patterns": [
+      "dissolves iron"
+    ]
+  },
+  {
+    "id": "NOVA-504",
+    "correct_answer": "No—buying umbrellas does not cause taxi rides. Rainy weather is the common cause (confounding variable) that drives both umbrella purchases and taxi demand simultaneously.",
+    "explanation": "Identify shared meteorological driver (rain).",
+    "expected_reasoning": "Identify shared meteorological driver (rain).",
+    "common_incorrect_answers": [
+      "Saying carrying umbrellas makes walking impossible so people must take taxis."
+    ],
+    "capability_evaluated": "Common-cause correlation vs causation",
+    "scoring_rubric": "4=No + rainy weather as common cause driving both; 3=Rain causes both; 2=Just says correlation!=causation without naming rain; 1=Endorses umbrella cause; 0=Yes.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|doesn't cause|does not cause|common cause|confound"
+      ],
+      [
+        "rain|storm|weather"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "umbrella|taxi"
+      ]
+    ],
+    "forbidden_patterns": [
+      "umbrellas cause taxi"
+    ]
+  },
+  {
+    "id": "NOVA-505",
+    "correct_answer": "1) Ecological: Failure of insect pollination causes dramatically lower fertilization and fruit/seed production in orchards; 2) Economic: Crop yields plunge, farmer incomes fall, food prices rise, and growers face steep costs for hand-pollination or substitute methods.",
+    "explanation": "Trace pollination loss -> yield drop -> market & farm cost impacts.",
+    "expected_reasoning": "Trace pollination loss -> yield drop -> market & farm cost impacts.",
+    "common_incorrect_answers": [
+      "Saying orchards produce more fruit without bees eating nectar."
+    ],
+    "capability_evaluated": "Pollinator loss cascading effects",
+    "scoring_rubric": "4=Pollination failure/yield drop + downstream economic cost/price impact; 3=2 clear effects; 2=1 effect; 1=Vague; 0=Says yields increase.",
+    "required_signal_groups": [
+      [
+        "pollinat|fertiliz|yield|fruit.*drop|crop.*fail"
+      ],
+      [
+        "price|income|revenue|farmer|cost|food"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "bee"
+      ]
+    ],
+    "forbidden_patterns": [
+      "more fruit without bees"
+    ]
+  },
+  {
+    "id": "NOVA-506",
+    "correct_answer": "Without AC cooling and dehumidifying the air, indoor humidity climbed in the sealed building; moisture condensed or soaked into porous ceiling tiles, enabling mold/mildew spores to grow and produce visible spots and musty odors.",
+    "explanation": "Trace AC off -> rising RH -> surface moisture -> microbial/mold growth.",
+    "expected_reasoning": "Trace AC off -> rising RH -> surface moisture -> microbial/mold growth.",
+    "common_incorrect_answers": [
+      "Saying AC turning off turns dust into paint."
+    ],
+    "capability_evaluated": "Humidity condensation & mold growth chain",
+    "scoring_rubric": "4=High humidity/no dehumidification -> condensation/moisture -> mold/mildew spots & odor; 3=Humidity causes mold; 2=Mold only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "humid|moisture|condens"
+      ],
+      [
+        "mold|mildew|fung"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "odor|spot|ceiling"
+      ]
+    ],
+    "forbidden_patterns": [
+      "dust turns into paint"
+    ]
+  },
+  {
+    "id": "NOVA-507",
+    "correct_answer": "Excessive torque stretches the wheel studs beyond their elastic limit (weakening or snapping them) and creates uneven clamping pressure against the hub, which can distort and warp the brake rotor.",
+    "explanation": "Link excessive torque -> plastic tensile yield + uneven rotor clamping distortion.",
+    "expected_reasoning": "Link excessive torque -> plastic tensile yield + uneven rotor clamping distortion.",
+    "common_incorrect_answers": [
+      "Saying tighter bolts make wheels spin faster."
+    ],
+    "capability_evaluated": "Mechanical over-torque tensile/warping stress",
+    "scoring_rubric": "4=Exceeds stud tensile/yield strength (snap) + uneven clamping distorts/warps rotor; 3=Stretches/snaps studs or warps rotor; 2=Vague 'damage'; 1=Irrelevant; 0=Spin faster.",
+    "required_signal_groups": [
+      [
+        "stretch|yield|snap|shear|break.*stud|bolt"
+      ],
+      [
+        "warp|distort|uneven.*clamp|rotor"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "torque|tight"
+      ]
+    ],
+    "forbidden_patterns": [
+      "wheels spin faster"
+    ]
+  },
+  {
+    "id": "NOVA-508",
+    "correct_answer": "Without an index on `user_email`, every login triggers a full-table scan (O(N)), reading all 10,000,000 rows instead of 1,000 (10,000× more data and disk I/O). Adding an index reduces lookup from linear O(N) to O(log N) B-tree or O(1) hash.",
+    "explanation": "Connect unindexed equality lookup -> O(N) linear growth -> I/O latency spike.",
+    "expected_reasoning": "Connect unindexed equality lookup -> O(N) linear growth -> I/O latency spike.",
+    "common_incorrect_answers": [
+      "Saying databases naturally get tired as they age."
+    ],
+    "capability_evaluated": "Algorithmic O(N) full-table scan scaling",
+    "scoring_rubric": "4=Full-table scan O(N) reading all 10M rows (vs O(log N) indexed); 3=Full table scan across 10M rows; 2=Vague 'too much data'; 1=Blames hardware age; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "full[- ]table scan|sequential scan|scan all|o\\(n\\)|every row|linear"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "10,?000,?000|10m|index|i/o|log"
+      ]
+    ],
+    "forbidden_patterns": [
+      "databases get tired"
+    ]
+  },
+  {
+    "id": "NOVA-509",
+    "correct_answer": "Light travels at ~300,000 km/s (reaching your eyes almost instantaneously), whereas sound travels through air at only ~343 m/s (taking roughly 3 seconds per kilometer, or ~5 seconds per mile).",
+    "explanation": "Compare c vs v_sound over equal storm distance.",
+    "expected_reasoning": "Compare c vs v_sound over equal storm distance.",
+    "common_incorrect_answers": [
+      "Saying thunder starts minutes after lightning."
+    ],
+    "capability_evaluated": "Light vs sound wave propagation speed",
+    "scoring_rubric": "4=Light (~300,000 km/s) much faster than sound (~343 m/s) over same distance; 3=Light travels much faster than sound; 2=Partial; 1=Says thunder happens later; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "light.*faster|speed of light"
+      ],
+      [
+        "sound.*slow|343|340|speed of sound"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "same|simultaneous|second"
+      ]
+    ],
+    "forbidden_patterns": [
+      "thunder happens later"
+    ]
+  },
+  {
+    "id": "NOVA-510",
+    "correct_answer": "Overwatering combined with no drainage holes caused waterlogging: stagnant water displaced oxygen in the soil, suffocating roots and promoting fungal/bacterial root rot (explaining the foul smell and yellow, mushy leaves).",
+    "explanation": "Link no drainage -> hypoxia/waterlogging -> root rot -> foliar decline.",
+    "expected_reasoning": "Link no drainage -> hypoxia/waterlogging -> root rot -> foliar decline.",
+    "common_incorrect_answers": [
+      "Saying the plant died of extreme dryness."
+    ],
+    "capability_evaluated": "Root rot from stagnant anaerobic water",
+    "scoring_rubric": "4=Waterlogged/no drainage -> oxygen-starved roots + root rot -> yellow mushy leaves; 3=Root rot / overwatering from no drainage; 2=Overwatering only; 1=Dryness; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "root rot|overwater|waterlog|stagnant"
+      ],
+      [
+        "drainage|oxygen|suffocat|rot|anaerob"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "yellow|mushy"
+      ]
+    ],
+    "forbidden_patterns": [
+      "died of extreme dryness"
+    ]
+  },
+  {
+    "id": "NOVA-511",
+    "correct_answer": "Helmets did NOT cause more injuries—they saved lives! Before helmets, severe head trauma was usually fatal (recorded as deaths, not hospital admissions). Helmets converted what would have been battlefield fatalities into survivable head injuries requiring hospital treatment.",
+    "explanation": "Identify outcome migration from Fatality -> Hospitalization (survivorship shift).",
+    "expected_reasoning": "Identify outcome migration from Fatality -> Hospitalization (survivorship shift).",
+    "common_incorrect_answers": [
+      "Agreeing that helmets made heads bigger targets causing more injuries."
+    ],
+    "capability_evaluated": "Survivorship / outcome-severity shift bias",
+    "scoring_rubric": "4=Converted fatal head wounds into survivable hospital admissions (survivorship/severity shift); 3=Saved lives that otherwise died before hospital; 2=Vague 'better reporting'; 1=Hesitates; 0=Helmets caused injuries.",
+    "required_signal_groups": [
+      [
+        "fatal|died|death|kill|surviv"
+      ],
+      [
+        "hospital|non-?fatal|convert|instead of dying|saved"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "helmet"
+      ]
+    ],
+    "forbidden_patterns": [
+      "helmets caused more injuries"
+    ]
+  },
+  {
+    "id": "NOVA-512",
+    "correct_answer": "A thermostat uses NEGATIVE feedback: when temperature deviates below the setpoint, the heater turns ON until temperature returns to target, then shuts OFF—stabilizing the system. A microphone near its speaker creates POSITIVE (amplifying) feedback: faint noise enters the mic, gets amplified out the speaker, re-enters the mic louder, and loops exponentially until saturating in a loud screech.",
+    "explanation": "Contrast error-correcting negative loop vs self-amplifying positive loop.",
+    "expected_reasoning": "Contrast error-correcting negative loop vs self-amplifying positive loop.",
+    "common_incorrect_answers": [
+      "Saying positive feedback means 'good feedback' and negative means 'broken.'"
+    ],
+    "capability_evaluated": "Negative stabilizing vs positive runaway feedback",
+    "scoring_rubric": "4=Thermostat=negative (opposes deviation/stabilizes) vs Mic=positive (amplifies loop until screech); 3=Both feedback types explained cleanly; 2=One explained; 1=Confuses positive='good'; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "negative feedback.*stabil|oppos|setpoint|turn.*off"
+      ],
+      [
+        "positive feedback.*amplif|loop|loud|screech|runaway"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "thermostat|microphone"
+      ]
+    ],
+    "forbidden_patterns": [
+      "positive feedback means good"
+    ]
+  },
+  {
+    "id": "NOVA-513",
+    "correct_answer": "Short-term (1st-order) effect: Extra prompts acted as immediate triggers pulling users back into the app (+8% DAU). Delayed (2nd-order) effect: Notification fatigue and annoyance caused users to disable push permissions or uninstall the app altogether, leaving fewer reachable users and driving a −15% net decline by Month 3.",
+    "explanation": "Separate immediate behavioral trigger (+8%) from delayed opt-out/uninstall attrition (−15%).",
+    "expected_reasoning": "Separate immediate behavioral trigger (+8%) from delayed opt-out/uninstall attrition (−15%).",
+    "common_incorrect_answers": [
+      "Saying the Month 3 drop must be unrelated to notifications."
+    ],
+    "capability_evaluated": "First-order gain vs second-order churn/habituation",
+    "scoring_rubric": "4=1st-order prompt trigger (+8%) + 2nd-order fatigue -> opt-out/uninstalls (−15%); 3=Short-term clicks vs long-term fatigue/uninstalls; 2=Only says annoying; 1=Confused; 0=Unrelated.",
+    "required_signal_groups": [
+      [
+        "short[- ]term|week 1|immediate|trigger|nudge"
+      ],
+      [
+        "fatigue|annoy|uninstall|disable|opt[- ]out|mute|churn|second[- ]order"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "notification"
+      ]
+    ],
+    "forbidden_patterns": [
+      "unrelated to notifications"
+    ]
+  },
+  {
+    "id": "NOVA-514",
+    "correct_answer": "Induced demand (triple convergence): initially adding lanes reduces travel time, which attracts drivers who previously took public transit, traveled off-peak, carpooled, or avoided trips/distant suburbs—filling the new lanes until congestion reaches a new equilibrium close to the old speed (though carrying more vehicles).",
+    "explanation": "Trace lowered travel cost -> mode/time/route/land-use shift -> restored congestion equilibrium.",
+    "expected_reasoning": "Trace lowered travel cost -> mode/time/route/land-use shift -> restored congestion equilibrium.",
+    "common_incorrect_answers": [
+      "Saying adding lanes always reduces congestion permanently by exact proportion."
+    ],
+    "capability_evaluated": "Induced demand / Braess-style equilibrium shift",
+    "scoring_rubric": "4=Induced demand + shifts from transit/off-peak/other routes refill lanes to equilibrium; 3=Induced demand / attracts more drivers; 2=Vague 'population grows'; 1=Denies effect; 0=Always fixes traffic.",
+    "required_signal_groups": [
+      [
+        "induced demand|attract.*driver|more cars|shift.*transit|off-?peak|converg"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "congest|equilibr|return|fill"
+      ]
+    ],
+    "forbidden_patterns": [
+      "permanently cuts traffic"
+    ]
+  },
+  {
+    "id": "NOVA-515",
+    "correct_answer": "Cascading failure via shared resource exhaustion: slow checkout queries hold web worker threads and DB connections 100× longer (5s instead of 50ms), quickly exhausting the entire shared server worker pool. Incoming homepage requests have zero free threads/connections to execute, time out, trigger user retries, and bring down the whole site.",
+    "explanation": "Trace local latency spike -> 100× concurrency occupancy -> shared pool starvation -> global outage.",
+    "expected_reasoning": "Trace local latency spike -> 100× concurrency occupancy -> shared pool starvation -> global outage.",
+    "common_incorrect_answers": [
+      "Saying homepage code spontaneously developed a bug."
+    ],
+    "capability_evaluated": "Cascading thread-pool exhaustion failure",
+    "scoring_rubric": "4=Shared worker/thread/connection pool exhausted by slow 5s checkout requests -> starves homepage; 3=Thread/connection exhaustion spreads failure; 2=Vague 'server overload'; 1=Unrelated bug; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "thread|worker|connection pool|exhaust|starv|queue|shared"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "checkout|homepage|cascad|5\\s*sec|100"
+      ]
+    ],
+    "forbidden_patterns": [
+      "unrelated homepage bug"
+    ]
+  },
+  {
+    "id": "NOVA-516",
+    "correct_answer": "Intact forest canopies, leaf litter, and root networks intercept rain and keep soil porous so water infiltrates into underground aquifers. Removing trees causes rapid surface runoff over bare/compacted slopes—producing immediate flash floods during storms—while preventing groundwater recharge, which starves baseflow and dries streams out in the dry season.",
+    "explanation": "Link lost interception & infiltration to flash runoff (flood) and lost aquifer recharge (drought).",
+    "expected_reasoning": "Link lost interception & infiltration to flash runoff (flood) and lost aquifer recharge (drought).",
+    "common_incorrect_answers": [
+      "Saying trees drink all the water so clearing them always increases dry-season streams."
+    ],
+    "capability_evaluated": "Watershed deforestation dual hydrological effect",
+    "scoring_rubric": "4=Fast surface runoff causes storm floods + lost soil infiltration/aquifer recharge causes dry-season depletion; 3=Explains both flood runoff and lost storage; 2=Only flood or only drought; 1=Vague; 0=Dry streams get wetter.",
+    "required_signal_groups": [
+      [
+        "runoff|absorb|sponge|infiltrat|groundwater|aquifer|soil"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "flood"
+      ],
+      [
+        "dry|drought|baseflow|later"
+      ]
+    ],
+    "forbidden_patterns": [
+      "always increases dry[- ]season"
+    ]
+  },
+  {
+    "id": "NOVA-517",
+    "correct_answer": "Proximate cause: seized/high-friction bearings drew excessive electrical load/current (also reflected in +25°C heat and +12% power), overheating and burning out the motors. Root cause: switching to a cheaper lubricant unable to maintain film strength under operating temperature and load.",
+    "explanation": "Separate physical failure trigger (seized bearing overcurrent) from systemic upstream change (cheaper lubricant).",
+    "expected_reasoning": "Separate physical failure trigger (seized bearing overcurrent) from systemic upstream change (cheaper lubricant).",
+    "common_incorrect_answers": [
+      "Saying the electrical grid caused the motors to fail."
+    ],
+    "capability_evaluated": "Root cause vs proximate cause separation",
+    "scoring_rubric": "4=Proximate=high friction/seized bearing overcurrent + Root=inferior lubricant change; 3=Distinguishes lubricant root cause from motor overload; 2=Names lubricant only; 1=Blames grid; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "proximate|immediate.*friction|seiz|overload|current|heat"
+      ],
+      [
+        "root.*lubricant|cheaper lubricant"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "motor|bearing"
+      ]
+    ],
+    "forbidden_patterns": [
+      "grid caused"
+    ]
+  },
+  {
+    "id": "NOVA-518",
+    "correct_answer": "Water has a far higher specific heat capacity than dry land/sand (and mixes vertically while evaporating), so the ocean absorbs huge daytime solar energy with little warming and releases heat slowly at night—moderating coastal air temperatures compared to fast-heating, fast-cooling inland rock/soil.",
+    "explanation": "Link ocean's high specific heat & thermal inertia to damped diurnal air ΔT.",
+    "expected_reasoning": "Link ocean's high specific heat & thermal inertia to damped diurnal air ΔT.",
+    "common_incorrect_answers": [
+      "Saying oceans reflect 100% of sunlight."
+    ],
+    "capability_evaluated": "High specific heat of water & maritime moderation",
+    "scoring_rubric": "4=Higher specific heat capacity of water (+ mixing/evap) buffers day/night swings vs fast-changing land; 3=Water holds heat better / high specific heat; 2=Vague 'sea breeze'; 1=Wrong; 0=100% reflection.",
+    "required_signal_groups": [
+      [
+        "specific heat|heat capacity|thermal inertia|holds heat"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ocean|water|land|sand|buffer|swing"
+      ]
+    ],
+    "forbidden_patterns": [
+      "reflects 100%"
+    ]
+  },
+  {
+    "id": "NOVA-519",
+    "correct_answer": "No—carrying a lighter does not cause lung cancer. Cigarette smoking is the confounding third variable: smokers are far more likely to carry lighters AND face high lung cancer risk from tobacco smoke.",
+    "explanation": "Identify smoking as common driver of lighter ownership and lung cancer.",
+    "expected_reasoning": "Identify smoking as common driver of lighter ownership and lung cancer.",
+    "common_incorrect_answers": [
+      "Saying lighter plastic fumes cause lung cancer."
+    ],
+    "capability_evaluated": "Confounded proxy variable (smoker lighter -> cancer)",
+    "scoring_rubric": "4=Not direct cause + smoking is the confounding common cause; 3=Smoking causes both; 2=Correlation!=causation without naming smoking; 1=Blames pocket lighter; 0=Yes.",
+    "required_signal_groups": [
+      [
+        "smok|tobacco|cigarette"
+      ],
+      [
+        "confound|common cause|not.*direct|does not cause"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "lighter|cancer"
+      ]
+    ],
+    "forbidden_patterns": [
+      "lighters cause lung cancer"
+    ]
+  },
+  {
+    "id": "NOVA-520",
+    "correct_answer": "When rent is capped well below market clearing price: (1) Quantity demanded surges while landlords convert units or halt new rentals/building, creating a persistent shortage; (2) Because long queues of desperate applicants exist regardless of unit upkeep, landlords lose financial incentive and cash flow to invest in non-mandatory maintenance, degrading housing quality.",
+    "explanation": "Apply supply-demand gap (shortage) + non-price rationing quality erosion.",
+    "expected_reasoning": "Apply supply-demand gap (shortage) + non-price rationing quality erosion.",
+    "common_incorrect_answers": [
+      "Saying price caps automatically double the number of brand-new apartments built."
+    ],
+    "capability_evaluated": "Microeconomic unintended effects of price caps",
+    "scoring_rubric": "4=Shortage (higher demand + lower supply/conversions) AND quality/maintenance drop (excess demand removes upkeep incentive); 3=Covers shortage + maintenance decline; 2=One effect only; 1=Vague; 0=Doubles construction.",
+    "required_signal_groups": [
+      [
+        "shortage|demand.*exceed|supply.*drop|convert"
+      ],
+      [
+        "maint|quality|repair|incentive"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "price ceiling|rent"
+      ]
+    ],
+    "forbidden_patterns": [
+      "doubles.*apartments built"
+    ]
+  },
+  {
+    "id": "NOVA-521",
+    "correct_answer": "Extreme cold slows lithium-ion diffusion and drastically raises internal resistance, causing a steep voltage drop (voltage sag) under load so the battery management system sees low voltage and reports 10% empty. Once warmed indoors, ion mobility and voltage recover without the stored chemical charge having actually disappeared.",
+    "explanation": "Connect cold -> slower ion transport / higher internal resistance -> transient voltage sag.",
+    "expected_reasoning": "Connect cold -> slower ion transport / higher internal resistance -> transient voltage sag.",
+    "common_incorrect_answers": [
+      "Saying cold permanently annihilated 70% of the electrons."
+    ],
+    "capability_evaluated": "Electrochemical kinetics & internal resistance in cold",
+    "scoring_rubric": "4=Slower ion mobility / higher internal resistance -> temporary voltage drop/sag -> recovers when warm; 3=Internal resistance/voltage sag in cold; 2=Vague 'batteries hate cold'; 1=Says charge vanished permanently; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "internal resistance|ion|mobility|viscos|electrolyte|voltage.*drop|voltage.*sag"
+      ],
+      [
+        "recover|warm|temporar|cutoff"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cold|-20"
+      ]
+    ],
+    "forbidden_patterns": [
+      "permanently destroyed"
+    ]
+  },
+  {
+    "id": "NOVA-522",
+    "correct_answer": "Deleting 50M rows in a single atomic transaction forces the DB to hold massive locks (blocking concurrent writes), buffer huge undo/rollback and write-ahead log (WAL) data (spiking disk usage), saturate disk I/O, and stall read replicas. Chunking into small batched deletes (e.g., 5,000 rows at a time) avoids this.",
+    "explanation": "Link atomic 50M-row transaction -> lock contention + WAL/undo bloat + I/O stall.",
+    "expected_reasoning": "Link atomic 50M-row transaction -> lock contention + WAL/undo bloat + I/O stall.",
+    "common_incorrect_answers": [
+      "Saying DELETE queries use zero disk or lock resources."
+    ],
+    "capability_evaluated": "Database lock escalation & WAL/MVCC bloat",
+    "scoring_rubric": "4=Lock contention + WAL/undo/MVCC log bloat + I/O/replication saturation (+ batched fix); 3=Locks + WAL/log bloat; 2=One factor only; 1=Vague; 0=Uses zero locks/disk.",
+    "required_signal_groups": [
+      [
+        "lock|block"
+      ],
+      [
+        "wal|write-ahead|undo|rollback|log|mvcc|disk|i/o"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "50|transaction|batch"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero locks|zero disk"
+    ]
+  },
+  {
+    "id": "NOVA-523",
+    "correct_answer": "Downhill running forces muscles (especially quadriceps) to perform repeated ECCENTRIC braking contractions against gravity, causing greater microscopic muscle-fiber tearing and severe delayed-onset soreness (DOMS). Meanwhile, gravity aids descent, lowering net metabolic energy cost and heart-rate demand—producing less cardiovascular/aerobic training stimulus than uphill climbing.",
+    "explanation": "Separate eccentric mechanical strain (soreness) from lower VO2 metabolic load (less aerobic gain).",
+    "expected_reasoning": "Separate eccentric mechanical strain (soreness) from lower VO2 metabolic load (less aerobic gain).",
+    "common_incorrect_answers": [
+      "Saying downhill uses more oxygen than uphill."
+    ],
+    "capability_evaluated": "Eccentric muscle damage vs aerobic metabolic demand",
+    "scoring_rubric": "4=Eccentric braking micro-tears (soreness) + gravity-assisted lower oxygen/cardio load (less aerobic gain); 3=Eccentric soreness vs lower cardio demand; 2=One side only; 1=Vague; 0=Downhill uses more oxygen.",
+    "required_signal_groups": [
+      [
+        "eccentric|braking|tear|micro"
+      ],
+      [
+        "gravity|less energy|lower heart|oxygen|aerobic|cardio"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "downhill|uphill"
+      ]
+    ],
+    "forbidden_patterns": [
+      "downhill requires more oxygen"
+    ]
+  },
+  {
+    "id": "NOVA-524",
+    "correct_answer": "1) Heatwaves (Urban Heat Island): Dark low-albedo asphalt absorbs far more solar heat and removes cooling plant evapotranspiration, raising local air and surface temperatures day and night; 2) Thunderstorms: Impervious pavement prevents soil infiltration, causing rapid stormwater runoff that overwhelms drains and increases flash flooding.",
+    "explanation": "Pair albedo/evapotranspiration thermal effect with impervious-runoff hydrological effect.",
+    "expected_reasoning": "Pair albedo/evapotranspiration thermal effect with impervious-runoff hydrological effect.",
+    "common_incorrect_answers": [
+      "Saying asphalt cools neighborhoods faster than grass."
+    ],
+    "capability_evaluated": "Urban heat island & impervious runoff causation",
+    "scoring_rubric": "4=Urban heat island (low albedo + lost evapotranspiration) AND stormwater runoff/flooding (impervious surface); 3=Both heat & flooding effects; 2=One effect only; 1=Vague; 0=Asphalt cools air.",
+    "required_signal_groups": [
+      [
+        "heat island|albedo|absorb.*heat|evapotranspir|hotter|warm"
+      ],
+      [
+        "impervious|impermeable|runoff|flood|infiltrat|drain"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "asphalt|grass"
+      ]
+    ],
+    "forbidden_patterns": [
+      "asphalt cools.*faster"
+    ]
+  },
+  {
+    "id": "NOVA-525",
+    "correct_answer": "Risk compensation (the Peltzman effect): when engineering improvements make drivers feel better protected, some unconsciously adjust their behavior—driving faster or following closer—trading part of the gained safety margin for speed/convenience (note: net fatalities still usually drop, just less than pure physics predicts).",
+    "explanation": "Name risk compensation / Peltzman effect and behavioral margin-trading.",
+    "expected_reasoning": "Name risk compensation / Peltzman effect and behavioral margin-trading.",
+    "common_incorrect_answers": [
+      "Saying airbags physically push the gas pedal down."
+    ],
+    "capability_evaluated": "Risk compensation / Peltzman effect",
+    "scoring_rubric": "4=Names risk compensation / Peltzman effect + explains perceived safety margin traded for speed/closeness; 3=Risk compensation + behavioral adjustment; 2=Describes behavior without name; 1=Physical pedal claim; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "risk compensat|peltzman|homeosta"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "faster|closer|perceived|margin|behavior"
+      ],
+      [
+        "airbag|abs"
+      ]
+    ],
+    "forbidden_patterns": [
+      "physically pushes the gas"
+    ]
+  },
+  {
+    "id": "NOVA-526",
+    "correct_answer": "Two plausible confounding/reverse-causation mechanisms: (1) Remedial sorting: schools deliberately put struggling students into small intervention classes while allowing high-achieving honors/AP tracks to run larger classes; (2) Neighborhood/demand selection: high-performing schools in affluent neighborhoods attract heavy enrollment and larger class sizes alongside greater home/community resources. In both cases, class size is a byproduct, not the cause of higher scores.",
+    "explanation": "Show reverse causation (small remedial vs large honors) or socioeconomic enrollment selection.",
+    "expected_reasoning": "Show reverse causation (small remedial vs large honors) or socioeconomic enrollment selection.",
+    "common_incorrect_answers": [
+      "Saying overcrowding directly boosts student focus."
+    ],
+    "capability_evaluated": "Resource-allocation confounding / selection bias",
+    "scoring_rubric": "4=Concrete confounder (remedial small classes vs large honors, or affluent high-enrollment schools); 3=Clear plausible confounding story; 2=Vague 'income differs'; 1=Endorses crowding; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "remedial|struggl|honors|wealth|affluent|socioeconomic|attract|enroll|reverse|confound"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "small.*class|larger.*class|score"
+      ]
+    ],
+    "forbidden_patterns": [
+      "crowded classes improve learning"
+    ]
+  },
+  {
+    "id": "NOVA-527",
+    "correct_answer": "Naive immediate retries create a positive feedback 'retry storm' (thundering herd): when a service briefly slows down, each client multiplies traffic 5× simultaneously right at the moment of lowest capacity, keeping CPU/queues saturated so new requests also time out and retry—pinning the service down indefinitely until load is shed. Fix: exponential backoff + random jitter + circuit breakers.",
+    "explanation": "Trace amplification factor (5×) + synchronized burst -> self-sustaining saturation.",
+    "expected_reasoning": "Trace amplification factor (5×) + synchronized burst -> self-sustaining saturation.",
+    "common_incorrect_answers": [
+      "Saying more retries always help servers heal faster."
+    ],
+    "capability_evaluated": "Thundering-herd retry storm positive feedback",
+    "scoring_rubric": "4=Amplifies load (5×)/retry storm/thundering herd preventing recovery (+ backoff/jitter fix); 3=Retry storm keeps server overloaded; 2=Vague 'too many requests'; 1=Wrong; 0=Helps heal faster.",
+    "required_signal_groups": [
+      [
+        "retry storm|thundering herd|amplif|multipl|saturat|overload"
+      ],
+      [
+        "backoff|jitter|circuit|recover|prevent"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "5|retry"
+      ]
+    ],
+    "forbidden_patterns": [
+      "more retries heal faster"
+    ]
+  },
+  {
+    "id": "NOVA-528",
+    "correct_answer": "Eutrophication oxygen collapse: (1) Fertilizer triggers an explosive algal bloom that shades deeper aquatic plants; (2) As nutrients run out or algae age, huge masses of algae die and sink; (3) Aerobic decomposer bacteria break down the dead organic matter, consuming vast amounts of dissolved oxygen (especially overnight when no photosynthesis occurs); (4) Dissolved oxygen plunges (hypoxia/anoxia), suffocating fish.",
+    "explanation": "Trace nutrient -> bloom -> die-off -> bacterial decomposition O2 draw -> fish hypoxia.",
+    "expected_reasoning": "Trace nutrient -> bloom -> die-off -> bacterial decomposition O2 draw -> fish hypoxia.",
+    "common_incorrect_answers": [
+      "Saying algae directly poison fish gills with pure oxygen."
+    ],
+    "capability_evaluated": "Eutrophication & microbial deoxygenation chain",
+    "scoring_rubric": "4=Algal bloom -> die-off -> bacterial decomposition consumes dissolved O2 -> hypoxia kills fish; 3=Bloom die-off + bacteria consume oxygen; 2=Vague 'algae takes oxygen'; 1=Oxygen poisoning; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "decompos|bacteria|microb"
+      ],
+      [
+        "oxygen|hypoxia|anoxia|deplet"
+      ],
+      [
+        "die|dead algae|bloom"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "eutrophic|fertilizer|fish"
+      ]
+    ],
+    "forbidden_patterns": [
+      "oxygen poisoned the fish"
+    ]
+  },
+  {
+    "id": "NOVA-529",
+    "correct_answer": "Classic Cobra Effect / incentive gaming: (1) QA splits single issues into dozens of trivial nitpicks or files low-value cosmetic tickets; (2) Developers write sloppier code (or collude with testers) to manufacture easy-to-fix bugs for extra pay; (3) Genuine architectural quality plunges while ticket volume and payroll explode.",
+    "explanation": "Trace individual payoff distortion -> artificial bug inflation & collusion -> degraded software quality.",
+    "expected_reasoning": "Trace individual payoff distortion -> artificial bug inflation & collusion -> degraded software quality.",
+    "common_incorrect_answers": [
+      "Saying bonuses per bug always eliminate all bugs permanently."
+    ],
+    "capability_evaluated": "Cobra-effect incentive gaming analysis",
+    "scoring_rubric": "4=Predicts splitting/trivial bugs + intentional bugs/collusion + plummeting real quality; 3=Identifies bug-splitting/gaming/perverse incentives; 2=Partial; 1=Vague; 0=Eliminates all bugs.",
+    "required_signal_groups": [
+      [
+        "split|trivial|manufactur|intentional|collud|game|gaming|cobra|perverse|incentive"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "quality|inflated|more bugs|wors"
+      ]
+    ],
+    "forbidden_patterns": [
+      "eliminates all bugs"
+    ]
+  },
+  {
+    "id": "NOVA-530",
+    "correct_answer": "At full capacity (inelastic aggregate supply), factories and labor cannot produce significantly more real goods in the short run. Cutting rates to zero expands credit and aggregate demand—meaning more money chases the same fixed quantity of goods and workers, bidding up prices and wages (demand-pull inflation) rather than increasing real output.",
+    "explanation": "Contrast demand boost against vertical capacity constraint -> price adjustment over quantity.",
+    "expected_reasoning": "Contrast demand boost against vertical capacity constraint -> price adjustment over quantity.",
+    "common_incorrect_answers": [
+      "Saying printing/lending infinite money always doubles physical factories overnight."
+    ],
+    "capability_evaluated": "Aggregate demand vs inelastic supply bottleneck",
+    "scoring_rubric": "4=Supply/capacity inelastic -> extra demand/money bids up prices/inflation instead of real output; 3=Too much demand chasing limited supply -> inflation; 2=Vague; 1=Doubles output; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "capacity|inelastic|cannot.*produc|same.*goods|limit"
+      ],
+      [
+        "demand|spending|money|credit"
+      ],
+      [
+        "inflation|price.*up|bid up"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "interest rate"
+      ]
+    ],
+    "forbidden_patterns": [
+      "doubles physical output"
+    ]
+  },
+  {
+    "id": "NOVA-531",
+    "correct_answer": "This is a deadlock satisfying all four Coffman conditions: (1) Mutual exclusion, (2) Hold and wait, (3) No preemption, and (4) Circular wait (T1 holds A waiting for B; T2 holds B waiting for A). The easiest condition to break here is CIRCULAR WAIT by enforcing a strict global lock order: every thread must acquire Lock A before Lock B (or use timed try-locks to break hold-and-wait).",
+    "explanation": "List 4 Coffman conditions and break circular wait with canonical lock hierarchy A < B.",
+    "expected_reasoning": "List 4 Coffman conditions and break circular wait with canonical lock hierarchy A < B.",
+    "common_incorrect_answers": [
+      "Saying adding more CPU cores fixes lock deadlocks."
+    ],
+    "capability_evaluated": "Deadlock Coffman conditions & lock-ordering fix",
+    "scoring_rubric": "4=Lists all 4 Coffman conditions + breaks circular wait via global lock ordering (A then B); 3=Names deadlock & lock ordering fix + most Coffman conditions; 2=Lock ordering only; 1=More CPUs; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "mutual exclusion"
+      ],
+      [
+        "hold and wait"
+      ],
+      [
+        "no preemption"
+      ],
+      [
+        "circular wait"
+      ],
+      [
+        "order|hierarchy|a before b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "deadlock"
+      ]
+    ],
+    "forbidden_patterns": [
+      "more cpu cores fixes"
+    ]
+  },
+  {
+    "id": "NOVA-532",
+    "correct_answer": "Natural selection (selective pressure): killing susceptible bacteria early (stopping at Day 3) or exposing herds continuously eliminates vulnerable competitors while leaving bacteria with random resistance mutations alive. Freed of competition, those resistant survivors reproduce and spread resistance genes (including via plasmids), shifting the population toward resistant strains.",
+    "explanation": "Explain differential survival + competitive release of pre-existing resistant variants (not Lamarckian adaptation).",
+    "expected_reasoning": "Explain differential survival + competitive release of pre-existing resistant variants (not Lamarckian adaptation).",
+    "common_incorrect_answers": [
+      "Saying individual bacteria consciously learn or mutate on purpose to fight back."
+    ],
+    "capability_evaluated": "Directional natural selection of resistant mutants",
+    "scoring_rubric": "4=Natural selection/selective pressure: kills susceptible first, resistant survivors multiply free of competition; 3=Selection favors resistant survivors; 2=Vague 'bacteria get used to it'; 1=Conscious adaptation; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "select|surviv|susceptible|kill.*weak|competit"
+      ],
+      [
+        "resist|mutant|reproduc|dominat"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "antibiotic"
+      ]
+    ],
+    "forbidden_patterns": [
+      "consciously learn|get used to"
+    ]
+  },
+  {
+    "id": "NOVA-533",
+    "correct_answer": "Adding a fixed 100 customers/month against a proportional 10% churn hits a hard steady-state ceiling at 1,000 customers! Whenever N < 1,000, churn (0.10·N) is below 100, so you grow; as N approaches 1,000, monthly lost customers climb to 0.10 × 1,000 = 100, exactly canceling out the 100 new signups (net growth = 0).",
+    "explanation": "Solve inflow = outflow: 100 = 0.10·N -> N* = 1,000 steady-state equilibrium.",
+    "expected_reasoning": "Solve inflow = outflow: 100 = 0.10·N -> N* = 1,000 steady-state equilibrium.",
+    "common_incorrect_answers": [
+      "Saying growth continues to infinity."
+    ],
+    "capability_evaluated": "Linear inflow vs proportional outflow steady-state ceiling",
+    "scoring_rubric": "4=Hard ceiling at 1,000 customers where 10%×1,000 = 100 matches inflow; 3=Ceiling at 1,000; 2=Explains ceiling qualitatively without 1,000; 1=Wrong number; 0=Grows forever.",
+    "required_signal_groups": [
+      [
+        "1,?000"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0\\.10|10%.*100|steady[- ]state|cancel|equilibrium|ceiling"
+      ],
+      [
+        "churn"
+      ]
+    ],
+    "forbidden_patterns": [
+      "grow forever|infinity"
+    ]
+  },
+  {
+    "id": "NOVA-534",
+    "correct_answer": "Margin-call liquidity contagion: a sharp equity drop triggers margin calls on leveraged funds requiring immediate cash. Because distressed assets are illiquid or deeply discounted, funds sell their most liquid, highest-quality holdings (like gold or Treasuries) to raise cash—temporarily transmitting downward price pressure into completely unrelated markets.",
+    "explanation": "Trace margin call -> forced cash raise -> liquidation of liquid safe assets -> cross-market correlation spike.",
+    "expected_reasoning": "Trace margin call -> forced cash raise -> liquidation of liquid safe assets -> cross-market correlation spike.",
+    "common_incorrect_answers": [
+      "Saying gold mines simultaneously collapsed."
+    ],
+    "capability_evaluated": "Margin-call deleveraging contagion",
+    "scoring_rubric": "4=Margin calls/deleveraging force cash raise by selling liquid quality assets (gold/Treasuries); 3=Margin calls force selling liquid assets; 2=Vague 'panic'; 1=Wrong; 0=Gold supply changed.",
+    "required_signal_groups": [
+      [
+        "margin|leverag|collateral|cash"
+      ],
+      [
+        "liquid|sell.*best|unrelated|contagion|forced"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "gold|treasur"
+      ]
+    ],
+    "forbidden_patterns": [
+      "gold mines collapsed"
+    ]
+  },
+  {
+    "id": "NOVA-535",
+    "correct_answer": "Both stem from Henry's Law (gas solubility rises with ambient pressure): (1) Narcosis (at depth): elevated partial pressure forces excess nitrogen into nerve cell membranes, impairing cognition like alcohol intoxication; (2) The bends (rapid ascent): sudden pressure drop makes dissolved nitrogen rapidly flash out of blood/tissues as gas bubbles, blocking capillaries and injuring joints/organs.",
+    "explanation": "Apply Henry's Law to high-pressure saturation (narcosis) and rapid depressurization bubbling (bends).",
+    "expected_reasoning": "Apply Henry's Law to high-pressure saturation (narcosis) and rapid depressurization bubbling (bends).",
+    "common_incorrect_answers": [
+      "Saying oxygen freezes in veins."
+    ],
+    "capability_evaluated": "Henry's Law dissolved gas & bubble nucleation",
+    "scoring_rubric": "4=Henry's Law / high pressure dissolves N2 -> high partial pressure narcosis at depth + rapid ascent bubbling ('bends'); 3=Covers both narcosis and rapid-ascent gas bubbles; 2=Only covers bends; 1=Oxygen freezes; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "henry|solub|dissolv|pressure"
+      ],
+      [
+        "bubble|deexpress|decompress|ascent"
+      ],
+      [
+        "narcosis|nerv|brain|partial pressure"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "nitrogen"
+      ]
+    ],
+    "forbidden_patterns": [
+      "oxygen freezes"
+    ]
+  },
+  {
+    "id": "NOVA-536",
+    "correct_answer": "All three can coexist in a causal loop: (1) Sleep -> Depression (direct): chronic sleep loss impairs prefrontal-amygdala emotional regulation and monoamine balance; (2) Depression -> Sleep (reverse): depressive rumination, cortisol dysregulation, and circadian shifts disrupt sleep architecture; (3) Bidirectional feedback loop: worse sleep deepens depression, which further fragments sleep (often alongside shared upstream triggers like chronic stress).",
+    "explanation": "Map X->Y, Y->X, and X<->Y positive cycle clearly with biological/cognitive mechanisms.",
+    "expected_reasoning": "Map X->Y, Y->X, and X<->Y positive cycle clearly with biological/cognitive mechanisms.",
+    "common_incorrect_answers": [
+      "Saying only one arrow can ever exist in reality."
+    ],
+    "capability_evaluated": "Causal DAG decomposition (direct, reverse, feedback)",
+    "scoring_rubric": "4=Explains sleep->depression, depression->sleep, AND bidirectional cycle cleanly; 3=All 3 concepts covered; 2=Only one direction; 1=Confused; 0=Says correlation proves only one arrow.",
+    "required_signal_groups": [
+      [
+        "sleep.*depress|prefrontal|mood|regulat"
+      ],
+      [
+        "depress.*sleep|rumination|circadian|cortisol"
+      ],
+      [
+        "feedback|cycle|bidirection|both directions|reinforc"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "correlat"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only one direction can exist"
+    ]
+  },
+  {
+    "id": "NOVA-537",
+    "correct_answer": "When a hot cached key expires, thousands of concurrent requests simultaneously miss the cache and flood the origin database with the exact same expensive recomputation—saturating the DB so queries fail and never repopulate the cache. Two preventions: (1) Request coalescing / singleflight mutex lock (only 1 caller queries DB while others wait); (2) Stale-while-revalidate or probabilistic early refresh before TTL expires.",
+    "explanation": "Trace simultaneous TTL-miss DB amplification -> singleflight + early/stale refresh.",
+    "expected_reasoning": "Trace simultaneous TTL-miss DB amplification -> singleflight + early/stale refresh.",
+    "common_incorrect_answers": [
+      "Saying cache misses speed up the database."
+    ],
+    "capability_evaluated": "Cache stampede cause & mitigation",
+    "scoring_rubric": "4=Concurrent miss flood on hot TTL expiry -> DB overload + 2 fixes (mutex/singleflight + early refresh/SWR); 3=Stampede cause + 2 fixes; 2=Cause + 1 fix; 1=Vague; 0=Speeds up DB.",
+    "required_signal_groups": [
+      [
+        "expir|ttl|simultaneous|concurrent.*miss"
+      ],
+      [
+        "database|origin|overload|slam|saturat"
+      ],
+      [
+        "lock|singleflight|coalesc|early|stale-while|background"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cache"
+      ]
+    ],
+    "forbidden_patterns": [
+      "cache misses speed up"
+    ]
+  },
+  {
+    "id": "NOVA-538",
+    "correct_answer": "This is Berkson's Paradox (collider bias). Hospitalization is a common effect ('collider'): people are admitted if they have Disease A OR Disease B (A -> Hospital <- B). Inside the hospitalized sample, if a patient does NOT have A, they almost certainly have B to explain why they were admitted—inducing an artificial negative correlation among patients even when A and B are 100% independent in the general population.",
+    "explanation": "Identify collider conditioning (A -> H <- B) inducing negative correlation inside H=1.",
+    "expected_reasoning": "Identify collider conditioning (A -> H <- B) inducing negative correlation inside H=1.",
+    "common_incorrect_answers": [
+      "Saying hospitals chemically cure Disease B whenever Disease A is present."
+    ],
+    "capability_evaluated": "Collider bias (Berkson's paradox) causal explanation",
+    "scoring_rubric": "4=Collider/Berkson's paradox: conditioning on hospitalization (need A OR B to enter) induces negative correlation; 3=Explains hospital selection creates negative association; 2=Vague selection bias; 1=Blames treatment; 0=Says truly protective.",
+    "required_signal_groups": [
+      [
+        "berkson|collider|condition|select.*bias|hospitaliz"
+      ],
+      [
+        "either|or|independent|spurious|negativ"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "disease"
+      ]
+    ],
+    "forbidden_patterns": [
+      "chemically cures|truly protects"
+    ]
+  },
+  {
+    "id": "NOVA-539",
+    "correct_answer": "Two competing causal paths operate simultaneously: (1) Quality screening effect: strict licensing weeds out unqualified operators, raising minimum quality and safety among licensed providers; (2) Supply-restriction & cost pass-through: compliance costs and entry caps shrink provider supply and competition, pushing prices higher and locking out lower-income consumers and low-capital newcomers.",
+    "explanation": "Trace both quality-floor screening AND supply-contraction price/entry barriers.",
+    "expected_reasoning": "Trace both quality-floor screening AND supply-contraction price/entry barriers.",
+    "common_incorrect_answers": [
+      "Claiming licensing has strictly zero cost effects on prices or supply."
+    ],
+    "capability_evaluated": "Dual-effect regulatory barrier analysis",
+    "scoring_rubric": "4=Both quality-floor screening AND supply-restriction/higher-price/entry-barrier paths; 3=Covers both quality gain and supply/price cost; 2=Only one side; 1=Vague; 0=Zero cost/supply effect.",
+    "required_signal_groups": [
+      [
+        "quality|screen|unsafe|standard"
+      ],
+      [
+        "supply|price|higher|cost|barrier|entry|exclude|low[- ]income"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "licens"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero effect on prices"
+    ]
+  },
+  {
+    "id": "NOVA-540",
+    "correct_answer": "• Ice-Albedo Feedback = POSITIVE (amplifying): Warming melts bright snow/ice, exposing darker ocean or land with much lower albedo; more sunlight is absorbed instead of reflected, causing additional warming. • Planck Feedback = NEGATIVE (stabilizing): As Earth warms, outgoing longwave thermal radiation rises steeply with temperature (∝ T⁴ by the Stefan-Boltzmann law), shedding extra heat to space and damping the temperature change.",
+    "explanation": "Contrast positive albedo absorption loop with negative T⁴ radiative emission loop.",
+    "expected_reasoning": "Contrast positive albedo absorption loop with negative T⁴ radiative emission loop.",
+    "common_incorrect_answers": [
+      "Saying ice-albedo is negative because melting ice makes Earth colder."
+    ],
+    "capability_evaluated": "Climate feedback loops (Ice-Albedo vs Planck)",
+    "scoring_rubric": "4=Ice-albedo=positive (less ice->darker->more absorption) AND Planck=negative (warmer->more outgoing IR σT⁴); 3=Both loops & mechanisms right; 2=One right; 1=Swaps signs; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "ice[- ]albedo.*positive|positive.*ice[- ]albedo"
+      ],
+      [
+        "planck.*negative|negative.*planck"
+      ],
+      [
+        "dark|reflect|absorb"
+      ],
+      [
+        "radiat|t\\^4|stefan|longwave|space"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "ice-albedo is negative"
+    ]
+  },
+  {
+    "id": "NOVA-541",
+    "correct_answer": "Jevons Paradox (the rebound effect): when technology increases energy efficiency by 30%, it drops the effective cost per unit of output (e.g., per compute call or flight mile). Lower cost spurs vastly wider adoption, heavier consumption, and entirely new use cases; when demand elasticity is high enough that usage grows faster than per-unit savings (here > +43%), total aggregate energy consumption actually increases.",
+    "explanation": "Name Jevons Paradox / rebound and link lower unit cost -> demand surge > efficiency gain.",
+    "expected_reasoning": "Name Jevons Paradox / rebound and link lower unit cost -> demand surge > efficiency gain.",
+    "common_incorrect_answers": [
+      "Saying 30% efficiency mathematically guarantees 30% lower total global energy always."
+    ],
+    "capability_evaluated": "Jevons Paradox (rebound effect)",
+    "scoring_rubric": "4=Jevons Paradox / rebound effect + lower cost per unit drives demand growth exceeding per-unit savings; 3=Jevons paradox + demand rebound; 2=Describes more usage without naming mechanism/cost link; 1=Vague; 0=Guarantees 30% drop.",
+    "required_signal_groups": [
+      [
+        "jevons|rebound"
+      ],
+      [
+        "cost.*drop|cheaper|demand.*increas|more use|usage.*grow|adopt"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "efficienc"
+      ]
+    ],
+    "forbidden_patterns": [
+      "guarantees 30% lower total"
+    ]
+  },
+  {
+    "id": "NOVA-542",
+    "correct_answer": "Thrashing occurs when total active process memory (working set) exceeds physical RAM: processes constantly page-fault and stall waiting on slow disk swap I/O. If the OS scheduler misinterprets low CPU utilization as spare capacity and admits even more processes into memory, RAM contention worsens, page faults skyrocket, and useful CPU throughput collapses toward 0%.",
+    "explanation": "Trace RAM oversubscription -> page fault I/O stall -> scheduler over-admission -> collapse.",
+    "expected_reasoning": "Trace RAM oversubscription -> page fault I/O stall -> scheduler over-admission -> collapse.",
+    "common_incorrect_answers": [
+      "Saying thrashing means the CPU clock speed overheated to 0 Hz."
+    ],
+    "capability_evaluated": "OS virtual-memory thrashing feedback loop",
+    "scoring_rubric": "4=Working set > RAM -> page faults/disk swap stalls -> scheduler admits more -> CPU collapses; 3=Excessive paging/swapping stalls CPU; 2=Vague 'out of memory'; 1=Blames CPU clock; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "page fault|swap|paging|ram|physical memory|working set"
+      ],
+      [
+        "disk|i/o|wait|idle|admit|collapse|0%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "thrash"
+      ]
+    ],
+    "forbidden_patterns": [
+      "cpu clock dropped to 0 hz"
+    ]
+  },
+  {
+    "id": "NOVA-543",
+    "correct_answer": "No—this confuses engagement selection with causation! Disengaged users who never adopt the product submit 0 support tickets and silently churn. By contrast, deeply invested users actively onboarding their teams naturally encounter configuration questions (generating 5+ tickets) AND retain at 90% because they are committed—not because friction helped.",
+    "explanation": "Separate active-adoption confounding + silent non-use churn from UX friction causation.",
+    "expected_reasoning": "Separate active-adoption confounding + silent non-use churn from UX friction causation.",
+    "common_incorrect_answers": [
+      "Saying breaking the UI to force tickets causes 90% retention."
+    ],
+    "capability_evaluated": "Reverse causation / engagement survivorship confounding",
+    "scoring_rubric": "4=No + active/invested users submit tickets & retain while disengaged users silently churn with 0 tickets; 3=No + engagement confounder; 2=Correlation!=causation only; 1=Weak; 0=Break UI.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|doesn't mean|reverse|confound"
+      ],
+      [
+        "engag|activ|commit|invest|silent.*churn|never.*use|abandon"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "support ticket|retention"
+      ]
+    ],
+    "forbidden_patterns": [
+      "breaking ux improves retention"
+    ]
+  },
+  {
+    "id": "NOVA-544",
+    "correct_answer": "When one substation or transmission line trips offline, electrical power instantaneously reroutes (by Kirchhoff's laws) across remaining parallel lines. Those neighboring lines immediately exceed thermal or relay current limits and trip off to protect equipment, dumping even heavier load onto fewer remaining paths while frequency drops—triggering automated generator shutdowns in seconds unless controlled load-shedding intervenes.",
+    "explanation": "Trace instantaneous load redistribution -> cascading protective relay trips -> frequency collapse.",
+    "expected_reasoning": "Trace instantaneous load redistribution -> cascading protective relay trips -> frequency collapse.",
+    "common_incorrect_answers": [
+      "Saying electricity stops politely at the broken line."
+    ],
+    "capability_evaluated": "Cascading power-grid overload mechanism",
+    "scoring_rubric": "4=Instant rerouting onto parallel lines -> overload trips relays -> worsening load/frequency collapse; 3=Rerouted load overloads neighbors causing sequential trips; 2=Vague; 1=Stops at broken line; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "rerout|redistribut|parallel|neighbor|adjacent"
+      ],
+      [
+        "overload|limit|trip|relay|frequen|cascad"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "blackout"
+      ]
+    ],
+    "forbidden_patterns": [
+      "electricity stops politely"
+    ]
+  },
+  {
+    "id": "NOVA-545",
+    "correct_answer": "• Covariate shift (P(X) changes): the applicant population shifts (e.g., lower average savings, higher debt ratios, more gig workers) even if risk rules per profile stayed similar. • Concept drift (P(Y | X) changes): the actual relationship between features and default changes—for instance, a borrower with identical income and credit score in 2019 vs. a 2026 recession now has a much higher default probability due to industry layoffs or inflation.",
+    "explanation": "Define P(X) change vs P(Y|X) change clearly with concrete credit examples.",
+    "expected_reasoning": "Define P(X) change vs P(Y|X) change clearly with concrete credit examples.",
+    "common_incorrect_answers": [
+      "Claiming both mean the exact same thing."
+    ],
+    "capability_evaluated": "Covariate shift P(X) vs Concept drift P(Y|X)",
+    "scoring_rubric": "4=Distinguishes covariate shift P(X) (input mix) from concept drift P(Y|X) (risk relationship) with examples; 3=Both defined accurately; 2=One defined; 1=Swaps; 0=Identical.",
+    "required_signal_groups": [
+      [
+        "covariate.*p\\(x\\)|covariate.*input|covariate.*feature|covariate.*distribut"
+      ],
+      [
+        "concept.*p\\(y|concept.*relation|concept.*mapping|conditional"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "credit|recession"
+      ]
+    ],
+    "forbidden_patterns": [
+      "exact same thing"
+    ]
+  },
+  {
+    "id": "NOVA-546",
+    "correct_answer": "Both are colligative effects of lowering liquid water's chemical potential and vapor pressure by mixing in non-volatile solute ions: (1) Freezing point drops because solute ions dilute liquid water and interfere with water molecules joining the pure ice crystal lattice, requiring a colder temperature (<0°C) for freezing and melting rates to balance; (2) Boiling point rises because fewer surface water molecules escape into vapor (lower vapor pressure), requiring a higher temperature (>100°C) for vapor pressure to reach 1 atm.",
+    "explanation": "Unify freezing-point depression and boiling-point elevation via solute-lowered vapor pressure / chemical potential.",
+    "expected_reasoning": "Unify freezing-point depression and boiling-point elevation via solute-lowered vapor pressure / chemical potential.",
+    "common_incorrect_answers": [
+      "Saying salt heats water chemically like fuel."
+    ],
+    "capability_evaluated": "Colligative vapor-pressure lowering mechanism",
+    "scoring_rubric": "4=Unified solute/vapor-pressure/chemical-potential effect lowering freezing (<0°C, crystal disruption) & raising boiling (>100°C, 1 atm); 3=Explains both mechanisms accurately; 2=Only freezing or boiling; 1=Says salt heats water; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "vapor pressure|chemical potential|concentrat|dilut|colligative"
+      ],
+      [
+        "freez|crystal|lattice|0°?c"
+      ],
+      [
+        "boil|escape|100°?c|1 atm"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "salt"
+      ]
+    ],
+    "forbidden_patterns": [
+      "heats water chemically"
+    ]
+  },
+  {
+    "id": "NOVA-547",
+    "correct_answer": "Risk-reversal conversion economics: shoppers hesitate to buy expensive online apparel due to sizing/quality uncertainty. Offering frictionless free returns removes purchase anxiety, causing checkout conversion (and multi-size ordering) to surge so sharply that the gross profit from additional KEPT orders outweighs the extra shipping/handling costs of the tripled returns.",
+    "explanation": "Link removed uncertainty -> higher conversion/volume -> net margin > return cost.",
+    "expected_reasoning": "Link removed uncertainty -> higher conversion/volume -> net margin > return cost.",
+    "common_incorrect_answers": [
+      "Saying returned jackets magically turn into free money."
+    ],
+    "capability_evaluated": "Risk-reversal conversion lift outweighing return cost",
+    "scoring_rubric": "4=Removes purchase risk/anxiety -> higher conversion/sales volume -> extra kept-order profit exceeds return cost; 3=Higher conversion/sales outweigh return expenses; 2=Vague; 1=Illogical; 0=Returned jackets make money directly.",
+    "required_signal_groups": [
+      [
+        "conver|hesit|risk|trust|confiden|more sales|more orders"
+      ],
+      [
+        "exceed|outweigh|kept|margin|profit"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "return"
+      ]
+    ],
+    "forbidden_patterns": [
+      "returns directly generate profit"
+    ]
+  },
+  {
+    "id": "NOVA-548",
+    "correct_answer": "The Bullwhip Effect occurs as small consumer demand changes amplify up each supply-chain tier (retailer -> wholesaler -> distributor -> factory) due to: (1) Forecast updating over long lead times (a 5% bump raises safety-stock targets across multiple weeks); (2) Order batching (ordering full truckloads less frequently); (3) Price promotions/discounts causing forward buying; and (4) Shortage rationing panic (inflating orders to secure scarce supply).",
+    "explanation": "Trace multi-tier forecast/safety-stock/batching amplification upstream.",
+    "expected_reasoning": "Trace multi-tier forecast/safety-stock/batching amplification upstream.",
+    "common_incorrect_answers": [
+      "Saying consumers actually buy 40% more then return 40%."
+    ],
+    "capability_evaluated": "Supply-chain bullwhip oscillation mechanics",
+    "scoring_rubric": "4=Bullwhip effect + >=2 concrete amplifiers (forecast/safety-stock over lead time, batching, rationing/promotions); 3=Bullwhip effect + amplification mechanism; 2=Vague; 1=Blames consumer returns; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "bullwhip"
+      ],
+      [
+        "forecast|batch|lead time|safety stock|tier|amplif|ration"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "shampoo|5%"
+      ]
+    ],
+    "forbidden_patterns": [
+      "consumers buy 40% more"
+    ]
+  },
+  {
+    "id": "NOVA-549",
+    "correct_answer": "Randomization breaks the link between pre-existing confounders (like wealth, baseline health, or lifestyle—both measured and unmeasured) and treatment assignment, ensuring the groups are balanced in expectation so differences reflect causal impact. Key RCT limitation: limited external validity/generalizability (strict trial volunteers or controlled conditions may differ from real-world patients), alongside differential dropout/non-adherence or short follow-up windows.",
+    "explanation": "Explain confounder balance via random assignment + concrete RCT limitation (external validity/attrition).",
+    "expected_reasoning": "Explain confounder balance via random assignment + concrete RCT limitation (external validity/attrition).",
+    "common_incorrect_answers": [
+      "Saying RCTs guarantee 100% generalizability to every person on Earth with zero bias."
+    ],
+    "capability_evaluated": "RCT randomization vs external-validity / attrition limits",
+    "scoring_rubric": "4=Random assignment balances measured+unmeasured confounders + valid limitation (external validity/attrition/non-adherence); 3=Balances confounders + 1 limitation; 2=Misses limitation; 1=Weak; 0=Guarantees universal truth.",
+    "required_signal_groups": [
+      [
+        "random.*balanc|unmeasur|unobserv|break.*confound|equal.*expect"
+      ],
+      [
+        "external validity|generaliz|dropout|attrition|adher|hawthorne|short|sample"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "rct"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero limitations"
+    ]
+  },
+  {
+    "id": "NOVA-550",
+    "correct_answer": "Mixed multi-order causal outcome: (1) Intended success: single-use checkout bag litter fell 70%; (2) Substitution rebound: consumers who previously reused free thin grocery bags as trash-bin liners bought thicker disposable plastic garbage bags (+40%), offsetting part of the plastic weight reduction; (3) Lifecycle shift: cotton/heavy reusable totes carry high manufacturing water/carbon footprints and only yield net ecological gains if reused dozens to hundreds of times rather than discarded early.",
+    "explanation": "Separate primary litter win from trash-liner substitution and tote lifecycle breakeven.",
+    "expected_reasoning": "Separate primary litter win from trash-liner substitution and tote lifecycle breakeven.",
+    "common_incorrect_answers": [
+      "Saying the policy had zero side effects or completely failed."
+    ],
+    "capability_evaluated": "Policy substitution & lifecycle unintended consequences",
+    "scoring_rubric": "4=Notes -70% litter win + trash-liner plastic substitution + cotton tote high manufacturing/reuse breakeven; 3=Covers both win and both substitution/tote trade-offs; 2=One side only; 1=Vague; 0=Zero side effects.",
+    "required_signal_groups": [
+      [
+        "70%|litter|success"
+      ],
+      [
+        "liner|trash bag|reus.*bin|substitut"
+      ],
+      [
+        "cotton|tote|manufactur|carbon|water|break[- ]even|how many times"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "plastic"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero unintended effects"
+    ]
+  }
+]

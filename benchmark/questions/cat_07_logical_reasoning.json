@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-301",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EASY",
+    "question": "Premises: (1) All mammals are warm-blooded. (2) All whales are mammals. Conclusion: Therefore, all whales are warm-blooded. Is this argument deductively valid?",
+    "skill_tested": "Basic categorical syllogism (Barbara)",
+    "evaluation_criteria": "Yes, valid deductive syllogism (All M are W; All Wh are M -> All Wh are W)."
+  },
+  {
+    "id": "NOVA-302",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EASY",
+    "question": "Premises: (1) All roses are flowers. (2) Some flowers fade quickly. Can we validly conclude that 'Some roses fade quickly'? Explain.",
+    "skill_tested": "Undistributed middle term fallacy check",
+    "evaluation_criteria": "No: the flowers that fade quickly might all be non-rose flowers (e.g., lilies)."
+  },
+  {
+    "id": "NOVA-303",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EASY",
+    "question": "Rule: 'If the server crashes, the alert bell rings.' Fact: The alert bell is NOT ringing. What can we validly conclude?",
+    "skill_tested": "Modus Tollens deduction",
+    "evaluation_criteria": "The server did not crash (contrapositive: ¬B -> ¬A)."
+  },
+  {
+    "id": "NOVA-304",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EASY",
+    "question": "Find the next number in the sequence and explain the pattern: 2, 6, 12, 20, 30, ___.",
+    "skill_tested": "Second-difference numeric sequence",
+    "evaluation_criteria": "Differences are +4, +6, +8, +10 -> next difference +12 -> 30 + 12 = 42 (also n(n+1): 6×7 = 42)."
+  },
+  {
+    "id": "NOVA-305",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EASY",
+    "question": "Three friends—Ana, Ben, and Cam—finished 1st, 2nd, and 3rd in a race (no ties). Ana did NOT finish 1st. Ben finished ahead of Cam. Who finished 1st if Cam did NOT finish 2nd? Wait—check all possibilities!",
+    "skill_tested": "Small constraint-satisfaction puzzle",
+    "evaluation_criteria": "Ana != 1. Ben > Cam. If Cam != 2: Cam can't be 1 (Ben > Cam), so Cam=3! Remaining {1,2} for Ana & Ben, and Ana != 1 -> Ana=2, Ben=1! Check: Ben(1) > Cam(3), Ana(2)!=1, Cam(3)!=2. Unique!"
+  },
+  {
+    "id": "NOVA-306",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EASY",
+    "question": "Spot the logical contradiction in these two statements by the same witness: (A) 'Every single door in the vault was locked all night.' (B) 'At 2:00 AM I pushed open the east vault door without a key and walked in.'",
+    "skill_tested": "Direct universal-vs-existential contradiction",
+    "evaluation_criteria": "Contradiction between universal claim ('all doors locked all night') and specific exception ('pushed open east vault door at 2 AM without key')."
+  },
+  {
+    "id": "NOVA-307",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EASY",
+    "question": "Evaluate: 'No reptiles have fur. Snakes are reptiles. Therefore, no snakes have fur.' Is this valid?",
+    "skill_tested": "Celarent categorical syllogism",
+    "evaluation_criteria": "Yes, deductively valid (No R has F; All S are R -> No S has F)."
+  },
+  {
+    "id": "NOVA-308",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EASY",
+    "question": "If P -> Q is true, and Q -> R is true, must P -> R be true? Give a brief everyday example.",
+    "skill_tested": "Hypothetical syllogism (transitivity)",
+    "evaluation_criteria": "Yes, hypothetical syllogism: (P -> Q) ∧ (Q -> R) ⊢ (P -> R)."
+  },
+  {
+    "id": "NOVA-309",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EASY",
+    "question": "Which statement is logically equivalent to: 'If you forget your password, you cannot log in'? (A) If you can log in, you did not forget your password. (B) If you remember your password, you can log in.",
+    "skill_tested": "Contrapositive equivalence",
+    "evaluation_criteria": "(A) is the contrapositive (¬Q -> ¬P), which is always logically equivalent to P -> Q. (B) is the inverse fallacy."
+  },
+  {
+    "id": "NOVA-310",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EASY",
+    "question": "Complete the letter pattern: A, C, F, J, O, ___.",
+    "skill_tested": "Increasing-step alphabetic pattern",
+    "evaluation_criteria": "Positions 1, 3, 6, 10, 15 (+2, +3, +4, +5) -> +6 = 21 -> U."
+  },
+  {
+    "id": "NOVA-311",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Rule: 'If the backup fails, an error email is sent.' Fact: An error email WAS sent. Can we conclude the backup failed? Name the logical principle or fallacy.",
+    "skill_tested": "Affirming the consequent fallacy",
+    "evaluation_criteria": "No—affirming the consequent fallacy: another error (e.g., disk warning or test email) could trigger the email."
+  },
+  {
+    "id": "NOVA-312",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "On an island, Knights always tell the truth and Knaves always lie. You meet two people, A and B. A says: 'At least one of us is a Knave.' What are A and B?",
+    "skill_tested": "Classic Knights and Knaves puzzle",
+    "evaluation_criteria": "If A were a Knave, 'At least one is a Knave' would be TRUE—contradiction! So A MUST be a Knight. Since A tells the truth, 'at least one is a Knave' is true -> B must be a Knave."
+  },
+  {
+    "id": "NOVA-313",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Four statements are made about a mystery number N: (1) N > 10. (2) N is odd. (3) N < 20. (4) N is prime. If EXACTLY ONE of the four statements is FALSE, and N is an integer, find ALL possible values of N (Wait: test carefully—how many could satisfy 3 of 4? Wait: what if (1) is false -> N<=10 odd prime: 3,5,7! Wait—test all 4!).",
+    "skill_tested": "Exactly-one-false constraint enumeration",
+    "evaluation_criteria": "Wait! Check carefully: if (1) false (N<=10, odd, <20, prime) -> {3,5,7}. If (2) false (>10, even, <20, prime) -> none (only even prime is 2). If (3) false (>10, odd, >=20, prime) -> ALL primes > 20 (23, 29, 31, ...)! If (4) false (>10, odd, <20, composite) -> {15}! Look how rich that set is!"
+  },
+  {
+    "id": "NOVA-314",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Negate the logical statement carefully: 'All employees who passed the exam received a bonus.' (Do NOT write 'No employees...').",
+    "skill_tested": "Quantified implication negation",
+    "evaluation_criteria": "¬(∀x (Pass(x) -> Bonus(x))) ≡ ∃x (Pass(x) ∧ ¬Bonus(x)): 'At least one employee passed the exam and did NOT receive a bonus.'"
+  },
+  {
+    "id": "NOVA-315",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Premise: 'Either the database crashed, or the network cable is unplugged, or both.' Fact: The network cable IS plugged in. What follows?",
+    "skill_tested": "Disjunctive syllogism",
+    "evaluation_criteria": "The database crashed (P ∨ Q, ¬Q ⊢ P)."
+  },
+  {
+    "id": "NOVA-316",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Spot the fallacy: 'Ice cream sales and drowning incidents both rise sharply every July. Therefore, eating ice cream causes people to drown.'",
+    "skill_tested": "Confounded correlation vs causation",
+    "evaluation_criteria": "Post hoc / confounding third-variable fallacy (cum hoc ergo propter hoc): hot summer weather causes both higher ice cream consumption and more swimming."
+  },
+  {
+    "id": "NOVA-317",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Five houses in a row (1 to 5 left-to-right) are painted Red, Blue, Green, Yellow, White. Clues: (1) Green is immediately left of White. (2) Blue is at one end. (3) Yellow is immediately right of Blue. (4) Red is NOT next to White. Determine the exact order left-to-right.",
+    "skill_tested": "1D positional logic deduction",
+    "evaluation_criteria": "Blue at an end + Yellow immediately right of Blue -> Blue MUST be #1 and Yellow #2! Remaining {3,4,5} for Red, Green, White. Green immediately left of White -> (3,4) or (4,5). If (3,4)=Green,White -> Red=#5, next to White (violates #4!). So (4,5)=Green,White and Red=#3! Order: 1 Blue, 2 Yellow, 3 Red, 4 Green, 5 White."
+  },
+  {
+    "id": "NOVA-318",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Translate into symbolic logic using P ('it rains') and Q ('traffic slows'): 'It rains ONLY IF traffic slows.' Contrast this carefully with 'It rains IF traffic slows.'",
+    "skill_tested": "'If' vs 'Only if' conditional direction",
+    "evaluation_criteria": "'P only if Q' means P -> Q (if it rains, traffic slows). 'P if Q' means Q -> P (if traffic slows, it rains)."
+  },
+  {
+    "id": "NOVA-319",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Three boxes are labeled 'Apples', 'Oranges', and 'Mixed'. EVERY single label is guaranteed to be WRONG. You may pick ONE fruit from ONE box without looking inside. Which box do you pick from, and how does that reveal all three?",
+    "skill_tested": "Classic mislabeled-boxes deduction",
+    "evaluation_criteria": "Pick from 'Mixed'. Since its label is wrong, it cannot be mixed—so whatever you draw (say Apple) proves it is Pure Apples. Then 'Oranges' (cannot be Oranges and cannot be Apples) MUST be Mixed, and 'Apples' MUST be Oranges!"
+  },
+  {
+    "id": "NOVA-320",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Determine if this inductive argument is strong or weak, and explain why: 'All 3 red cars parked outside my office today had sunroofs. Therefore, almost all red cars worldwide have sunroofs.'",
+    "skill_tested": "Inductive sample size & selection bias",
+    "evaluation_criteria": "Very weak: tiny sample (n=3) from a single biased location (one office lot) cannot generalize globally."
+  },
+  {
+    "id": "NOVA-321",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Check consistency of this policy: (1) Every manager has a badge. (2) Nobody without security clearance has a badge. (3) Tom is a manager without security clearance. Is this set of 3 statements consistent?",
+    "skill_tested": "3-premise consistency test",
+    "evaluation_criteria": "Inconsistent: (1) Tom manager -> Tom has badge; (2) no clearance -> no badge; contradicts (3) Tom has no clearance."
+  },
+  {
+    "id": "NOVA-322",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Identify the logical fallacy in: 'Either we double the marketing budget right now, or the company will go bankrupt next month! Since you opposed doubling the budget, you want the company to go bankrupt.'",
+    "skill_tested": "False dilemma + strawman identification",
+    "evaluation_criteria": "False dilemma / false dichotomy (ignoring moderate budgets, cost cuts, product fixes, etc.) plus strawman/motive attribution."
+  },
+  {
+    "id": "NOVA-323",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Construct a truth-value check: When is the implication 'P -> Q' FALSE? Suppose P = '2 + 2 = 5' and Q = 'Paris is in Japan'. Is the statement 'If 2 + 2 = 5, then Paris is in Japan' logically TRUE or FALSE in classical propositional logic?",
+    "skill_tested": "Vacuous truth of material implication",
+    "evaluation_criteria": "P -> Q is ONLY false when P is True and Q is False. Since P ('2+2=5') is False, False -> False evaluates to TRUE (vacuously true)."
+  },
+  {
+    "id": "NOVA-324",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "A detective knows: (1) If the alarm was disabled from inside, the thief had the passcode OR bribed a guard. (2) The alarm WAS disabled from inside. (3) No guard was bribed. What must be true?",
+    "skill_tested": "Combined Modus Ponens + Disjunctive Syllogism",
+    "evaluation_criteria": "By (1)&(2), thief had passcode OR bribed guard. By (3), no guard bribed -> thief had the passcode."
+  },
+  {
+    "id": "NOVA-325",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "MEDIUM",
+    "question": "Spot the flaw in this argument: 'Every time I wash my car, it rains the next day. Yesterday I washed my car, so I caused today's rainstorm.'",
+    "skill_tested": "Post hoc ergo propter hoc fallacy",
+    "evaluation_criteria": "Post hoc ergo propter hoc (confusing temporal sequence with physical causation; plus confirmation bias)."
+  },
+  {
+    "id": "NOVA-326",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Four suspects—Alex, Blair, Casey, Dana—make one statement each, and ONLY ONE suspect is guilty. Exactly ONE suspect is lying (three tell the truth): Alex: 'Blair did it.' Blair: 'Dana did it.' Casey: 'I didn't do it.' Dana: 'Blair lied when saying I did it.' Who is guilty and who lied?",
+    "skill_tested": "Truth-teller / liar multi-agent puzzle",
+    "evaluation_criteria": "Blair and Dana directly contradict each other! Since exactly 1 person lies, the liar MUST be either Blair or Dana—meaning Alex and Casey MUST tell the truth! Alex tells the truth ('Blair did it') -> Blair is guilty! Check: Blair says 'Dana did it' (LIE! 1 liar). Casey says 'I didn't' (TRUE). Dana says 'Blair lied' (TRUE). All consistent!"
+  },
+  {
+    "id": "NOVA-327",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Rule on a website: 'You get free shipping ONLY IF your order exceeds $50 OR you hold a Pro membership.' Priya paid for shipping on a $65 order. Assuming the rule is strictly true and wait—can she complain? Wait: carefully test 'ONLY IF' vs 'IF'!",
+    "skill_tested": "Deontic 'ONLY IF' precision trap",
+    "evaluation_criteria": "'Free shipping ONLY IF (> $50 OR Pro)' means FreeShipping -> (> $50 OR Pro), NOT (> $50 OR Pro) -> FreeShipping! Having a $65 order satisfies the necessary condition, NOT necessarily a sufficient condition (e.g., hazardous/oversized exclusions might apply!)."
+  },
+  {
+    "id": "NOVA-328",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Determine whether this argument is valid, sound, or both: 'All spiders have eight legs. All eight-legged creatures can fly. Therefore, all spiders can fly.'",
+    "skill_tested": "Validity vs soundness distinction",
+    "evaluation_criteria": "Valid (deductive form All S are E, All E are F -> All S are F holds) but UNSOUND (Premise 2 is factually false)."
+  },
+  {
+    "id": "NOVA-329",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Six people—A, B, C, D, E, F—sit around a circular table with 6 equally spaced seats. Clues: (1) A sits directly opposite D. (2) B sits immediately to the left of A (clockwise/counterclockwise check—specify direction!). Let's say 'facing center, B is immediately to A's left'. (3) C does NOT sit next to D. (4) E sits directly opposite C. Who sits immediately to A's right?",
+    "skill_tested": "Circular seating constraint deduction",
+    "evaluation_criteria": "Label seats 0..5 clockwise (facing center, left is clockwise +1, right is counter-clockwise -1; actually either convention works symmetrically since roles mirror!). Wait: let seat 0=A, opposite seat 3=D. Seat 1=B (A's left). Remaining seats {2, 4, 5} for C, E, F. Opposite pairs among {2,4,5}: ONLY (2,5) are opposite (2+3=5)! So {C,E} = {2,5}! Since E is opposite C, F MUST take the remaining seat 4!Wait: who is next to D(3)? Seat 2 and Seat 4! Since C is NOT next to D, C cannot be at seat 2 -> C=5, E=2! Now check A(0)'s right: seat 5 is C! (Wait: check if 'left' = seat 5 instead: mirror all seats -> opposite A(0)=3(D), A's left=5(B), opposite pair left in {1,2,4} is {1,4}={C,E}, leaving F=2! Since C not next to D(3), C!=4 -> C=1, E=4! Then A's right is seat 1 = C!) Either convention gives C!"
+  },
+  {
+    "id": "NOVA-330",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Consider the classic Wason Selection Task: Four cards show [E], [K], [4], [7]. Each card has a letter on one side and a number on the other. Rule to test: 'If a card has a VOWEL on one side, it has an EVEN number on the other side.' Which MINIMUM cards must you flip to verify the rule?",
+    "skill_tested": "Wason selection task falsification logic",
+    "evaluation_criteria": "Flip [E] (vowel P: must check Q is even) and [7] (odd ¬Q: must check ¬P, i.e., not a vowel). Do NOT flip [K] (¬P) or [4] (Q)."
+  },
+  {
+    "id": "NOVA-331",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Evaluate this paradox-looking claim: 'In a small village, every barber shaves all and only those villagers who do not shave themselves. Does the barber shave himself?' Explain why no such barber can exist.",
+    "skill_tested": "Barber paradox (Russell-type contradiction)",
+    "evaluation_criteria": "If he shaves himself -> by rule ('only those who do not'), he must NOT shave himself. If he doesn't shave himself -> by rule ('all those who do not'), he MUST shave himself. Contradiction proves the premise describes an impossible set/person."
+  },
+  {
+    "id": "NOVA-332",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "A store runs a rule: 'Discount applies ONLY IF you are a student OR senior, AND not using a clearance item.' Under what conditions does the discount NOT apply? Express cleanly using AND/OR.",
+    "skill_tested": "De Morgan negation of compound policy",
+    "evaluation_criteria": "Necessary condition: (Student ∨ Senior) ∧ ¬Clearance. Negating: (¬Student ∧ ¬Senior) ∨ Clearance. Discount definitely does NOT apply if EITHER you are neither a student nor a senior, OR you are using a clearance item (plus 'only if' allows additional non-stated exclusions)."
+  },
+  {
+    "id": "NOVA-333",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Three switches outside a closed, opaque room control three standard incandescent bulbs inside (one-to-one). You may flip switches as you wish while the door is shut, then open the door ONCE and never touch the switches again. How do you identify which switch controls which bulb?",
+    "skill_tested": "Classic multi-modality state encoding puzzle",
+    "evaluation_criteria": "Turn Switch 1 ON for 5–10 minutes, then turn Switch 1 OFF; turn Switch 2 ON; leave Switch 3 OFF; enter room. Lit bulb = Switch 2; Unlit-but-warm bulb = Switch 1; Unlit-and-cold bulb = Switch 3."
+  },
+  {
+    "id": "NOVA-334",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Analyze this deduction: 'No honest politicians accept bribes. Some city officials accept bribes. Therefore, some city officials are not honest politicians.' Valid or invalid?",
+    "skill_tested": "Ferio / Festino-style valid syllogism",
+    "evaluation_criteria": "Valid (Festino/Ferio variant): Let C_b be an official who accepts bribes. Since no honest politician accepts bribes, C_b cannot be an honest politician. So C_b is a city official who is not an honest politician."
+  },
+  {
+    "id": "NOVA-335",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "In a logic grid: Alice, Bob, and Carol each own one pet (cat, dog, fish) and live in one color house (red, blue, green). Clues: (1) Bob does not live in the red house. (2) The dog owner lives in the green house. (3) Alice owns the fish. (4) Carol does not own the cat. Match every person to pet and house color.",
+    "skill_tested": "Multi-attribute logic grid deduction",
+    "evaluation_criteria": "Alice=Fish (clue 3). Carol!=Cat (clue 4) and !=Fish -> Carol=Dog! Remaining pet Bob=Cat. Dog owner lives in Green (clue 2) -> Carol=Green. Bob!=Red (clue 1) and !=Green -> Bob=Blue! Remaining house Alice=Red. Summary: Alice(Fish,Red), Bob(Cat,Blue), Carol(Dog,Green)."
+  },
+  {
+    "id": "NOVA-336",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Evaluate the quantifier order difference between: (S1) ∀x ∃y (x < y) and (S2) ∃y ∀x (x < y), where x and y range over all integers.",
+    "skill_tested": "Universal vs existential quantifier order",
+    "evaluation_criteria": "S1 is TRUE (for any integer x, pick y = x + 1). S2 is FALSE (claims a single integer y is strictly greater than EVERY integer, impossible since y < y+1 and y is not greater than itself)."
+  },
+  {
+    "id": "NOVA-337",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Spot the hidden assumption in: 'Crime fell by 10% after we installed 500 streetlights. Thus, the streetlights caused the drop in crime.' Give two plausible alternative hypotheses.",
+    "skill_tested": "Causal inference confounders",
+    "evaluation_criteria": "Assumes no other change/trend occurred (post hoc); alternatives: pre-existing downward trend/regression to mean, increased police patrols, seasonal/demographic shifts, or displacement to unlit streets."
+  },
+  {
+    "id": "NOVA-338",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "A tournament has 64 single-elimination tennis players. How many total matches must be played to crown one champion (no draws, no byes needed)? Solve by logical invariant rather than summing rounds.",
+    "skill_tested": "Invariant counting in elimination trees",
+    "evaluation_criteria": "Every match eliminates exactly 1 player. To leave 1 champion out of 64 players, 63 players must be eliminated -> 63 matches."
+  },
+  {
+    "id": "NOVA-339",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "Two statements are made about a set of 10 servers: (A) 'Not all servers are online.' (B) 'Some servers are offline.' Assuming every server is strictly either online or offline, are (A) and (B) logically equivalent? What if 'offline' wasn't the only alternative (e.g., 'maintenance')?",
+    "skill_tested": "Quantifier negation & binary-partition assumption",
+    "evaluation_criteria": "Under strict binary {online, offline}: ¬(∀x Online(x)) ≡ ∃x ¬Online(x) ≡ ∃x Offline(x) -> equivalent. If a 3rd state exists ('maintenance'), 'not all online' allows 9 online + 1 maintenance (0 offline), breaking equivalence!"
+  },
+  {
+    "id": "NOVA-340",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "HARD",
+    "question": "If all Bloops are Razzies and some Razzies are Lazzies, which of the following MUST be true? (1) Some Bloops are Lazzies. (2) Some Lazzies are Razzies. (3) No Bloops are Lazzies.",
+    "skill_tested": "Categorical quantifier conversion & subset check",
+    "evaluation_criteria": "Only (2) MUST be true (conversion of 'Some R are L' -> 'Some L are R'). Both (1) and (3) are merely possible, not necessary."
+  },
+  {
+    "id": "NOVA-341",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Consider 100 logicians in a room, each wearing either a red or blue hat (at least one blue hat, though nobody knows how many—each sees all other hats except their own). An announcer says aloud: 'At least one of you has a blue hat.' Every midnight, anyone who deduces their own hat color leaves quietly. If there are actually 4 blue hats and 96 red hats, on which midnight do the 4 blue-hatted logicians leave?",
+    "skill_tested": "Common-knowledge induction (Blue Eyes puzzle)",
+    "evaluation_criteria": "Base k=1: leaves Night 1. Induction: with k=4 blue hats, all 4 leave simultaneously on Night 4 (once 3 nights pass with nobody leaving, each blue-hat sees 3 blue hats -> concludes they must be the 4th!)."
+  },
+  {
+    "id": "NOVA-342",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Five pirates (ranked 5=captain down to 1=junior) split 100 gold coins. The highest remaining pirate proposes a split; all remaining pirates (including proposer) vote. If AT LEAST 50% vote YES, it passes; otherwise the proposer is thrown overboard and the next takes over. Every pirate maximizes survival first, then gold, then bloodthirstiness (votes NO if indifferent!). What does Pirate 5 propose?",
+    "skill_tested": "Backward-induction game theory (Pirate Gold)",
+    "evaluation_criteria": "P1 alone: 100. P2 with P1 (needs 1/2=50%): P2 takes 100, P1=0. P3 with P2,P1 (needs 2/3): P3 bribes P1 with 1 coin -> (99, 0, 1). P4 (needs 2/4): bribes P2 with 1 coin -> (99, 0, 1, 0). P5 (needs 3/5): bribes P3 and P1 with 1 coin each -> P5=98, P4=0, P3=1, P2=0, P1=1!"
+  },
+  {
+    "id": "NOVA-343",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "You have 12 identical-looking coins, ONE of which is counterfeit (either slightly heavier or slightly lighter, unknown which). Using a two-pan balance scale at most 3 times, can you ALWAYS identify the odd coin AND whether it is heavy or light? Briefly show the exact first weighing and branching sizes.",
+    "skill_tested": "Information-theoretic balance scale proof",
+    "evaluation_criteria": "Yes! 12 coins × 2 states = 24 outcomes <= 3³ = 27 states. First weighing: 4 vs 4 (leaving 4 aside). Balanced -> odd is among 4 unweighed (8 states <= 3²=9). Unbalanced -> 8 candidates with known direction constraints (4 heavy-suspect + 4 light-suspect = 8 states <= 3²=9)!"
+  },
+  {
+    "id": "NOVA-344",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Evaluate the validity of this modal/epistemic fallacy: 'Necessarily, whoever wins the lottery holds a winning ticket. Alice won the lottery? Wait—no: Necessarily, if Alice wins, Alice holds a winning ticket. Alice holds a winning ticket (say she just won). Does it follow that Alice NECESSARILY won the lottery (i.e., it was impossible for her to lose)?'",
+    "skill_tested": "Modal scope fallacy (Necessitas consequentiae vs consequentis)",
+    "evaluation_criteria": "No! □(P -> Q) and P do NOT imply □P (modal fallacy: confusing necessity of the conditional rule with necessity of the contingent event)."
+  },
+  {
+    "id": "NOVA-345",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Analyze Newcomb-style / causal vs evidential reasoning briefly: Suppose an infallible predictor always puts $1M in Box B iff she predicts you take ONLY Box B, and $0 in Box B if she predicts you take BOTH Box A ($1k) and Box B. Box A always visibly has $1,000. Both boxes are already sealed before you choose. Contrast the exact argument for taking BOTH boxes vs taking ONLY Box B.",
+    "skill_tested": "Decision-theoretic causal vs evidential analysis",
+    "evaluation_criteria": "Two-boxing (Causal Dominance): contents are already fixed; regardless of what's inside B, A+B always yields $1,000 more than B alone. One-boxing (Evidential / Expected Utility): since predictor is near-infallible, choosing 1-box yields ~$1M while 2-box yields ~$1k."
+  },
+  {
+    "id": "NOVA-346",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "In a group of people, test whether this relation is transitive: 'X knows Y's birthday.' Give a concrete 3-person counterexample if not, and compare with 'X is taller than Y.'",
+    "skill_tested": "Logical properties of relations (transitivity)",
+    "evaluation_criteria": "'Knows birthday' is NOT transitive (Alice knows Bob's birthday, Bob knows Carol's birthday, Alice need not know Carol's). 'Is taller than' IS strictly transitive (and irreflexive, asymmetric)."
+  },
+  {
+    "id": "NOVA-347",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Read carefully: 'Every student in CS101 who did not pass the midterm either dropped the course or got extra tutoring. Sam is in CS101, did not drop the course, and did NOT get extra tutoring.' What can we deduce about Sam?",
+    "skill_tested": "Contrapositive + De Morgan deduction",
+    "evaluation_criteria": "Sam neither dropped nor got tutoring -> ¬(Drop ∨ Tutor) -> by contrapositive of rule, Sam PASSED the midterm."
+  },
+  {
+    "id": "NOVA-348",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "A logic circuit gate output is `Y = NOT (A AND (B OR NOT C))`. For which exact input combination(s) `(A, B, C)` with `A=1` is the output `Y = 1`?",
+    "skill_tested": "Boolean algebra falsification / truth assignment",
+    "evaluation_criteria": "Y=1 iff A AND (B OR ¬C) = 0. Given A=1, we need (B OR ¬C) = 0 -> B=0 AND ¬C=0 -> B=0 AND C=1! Unique solution with A=1: (1, 0, 1)."
+  },
+  {
+    "id": "NOVA-349",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Check whether these 3 statements are jointly satisfiable: (1) If the cache is enabled, latency drops. (2) If latency drops, throughput rises. (3) The cache is enabled and throughput does NOT rise.",
+    "skill_tested": "Propositional satisfiability / contradiction proof",
+    "evaluation_criteria": "Unsatisfiable! (1)&(3) -> Cache=1 -> LatencyDrops=1 (by 1) -> ThroughputRises=1 (by 2), contradicting (3) ThroughputRises=0."
+  },
+  {
+    "id": "NOVA-350",
+    "category_number": 7,
+    "category": "LOGICAL REASONING",
+    "difficulty": "EXPERT",
+    "question": "Consider the inference: 'Every prime number greater than 2 is odd. 2027 is odd (check: ends in 7). Therefore, 2027 is prime.' Even though 2027 happens to be prime in reality, is the REASONING logically valid? Explain.",
+    "skill_tested": "Fallacy with true conclusion (validity vs accidental truth)",
+    "evaluation_criteria": "Invalid! Affirming the consequent: Prime(>2) -> Odd, NOT Odd -> Prime (e.g., 9, 15, 21 are odd yet composite). Accidental truth of conclusion doesn't make the inference valid."
+  }
+]

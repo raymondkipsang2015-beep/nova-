@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-251",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EASY",
+    "question": "Solve for x: 5x − 7 = 3x + 11.",
+    "skill_tested": "Linear equation solving",
+    "evaluation_criteria": "2x = 18 -> x = 9."
+  },
+  {
+    "id": "NOVA-252",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EASY",
+    "question": "Find the area and circumference of a circle with radius r = 7 cm (leave answers in terms of pi).",
+    "skill_tested": "Circle geometry",
+    "evaluation_criteria": "Area = 49π cm²; Circumference = 14π cm."
+  },
+  {
+    "id": "NOVA-253",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EASY",
+    "question": "A fair 6-sided die is rolled once. What is the probability of rolling a number strictly greater than 4?",
+    "skill_tested": "Elementary probability",
+    "evaluation_criteria": "Outcomes {5, 6} out of 6 -> 2/6 = 1/3."
+  },
+  {
+    "id": "NOVA-254",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EASY",
+    "question": "Factor completely over the integers: x² − 9x + 20.",
+    "skill_tested": "Quadratic factoring",
+    "evaluation_criteria": "(x − 4)(x − 5)."
+  },
+  {
+    "id": "NOVA-255",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EASY",
+    "question": "A right triangle has legs of length 9 cm and 12 cm. Find the length of its hypotenuse.",
+    "skill_tested": "Pythagorean theorem",
+    "evaluation_criteria": "sqrt(9² + 12²) = sqrt(81 + 144) = sqrt(225) = 15 cm."
+  },
+  {
+    "id": "NOVA-256",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EASY",
+    "question": "Find the slope of the line passing through the points (2, 5) and (6, 17).",
+    "skill_tested": "Coordinate slope calculation",
+    "evaluation_criteria": "m = (17 − 5) / (6 − 2) = 12 / 4 = 3."
+  },
+  {
+    "id": "NOVA-257",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EASY",
+    "question": "Find the median and mode of the dataset: [4, 7, 2, 7, 9, 5, 8].",
+    "skill_tested": "Descriptive statistics (median & mode)",
+    "evaluation_criteria": "Sorted: [2, 4, 5, 7, 7, 8, 9] -> Median = 7, Mode = 7."
+  },
+  {
+    "id": "NOVA-258",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EASY",
+    "question": "Simplify the expression: 3(2x − 4) − 2(x − 5).",
+    "skill_tested": "Algebraic distribution and combining like terms",
+    "evaluation_criteria": "6x − 12 − 2x + 10 = 4x − 2."
+  },
+  {
+    "id": "NOVA-259",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EASY",
+    "question": "Solve the inequality: 4 − 2x <= 10.",
+    "skill_tested": "Linear inequality sign flip",
+    "evaluation_criteria": "−2x <= 6 -> dividing by −2 flips inequality -> x >= −3."
+  },
+  {
+    "id": "NOVA-260",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EASY",
+    "question": "What is the sum of the interior angles of a regular hexagon?",
+    "skill_tested": "Polygon interior angle sum",
+    "evaluation_criteria": "(6 − 2) × 180° = 4 × 180° = 720°."
+  },
+  {
+    "id": "NOVA-261",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "Solve the system of equations: 2x + 3y = 19 and 4x − y = 3.",
+    "skill_tested": "2×2 linear system",
+    "evaluation_criteria": "y = 4x − 3 -> 2x + 3(4x − 3) = 19 -> 14x − 9 = 19 -> 14x = 28 -> x = 2, y = 5."
+  },
+  {
+    "id": "NOVA-262",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "Find ALL real solutions to the quadratic equation: 2x² − 5x − 3 = 0.",
+    "skill_tested": "Quadratic equation roots",
+    "evaluation_criteria": "(2x + 1)(x − 3) = 0 -> x = −1/2 (or −0.5) and x = 3."
+  },
+  {
+    "id": "NOVA-263",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "Two fair coins and one fair 6-sided die are tossed together. What is the probability of getting EXACTLY one Head AND an even number on the die?",
+    "skill_tested": "Independent compound event probability",
+    "evaluation_criteria": "P(exactly 1 Head in 2 coins) = 2/4 = 1/2; P(even die) = 3/6 = 1/2 -> (1/2)×(1/2) = 1/4."
+  },
+  {
+    "id": "NOVA-264",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "Find the equation of the line perpendicular to y = (1/2)x + 3 that passes through the point (4, −1).",
+    "skill_tested": "Perpendicular slope & point-slope line",
+    "evaluation_criteria": "Perpendicular slope = −2. Using y − (−1) = −2(x − 4) -> y = −2x + 7."
+  },
+  {
+    "id": "NOVA-265",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "How many distinct 4-letter codes can be formed using letters from {A, B, C, D, E, F} if NO letter may be repeated?",
+    "skill_tested": "Permutations without replacement",
+    "evaluation_criteria": "P(6, 4) = 6 × 5 × 4 × 3 = 360."
+  },
+  {
+    "id": "NOVA-266",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "If log_2(x − 3) = 5, solve for x.",
+    "skill_tested": "Logarithmic equation solving",
+    "evaluation_criteria": "x − 3 = 2^5 = 32 -> x = 35."
+  },
+  {
+    "id": "NOVA-267",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "A bag contains 5 red balls and 3 blue balls. Two balls are drawn WITHOUT replacement. What is the probability that BOTH balls are red?",
+    "skill_tested": "Conditional probability without replacement",
+    "evaluation_criteria": "(5/8) × (4/7) = 20/56 = 5/14."
+  },
+  {
+    "id": "NOVA-268",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "Find the surface area AND volume of a closed right circular cylinder with radius r = 3 cm and height h = 10 cm (exact values in terms of π).",
+    "skill_tested": "3D cylinder volume and total surface area",
+    "evaluation_criteria": "Volume = πr²h = 90π cm³; Total Surface Area = 2πr² + 2πrh = 18π + 60π = 78π cm²."
+  },
+  {
+    "id": "NOVA-269",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "The mean of 5 test scores is 82. When a 6th test score is added, the new mean becomes 85. What was the 6th test score?",
+    "skill_tested": "Inverse mean / total-sum tracking",
+    "evaluation_criteria": "Initial sum = 5 × 82 = 410; new sum = 6 × 85 = 510; 6th score = 510 − 410 = 100."
+  },
+  {
+    "id": "NOVA-270",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "Find the exact distance between the points (−2, 4) and (4, −4) in the Cartesian plane.",
+    "skill_tested": "Euclidean distance formula",
+    "evaluation_criteria": "dx = 6, dy = −8 -> d = sqrt(6² + (−8)²) = sqrt(36 + 64) = sqrt(100) = 10."
+  },
+  {
+    "id": "NOVA-271",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "A geometric sequence has first term a_1 = 3 and 4th term a_4 = 192. Find the common ratio r and the 5th term a_5.",
+    "skill_tested": "Geometric progression formula",
+    "evaluation_criteria": "3·r^3 = 192 -> r^3 = 64 -> r = 4; a_5 = 192 × 4 = 768."
+  },
+  {
+    "id": "NOVA-272",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "Determine the domain (real values of x) for the function f(x) = sqrt(x − 2) / (x − 5).",
+    "skill_tested": "Function domain constraints",
+    "evaluation_criteria": "Numerator requires x − 2 >= 0 -> x >= 2; denominator requires x != 5. Domain: [2, 5) U (5, ∞)."
+  },
+  {
+    "id": "NOVA-273",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "What is the probability of getting AT LEAST ONE 6 when rolling a fair 6-sided die 3 times? Give exact fraction.",
+    "skill_tested": "Complement rule in probability",
+    "evaluation_criteria": "1 − (5/6)^3 = 1 − 125/216 = 91/216."
+  },
+  {
+    "id": "NOVA-274",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "Compute the derivative f'(x) of f(x) = 4x³ − 5x² + 7x − 9 and evaluate f'(2).",
+    "skill_tested": "Polynomial differentiation & evaluation",
+    "evaluation_criteria": "f'(x) = 12x² − 10x + 7; f'(2) = 12(4) − 10(2) + 7 = 48 − 20 + 7 = 35."
+  },
+  {
+    "id": "NOVA-275",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "MEDIUM",
+    "question": "If a matrix A is [[3, 2], [1, 4]], calculate its determinant det(A) and state whether A is invertible.",
+    "skill_tested": "2×2 matrix determinant & invertibility",
+    "evaluation_criteria": "det(A) = 3×4 − 2×1 = 12 − 2 = 10 != 0 -> Yes, invertible."
+  },
+  {
+    "id": "NOVA-276",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "A committee of 4 people is chosen at random from 5 engineers and 4 designers (9 people total). What is the probability that the committee has AT LEAST 3 engineers? Give exact fraction.",
+    "skill_tested": "Hypergeometric combinatorics",
+    "evaluation_criteria": "Total C(9,4) = 126. 3 eng + 1 des: C(5,3)×C(4,1) = 10×4 = 40. 4 eng + 0 des: C(5,4)×C(4,0) = 5×1 = 5. Total favorable = 45 -> 45/126 = 5/14."
+  },
+  {
+    "id": "NOVA-277",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "In a medical test for a disease affecting 1% of a population, the test has 95% sensitivity (true positive rate) and a 5% false positive rate (95% specificity). If a randomly selected person tests positive, what is the probability they actually have the disease?",
+    "skill_tested": "Bayes' theorem base-rate calculation",
+    "evaluation_criteria": "P(D+)=0.01*0.95=0.0095; P(H+)=0.99*0.05=0.0495; P(D|+)=0.0095/(0.0095+0.0495)=95/590=19/118 ≈ 16.10%."
+  },
+  {
+    "id": "NOVA-278",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "Find the area enclosed between the curves y = x² and y = 2x + 3.",
+    "skill_tested": "Definite integral area between curves",
+    "evaluation_criteria": "Intersections: x² = 2x + 3 -> x² − 2x − 3 = 0 -> (x−3)(x+1)=0 -> x = −1, 3. ∫_{-1}^3 (2x + 3 − x²) dx = [x² + 3x − x³/3]_{-1}^3 = (9+9−9) − (1−3+1/3) = 9 − (−5/3) = 32/3."
+  },
+  {
+    "id": "NOVA-279",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "Find the minimum possible value of f(x, y) = x² + y² subject to the constraint 3x + 4y = 25, and find the point (x, y) where it occurs.",
+    "skill_tested": "Constrained optimization / distance to line",
+    "evaluation_criteria": "Minimum distance from origin to line 3x+4y=25 is |25|/sqrt(3²+4²) = 25/5 = 5, so min(x²+y²) = 5² = 25, occurring at (3, 4)."
+  },
+  {
+    "id": "NOVA-280",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "How many integers from 1 to 300 (inclusive) are divisible by 3 OR 5, but NOT divisible by 15?",
+    "skill_tested": "Inclusion-exclusion with symmetric difference",
+    "evaluation_criteria": "Div by 3: 100. Div by 5: 60. Div by 15: 20. (3 or 5) = 100 + 60 − 20 = 140. Excluding 15 -> 140 − 20 = 120."
+  },
+  {
+    "id": "NOVA-281",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "Find the exact coefficient of x³ in the binomial expansion of (2x − 1)^5.",
+    "skill_tested": "Binomial theorem term extraction",
+    "evaluation_criteria": "C(5, 3) · (2x)^3 · (-1)^2 = 10 · 8x³ · 1 = 80x³ -> coefficient is 80."
+  },
+  {
+    "id": "NOVA-282",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "A circle has equation x² − 6x + y² + 8y = 11. Find its exact center coordinates and radius.",
+    "skill_tested": "Completing the square for circle equation",
+    "evaluation_criteria": "(x − 3)² − 9 + (y + 4)² − 16 = 11 -> (x − 3)² + (y + 4)² = 36 -> Center (3, −4), radius 6."
+  },
+  {
+    "id": "NOVA-283",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "A box contains 4 fair coins and 1 double-headed coin (Heads on both sides). You pick a coin uniformly at random, flip it twice, and get Heads BOTH times. What is the probability you picked the double-headed coin?",
+    "skill_tested": "Posterior Bayesian update over coin types",
+    "evaluation_criteria": "P(DH)=1/5, P(HH|DH)=1 -> 1/5. P(Fair)=4/5, P(HH|Fair)=1/4 -> 1/5. Posterior = (1/5) / (1/5 + 1/5) = 1/2!"
+  },
+  {
+    "id": "NOVA-284",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "If sin(θ) = 5/13 and θ is in Quadrant II (90° < θ < 180°), find the exact values of cos(θ) and tan(θ).",
+    "skill_tested": "Quadrant-signed trigonometric identities",
+    "evaluation_criteria": "5-12-13 right triangle; in Quadrant II cos is negative: cos(θ) = −12/13, tan(θ) = −5/12."
+  },
+  {
+    "id": "NOVA-285",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "A sequence is defined recursively by a_1 = 2 and a_{n+1} = 3·a_n − 2. Find a_5 and identify a closed-form formula for a_n.",
+    "skill_tested": "Recurrence relation & closed form",
+    "evaluation_criteria": "a1=2, a2=4, a3=10, a4=28, a5=82. Pattern: a_n − 1 = 3^(n−1) -> a_n = 3^(n−1) + 1."
+  },
+  {
+    "id": "NOVA-286",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "Compute the exact eigenvalues of the 2×2 matrix M = [[4, 1], [2, 3]].",
+    "skill_tested": "Linear algebra eigenvalues",
+    "evaluation_criteria": "Characteristic polynomial: (4−λ)(3−λ) − 2 = λ² − 7λ + 10 = (λ−5)(λ−2) = 0 -> λ = 5 and λ = 2."
+  },
+  {
+    "id": "NOVA-287",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "In a class of 30 students, 18 take Physics, 15 take Chemistry, and 6 take NEITHER. How many students take BOTH Physics and Chemistry?",
+    "skill_tested": "Set union cardinality (Venn diagram)",
+    "evaluation_criteria": "At least one = 30 − 6 = 24. Both = 18 + 15 − 24 = 9."
+  },
+  {
+    "id": "NOVA-288",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "Find the exact radius of the sphere inscribed inside a cube of side length s = 12 cm, AND the radius of the sphere circumscribed around the same cube.",
+    "skill_tested": "3D inscribed vs circumscribed sphere geometry",
+    "evaluation_criteria": "Inscribed diameter = s = 12 -> r_in = 6 cm. Circumscribed diameter = space diagonal s*sqrt(3) = 12*sqrt(3) -> R_out = 6*sqrt(3) cm."
+  },
+  {
+    "id": "NOVA-289",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "Evaluate the infinite geometric series: 12 − 4 + 4/3 − 4/9 + ... (alternating signs).",
+    "skill_tested": "Infinite alternating geometric series sum",
+    "evaluation_criteria": "a = 12, r = −1/3 (|r|<1). Sum = a / (1 − r) = 12 / (1 − (−1/3)) = 12 / (4/3) = 9."
+  },
+  {
+    "id": "NOVA-290",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "HARD",
+    "question": "How many real solutions does the equation |x − 3| + |x + 2| = 4 have? Justify cleanly.",
+    "skill_tested": "Triangle inequality / piecewise absolute value",
+    "evaluation_criteria": "By triangle inequality, |x − 3| + |x + 2| = |3 − x| + |x + 2| >= |(3 − x) + (x + 2)| = 5 for ALL real x! Since min value is 5 > 4, there are ZERO (0) real solutions."
+  },
+  {
+    "id": "NOVA-291",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EXPERT",
+    "question": "Find the exact remainder when x^100 − 2x^51 + 1 is divided by x² − 1.",
+    "skill_tested": "Polynomial remainder theorem over quadratic divisor",
+    "evaluation_criteria": "P(x) = Q(x)(x²−1) + ax + b. P(1) = 1 − 2 + 1 = 0 -> a + b = 0. P(−1) = 1 − 2(−1) + 1 = 4 -> −a + b = 4. Adding: 2b = 4 -> b = 2, a = −2 -> Remainder: −2x + 2."
+  },
+  {
+    "id": "NOVA-292",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EXPERT",
+    "question": "Two numbers x and y are chosen independently and uniformly at random from the interval [0, 1]. What is the exact probability that |x − y| <= 1/2?",
+    "skill_tested": "Geometric probability in unit square",
+    "evaluation_criteria": "Complement triangles where |x − y| > 1/2: upper-left (y − x > 1/2) has legs 1/2, 1/2 (area 1/8); lower-right (x − y > 1/2) has area 1/8. Unfavorable = 1/4 -> favorable = 1 − 1/4 = 3/4."
+  },
+  {
+    "id": "NOVA-293",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EXPERT",
+    "question": "Compute the exact value of the definite integral: ∫_0^1 x·e^(x²) dx.",
+    "skill_tested": "Integration by u-substitution",
+    "evaluation_criteria": "Let u = x², du = 2x dx -> (1/2) ∫_0^1 e^u du = (e − 1)/2."
+  },
+  {
+    "id": "NOVA-294",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EXPERT",
+    "question": "A triangle has side lengths 7, 8, and 9. Find its exact area (in simplified radical form) using Heron's formula.",
+    "skill_tested": "Heron's formula geometry",
+    "evaluation_criteria": "s = (7+8+9)/2 = 12; Area = sqrt(12·(12−7)·(12−8)·(12−9)) = sqrt(12·5·4·3) = sqrt(144·5) = 12√5."
+  },
+  {
+    "id": "NOVA-295",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EXPERT",
+    "question": "Find the smallest positive integer n such that 2^n > n³ + 100.",
+    "skill_tested": "Exponential vs polynomial dominance threshold",
+    "evaluation_criteria": "Test n=8: 2^8=256 vs 512+100=612. n=9: 512 vs 729+100=829. n=10: 1024 vs 1000+100=1100 (NO!). n=11: 2048 vs 1331+100=1431 (YES!). Answer: n = 11."
+  },
+  {
+    "id": "NOVA-296",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EXPERT",
+    "question": "How many distinct 5-digit positive integers contain AT LEAST ONE digit '7' and have NO repeated digits? (Leading digit cannot be 0.)",
+    "skill_tested": "Counting with leading-zero & inclusion constraints",
+    "evaluation_criteria": "Total 5-digit no-repeat numbers = 9 × 9 × 8 × 7 × 6 = 27,216. No-repeat 5-digit numbers WITHOUT '7' (using 9 digits {0..9}\\{7}): first digit has 8 choices ({1..9}\\{7}), remaining 4 from remaining 8 digits: 8 × 8 × 7 × 6 × 5 = 13,440. With at least one 7: 27,216 − 13,440 = 13,776."
+  },
+  {
+    "id": "NOVA-297",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EXPERT",
+    "question": "A fair die is rolled repeatedly until the FIRST 6 appears. What is the expected number of rolls required, and what is the variance of the number of rolls?",
+    "skill_tested": "Geometric distribution expectation and variance",
+    "evaluation_criteria": "p = 1/6. E[X] = 1/p = 6 rolls. Var(X) = (1−p)/p² = (5/6)/(1/36) = 30."
+  },
+  {
+    "id": "NOVA-298",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EXPERT",
+    "question": "Solve for ALL x in [0, 2π): 2·cos²(x) − cos(x) − 1 = 0.",
+    "skill_tested": "Quadratic trigonometric equation in [0, 2π)",
+    "evaluation_criteria": "(2cos x + 1)(cos x − 1) = 0 -> cos x = 1 (x = 0) OR cos x = −1/2 (x = 2π/3, 4π/3)."
+  },
+  {
+    "id": "NOVA-299",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EXPERT",
+    "question": "Prove why sqrt(2) cannot be expressed as a rational fraction p/q (or outline the key contradiction steps concisely).",
+    "skill_tested": "Classic irrationality proof by infinite descent / parity",
+    "evaluation_criteria": "Assume sqrt(2)=p/q in lowest terms (gcd=1) -> p²=2q² -> p² even -> p even (p=2k) -> 4k²=2q² -> q²=2k² -> q even, contradicting gcd(p,q)=1."
+  },
+  {
+    "id": "NOVA-300",
+    "category_number": 6,
+    "category": "ADVANCED MATHEMATICS",
+    "difficulty": "EXPERT",
+    "question": "Compute the sum of the first 20 terms of the sequence a_k = 1 / (k(k + 1)), i.e., Σ_{k=1}^{20} 1/(k(k+1)).",
+    "skill_tested": "Telescoping partial-fractions sum",
+    "evaluation_criteria": "1/(k(k+1)) = 1/k − 1/(k+1). Sum telescopes to 1 − 1/21 = 20/21."
+  }
+]

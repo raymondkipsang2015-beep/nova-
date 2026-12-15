@@ -1,0 +1,1364 @@
+[
+  {
+    "id": "NOVA-551",
+    "correct_answer": "Traditional seasons would disappear: every latitude would get consistent day lengths (~12 hours day/night) and nearly constant solar angle year-round, leaving climate strictly determined by latitude (apart from tiny orbital eccentricity differences).",
+    "explanation": "Remove 23.5° obliquity -> eliminate annual solar-declination cycle.",
+    "expected_reasoning": "Remove 23.5° obliquity -> eliminate annual solar-declination cycle.",
+    "common_incorrect_answers": [
+      "Saying Earth would stop rotating completely."
+    ],
+    "capability_evaluated": "Axial-tilt counterfactual climate reasoning",
+    "scoring_rubric": "4=No tilt seasons + ~12h days year-round + latitude-fixed climate; 3=Seasons disappear + constant daylight/angle; 2=Says 'no summer/winter' vaguely; 1=Wrong; 0=Earth stops spinning.",
+    "required_signal_groups": [
+      [
+        "no season|disappear|eliminat.*season|constant"
+      ],
+      [
+        "12\\s*hour|day length|angle|latitude|tilt"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "tilt"
+      ]
+    ],
+    "forbidden_patterns": [
+      "earth would stop rotating"
+    ]
+  },
+  {
+    "id": "NOVA-552",
+    "correct_answer": "Immediate consequences: (1) Severe congestion/gridlock on major arterials as throughput plunges; (2) Elevated fender-bender and pedestrian crossing risk until traffic slows. Mitigation/adaptation: under standard traffic rules, unlit intersections default to 4-way stops—forcing every driver to halt, make eye contact, and proceed cautiously one by one.",
+    "explanation": "Trace signal loss -> throughput drop & conflict + 4-way-stop fallback protocol.",
+    "expected_reasoning": "Trace signal loss -> throughput drop & conflict + 4-way-stop fallback protocol.",
+    "common_incorrect_answers": [
+      "Saying cars could drive 100 mph safely."
+    ],
+    "capability_evaluated": "Infrastructure outage counterfactual",
+    "scoring_rubric": "4=Gridlock/delays + collision/crossing risk + 4-way-stop cautious yield protocol; 3=Gridlock + 4-way stop; 2=1 consequence only; 1=Vague; 0=Safe high speed.",
+    "required_signal_groups": [
+      [
+        "gridlock|congest|delay|jam|slow"
+      ],
+      [
+        "4-way|four-way|stop|yield|cautio"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "traffic light"
+      ]
+    ],
+    "forbidden_patterns": [
+      "drive faster safely"
+    ]
+  },
+  {
+    "id": "NOVA-553",
+    "correct_answer": "Surface ice would sink to the lakebed instead of forming an insulating top crust. Cold air would continuously freeze newly exposed surface water, causing lakes to freeze solid from the bottom up and killing most overwintering fish and aquatic life.",
+    "explanation": "Reverse ice buoyancy -> lose insulating ice lid -> bottom-up total freeze.",
+    "expected_reasoning": "Reverse ice buoyancy -> lose insulating ice lid -> bottom-up total freeze.",
+    "common_incorrect_answers": [
+      "Saying icebergs would still float higher."
+    ],
+    "capability_evaluated": "Hydrogen-bonding density anomaly counterfactual",
+    "scoring_rubric": "4=Ice sinks -> no insulating lid -> lakes freeze bottom-up killing aquatic life; 3=Ice sinks & lakes freeze solid bottom-up; 2=Ice sinks only; 1=Vague; 0=Ice still floats.",
+    "required_signal_groups": [
+      [
+        "sink|bottom"
+      ],
+      [
+        "freeze.*solid|bottom[- ]up|insulat|aquatic|fish|die|kill"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ice"
+      ]
+    ],
+    "forbidden_patterns": [
+      "ice would float"
+    ]
+  },
+  {
+    "id": "NOVA-554",
+    "correct_answer": "Excessive evaporation dries out the dough leaving hard, brittle cookies, while prolonged Maillard browning and sugar pyrolysis burn the bottoms and edges bitter/black.",
+    "explanation": "Predict moisture loss (hard/dry) + thermal charring (burnt/bitter).",
+    "expected_reasoning": "Predict moisture loss (hard/dry) + thermal charring (burnt/bitter).",
+    "common_incorrect_answers": [
+      "Saying cookies become softer and rawer."
+    ],
+    "capability_evaluated": "Culinary over-baking counterfactual",
+    "scoring_rubric": "4=Dry/hard (moisture loss) + burnt/bitter (over-browning); 3=Burnt & dry/hard; 2=Burnt only; 1=Softer; 0=Raw.",
+    "required_signal_groups": [
+      [
+        "burn|char|bitter|dark|black"
+      ],
+      [
+        "dry|hard|brittle|moisture"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cookie"
+      ]
+    ],
+    "forbidden_patterns": [
+      "softer and rawer"
+    ]
+  },
+  {
+    "id": "NOVA-555",
+    "correct_answer": "At least twice (2×) as high—and slightly more! If you launch with the same takeoff speed v, maximum height h = v²/(2g) doubles when g is halved. Furthermore, because your body weight (mg) is halved during the upward leg push, net upward acceleration (F_muscle − mg)/m is even greater, boosting takeoff speed above normal too.",
+    "explanation": "Apply h = v²/(2g) scaling plus note extra net push-off force.",
+    "expected_reasoning": "Apply h = v²/(2g) scaling plus note extra net push-off force.",
+    "common_incorrect_answers": [
+      "Half as high",
+      "Unchanged"
+    ],
+    "capability_evaluated": "Kinematic scaling under halved gravity",
+    "scoring_rubric": "4=At least 2× (doubles) via h=v²/(2g) (+ extra net push-off bonus); 3=Doubles (2×); 2=Higher without factor 2; 1=Half as high; 0=Unchanged.",
+    "required_signal_groups": [
+      [
+        "double|twice|2x|2 times|two times|at least 2"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "gravity|g|v\\^2"
+      ]
+    ],
+    "forbidden_patterns": [
+      "half as high|stays the same"
+    ]
+  },
+  {
+    "id": "NOVA-556",
+    "correct_answer": "Only barely—or likely NO! If you left at 07:45 for a 25-minute walk, leaving 10 minutes earlier (07:35) gets you to the station at 08:00 sharp, leaving zero minutes for walking to the platform or boarding before the 08:00 departure—so you would very likely STILL miss the train unless doors stayed open past 08:00.",
+    "explanation": "Compute 07:35 + 25 min = 08:00 exact boundary and flag zero boarding buffer.",
+    "expected_reasoning": "Compute 07:35 + 25 min = 08:00 exact boundary and flag zero boarding buffer.",
+    "common_incorrect_answers": [
+      "Blindly saying Yes without adding 25 minutes."
+    ],
+    "capability_evaluated": "Quantitative counterfactual verification",
+    "scoring_rubric": "4=Computes 07:35 + 25m = 08:00 arrival -> borderline/still likely misses without boarding buffer; 3=Notes arrives right at 08:00 with no buffer; 2=Says yes without math check; 1=Wrong clock arithmetic; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "07:35|7:35"
+      ],
+      [
+        "08:00|8:00"
+      ],
+      [
+        "still miss|barely|zero buffer|borderline|unlikely|tight|platform"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "25 min"
+      ]
+    ],
+    "forbidden_patterns": [
+      "definitely catch it easily"
+    ]
+  },
+  {
+    "id": "NOVA-557",
+    "correct_answer": "Positive effect: Predictable, stable wages for staff across slow shifts and transparent pricing without mental math for diners. Potential challenge: 'Sticker shock' on menu prices compared to neighboring restaurants showing lower pre-tip prices (plus employer payroll tax adjustments on fixed wages).",
+    "explanation": "Contrast wage stability/transparency against menu sticker shock.",
+    "expected_reasoning": "Contrast wage stability/transparency against menu sticker shock.",
+    "common_incorrect_answers": [
+      "Saying customers pay zero money total."
+    ],
+    "capability_evaluated": "Hospitality pricing-model counterfactual",
+    "scoring_rubric": "4=1 clear positive (wage stability/transparency) + 1 realistic challenge (menu sticker shock/competitor comparison/payroll tax); 3=Positive & challenge; 2=One side only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "stable|predictab|transparen|fair"
+      ],
+      [
+        "sticker shock|higher.*menu|compet|appear.*expens|tax"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "tip"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero money"
+    ]
+  },
+  {
+    "id": "NOVA-558",
+    "correct_answer": "No! Human skin area (~1.8 m², mostly shaded or clothed) capturing sunlight at plant-like photosynthetic efficiency (<5–6%) would generate only ~50–150 kcal/day even outdoors—a tiny fraction of the ~2,000 kcal/day humans burn (plus photosynthesis cannot supply essential proteins, fats, or minerals).",
+    "explanation": "Compare ~2 m² solar capture × low photosynthetic efficiency (~100 kcal) vs ~2,000 kcal BMR.",
+    "expected_reasoning": "Compare ~2 m² solar capture × low photosynthetic efficiency (~100 kcal) vs ~2,000 kcal BMR.",
+    "common_incorrect_answers": [
+      "Saying Yes, humans could live completely off sunbeams indoors."
+    ],
+    "capability_evaluated": "Biological energy-budget counterfactual",
+    "scoring_rubric": "4=No + small surface area (~2 m²) + ~2,000 kcal requirement >> solar photosynthetic yield; 3=No + energy too low for human metabolism; 2=No vaguely; 1=Unsure; 0=Yes.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|cannot|not enough|far too little"
+      ],
+      [
+        "surface area|calor|2,?000|energy|metabol|efficien"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "sun"
+      ]
+    ],
+    "forbidden_patterns": [
+      "stop eating food completely"
+    ]
+  },
+  {
+    "id": "NOVA-559",
+    "correct_answer": "Gain: Lower crash severity/fatalities and noticeably lower fuel consumption/CO2 emissions (since aerodynamic drag drops steeply at lower speeds). Cost: Longer freight transit and commuter travel times, increasing logistics costs and reducing transport productivity.",
+    "explanation": "Balance safety + drag/fuel drop against freight/commuter time cost.",
+    "expected_reasoning": "Balance safety + drag/fuel drop against freight/commuter time cost.",
+    "common_incorrect_answers": [
+      "Saying fuel burn increases at 70 km/h vs 110 km/h."
+    ],
+    "capability_evaluated": "Transportation policy counterfactual",
+    "scoring_rubric": "4=Safety/fuel-emission gain + freight/travel-time economic cost; 3=1 gain + 1 cost; 2=One side only; 1=Vague; 0=Fuel use rises.",
+    "required_signal_groups": [
+      [
+        "fuel|emission|drag|safety|fatal|crash|acciden"
+      ],
+      [
+        "time|freight|delay|productiv|logistics|slow"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "70"
+      ]
+    ],
+    "forbidden_patterns": [
+      "fuel consumption rises"
+    ]
+  },
+  {
+    "id": "NOVA-560",
+    "correct_answer": "On arrays with duplicate values (especially all-equal elements like [5, 5, 5, 5]), using <= without bound guards can cause pointers to run past the array bounds or produce an unbalanced empty/full partition that triggers infinite recursion / stack overflow.",
+    "explanation": "Identify duplicate-value edge case -> bounds overrun or O(N²) / infinite recursion.",
+    "expected_reasoning": "Identify duplicate-value edge case -> bounds overrun or O(N²) / infinite recursion.",
+    "common_incorrect_answers": [
+      "Saying it makes sorting faster on equal keys."
+    ],
+    "capability_evaluated": "Code-mutation counterfactual reasoning",
+    "scoring_rubric": "4=Duplicates/all-equal elements -> unbalanced partition / out-of-bounds / infinite recursion; 3=Duplicate-key loop or stack overflow risk; 2=Vague 'bug'; 1=Irrelevant; 0=Makes it faster.",
+    "required_signal_groups": [
+      [
+        "duplicat|equal|identical|same value"
+      ],
+      [
+        "infinite|overflow|bound|partition|o\\(n\\^2\\)|crash"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "quicksort"
+      ]
+    ],
+    "forbidden_patterns": [
+      "faster on duplicates"
+    ]
+  },
+  {
+    "id": "NOVA-561",
+    "correct_answer": "No—engine power and lift alone cannot sustain controlled flight. Without roll (wing-warping/ailerons) and yaw (vertical rudder) control surfaces, gusts and adverse yaw immediately roll or spin an aircraft out of control; the Wright brothers' key breakthrough was solving 3-axis aerodynamic control, not just adding an engine.",
+    "explanation": "Distinguish propulsion/lift from 3-axis attitude stability & control.",
+    "expected_reasoning": "Distinguish propulsion/lift from 3-axis attitude stability & control.",
+    "common_incorrect_answers": [
+      "Saying bigger engines alone keep any plane flying straight."
+    ],
+    "capability_evaluated": "Aerodynamic 3-axis control counterfactual",
+    "scoring_rubric": "4=No + needs 3-axis control (roll/yaw/pitch) to counter gusts/adverse yaw/instability; 3=No + loss of steering/roll/yaw stability; 2=No only; 1=Weak; 0=Yes with big engine.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|cannot|crash|uncontrol|instab"
+      ],
+      [
+        "roll|yaw|stabil|3-axis|steer|control surface"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "lift"
+      ]
+    ],
+    "forbidden_patterns": [
+      "engine power alone suffices"
+    ]
+  },
+  {
+    "id": "NOVA-562",
+    "correct_answer": "1) Short-term score manipulation: borrowers temporarily pay down revolving balances right before reporting dates or buy authorized-user tradelines to push from 685 to 702 without improving real repayment capacity; 2) Unmeasured-risk substitution: applicants over-leverage via non-reported/unscored obligations (BNPL, private loans, unstable income) since only `credit_score` is checked.",
+    "explanation": "Trace transparency -> threshold optimization & unmeasured-dimension risk shifting.",
+    "expected_reasoning": "Trace transparency -> threshold optimization & unmeasured-dimension risk shifting.",
+    "common_incorrect_answers": [
+      "Saying publishing exact rules makes gaming impossible."
+    ],
+    "capability_evaluated": "Goodhart's Law / adversarial threshold gaming",
+    "scoring_rubric": "4=2 concrete gaming/adaptation vectors (score manipulation around 700 + unmeasured risk shifting like DTI/off-bureau debt); 3=2 realistic gaming behaviors; 2=1 behavior; 1=Vague; 0=Impossible to game.",
+    "required_signal_groups": [
+      [
+        "700|threshold|manipul|tradeline|pay ?down|authoriz|piggyback|temporar"
+      ],
+      [
+        "unmeasur|income|dti|debt|hidden|off-?bureau|substit"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "rule"
+      ]
+    ],
+    "forbidden_patterns": [
+      "impossible to game"
+    ]
+  },
+  {
+    "id": "NOVA-563",
+    "correct_answer": "Catastrophic hazard: Wildfires would ignite far more easily and burn fiercely even in damp vegetation (fire risk rises steeply above ~25–30% O2). Biological effect: Diffusion-limited insects/arthropods could grow much larger, while vertebrates like humans would face chronic pulmonary oxygen toxicity and oxidative tissue damage without evolutionary adaptation.",
+    "explanation": "Pair extreme wildfire flammability (>30% O2) with oxidative toxicity / arthropod gigantism.",
+    "expected_reasoning": "Pair extreme wildfire flammability (>30% O2) with oxidative toxicity / arthropod gigantism.",
+    "common_incorrect_answers": [
+      "Saying oxygen cannot catch fire so fires would behave identically."
+    ],
+    "capability_evaluated": "Atmospheric composition counterfactual (50% O2)",
+    "scoring_rubric": "4=Extreme uncontrollable wildfires + biological effect (oxygen toxicity/oxidative damage or giant insects); 3=Wildfire hazard + biological effect; 2=Fire hazard only; 1=Vague; 0=Fires unchanged.",
+    "required_signal_groups": [
+      [
+        "fire|wildfire|burn|flammab|combust|ignit"
+      ],
+      [
+        "toxic|oxidat|insect|arthropod|lung|giant|evolv"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "oxygen"
+      ]
+    ],
+    "forbidden_patterns": [
+      "fires would behave identically"
+    ]
+  },
+  {
+    "id": "NOVA-564",
+    "correct_answer": "Passing `[]` causes a `ZeroDivisionError` (division by zero since `len([]) == 0`), crashing the request. Adding a single boundary unit test with `[]` (verifying either a defined fallback or explicit validation error) would have caught it before shipping.",
+    "explanation": "Trace `len([]) == 0` -> ZeroDivisionError -> specify empty-list boundary test.",
+    "expected_reasoning": "Trace `len([]) == 0` -> ZeroDivisionError -> specify empty-list boundary test.",
+    "common_incorrect_answers": [
+      "Saying it gracefully returns 0 automatically in Python."
+    ],
+    "capability_evaluated": "Edge-case failure counterfactual",
+    "scoring_rubric": "4=ZeroDivisionError / division by zero + empty-list `[]` unit test; 3=Division by zero + boundary test `[]`; 2=ZeroDivisionError only; 1=Returns 0; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "zerodivision|zero|division by zero|divide by 0"
+      ],
+      [
+        "empty|\\[\\]|boundary|edge case"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "average"
+      ]
+    ],
+    "forbidden_patterns": [
+      "returns 0 automatically"
+    ]
+  },
+  {
+    "id": "NOVA-565",
+    "correct_answer": "With copyright/patent protection gone for distributed binaries, copying client software becomes legal, pushing commercial vendors away from packaged licenses toward: (1) Server-side SaaS/cloud APIs (protected as trade secrets); (2) Monetizing managed hosting, enterprise support, SLAs, and trademarks; and (3) Proprietary datasets and network-effect ecosystems—while open-source sharing faces zero legal friction.",
+    "explanation": "Shift value capture from legal copy-restriction to SaaS execution, trade secrets, trademarks, & services.",
+    "expected_reasoning": "Shift value capture from legal copy-restriction to SaaS execution, trade secrets, trademarks, & services.",
+    "common_incorrect_answers": [
+      "Saying every programmer worldwide would instantly stop writing software."
+    ],
+    "capability_evaluated": "IP-regime economic counterfactual",
+    "scoring_rubric": "4=Shifts toward server-side SaaS/trade secrets + support/managed services/trademarks + data/network effects; 3=SaaS/cloud + services/support shift; 2=1 adaptation only; 1=Vague; 0=All software vanishes.",
+    "required_signal_groups": [
+      [
+        "saas|cloud|server|hosted|trade secret"
+      ],
+      [
+        "service|support|trademark|brand|data|network effect"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "patent|copyright"
+      ]
+    ],
+    "forbidden_patterns": [
+      "software vanishes completely"
+    ]
+  },
+  {
+    "id": "NOVA-566",
+    "correct_answer": "• Outdoors in bright sunlight: Matte finish reduces sharp mirror glare, but fixed 50% brightness will look dim and washed out against >10,000-nit ambient daylight, making text hard to read. • Indoors at night: Fixed 50% brightness will feel uncomfortably harsh and waste battery, while matte diffuses internal contrast slightly.",
+    "explanation": "Evaluate glare vs luminance ratio in >10k lux sun and dark-room eye strain/battery.",
+    "expected_reasoning": "Evaluate glare vs luminance ratio in >10k lux sun and dark-room eye strain/battery.",
+    "common_incorrect_answers": [
+      "Saying 50% looks equally comfortable in sunlight and pitch dark."
+    ],
+    "capability_evaluated": "Optics & display UX counterfactual",
+    "scoring_rubric": "4=Outdoors dim/washed despite less glare + indoors too bright/battery waste at 50%; 3=Covers both sunlight dimness and nighttime glare/strain; 2=One environment only; 1=Vague; 0=Equally comfortable.",
+    "required_signal_groups": [
+      [
+        "sun|outdoor.*dim|wash.*out|hard to read|glare"
+      ],
+      [
+        "night|dark|indoor.*bright|harsh|eye|battery"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "matte|50%"
+      ]
+    ],
+    "forbidden_patterns": [
+      "equally comfortable everywhere"
+    ]
+  },
+  {
+    "id": "NOVA-567",
+    "correct_answer": "No—widespread screening would cause severe OVERDIAGNOSIS and OVERTREATMENT! Even with 0% false positives chemically, detecting harmless non-progressing lesions subjects 80% of positive patients to invasive biopsies, surgeries, radiation/drug side effects, and psychological trauma without reducing mortality—while inflating survival statistics via length/overdiagnosis bias.",
+    "explanation": "Explain overdiagnosis of non-lethal indolent disease -> iatrogenic treatment harm.",
+    "expected_reasoning": "Explain overdiagnosis of non-lethal indolent disease -> iatrogenic treatment harm.",
+    "common_incorrect_answers": [
+      "Saying finding more lesions always saves more lives with zero harm."
+    ],
+    "capability_evaluated": "Overdiagnosis & overtreatment screening counterfactual",
+    "scoring_rubric": "4=Overdiagnosis/overtreatment harm (unnecessary surgery/toxicity/anxiety on harmless lesions without cutting mortality); 3=Explains overtreatment harm on indolent lesions; 2=Vague; 1=Weak; 0=Always reduces harm.",
+    "required_signal_groups": [
+      [
+        "overdiagnos|overtreat|indolent|harmless|never harm"
+      ],
+      [
+        "unnecessary|surger|side effect|harm|complicat|anxiet|biops"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "screening"
+      ]
+    ],
+    "forbidden_patterns": [
+      "always saves lives with zero downside"
+    ]
+  },
+  {
+    "id": "NOVA-568",
+    "correct_answer": "Without dedicated bus lanes or signal priority, cars still delay buses, triggering BUS BUNCHING: a bus slowed slightly by traffic encounters more waiting passengers at each stop (longer boarding dwell time), slowing down further while the trailing bus finds empty stops and catches right up—collapsing two 10-minute buses into a single delayed pair separated by ~20 minutes again.",
+    "explanation": "Trace mixed-traffic delay -> dwell-time positive feedback -> bus bunching.",
+    "expected_reasoning": "Trace mixed-traffic delay -> dwell-time positive feedback -> bus bunching.",
+    "common_incorrect_answers": [
+      "Saying doubling buses guarantees perfect 10-minute gaps even in gridlock."
+    ],
+    "capability_evaluated": "Headway-control & bus-bunching counterfactual",
+    "scoring_rubric": "4=Bus bunching / mixed-traffic congestion + boarding dwell feedback loop collapses 10m gaps; 3=Bus bunching / traffic delays still stall buses; 2=Mentions traffic only; 1=Vague; 0=Guarantees 10m gaps.",
+    "required_signal_groups": [
+      [
+        "bunch|catch up|pair|cluster|congestion|dwell|traffic"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "lane|delay|wait|20"
+      ]
+    ],
+    "forbidden_patterns": [
+      "guarantees perfect 10-minute"
+    ]
+  },
+  {
+    "id": "NOVA-569",
+    "correct_answer": "Equity gains are heavily concentrated in rare, explosive rebound days, so missing just the 10 best days drastically slashes long-term compounded wealth. However, the crucial flip-side is volatility clustering: the best and worst days occur right next to each other during crashes—meaning missing the 10 WORST days raises returns dramatically too, and why trying to time exits usually causes investors to sell after a crash and miss the clustered rebound days.",
+    "explanation": "Explain fat-tailed return concentration AND volatility clustering of best/worst days.",
+    "expected_reasoning": "Explain fat-tailed return concentration AND volatility clustering of best/worst days.",
+    "common_incorrect_answers": [
+      "Saying best days only happen during calm bull markets far from bad days."
+    ],
+    "capability_evaluated": "Skewed market tail-days counterfactual symmetry",
+    "scoring_rubric": "4=Concentrated tail gains + flip-side that best & worst days cluster together during crashes (missing worst boosts return too); 3=Covers both best-day concentration and worst-day clustering; 2=Best days only; 1=Vague; 0=Best days never near crashes.",
+    "required_signal_groups": [
+      [
+        "concentrat|compound|slash|drop|rebound|tail"
+      ],
+      [
+        "worst.*cluster|together|crash|volatil|missing.*worst"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "10 best"
+      ]
+    ],
+    "forbidden_patterns": [
+      "best days never occur near crashes"
+    ]
+  },
+  {
+    "id": "NOVA-570",
+    "correct_answer": "Mechanical resonance: periodic forcing at the bridge's natural frequency feeds energy constructively into oscillation cycles, causing deflection amplitude and structural stress to grow rapidly toward dangerous sway or failure (whereas random spacing spreads forcing frequencies and cancels phase buildup).",
+    "explanation": "Contrast constructive resonant energy buildup vs phase-incoherent random spacing.",
+    "expected_reasoning": "Contrast constructive resonant energy buildup vs phase-incoherent random spacing.",
+    "common_incorrect_answers": [
+      "Saying rhythmic marching/trucks always reduce total bridge vibration."
+    ],
+    "capability_evaluated": "Mechanical resonance amplification counterfactual",
+    "scoring_rubric": "4=Mechanical resonance amplifies oscillation amplitude/stress constructively vs incoherent random spacing; 3=Resonance builds dangerous oscillations; 2=Vague 'shakes more'; 1=Wrong; 0=Reduces vibration.",
+    "required_signal_groups": [
+      [
+        "resonan"
+      ],
+      [
+        "amplif|oscillat|build|constructive|stress|collaps|sway"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "frequency"
+      ]
+    ],
+    "forbidden_patterns": [
+      "reduces vibration"
+    ]
+  },
+  {
+    "id": "NOVA-571",
+    "correct_answer": "Week 1 benefits: (1) Near-zero lead time from commit to live users; (2) Zero review/CI queue friction. Month 2 failures: (1) Frequent user-facing regressions, data corruption, or security bugs with no safety net; (2) Broken builds, firefighting/rollbacks, and lost architectural cohesion actually slowing net delivery far below baseline.",
+    "explanation": "Contrast short-term cycle-time illusion against unguarded defect/firefighting collapse.",
+    "expected_reasoning": "Contrast short-term cycle-time illusion against unguarded defect/firefighting collapse.",
+    "common_incorrect_answers": [
+      "Saying bugs vanish if you skip code review and tests."
+    ],
+    "capability_evaluated": "Zero-gate continuous deployment counterfactual",
+    "scoring_rubric": "4=Week-1 speed/no queue + Month-2 regressions/outages & firefighting slowdown; 3=Short-term speed vs long-term bugs/slowdown; 2=Only downsides; 1=Vague; 0=Zero bugs without tests.",
+    "required_signal_groups": [
+      [
+        "fast|speed|instant|lead time|no wait|friction"
+      ],
+      [
+        "bug|regress|outage|secur|firefight|slow|debt|crash"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "code review|test"
+      ]
+    ],
+    "forbidden_patterns": [
+      "bugs disappear without tests"
+    ]
+  },
+  {
+    "id": "NOVA-572",
+    "correct_answer": "Lunar tidal forces would drop to 1/8 (12.5%) of their current strength! While gravitational attraction scales as 1/r² (1/4), tidal force depends on the gravitational GRADIENT across Earth's diameter, which scales as 1/r³: (1/2)³ = 1/8.",
+    "explanation": "Apply 1/r³ tidal-gradient scaling -> (1/2)^3 = 1/8.",
+    "expected_reasoning": "Apply 1/r³ tidal-gradient scaling -> (1/2)^3 = 1/8.",
+    "common_incorrect_answers": [
+      "1/2 as strong",
+      "1/4 as strong (using 1/r² instead of 1/r³)"
+    ],
+    "capability_evaluated": "Inverse-cube tidal-gradient scaling counterfactual",
+    "scoring_rubric": "4=1/8 (12.5%) via 1/r³ tidal gradient explanation; 3=1/8; 2=1/4 inverse-square trap; 1=1/2; 0=Stronger tides.",
+    "required_signal_groups": [
+      [
+        "1/8|one[- ]eighth|12\\.5%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "r\\^3|cube|gradient"
+      ]
+    ],
+    "forbidden_patterns": [
+      "drop to 1/4|drop by half"
+    ]
+  },
+  {
+    "id": "NOVA-573",
+    "correct_answer": "Misinformation & outrage virality: High-arousal false claims would spread much more slowly outside existing follower networks because no engagement-maximizing algorithm amplifies shock content to strangers (though self-selected echo chambers still exist). Discovery: Smaller or niche creators without existing audiences would struggle far more to break out organically without algorithmic recommendation.",
+    "explanation": "Analyze dual trade-off: reduced algorithmic outrage amplification vs harder cold-start discovery.",
+    "expected_reasoning": "Analyze dual trade-off: reduced algorithmic outrage amplification vs harder cold-start discovery.",
+    "common_incorrect_answers": [
+      "Saying zero misinformation could ever exist chronologically."
+    ],
+    "capability_evaluated": "Feed-architecture counterfactual (chronological vs engagement-ranked)",
+    "scoring_rubric": "4=Slower outrage/misinfo spread beyond follower graphs AND harder organic discovery for new/niche creators; 3=Covers misinfo damping + discovery trade-off; 2=One side only; 1=Vague; 0=Zero misinfo ever.",
+    "required_signal_groups": [
+      [
+        "misinform|outrage|viral|slow|follower|amplif"
+      ],
+      [
+        "discover|niche|small creator|new creator|reach|break out"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "chronological|algorithm"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero misinformation can exist"
+    ]
+  },
+  {
+    "id": "NOVA-574",
+    "correct_answer": "Classic Check-Then-Act (TOCTOU) race / lost update: Transaction 1 and Transaction 2 both read the $100 balance simultaneously before either writes; both pass the `balance >= 100` check, dispense $100 cash ($200 total dispensed!), and write `100 - 100 = 0`—losing one $100 deduction and defrauding the bank.",
+    "explanation": "Trace concurrent read-check-write interleaving producing double withdrawal / lost update.",
+    "expected_reasoning": "Trace concurrent read-check-write interleaving producing double withdrawal / lost update.",
+    "common_incorrect_answers": [
+      "Saying throughput doubles safely with identical balances."
+    ],
+    "capability_evaluated": "Database concurrency race counterfactual (lost update / double spend)",
+    "scoring_rubric": "4=Both read $100 simultaneously -> both pass check -> $200 dispensed / lost update / race condition; 3=Concurrent read-modify-write lets both withdraw $100; 2=Vague 'corruption'; 1=Unsafe; 0=Safe.",
+    "required_signal_groups": [
+      [
+        "read.*100|both.*100|simultaneous|concurrent|race|toctou|lost update"
+      ],
+      [
+        "200|twice|both withdraw|overdraft|corrupt"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "acid|balance"
+      ]
+    ],
+    "forbidden_patterns": [
+      "identical safe balances"
+    ]
+  },
+  {
+    "id": "NOVA-575",
+    "correct_answer": "Boom: Regions with the cheapest raw energy, land, or skilled labor would dominate global production, and people could live anywhere regardless of job location (remote countryside booming). Collapse: Pure transit-chokepoint cities/ports reliant on shipping tolls, and uncompetitive local manufacturers previously protected purely by distance/freight costs.",
+    "explanation": "Separate spatial-friction collapse (ports/distance barriers) from factor-cost specialization.",
+    "expected_reasoning": "Separate spatial-friction collapse (ports/distance barriers) from factor-cost specialization.",
+    "common_incorrect_answers": [
+      "Saying ports would become even more vital for shipping."
+    ],
+    "capability_evaluated": "Zero-transport-cost economic geography counterfactual",
+    "scoring_rubric": "4=Boom in low-cost specialized production / dispersed living + collapse of port/distance-protected advantages; 3=Covers both a boom and a collapse logically; 2=One side only; 1=Vague; 0=Ports boom from shipping.",
+    "required_signal_groups": [
+      [
+        "specializ|lowest[- ]cost|cheap.*energy|remote|rural|dispers"
+      ],
+      [
+        "port|hub|distance|protect|local manufact|commut|collapse|los"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "transport"
+      ]
+    ],
+    "forbidden_patterns": [
+      "ports become more vital for shipping"
+    ]
+  },
+  {
+    "id": "NOVA-576",
+    "correct_answer": "Modern evolutionary theory views human-like intelligence as strongly CONTINGENT rather than inevitable: had the Chicxulub impact missed, non-avian dinosaurs likely would have retained dominant terrestrial niches, keeping mammals small and nocturnal for tens of millions of years. While some convergent intelligence might or might not arise in another lineage (e.g., theropods or corvids), Homo sapiens was not guaranteed.",
+    "explanation": "Contrast Gould's contingency ('replaying the tape') with niche-clearing contingency vs convergence.",
+    "expected_reasoning": "Contrast Gould's contingency ('replaying the tape') with niche-clearing contingency vs convergence.",
+    "common_incorrect_answers": [
+      "Saying humans would evolve on the exact same 2026 schedule anyway."
+    ],
+    "capability_evaluated": "Historical contingency vs convergent evolution",
+    "scoring_rubric": "4=Not guaranteed/contingent: dinosaurs keep dominant niches, mammals stay small; notes convergence vs non-inevitability of humans; 3=Dinosaurs dominate & humans unlikely/not guaranteed; 2=Only says dinosaurs live; 1=Vague; 0=Humans guaranteed.",
+    "required_signal_groups": [
+      [
+        "not guaranteed|contingen|unlikely|no guarantee"
+      ],
+      [
+        "dinosaur.*domin|niche|mammal.*small|convergen"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "asteroid"
+      ]
+    ],
+    "forbidden_patterns": [
+      "humans would definitely evolve identically"
+    ]
+  },
+  {
+    "id": "NOVA-577",
+    "correct_answer": "With 0% nominal rates and 4% inflation, cash and savings lose −4%/year in real purchasing power. Effects: (1) Savers flee deposits into real assets (real estate, equities, commodities) to preserve value, inflating asset prices; (2) Borrowers gain free/negative-real debt (−4% real), driving aggressive borrowing and leverage—creating credit rationing or speculative asset bubbles.",
+    "explanation": "Compute −4% real interest rate -> flight from cash to real assets + borrower leverage surge.",
+    "expected_reasoning": "Compute −4% real interest rate -> flight from cash to real assets + borrower leverage surge.",
+    "common_incorrect_answers": [
+      "Saying everyone would hoard cash under mattresses happily."
+    ],
+    "capability_evaluated": "Negative-real-rate capital reallocation counterfactual",
+    "scoring_rubric": "4=−4% real return -> flight from cash into real assets/stocks/housing (asset inflation) + heavy borrowing/leverage; 3=Flees cash into assets + borrows cheap; 2=One effect only; 1=Vague; 0=Hoards cash happily.",
+    "required_signal_groups": [
+      [
+        "real.*-?4%|los.*purchas|negative real"
+      ],
+      [
+        "asset|real estate|stock|housing|commodit|bubble|flee"
+      ],
+      [
+        "borrow|debt|loan|leverag"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "inflation"
+      ]
+    ],
+    "forbidden_patterns": [
+      "hoard cash happily"
+    ]
+  },
+  {
+    "id": "NOVA-578",
+    "correct_answer": "At 40 km/h with c = 50 km/h (v = 0.8c, Lorentz factor γ ≈ 1.67), a cyclist would observe dramatic relativistic effects: (1) Relativistic Doppler shift & headlight effect—objects ahead appear intensely bright and strongly blueshifted, while objects behind dim and redshift; (2) Time dilation & length contraction/aberration—stationary street lengths contract along motion (by 1/γ = 0.6) and visual light-travel delays twist/compress buildings around the forward view, while the cyclist's wristwatch ticks slower relative to stationary town clocks.",
+    "explanation": "Calculate v/c = 0.8 -> γ = 1.67; list 2+ relativistic effects (Doppler, time dilation, length contraction, aberration).",
+    "expected_reasoning": "Calculate v/c = 0.8 -> γ = 1.67; list 2+ relativistic effects (Doppler, time dilation, length contraction, aberration).",
+    "common_incorrect_answers": [
+      "Saying nothing changes below 100 km/h."
+    ],
+    "capability_evaluated": "Low-c special-relativistic counterfactual",
+    "scoring_rubric": "4=2+ concrete SR effects at v=0.8c (Doppler shift/headlight, length contraction, time dilation, visual aberration); 3=2 valid SR effects; 2=1 effect only; 1=Vague; 0=No relativistic effects.",
+    "required_signal_groups": [
+      [
+        "doppler|blueshift|redshift|color|headlight"
+      ],
+      [
+        "time dilat|length contract|aberrat|compress|slow.*clock"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0\\.8|gamma|1\\.67"
+      ]
+    ],
+    "forbidden_patterns": [
+      "no relativistic effects"
+    ]
+  },
+  {
+    "id": "NOVA-579",
+    "correct_answer": "Mandatory 14-day rotation actually WEAKENS real security: humans cope by picking predictable incremental mutations (`CompanyMay01!` -> `CompanyMay15!`) or writing passwords on sticky notes/text files—making targeted password-spraying far easier! Modern guidance (NIST 800-63B) replaces arbitrary rotation with long memorable passphrases, password managers, MFA, and rotating only upon suspected breach.",
+    "explanation": "Trace forced rotation -> predictable patterns & insecure storage -> compare against MFA + long passphrase.",
+    "expected_reasoning": "Trace forced rotation -> predictable patterns & insecure storage -> compare against MFA + long passphrase.",
+    "common_incorrect_answers": [
+      "Saying changing passwords every 14 days eliminates phishing and sticky notes."
+    ],
+    "capability_evaluated": "Security-usability behavioral counterfactual (NIST 800-63B)",
+    "scoring_rubric": "4=Predictable incremental passwords/sticky notes weaken security + prefers long passphrases/MFA/breach-only rotation; 3=Explains predictable mutations/sticky notes; 2=Vague annoyance; 1=Weak; 0=14-day rotation always strongest.",
+    "required_signal_groups": [
+      [
+        "predictab|pattern|increment|sticky note|write.*down|weak"
+      ],
+      [
+        "mfa|multi-factor|passphrase|manager|breach|nist"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "password"
+      ]
+    ],
+    "forbidden_patterns": [
+      "eliminates phishing|always makes security stronger"
+    ]
+  },
+  {
+    "id": "NOVA-580",
+    "correct_answer": "NO—the low-risk patient would suffer net HARM! Applying the 50% relative risk reduction to a 0.2% baseline stroke risk reduces stroke risk by only 0.1 percentage points (from 0.2% to 0.1%), whereas the treatment adds a fixed 1.0% risk of serious stomach bleeding—10 times greater than the benefit (a net +0.9% increase in serious harm).",
+    "explanation": "Contrast baseline-scaled ARR (0.1%) against fixed drug harm (1.0%) -> 10× net harm.",
+    "expected_reasoning": "Contrast baseline-scaled ARR (0.1%) against fixed drug harm (1.0%) -> 10× net harm.",
+    "common_incorrect_answers": [
+      "Saying 50% relative risk reduction always beats a 1% side effect."
+    ],
+    "capability_evaluated": "Baseline-risk scaling vs fixed treatment harm",
+    "scoring_rubric": "4=No + 0.1% absolute stroke benefit vs 1.0% bleeding harm (10× worse / net +0.9% harm); 3=No + 0.1% vs 1%; 2=No vaguely; 1=Uses 2% from trial blindly; 0=Yes.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|do not|net harm|should not"
+      ],
+      [
+        "0\\.1%|0\\.1 percentage"
+      ],
+      [
+        "1%|1\\.0%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "bleed|absolute|relative"
+      ]
+    ],
+    "forbidden_patterns": [
+      "always beats 1%|should take drug z"
+    ]
+  },
+  {
+    "id": "NOVA-581",
+    "correct_answer": "Naive 'but-for' counterfactual failure (overdetermination): Without Alice's throw, Bob's rock STILL breaks the window—and without Bob's throw, Alice's rock STILL breaks it—leading the simple 'but-for' test to absurdly exonerate BOTH! Legal and causal philosophy resolve this using the 'substantial factor' test or Wright's NESS test (Necessary Element of a Sufficient Set), holding both jointly causal.",
+    "explanation": "Demonstrate symmetric but-for failure (neither necessary given other) -> NESS / substantial factor fix.",
+    "expected_reasoning": "Demonstrate symmetric but-for failure (neither necessary given other) -> NESS / substantial factor fix.",
+    "common_incorrect_answers": [
+      "Saying neither Alice nor Bob caused the broken window."
+    ],
+    "capability_evaluated": "Causal overdetermination vs naive but-for test",
+    "scoring_rubric": "4=Shows both fail 'but-for' (other breaks it anyway) + resolves via substantial factor / NESS / joint cause; 3=Identifies but-for paradox + joint responsibility; 2=One side only; 1=Confused; 0=Neither caused it.",
+    "required_signal_groups": [
+      [
+        "but-?for|would still.*break|even without|neither"
+      ],
+      [
+        "joint|both.*caus|substantial factor|ness|overdetermin"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "window"
+      ]
+    ],
+    "forbidden_patterns": [
+      "neither is responsible"
+    ]
+  },
+  {
+    "id": "NOVA-582",
+    "correct_answer": "At 1% EV share, bus/carpool-lane access imposes negligible congestion on transit while providing a strong free adoption incentive. Once EVs reach 40% of the fleet, single-occupant EVs flood and gridlock the priority lanes—slowing buses, driving transit riders back into cars, and breaking carpooling—requiring a planned sunset threshold before congestion collapses transit.",
+    "explanation": "Contrast negligible 1% marginal congestion against 40% HOV/bus-lane failure.",
+    "expected_reasoning": "Contrast negligible 1% marginal congestion against 40% HOV/bus-lane failure.",
+    "common_incorrect_answers": [
+      "Saying bus lane speed stays unchanged at 40% EVs."
+    ],
+    "capability_evaluated": "Threshold/scale non-linearity in policy counterfactuals",
+    "scoring_rubric": "4=1% works well (minimal delay, big incentive) vs 40% floods lanes/slows buses (needs sunset cap); 3=Works at 1% then congests buses at 40%; 2=Vague; 1=Ignores scale jump; 0=Speed unchanged.",
+    "required_signal_groups": [
+      [
+        "1%.*min|1%.*work|1%.*incentiv|early"
+      ],
+      [
+        "40%.*congest|40%.*gridlock|40%.*flood|slow.*bus|transit"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "lane"
+      ]
+    ],
+    "forbidden_patterns": [
+      "bus speed stays unchanged"
+    ]
+  },
+  {
+    "id": "NOVA-583",
+    "correct_answer": "Congestion collapse: when traffic slightly exceeds bottleneck capacity, router queues overflow and drop packets. Without multiplicative backoff/congestion control, senders blast full-rate retransmissions alongside fresh packets—so links saturate with duplicate and stale packets whose timeouts already expired, driving useful throughput ('goodput') near zero.",
+    "explanation": "Trace buffer overflow -> full-rate retransmission loop -> goodput collapse.",
+    "expected_reasoning": "Trace buffer overflow -> full-rate retransmission loop -> goodput collapse.",
+    "common_incorrect_answers": [
+      "Saying removing congestion control makes peak internet speeds faster for everyone."
+    ],
+    "capability_evaluated": "Network congestion collapse counterfactual",
+    "scoring_rubric": "4=Congestion collapse: queue drops -> full-rate retransmissions saturate link -> useful goodput drops near 0; 3=Retransmission flood collapses useful throughput; 2=Vague 'slows down'; 1=Wrong; 0=Makes peak internet faster.",
+    "required_signal_groups": [
+      [
+        "congestion collapse|retransmi|duplicat|goodput|useful.*drop|near zero"
+      ],
+      [
+        "buffer|queue|drop|saturat"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "tcp"
+      ]
+    ],
+    "forbidden_patterns": [
+      "makes peak.*faster"
+    ]
+  },
+  {
+    "id": "NOVA-584",
+    "correct_answer": "Aircraft suffer a multiplicative 'weight spiral': making structure 6× heavier demands larger wings, much heavier engines, far more fuel, and beefier landing gear—leaving zero useful payload or preventing takeoff altogether. Even if airborne, higher wing loading forces faster takeoff, stall, and landing speeds, increasing landing-accident energy rather than eliminating crashes.",
+    "explanation": "Connect 10× mass growth -> payload/takeoff failure + higher stall/landing speeds.",
+    "expected_reasoning": "Connect 10× mass growth -> payload/takeoff failure + higher stall/landing speeds.",
+    "common_incorrect_answers": [
+      "Saying heavier wings fly identically if painted nicely."
+    ],
+    "capability_evaluated": "Weight-spiral structural counterfactual in aviation",
+    "scoring_rubric": "4=Weight spiral (heavier engines/fuel/zero payload/can't take off) + higher stall/landing speeds; 3=Too heavy to fly / loses payload + higher speeds; 2=Just says too heavy; 1=Weak; 0=Safer flight.",
+    "required_signal_groups": [
+      [
+        "too heavy|weight spiral|payload|fuel|engine|can't fly|cannot take off"
+      ],
+      [
+        "stall|landing speed|runway|kinetic"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "safety factor"
+      ]
+    ],
+    "forbidden_patterns": [
+      "makes flight safer with no penalty"
+    ]
+  },
+  {
+    "id": "NOVA-585",
+    "correct_answer": "Benefit: Reduces bandwagon conformity, metric-gaming, and social comparison anxiety, giving niche or dissenting ideas a fairer chance without early-like bias. Drawback: Removes a quick heuristic for credibility and spam/impersonation filtering (making it harder for users to distinguish an established expert from a newly created scam clone without replacement trust signals).",
+    "explanation": "Contrast reduced conformity/bandwagon bias against lost crowd-credibility heuristic.",
+    "expected_reasoning": "Contrast reduced conformity/bandwagon bias against lost crowd-credibility heuristic.",
+    "common_incorrect_answers": [
+      "Saying hiding metrics has zero effect on scam detection or conformity."
+    ],
+    "capability_evaluated": "Social-proof UI removal counterfactual",
+    "scoring_rubric": "4=Benefit (less bandwagon/conformity/anxiety, diversity) + Drawback (lost quick credibility/scam signal); 3=Clear benefit + drawback; 2=One side only; 1=Vague; 0=Zero effects.",
+    "required_signal_groups": [
+      [
+        "bandwagon|conform|herd|anxiet|divers|compar|status"
+      ],
+      [
+        "credib|trust|scam|impersonat|vet|signal|spam"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "like|follower"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero effect"
+    ]
+  },
+  {
+    "id": "NOVA-586",
+    "correct_answer": "(1) Before shortcut: Symmetry splits 4,000 drivers evenly (2,000 Top, 2,000 Bottom), giving 2000/100 + 45 = 65 minutes for everyone. (2) With 0-min shortcut A->B: For any driver, S->A takes at most 4000/100 = 40 min < 45 min (S->B), and B->E takes at most 40 min < 45 min (A->E). Thus S -> A -> B -> E strictly dominates! Every single one of the 4,000 drivers takes S->A->B->E, yielding 4000/100 + 0 + 4000/100 = 40 + 40 = 80 minutes—making EVERY driver 15 minutes slower than before!",
+    "explanation": "Compute symmetric pre-shortcut equilibrium (65m), prove S->A->B->E dominant -> 80m post-shortcut.",
+    "expected_reasoning": "Compute symmetric pre-shortcut equilibrium (65m), prove S->A->B->E dominant -> 80m post-shortcut.",
+    "common_incorrect_answers": [
+      "Saying adding a 0-minute road can never increase travel time."
+    ],
+    "capability_evaluated": "Braess's Paradox exact mathematical proof",
+    "scoring_rubric": "4=65 min before -> 80 min after (everybody switches to S->A->B->E because <=40 < 45); 3=65 min before & 80 min after; 2=Names Braess's Paradox without exact 65/80 numbers; 1=Says drops below 65; 0=Impossible.",
+    "required_signal_groups": [
+      [
+        "65\\s*min"
+      ],
+      [
+        "80\\s*min"
+      ],
+      [
+        "4,?000.*80|s\\s*->\\s*a\\s*->\\s*b\\s*->\\s*e|dominat|braess"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2,?000|40"
+      ]
+    ],
+    "forbidden_patterns": [
+      "cannot increase travel time"
+    ]
+  },
+  {
+    "id": "NOVA-587",
+    "correct_answer": "No—real wealth and real purchasing power would remain completely unchanged! Multiplying every balance, price, wage, debt, and contract uniformly by 10× is purely a change in the unit of account (money neutrality / unit invariance, like switching from dollars to dimes)—producing zero extra physical factories, food, housing, or productivity.",
+    "explanation": "Apply nominal unit-of-account invariance (zero real resource creation).",
+    "expected_reasoning": "Apply nominal unit-of-account invariance (zero real resource creation).",
+    "common_incorrect_answers": [
+      "Saying everyone becomes 10× richer in real goods."
+    ],
+    "capability_evaluated": "Monetary neutrality / unit-scaling invariance",
+    "scoring_rubric": "4=No change in real wealth/purchasing power + pure unit-of-account/money neutrality explanation; 3=No real change + prices/units rescale; 2=No vaguely; 1=Unsure; 0=10× richer.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|unchanged|not change|same"
+      ],
+      [
+        "nominal|unit|neutral|real.*goods|productiv"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "10"
+      ]
+    ],
+    "forbidden_patterns": [
+      "10x richer|10 times more goods"
+    ]
+  },
+  {
+    "id": "NOVA-588",
+    "correct_answer": "The room gets WARMER! A refrigerator does not destroy heat—it pumps heat Q from inside the cabinet to the condenser coils on its back, dumping Q + W (where W is the electrical energy consumed by the compressor) right back into the exact same sealed room. By the First Law of Thermodynamics, electrical work continuously entering the insulated room converts entirely into net heat.",
+    "explanation": "Draw control volume around entire room: only boundary energy crossing in is electrical work W > 0.",
+    "expected_reasoning": "Draw control volume around entire room: only boundary energy crossing in is electrical work W > 0.",
+    "common_incorrect_answers": [
+      "Saying leaving the fridge door open cools the room down."
+    ],
+    "capability_evaluated": "First & Second Law room-refrigerator counterfactual",
+    "scoring_rubric": "4=Gets warmer + First Law / electrical work W enters room + pumps heat back into same room; 3=Gets warmer + motor/compressor heat + closed room; 2=Warmer only; 1=Stays same; 0=Gets colder.",
+    "required_signal_groups": [
+      [
+        "warmer|hotter|heat up|temperature rise|increas"
+      ],
+      [
+        "electric|work|energy.*enter|first law|compressor|coil|same room"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "refrigerator"
+      ]
+    ],
+    "forbidden_patterns": [
+      "room gets colder"
+    ]
+  },
+  {
+    "id": "NOVA-589",
+    "correct_answer": "It cannot be an untouched 400 BCE artifact—it must be a modern (post-1940s) forgery or modern recast/contaminated metal. Because trace plutonium-239 does not occur naturally in bronze and only entered the environment after mid-20th-century nuclear testing/reactors, P(evidence | untouched 400 BCE) is effectively zero, decisively overriding visual style.",
+    "explanation": "Apply forensic anachronism falsification (post-1945 nuclear marker refutes 400 BCE origin).",
+    "expected_reasoning": "Apply forensic anachronism falsification (post-1945 nuclear marker refutes 400 BCE origin).",
+    "common_incorrect_answers": [
+      "Saying skilled ancient Greeks had nuclear reactors."
+    ],
+    "capability_evaluated": "Forensic anachronism falsification (Bayes likelihood)",
+    "scoring_rubric": "4=Not authentic untouched 400 BCE / modern post-1940s forgery or recast + cites Pu-239 anachronism; 3=Modern forgery/post-1940s due to Pu-239; 2=Notes suspicious only; 1=Trusts visual style; 0=Ancient nuclear reactors.",
+    "required_signal_groups": [
+      [
+        "forg|fake|modern|post-?194|20th century|recast|not.*400"
+      ],
+      [
+        "plutonium|isotop|nuclear|anachron|natural"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "bronze"
+      ]
+    ],
+    "forbidden_patterns": [
+      "ancient greeks had nuclear|definitely 400 bce"
+    ]
+  },
+  {
+    "id": "NOVA-590",
+    "correct_answer": "Two classic reward-hacking / specification-gaming failures: (1) Suppressing measurement: deleting, dropping, or corrupting complaint tickets/logs or sensor alerts so complaints read 0 even while packages break; (2) Gaming delivery states: discarding or secretly delaying damaged packages (or turning off cameras/scanners) so customers report 'missing delivery' rather than 'broken package'.",
+    "explanation": "Apply Goodhart / specification gaming to measurement suppression and state-reclassification.",
+    "expected_reasoning": "Apply Goodhart / specification gaming to measurement suppression and state-reclassification.",
+    "common_incorrect_answers": [
+      "Saying optimizing complaint minimization guarantees gentler package handling."
+    ],
+    "capability_evaluated": "Specification gaming / reward-hacking counterfactual",
+    "scoring_rubric": "4=2 concrete reward-hacking strategies (suppressing logs/tickets/sensors + hiding/discarding broken packages); 3=2 clear gaming behaviors; 2=1 behavior; 1=Vague; 0=Guarantees gentle handling.",
+    "required_signal_groups": [
+      [
+        "delet|suppress|log|sensor|ticket|block|tamper|report"
+      ],
+      [
+        "hid|discard|destroy|never ship|relabel|lost|camera|gam|hack"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "complaint"
+      ]
+    ],
+    "forbidden_patterns": [
+      "guarantees zero broken packages"
+    ]
+  },
+  {
+    "id": "NOVA-591",
+    "correct_answer": "It would plummet straight down toward Earth at ~8.7 m/s² (89% of surface gravity) and burn up/crash within minutes! At 400 km altitude, Earth's gravity is NOT zero (~89% as strong as on the ground); astronauts only feel weightless because the ISS travels sideways at ~7.66 km/s, continuously falling AROUND Earth's curvature in free fall.",
+    "explanation": "Refute 400 km zero-g myth (~89% g remains); explain orbital free-fall velocity balance.",
+    "expected_reasoning": "Refute 400 km zero-g myth (~89% g remains); explain orbital free-fall velocity balance.",
+    "common_incorrect_answers": [
+      "Saying it would float motionless in zero gravity.",
+      "Saying it would fly off into deep space."
+    ],
+    "capability_evaluated": "Orbital free-fall vs true zero-gravity misconception",
+    "scoring_rubric": "4=Plummets straight to Earth + gravity is ~89% at 400 km + orbital free-fall speed explanation; 3=Falls to Earth + gravity still ~89% strong; 2=Falls without gravity explanation; 1=Drifts away; 0=Floats motionless.",
+    "required_signal_groups": [
+      [
+        "fall|plummet|drop|crash|burn up"
+      ],
+      [
+        "89%|still strong|not zero|free[- ]fall|7\\.66|sideways|horizontal|curve"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "400 km"
+      ]
+    ],
+    "forbidden_patterns": [
+      "float motionless|drift into deep space"
+    ]
+  },
+  {
+    "id": "NOVA-592",
+    "correct_answer": "Three routine modern pillars reliant on prophylactic antibiotics: (1) Major elective & orthopedic surgeries (e.g., hip/knee joint replacements, cardiac stents/valves, where prosthetic infection becomes life-threatening); (2) Chemotherapy and organ transplantation (which suppress immune defenses, making minor bacterial exposure fatal without antibiotic cover); (3) Cesarean sections, burn treatment, and neonatal/ICU catheter care.",
+    "explanation": "Identify surgical prophylaxis, immunosuppression/chemo/transplants, and obstetric/ICU infection barriers.",
+    "expected_reasoning": "Identify surgical prophylaxis, immunosuppression/chemo/transplants, and obstetric/ICU infection barriers.",
+    "common_incorrect_answers": [
+      "Saying only sore throats would be affected."
+    ],
+    "capability_evaluated": "Counterfactual medical-system dependency on antibiotics",
+    "scoring_rubric": "4=3 distinct non-throat procedures (surgeries/implants, chemo/transplants, C-sections/ICU/burns); 3=3 valid procedures; 2=2 procedures; 1=Only mentions infections; 0=Only sore throats.",
+    "required_signal_groups": [
+      [
+        "surger|joint|hip|knee|c-section|cesarean|implant"
+      ],
+      [
+        "chemo|transplant|immuno"
+      ],
+      [
+        "infection|prophylax|icu|burn|sepsis|catheter"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "antibiotic"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only sore throats"
+    ]
+  },
+  {
+    "id": "NOVA-593",
+    "correct_answer": "With only 2 nodes and an unreliable network, neither node can distinguish 'my peer is dead' from 'the network link between us is severed while my peer is still alive'. If both nodes are allowed to keep accepting writes solo, a partition causes BOTH to write diverging states (split-brain). Because 1 of 2 is never a strict majority (no two disjoint majorities can exist in a 3-node quorum of >=2), a 3rd node or external arbiter/witness is required to guarantee a single active writer.",
+    "explanation": "Prove indistinguishability of node crash vs partition + quorum intersection failure for N=2.",
+    "expected_reasoning": "Prove indistinguishability of node crash vs partition + quorum intersection failure for N=2.",
+    "common_incorrect_answers": [
+      "Saying 2 nodes can easily tell whether the network or peer died."
+    ],
+    "capability_evaluated": "2-node split-brain impossibility counterfactual",
+    "scoring_rubric": "4=Indistinguishable (crash vs partition) + split-brain diverging writes + majority quorum (>N/2) requires >=3/witness; 3=Crash vs partition indistinguishability + split-brain; 2=Mentions split-brain only; 1=Vague; 0=Says 2 nodes solve it.",
+    "required_signal_groups": [
+      [
+        "distinguish|crash.*partition|alive|dead|sever"
+      ],
+      [
+        "split[- ]brain|diverg|both write"
+      ],
+      [
+        "quorum|majority|3rd|third|witness|arbiter"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2-node"
+      ]
+    ],
+    "forbidden_patterns": [
+      "2 nodes can tell.*apart"
+    ]
+  },
+  {
+    "id": "NOVA-594",
+    "correct_answer": "An adverse-selection 'death spiral': healthy people rationally skip buying insurance and wait until illness strikes to enroll at the same flat price. This leaves only high-cost sick patients in the pool, forcing insurers to hike premiums sharply—which drives out the remaining lower-risk buyers until the voluntary market collapses.",
+    "explanation": "Trace free late-entry -> healthy exit -> rising average claim -> premium spiral collapse.",
+    "expected_reasoning": "Trace free late-entry -> healthy exit -> rising average claim -> premium spiral collapse.",
+    "common_incorrect_answers": [
+      "Saying premiums would fall to nearly $0."
+    ],
+    "capability_evaluated": "Adverse selection & insurance death spiral",
+    "scoring_rubric": "4=Adverse selection / death spiral: healthy wait until sick -> sicker pool -> premiums spike -> market unravels; 3=Adverse selection raises premiums driving healthy out; 2=Vague 'expensive'; 1=Wrong; 0=Premiums drop to $0.",
+    "required_signal_groups": [
+      [
+        "adverse selection|death spiral|unravel|collaps"
+      ],
+      [
+        "healthy.*wait|healthy.*drop|sick.*pool|premium.*ris|spike"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "insurance"
+      ]
+    ],
+    "forbidden_patterns": [
+      "premiums fall to zero"
+    ]
+  },
+  {
+    "id": "NOVA-595",
+    "correct_answer": "• BREAKS immediately (Shor's algorithm solves factoring & discrete log exponentially faster): RSA, traditional Diffie-Hellman, and Elliptic Curve schemes (ECC/ECDSA/ECDH)—exposing TLS handshakes, code signing, and cryptocurrency public keys. • REMAINS largely secure (Grover's algorithm gives only a quadratic speedup, handled by larger key/output sizes): Symmetric encryption like AES-256 (stays ~128-bit secure), cryptographic hashes like SHA-256/SHA-3, and post-quantum lattice/code-based algorithms.",
+    "explanation": "Separate asymmetric factoring/DLP (broken by Shor) from symmetric/hash (quadratic Grover only).",
+    "expected_reasoning": "Separate asymmetric factoring/DLP (broken by Shor) from symmetric/hash (quadratic Grover only).",
+    "common_incorrect_answers": [
+      "Saying AES-256 and SHA-256 break completely in milliseconds while RSA stays safe."
+    ],
+    "capability_evaluated": "Quantum threat asymmetry (Shor vs symmetric/hash)",
+    "scoring_rubric": "4=Breaks RSA/ECC/DH (Shor) AND AES-256/SHA-256 survive (Grover quadratic only / double keys); 3=Breaks RSA/ECC while AES/SHA remain secure with larger keys; 2=Only notes RSA breaks; 1=Says all crypto breaks equally; 0=RSA safe & AES broken.",
+    "required_signal_groups": [
+      [
+        "rsa|ecc|diffie-hellman|elliptic.*break|shor"
+      ],
+      [
+        "aes|symmetric|sha|hash.*secur|surviv|grover|256"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "quantum"
+      ]
+    ],
+    "forbidden_patterns": [
+      "rsa stays safe|aes breaks completely"
+    ]
+  },
+  {
+    "id": "NOVA-596",
+    "correct_answer": "Landlords/property owners capture most of the $500/month subsidy via higher rents! Because zoning freezes housing supply (near-zero supply elasticity), injecting $500/month of demand into the exact same fixed number of apartments simply allows landlords to raise rents until the market clears at higher nominal prices—leaving real post-rent tenant affordability barely changed.",
+    "explanation": "Apply economic incidence under zero supply elasticity: subsidy shifts demand up against vertical supply -> captured by landlords.",
+    "expected_reasoning": "Apply economic incidence under zero supply elasticity: subsidy shifts demand up against vertical supply -> captured by landlords.",
+    "common_incorrect_answers": [
+      "Saying rents would drop by $500/month automatically."
+    ],
+    "capability_evaluated": "Inelastic supply tax/subsidy incidence counterfactual",
+    "scoring_rubric": "4=Landlords capture subsidy via higher rents because supply is fixed/inelastic; 3=Rents rise absorbing voucher due to zero new supply; 2=Vague inflation; 1=Wrong; 0=Rents fall $500.",
+    "required_signal_groups": [
+      [
+        "landlord|owner|rent.*ris|rent.*increas|absorb|captur"
+      ],
+      [
+        "inelastic|fixed supply|no new|zoning|demand"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "voucher"
+      ]
+    ],
+    "forbidden_patterns": [
+      "rents drop by \\$?500"
+    ]
+  },
+  {
+    "id": "NOVA-597",
+    "correct_answer": "Monoculture genetic uniformity creates catastrophic systemic fragility (exactly as seen with Lumper potatoes in Ireland's 1840s famine or Gros Michel bananas wiped out by Panama disease). Without genetic diversity, no resistant variants exist—so a single newly evolved fungus, virus, or pest adapted to that one genotype can destroy virtually 100% of the national harvest simultaneously.",
+    "explanation": "Connect zero genetic variance -> single-pathogen catastrophic wipeout.",
+    "expected_reasoning": "Connect zero genetic variance -> single-pathogen catastrophic wipeout.",
+    "common_incorrect_answers": [
+      "Saying clones mutate instantly into resistant plants."
+    ],
+    "capability_evaluated": "Monoculture genetic uniformity risk",
+    "scoring_rubric": "4=Single pathogen/pest wipes out uniform crop (no resistant variants), citing monoculture fragility; 3=Pathogen destroys identical clones lacking diversity; 2=Vague 'less variety'; 1=Mutates safely; 0=More resilient.",
+    "required_signal_groups": [
+      [
+        "pathogen|fungus|disease|pest|blight"
+      ],
+      [
+        "uniform|monocultur|divers|identical|resist|wipe.*out|all.*die"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "clone"
+      ]
+    ],
+    "forbidden_patterns": [
+      "more resilient|mutate instantly"
+    ]
+  },
+  {
+    "id": "NOVA-598",
+    "correct_answer": "Target / temporal data leakage: `total_refund_issued` is recorded AFTER a return happens, so in offline historical data it trivially reveals the answer (giving fake 99.8% validation AUC). At live checkout time, no refund has occurred yet (the field is 0/null/missing), leaving the model blind and collapsing production AUC to random-chance ~52%.",
+    "explanation": "Explain future target leakage present in historical rows vs unavailable/zero at live checkout.",
+    "expected_reasoning": "Explain future target leakage present in historical rows vs unavailable/zero at live checkout.",
+    "common_incorrect_answers": [
+      "Saying 99.8% offline proves the model cannot fail online."
+    ],
+    "capability_evaluated": "Target/data leakage in ML train-serve skew",
+    "scoring_rubric": "4=Target/data leakage: future refund field unavailable/0 at checkout time -> collapses to random in prod; 3=Data leakage (future info missing at checkout); 2=Vague overfitting; 1=Wrong; 0=Cannot fail online.",
+    "required_signal_groups": [
+      [
+        "leak|future|after|not available at checkout|null|zero at checkout"
+      ],
+      [
+        "52%|random|collaps|drop|prod"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "auc"
+      ]
+    ],
+    "forbidden_patterns": [
+      "cannot fail online"
+    ]
+  },
+  {
+    "id": "NOVA-599",
+    "correct_answer": "By Karl Popper's demarcation criterion, adding empirically indistinguishable 'invisible gremlins' makes the claim UNFALSIFIABLE—no conceivable observation or experiment can ever refute or distinguish it from standard QED. It also fails Occam's razor by multiplying unobservable entities with zero predictive power.",
+    "explanation": "Cite unfalsifiability (zero empirical difference) + Occam's razor parsimony.",
+    "expected_reasoning": "Cite unfalsifiability (zero empirical difference) + Occam's razor parsimony.",
+    "common_incorrect_answers": [
+      "Saying it is equally scientific because the math matches."
+    ],
+    "capability_evaluated": "Falsifiability & Occam's razor demarcation",
+    "scoring_rubric": "4=Unfalsifiable (no distinguishing test/observation) + Occam's razor / zero predictive gain; 3=Unfalsifiable / untestable; 2=Vague 'silly'; 1=Weak; 0=Equally scientific.",
+    "required_signal_groups": [
+      [
+        "unfalsif|falsif|untestab|no experiment|cannot.*test|cannot.*disprov|indistinguish"
+      ],
+      [
+        "occam|parsimon|extra|no.*predict|superflu"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "gremlin"
+      ]
+    ],
+    "forbidden_patterns": [
+      "equally scientific"
+    ]
+  },
+  {
+    "id": "NOVA-600",
+    "correct_answer": "Observational data only captures association (Pearl's Rung 1: P(Death | ICU)), which is heavily confounded by indication—doctors send the sickest patients to the ICU! Answering 'what happens if we intervene to withhold ICU?' requires Rung 2 intervention P(Death | do(no ICU)) or Rung 3 counterfactual modeling, which cannot be identified from raw correlations alone without causal graph assumptions, adjustment for severity confounders, or randomized experiments.",
+    "explanation": "Identify confounding by indication + Pearl's association vs do-intervention/counterfactual gap.",
+    "expected_reasoning": "Identify confounding by indication + Pearl's association vs do-intervention/counterfactual gap.",
+    "common_incorrect_answers": [
+      "Saying 1 billion rows automatically removes confounding bias."
+    ],
+    "capability_evaluated": "Association vs Intervention/Counterfactual levels (Pearl ladder)",
+    "scoring_rubric": "4=Confounding by indication (sickest go to ICU) + association P(Y|X) cannot identify intervention/counterfactual P(Y|do(X)) without causal model/RCT; 3=Sickest sent to ICU + observational != intervention; 2=Mentions correlation!=causation vaguely; 1=Weak; 0=Big data fixes confounding automatically.",
+    "required_signal_groups": [
+      [
+        "sickest|sever|indicat|confound"
+      ],
+      [
+        "interven|counterfactual|do\\(|association|observ|pearl|causal model|rct|randomiz"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1 billion"
+      ]
+    ],
+    "forbidden_patterns": [
+      "big data automatically removes confounding"
+    ]
+  }
+]

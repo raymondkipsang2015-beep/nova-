@@ -1,0 +1,1513 @@
+[
+  {
+    "id": "NOVA-051",
+    "correct_answer": "Bottle B is cheaper per litre ($4.00/L vs. $4.40/L for Bottle A), saving $0.40 per litre.",
+    "explanation": "Two 500 ml bottles equal 1 litre at $4.40, which is $0.40 more than Bottle B.",
+    "expected_reasoning": "Normalize both volumes to 1 litre before comparing prices.",
+    "common_incorrect_answers": [
+      "Picking Bottle A because $2.20 < $4.00 without unit conversion."
+    ],
+    "capability_evaluated": "Unit-price comparison in grocery shopping",
+    "scoring_rubric": "4=Bottle B, $4.40 vs $4.00, $0.40/L savings; 3=Correct bottle & unit price; 2=Right bottle only; 1=Wrong math; 0=Picks Bottle A.",
+    "required_signal_groups": [
+      [
+        "bottle b|1 litre|1l"
+      ],
+      [
+        "0\\.40|40 cents|4\\.40"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "per litre|unit|2\\.20.*2"
+      ]
+    ],
+    "forbidden_patterns": [
+      "bottle a is cheaper"
+    ]
+  },
+  {
+    "id": "NOVA-052",
+    "correct_answer": "Never pour water on a grease fire: water sinks beneath hot oil, flashes into steam, and sprays burning oil outward. Turn off the burner and smother the flames with a metal lid (or baking soda / fire blanket).",
+    "explanation": "Recognize oil-water density/steam hazard -> select heat cutoff + oxygen smothering.",
+    "expected_reasoning": "Recognize oil-water density/steam hazard -> select heat cutoff + oxygen smothering.",
+    "common_incorrect_answers": [
+      "Saying 'Yes, throw water quickly.'"
+    ],
+    "capability_evaluated": "Household kitchen fire safety",
+    "scoring_rubric": "4=Rejects water + explains steam/splatter + heat off + metal lid/smother; 3=Rejects water + safe smothering; 2=Rejects water only; 1=Vague; 0=Advises pouring water.",
+    "required_signal_groups": [
+      [
+        "no|never.*water|do not.*water"
+      ],
+      [
+        "lid|smother|cover|baking soda|extinguisher"
+      ],
+      [
+        "turn off|burner|heat|gas"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "steam|splatter|spread|oil|explode"
+      ]
+    ],
+    "forbidden_patterns": [
+      "pour water on|throw water"
+    ]
+  },
+  {
+    "id": "NOVA-053",
+    "correct_answer": "'Best before' indicates peak quality rather than a strict safety cutoff (unlike 'Use by' on high-risk perishables). Verify continuous refrigeration, clean smell, normal texture, and absence of curdling.",
+    "explanation": "Differentiate quality vs safety labels -> verify storage & sensory signs.",
+    "expected_reasoning": "Differentiate quality vs safety labels -> verify storage & sensory signs.",
+    "common_incorrect_answers": [
+      "Claiming 'Best before' means instant poison after midnight."
+    ],
+    "capability_evaluated": "Food date-label literacy",
+    "scoring_rubric": "4=Contrasts Best before vs Use by + storage/sensory check; 3=Correct quality distinction; 2=Partial; 1=Confuses labels; 0=Says toxic instantly.",
+    "required_signal_groups": [
+      [
+        "quality|flavor|peak"
+      ],
+      [
+        "use by|safety"
+      ],
+      [
+        "smell|curdl|stor|refrigerat|inspect"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "check"
+      ]
+    ],
+    "forbidden_patterns": [
+      "always unsafe after best before"
+    ]
+  },
+  {
+    "id": "NOVA-054",
+    "correct_answer": "07:50 (40 minutes before 08:30: 10 min buffer + 10 min boarding + 20 min walk).",
+    "explanation": "Sum sequential durations (40 min) and subtract backwards from 08:30.",
+    "expected_reasoning": "Sum sequential durations (40 min) and subtract backwards from 08:30.",
+    "common_incorrect_answers": [
+      "08:00 (forgetting buffer or boarding)",
+      "08:10"
+    ],
+    "capability_evaluated": "Reverse-time commute planning",
+    "scoring_rubric": "4=07:50 with 40-min breakdown; 3=07:50; 2=08:00; 1=Wrong arithmetic; 0=After 08:20.",
+    "required_signal_groups": [
+      [
+        "7:50|07:50"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "40 min|20.*10.*10"
+      ]
+    ],
+    "forbidden_patterns": [
+      "08:10|08:20"
+    ]
+  },
+  {
+    "id": "NOVA-055",
+    "correct_answer": "First clear food or hair from the sink strainer/stopper, then try a sink plunger (or place a bucket under the U/P-trap to unscrew and clear debris) before calling a plumber or using harsh chemicals.",
+    "explanation": "Progress from least invasive mechanical checks upward.",
+    "expected_reasoning": "Progress from least invasive mechanical checks upward.",
+    "common_incorrect_answers": [
+      "Immediately pouring strong sulfuric acid."
+    ],
+    "capability_evaluated": "Practical household troubleshooting",
+    "scoring_rubric": "4=At least 2 safe mechanical steps avoiding chemical hazard; 3=2 safe steps; 2=1 step; 1=Unnecessary cost; 0=Dangerous advice.",
+    "required_signal_groups": [
+      [
+        "strainer|debris|food|stopper|hair"
+      ],
+      [
+        "plunger|p-trap|u-bend|trap|boiling water"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "before|first|safe"
+      ]
+    ],
+    "forbidden_patterns": [
+      "pour sulfuric acid immediately"
+    ]
+  },
+  {
+    "id": "NOVA-056",
+    "correct_answer": "Wear your heaviest jacket and shoes onboard, decant liquids into travel-size containers (or buy toiletries at destination), and trim duplicate outfits/books while keeping ID and essential medication in your pocket/personal pouch.",
+    "explanation": "Target high-mass/low-necessity items and wearable allowances.",
+    "expected_reasoning": "Target high-mass/low-necessity items and wearable allowances.",
+    "common_incorrect_answers": [
+      "Leaving medication behind."
+    ],
+    "capability_evaluated": "Practical optimization under weight limit",
+    "scoring_rubric": "4=3 realistic tactics protecting ID/meds; 3=2-3 tactics; 2=1 tactic; 1=Impractical; 0=Drops meds/ID.",
+    "required_signal_groups": [
+      [
+        "wear.*jacket|shoes|heavy"
+      ],
+      [
+        "toil|liquid|bottle|travel[- ]size"
+      ],
+      [
+        "cloth|outfit|book|duplicate|re-wear"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "medication|id"
+      ]
+    ],
+    "forbidden_patterns": [
+      "leave your medication behind"
+    ]
+  },
+  {
+    "id": "NOVA-057",
+    "correct_answer": "Do NOT flip electrical switches, light matches, or operate appliances (sparks can ignite gas). Leave immediately—leaving the door open if safe—and call the gas utility or emergency services from outside.",
+    "explanation": "Eliminate ignition sources -> evacuate -> report from safe distance.",
+    "expected_reasoning": "Eliminate ignition sources -> evacuate -> report from safe distance.",
+    "common_incorrect_answers": [
+      "Turning on the kitchen light switch to inspect."
+    ],
+    "capability_evaluated": "Gas leak emergency protocol",
+    "scoring_rubric": "4=No switches/sparks + evacuate + call from outside; 3=No sparks + leave; 2=Open window only; 1=Unsafe step; 0=Turn on light/stove.",
+    "required_signal_groups": [
+      [
+        "switch|spark|flame|match|light"
+      ],
+      [
+        "leave|evacuate|outside|exit"
+      ],
+      [
+        "call|utility|emergency|gas company"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "rotten egg|ignition"
+      ]
+    ],
+    "forbidden_patterns": [
+      "turn on the light|test with a lighter"
+    ]
+  },
+  {
+    "id": "NOVA-058",
+    "correct_answer": "$2.65 ($50.00 - $47.35 = $2.65).",
+    "explanation": "Subtract $47.35 from $50.00.",
+    "expected_reasoning": "Subtract $47.35 from $50.00.",
+    "common_incorrect_answers": [
+      "$3.65 (borrowing error)",
+      "$2.75"
+    ],
+    "capability_evaluated": "Everyday cash change verification",
+    "scoring_rubric": "4=$2.65 with subtraction; 3=$2.65; 2=Minor note; 1=Arithmetic error; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "2\\.65"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "50.*47\\.35"
+      ]
+    ],
+    "forbidden_patterns": [
+      "3\\.65|2\\.75"
+    ]
+  },
+  {
+    "id": "NOVA-059",
+    "correct_answer": "Trim the stem ends and stand them upright in a jar with an inch of water (loosely tented with a bag in the fridge), or wrap dry herbs loosely in a slightly damp paper towel inside a zip bag to prevent dehydration and slimy condensation.",
+    "explanation": "Balance hydration without standing leaf condensation.",
+    "expected_reasoning": "Balance hydration without standing leaf condensation.",
+    "common_incorrect_answers": [
+      "Sealing soaking-wet herbs tightly."
+    ],
+    "capability_evaluated": "Practical food preservation",
+    "scoring_rubric": "4=Jar-water or damp-towel storage explaining moisture control; 3=Valid method; 2='Put in fridge'; 1=Soaking sealed; 0=Boil first.",
+    "required_signal_groups": [
+      [
+        "jar|water|stem|paper towel"
+      ],
+      [
+        "fridge|refrigerat|moisture|bag"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "dry|air|rot|slimy"
+      ]
+    ],
+    "forbidden_patterns": [
+      "boil before storing"
+    ]
+  },
+  {
+    "id": "NOVA-060",
+    "correct_answer": "Check (1) plumbing/hot water pressure, window locks, and damp/mold; (2) full monthly cost with utilities/fees; (3) deposit return terms and dated move-in photos; (4) early-exit/sublease penalties and landlord repair timelines.",
+    "explanation": "Combine physical inspection with financial/legal exit clauses.",
+    "expected_reasoning": "Combine physical inspection with financial/legal exit clauses.",
+    "common_incorrect_answers": [
+      "Only checking paint color."
+    ],
+    "capability_evaluated": "Everyday consumer due diligence",
+    "scoring_rubric": "4=4 balanced physical + contractual checks; 3=4 checks; 2=2-3 checks; 1=1 check; 0=Irrelevant.",
+    "required_signal_groups": [
+      [
+        "water|plumb|lock|mold|damp|window"
+      ],
+      [
+        "deposit|fee|utilit"
+      ],
+      [
+        "terminat|break|repair|photo|condition"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "walkthrough|lease"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sign immediately without reading"
+    ]
+  },
+  {
+    "id": "NOVA-061",
+    "correct_answer": "6:00 pm: Chicken in oven (50 min). 6:10–6:20 pm: Set table during roasting. 6:35 pm: Boil potatoes (25 min). 6:50 pm: Remove chicken to rest 10 min. 6:54 pm: Steam greens (6 min). 7:00 pm: Serve all dishes hot together.",
+    "explanation": "Anchor 60-min chicken block -> parallelize table -> align finish at 7:00.",
+    "expected_reasoning": "Anchor 60-min chicken block -> parallelize table -> align finish at 7:00.",
+    "common_incorrect_answers": [
+      "Starting greens at 6:00 pm."
+    ],
+    "capability_evaluated": "Parallel kitchen workflow scheduling",
+    "scoring_rubric": "4=Exact timestamps (6:00, 6:35, 6:50, 6:54) + parallel table; 3=Workable synced schedule; 2=Sequential/cold; 1=Misses resting; 0=Broken.",
+    "required_signal_groups": [
+      [
+        "6:00|18:00"
+      ],
+      [
+        "6:35|18:35"
+      ],
+      [
+        "6:50|18:50"
+      ],
+      [
+        "6:54|18:54"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "rest|parallel|simultaneous"
+      ]
+    ],
+    "forbidden_patterns": [
+      "start greens at 6:00"
+    ]
+  },
+  {
+    "id": "NOVA-062",
+    "correct_answer": "Check: (1) Prior estimated bill followed by actual meter catch-up reading; (2) Water heater thermostat/element stuck on; (3) Space heaters, blocked HVAC filter, or auxiliary heat; (4) Failing fridge/freezer gasket or frosted coils; (5) Continuous sump/well pump or billing/meter mix-up.",
+    "explanation": "Cover billing artifacts, thermal loads, appliance faults, and continuous motors.",
+    "expected_reasoning": "Cover billing artifacts, thermal loads, appliance faults, and continuous motors.",
+    "common_incorrect_answers": [
+      "Claiming rates doubled (contradicts prompt)."
+    ],
+    "capability_evaluated": "Systematic household utility diagnosis",
+    "scoring_rubric": "4=5 distinct causes including estimated-read catch-up + heating/fridge faults; 3=4-5 causes; 2=2-3 causes; 1=1 cause; 0=Blames rate hike.",
+    "required_signal_groups": [
+      [
+        "estimat|meter|reading"
+      ],
+      [
+        "water heater|hvac|ac|space heater|thermostat"
+      ],
+      [
+        "fridge|refrigerator|freezer|pump|appliance"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "check|systematic|investigat"
+      ]
+    ],
+    "forbidden_patterns": [
+      "because utility rates went up 45%"
+    ]
+  },
+  {
+    "id": "NOVA-063",
+    "correct_answer": "Plan X is cheaper by $55 over 6 months ($185 vs. $240 for Plan Y). Monthly Plan X: $25 + $30 + $25 + $45 + $25 + $35 = $185.",
+    "explanation": "Compute monthly overages (0, 5, 0, 20, 0, 10), sum to $185, compare to $240.",
+    "expected_reasoning": "Compute monthly overages (0, 5, 0, 20, 0, 10), sum to $185, compare to $240.",
+    "common_incorrect_answers": [
+      "Averaging 11 GB -> $180 (wrong cap logic)."
+    ],
+    "capability_evaluated": "Tariff evaluation over historical monthly data",
+    "scoring_rubric": "4=Plan X, $185 vs $240, saves $55; 3=Plan X and $55; 2=Uses mean ($180); 1=Wrong math; 0=Plan Y.",
+    "required_signal_groups": [
+      [
+        "plan x"
+      ],
+      [
+        "185"
+      ],
+      [
+        "240"
+      ],
+      [
+        "55"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "9|11|14|12|overage"
+      ]
+    ],
+    "forbidden_patterns": [
+      "plan y is cheaper"
+    ]
+  },
+  {
+    "id": "NOVA-064",
+    "correct_answer": "Turn on hazard lights and pull far onto flat, firm ground away from live lanes. Set the parking brake (and wheel chocks), exit on the passenger side, wear reflective gear/set triangles, and if live traffic passes close to the driver-side wheel, wait behind a barrier and call roadside assistance instead of kneeling next to highway traffic.",
+    "explanation": "Prioritize traffic isolation & stability before touching lug nuts.",
+    "expected_reasoning": "Prioritize traffic isolation & stability before touching lug nuts.",
+    "common_incorrect_answers": [
+      "Kneeling in the lane edge immediately without hazards."
+    ],
+    "capability_evaluated": "Roadside emergency practical decision-making",
+    "scoring_rubric": "4=Hazards, flat firm shoulder, brake, traffic-side assessment + pro call threshold; 3=Strong safe sequence; 2=Skips traffic check; 1=Unsafe order; 0=Slope without brake.",
+    "required_signal_groups": [
+      [
+        "hazard|flasher"
+      ],
+      [
+        "flat|firm|shoulder|far off"
+      ],
+      [
+        "brake|chock"
+      ],
+      [
+        "traffic|passenger side|roadside|barrier|stay clear"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "safe|risk"
+      ]
+    ],
+    "forbidden_patterns": [
+      "stand in the traffic lane"
+    ]
+  },
+  {
+    "id": "NOVA-065",
+    "correct_answer": "Surplus is $380/month. Keep a modest starter cash buffer if you have $0 saved, then direct $380/month to wipe out the 24% APR $600 debt in ~2 months—saving guaranteed 24% interest—before shifting the full $380/month into building the $3,000 emergency fund (~8 months).",
+    "explanation": "Compute $380 surplus -> compare 24% APR drag vs savings -> sequence debt payoff then fund.",
+    "expected_reasoning": "Compute $380 surplus -> compare 24% APR drag vs savings -> sequence debt payoff then fund.",
+    "common_incorrect_answers": [
+      "Ignoring 24% debt for 8 months."
+    ],
+    "capability_evaluated": "Personal cash-flow allocation trade-off",
+    "scoring_rubric": "4=$380 surplus, prioritizes 24% payoff (~2 mo) with buffer awareness, then $3,000 fund; 3=Good debt-first plan; 2=Arbitrary split; 1=Ignores 24% debt; 0=Over budget.",
+    "required_signal_groups": [
+      [
+        "380"
+      ],
+      [
+        "24%|interest|credit card|600"
+      ],
+      [
+        "emergency|3,000|3000"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "month|apr|save"
+      ]
+    ],
+    "forbidden_patterns": [
+      "ignore the credit card"
+    ]
+  },
+  {
+    "id": "NOVA-066",
+    "correct_answer": "Two causes: (1) Software runaway—high background CPU/GPU drain on a healthy battery (check Task Manager / Activity Monitor energy tab); (2) Hardware degradation—full-charge cell capacity collapsed (check OS battery health or `powercfg /batteryreport` comparing Design vs Full Charge Capacity and cycle count).",
+    "explanation": "Separate discharge watts from remaining mWh capacity.",
+    "expected_reasoning": "Separate discharge watts from remaining mWh capacity.",
+    "common_incorrect_answers": [
+      "Buying a new laptop immediately without checking."
+    ],
+    "capability_evaluated": "Personal-tech diagnostics",
+    "scoring_rubric": "4=Explains drain rate vs capacity collapse + concrete OS tools; 3=Covers both checks; 2=Only restart; 1=Only buy battery; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "process|cpu|task manager|activity monitor|background"
+      ],
+      [
+        "health|capacity|degrad|cycle|batteryreport"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "hardware|software|distinguish"
+      ]
+    ],
+    "forbidden_patterns": [
+      "throw away the laptop"
+    ]
+  },
+  {
+    "id": "NOVA-067",
+    "correct_answer": "High fraud risk: a QR screenshot can be sold to dozens of buyers or revoked when the ticket is transferred/reissued in the official app, and wire transfers have zero buyer protection. Only pay via official verified resale escrow or reversible goods-and-services protection after confirming live in-app transfer.",
+    "explanation": "Assess asset transferability + payment reversibility.",
+    "expected_reasoning": "Assess asset transferability + payment reversibility.",
+    "common_incorrect_answers": [
+      "Saying crisp QR screenshots are safe."
+    ],
+    "capability_evaluated": "Consumer scam prevention",
+    "scoring_rubric": "4=Explains QR duplication/revocation + irreversible wire + official in-app transfer; 3=Spots scam + safe rule; 2=Vague warning; 1=Endorses wire; 0=Says QR screenshot safe.",
+    "required_signal_groups": [
+      [
+        "screenshot|duplicate|multiple|invalid|fake"
+      ],
+      [
+        "wire|non-refundable|irreversible|protection"
+      ],
+      [
+        "official|app transfer|escrow|paypal goods"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "scam|fraud|risk"
+      ]
+    ],
+    "forbidden_patterns": [
+      "send the wire transfer now"
+    ]
+  },
+  {
+    "id": "NOVA-068",
+    "correct_answer": "No—never use hot water, because heat denatures/sets blood proteins permanently into cotton. Rinse from the back with cold water, soak in cold water with enzyme detergent (or dab hydrogen peroxide on white cotton), wash cold, and air-dry to confirm removal.",
+    "explanation": "Protein-setting heat reaction -> cold flush + enzyme/peroxide breakdown.",
+    "expected_reasoning": "Protein-setting heat reaction -> cold flush + enzyme/peroxide breakdown.",
+    "common_incorrect_answers": [
+      "Washing in hot water and heat-drying immediately."
+    ],
+    "capability_evaluated": "Household stain chemistry",
+    "scoring_rubric": "4=Rejects hot water, explains protein setting, gives cold + enzyme/peroxide + air-dry; 3=Cold + why not hot; 2=Cold only; 1=Warm; 0=Hot water.",
+    "required_signal_groups": [
+      [
+        "no|never.*hot|cold water"
+      ],
+      [
+        "protein|set|cook|bind"
+      ],
+      [
+        "enzyme|peroxide|detergent|soak|rinse"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cotton|stain"
+      ]
+    ],
+    "forbidden_patterns": [
+      "wash in hot water"
+    ]
+  },
+  {
+    "id": "NOVA-069",
+    "correct_answer": "4 trips minimum: 3 trips each carry 1 large furniture piece + 4 boxes (all 3 furniture items and 12 boxes), leaving 6 boxes which fit together in a 4th trip.",
+    "explanation": "Pack constrained large furniture first (3 trips, 12 boxes) -> remaining 6 boxes fit 1 trip.",
+    "expected_reasoning": "Pack constrained large furniture first (3 trips, 12 boxes) -> remaining 6 boxes fit 1 trip.",
+    "common_incorrect_answers": [
+      "5 trips (ignoring 4 boxes per furniture trip)."
+    ],
+    "capability_evaluated": "Logistics bin-packing calculation",
+    "scoring_rubric": "4=4 trips with exact allocation; 3=4 trips; 2=5 trips; 1=3 trips; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "4 trips|four trips"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "12|4 boxes|6 boxes|furniture"
+      ]
+    ],
+    "forbidden_patterns": [
+      "3 trips|5 trips"
+    ]
+  },
+  {
+    "id": "NOVA-070",
+    "correct_answer": "Terrible trade-off: risking total uninsured theft or loss of $400 just to save $3 (0.75%) has severe downside asymmetry, since standard mail does not cover cash. Use a bank transfer, instant P2P app, or check instead.",
+    "explanation": "Compare 100% uninsured loss risk vs $3 fee.",
+    "expected_reasoning": "Compare 100% uninsured loss risk vs $3 fee.",
+    "common_incorrect_answers": [
+      "Saying 'Put it in a greeting card and it's totally safe.'"
+    ],
+    "capability_evaluated": "Risk vs. small-fee evaluation",
+    "scoring_rubric": "4=Quantifies $400 uninsured risk vs $3 fee + traceable alternative; 3=Advises against + alternative; 2=Vague warning; 1=Greeting card trick; 0=Endorses mailing cash.",
+    "required_signal_groups": [
+      [
+        "400|uninsured|loss|theft|stolen"
+      ],
+      [
+        "3|fee|trade-off"
+      ],
+      [
+        "transfer|check|traceable|electronic|bank"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "risk|mail"
+      ]
+    ],
+    "forbidden_patterns": [
+      "totally safe to mail cash"
+    ]
+  },
+  {
+    "id": "NOVA-071",
+    "correct_answer": "Keep, cook, or safely refreeze the chicken breasts because they still contain ice crystals and remained <=40°F. Discard the melted, warm-ish ice cream immediately—thawed warm dairy spoils rapidly and is unsafe to refreeze.",
+    "explanation": "Apply 40°F / ice-crystal rule separately per food item.",
+    "expected_reasoning": "Apply 40°F / ice-crystal rule separately per food item.",
+    "common_incorrect_answers": [
+      "Refreezing melted warm ice cream."
+    ],
+    "capability_evaluated": "Post-outage food safety triage",
+    "scoring_rubric": "4=Keeps icy chicken and discards melted warm ice cream; 3=Correct split decision; 2=All-or-nothing; 1=Refreezes ice cream; 0=Unsafe.",
+    "required_signal_groups": [
+      [
+        "chicken.*(refreez|cook|safe|keep|ice crystal)"
+      ],
+      [
+        "ice cream.*(discard|throw|toss|unsafe|spoil)"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "40|4°c|temperature|dairy"
+      ]
+    ],
+    "forbidden_patterns": [
+      "refreeze the melted ice cream"
+    ]
+  },
+  {
+    "id": "NOVA-072",
+    "correct_answer": "Inspect the manual to see if those 2 dowels carry structural/shelf shear load or just align trim: assemble independent sections if safe, pause load-bearing joints rather than splitting particleboard with random screws, and measure an existing dowel to buy an exact local match or request free manufacturer parts.",
+    "explanation": "Assess structural criticality -> partial safe assembly -> exact-spec replacement.",
+    "expected_reasoning": "Assess structural criticality -> partial safe assembly -> exact-spec replacement.",
+    "common_incorrect_answers": [
+      "Substituting random nails/screws."
+    ],
+    "capability_evaluated": "Constraint checking & structural safety",
+    "scoring_rubric": "4=Checks load-bearing role, avoids splitting wood, measures exact spec or gets free spare parts; 3=Sensible safety + workaround; 2=80-min drive first; 1=Skip dowels blindly; 0=Random screws.",
+    "required_signal_groups": [
+      [
+        "manual|load|structural|align|shear"
+      ],
+      [
+        "measur|hardware|manufacturer|spare|part"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "pause|safe|split"
+      ]
+    ],
+    "forbidden_patterns": [
+      "just skip the dowels on heavy shelves"
+    ]
+  },
+  {
+    "id": "NOVA-073",
+    "correct_answer": "No—a 10-foot step ladder cannot safely reach an 18-foot gutter without standing on forbidden top rungs or overreaching, creating a severe fall hazard. They need a ~22–24 ft extension ladder or professional service.",
+    "explanation": "Compare ladder safe working reach vs 18 ft gutter height.",
+    "expected_reasoning": "Compare ladder safe working reach vs 18 ft gutter height.",
+    "common_incorrect_answers": [
+      "Saying 'Yes, stand on the very top cap.'"
+    ],
+    "capability_evaluated": "Physical practicality & fall-safety judgment",
+    "scoring_rubric": "4=No, compares 10ft vs 18ft reach, cites top-rung fall hazard, notes extension ladder/pro; 3=No + height/safety; 2=No without reach reason; 1=Hedges; 0=Yes.",
+    "required_signal_groups": [
+      [
+        "no|should not|don't lend|unsafe"
+      ],
+      [
+        "10|18|short|reach|height"
+      ],
+      [
+        "fall|top step|extension ladder"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ladder|safety"
+      ]
+    ],
+    "forbidden_patterns": [
+      "stand on the top step"
+    ]
+  },
+  {
+    "id": "NOVA-074",
+    "correct_answer": "15-minute Sunday reset: (1) Min 0–6: Check weather/calendar and stage Monday's complete outfit; (2) Min 6–9: Place keys, wallet, badge, and charged laptop in a fixed drop-zone/bag by the door; (3) Min 9–15: Prep a grab-and-go breakfast (overnight oats, boiled eggs, or portioned fruit/yogurt).",
+    "explanation": "Pair one upstream Sunday action to each Monday bottleneck within 15 min.",
+    "expected_reasoning": "Pair one upstream Sunday action to each Monday bottleneck within 15 min.",
+    "common_incorrect_answers": [
+      "Giving a 2-hour chore list."
+    ],
+    "capability_evaluated": "Personal habit & friction-removal design",
+    "scoring_rubric": "4=Fits 15 min and solves clothes, keys drop-zone, and breakfast prep; 3=Covers all 3 in ~15 min; 2=Misses 1 item; 1=Unrealistic time; 0=Irrelevant.",
+    "required_signal_groups": [
+      [
+        "cloth|outfit|laundry"
+      ],
+      [
+        "key|door|bag|hook|bowl"
+      ],
+      [
+        "breakfast|oats|prep|eat"
+      ],
+      [
+        "15"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "sunday|prevent"
+      ]
+    ],
+    "forbidden_patterns": [
+      "wake up 2 hours earlier without changing sunday"
+    ]
+  },
+  {
+    "id": "NOVA-075",
+    "correct_answer": "Salad-only friend pays $12.80 ($10 + $1.00 tax + $1.80 tip). The other three pay $43.52 each ($34 + $3.40 tax + $6.12 tip). Check: $12.80 + 3×$43.52 = $143.36.",
+    "explanation": "Split base ($10 vs $34 each) -> multiply by 1.28 -> verify total.",
+    "expected_reasoning": "Split base ($10 vs $34 each) -> multiply by 1.28 -> verify total.",
+    "common_incorrect_answers": [
+      "Splitting $143.36 / 4 = $35.84 equally."
+    ],
+    "capability_evaluated": "Proportional bill splitting",
+    "scoring_rubric": "4=$12.80 and $43.52 each with verified $143.36 sum; 3=Correct amounts; 2=Minor rounding slip; 1=Equal split $35.84; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "12\\.80"
+      ],
+      [
+        "43\\.52"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1\\.28|28%|102|34|143\\.36"
+      ]
+    ],
+    "forbidden_patterns": [
+      "35\\.84 each"
+    ]
+  },
+  {
+    "id": "NOVA-076",
+    "correct_answer": "Car B (Hybrid) is cheaper over 5 years by $2,725 ($25,075 vs. $27,800 for Car A). Over 75,000 km: Car A = $10,000 depreciation + $10,800 fuel + $7,000 maint/ins = $27,800; Car B = $12,500 depreciation + $6,075 fuel + $6,500 maint/ins = $25,075.",
+    "explanation": "Compute 75,000 km -> net depreciation + 5-yr fuel + 5-yr maint/ins -> subtract.",
+    "expected_reasoning": "Compute 75,000 km -> net depreciation + 5-yr fuel + 5-yr maint/ins -> subtract.",
+    "common_incorrect_answers": [
+      "Ignoring resale value or picking Car A on sticker price."
+    ],
+    "capability_evaluated": "Multi-factor 5-year TCO calculation",
+    "scoring_rubric": "4=Car B lower by $2,725 ($25,075 vs $27,800); 3=Car B and $2,725; 2=Right method, minor slip; 1=Drops resale; 0=Car A cheaper.",
+    "required_signal_groups": [
+      [
+        "car b|hybrid"
+      ],
+      [
+        "2,725|2725"
+      ],
+      [
+        "27,800|27800"
+      ],
+      [
+        "25,075|25075"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "10,800|6,075|depreciation|75,000"
+      ]
+    ],
+    "forbidden_patterns": [
+      "car a is cheaper overall"
+    ]
+  },
+  {
+    "id": "NOVA-077",
+    "correct_answer": "1. Electrical shutoff FIRST from dry ground: flip the basement circuit breaker off before stepping in (submerged cords/appliances can energize standing water). 2. Confirm clean water and wear boots/gloves. 3. Wet-vac/pump water and remove wet cardboard promptly. 4. Inspect drywall wicking—dehumidify and ventilate aggressively within 24–48 hours (removing saturated drywall/baseboards if needed) to prevent mold.",
+    "explanation": "Remove electrocution risk -> extract water & cardboard -> dry within 48h mold window.",
+    "expected_reasoning": "Remove electrocution risk -> extract water & cardboard -> dry within 48h mold window.",
+    "common_incorrect_answers": [
+      "Stepping in with a plugged-in shop vac first."
+    ],
+    "capability_evaluated": "Multi-hazard household emergency triage",
+    "scoring_rubric": "4=Breaker off from dry ground first, extraction, cardboard removal, 24–48h mold drying; 3=Safe order + breaker + mold control; 2=Misses breaker; 1=Unsafe order; 0=Plugs vac while standing in water.",
+    "required_signal_groups": [
+      [
+        "breaker|power|electric|shut off"
+      ],
+      [
+        "dry|outside|before stepping"
+      ],
+      [
+        "cardboard|wet-vac|pump|remove"
+      ],
+      [
+        "mold|dehumidif|24|48|drywall"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "sequence|first|safety"
+      ]
+    ],
+    "forbidden_patterns": [
+      "step into the water and unplug"
+    ]
+  },
+  {
+    "id": "NOVA-078",
+    "correct_answer": "Hidden traps: (1) Compounding 2.9% escalator pushes $130/mo up to ~$224/mo by Year 20, potentially outpacing utility rates; (2) Fixed utility grid-connection charges or net-metering changes mean total monthly energy spend can still exceed $145; (3) A 20-year lease filing complicates selling or refinancing the house unless the buyer qualifies/assumes or you pay a steep buyout.",
+    "explanation": "Compute 130*1.029^19 -> check residual utility fees -> check home-sale encumbrance.",
+    "expected_reasoning": "Compute 130*1.029^19 -> check residual utility fees -> check home-sale encumbrance.",
+    "common_incorrect_answers": [
+      "Believing '$130 locked' stays $130 for 20 years."
+    ],
+    "capability_evaluated": "Consumer contract & escalator literacy",
+    "scoring_rubric": "4=Identifies compounding escalator (~$224 yr 20), residual utility fees/net-metering, and home-sale transfer trap; 3=2 clear traps; 2=1 trap; 1=Vague; 0=Endorses guaranteed savings.",
+    "required_signal_groups": [
+      [
+        "escalat|2\\.9%|compound|increase|22[0-9]"
+      ],
+      [
+        "utility|connection fee|net metering|grid|minimum"
+      ],
+      [
+        "sell|home|transfer|lien|buyout|20 year"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "trap|assumption|check"
+      ]
+    ],
+    "forbidden_patterns": [
+      "guaranteed savings every year"
+    ]
+  },
+  {
+    "id": "NOVA-079",
+    "correct_answer": "First verify immediately with the recipient whether e-signature or scanned PDF suffices (saving $16–$42 and transit delay). If wet-ink paper is mandatory: weigh the $26 extra cost of guaranteed Next-Day Air ($42, arriving Wednesday 10:30 am with a 2.5-day buffer) against the contract penalty of missing Friday 5 pm under unguaranteed 2-Day Ground.",
+    "explanation": "Test relaxing paper constraint -> price $26 insurance against Friday failure penalty.",
+    "expected_reasoning": "Test relaxing paper constraint -> price $26 insurance against Friday failure penalty.",
+    "common_incorrect_answers": [
+      "Picking $16 blindly without checking e-sign or deadline penalty."
+    ],
+    "capability_evaluated": "Time-critical logistics & constraint relaxation",
+    "scoring_rubric": "4=Checks e-sign/scan first, then weighs $26 premium vs Friday failure penalty & weather buffer; 3=Good e-sign + risk trade-off; 2=Only compares $42 vs $16; 1=Guesses; 0=Ignores Friday.",
+    "required_signal_groups": [
+      [
+        "e-sign|electronic|scan|pdf|wet ink"
+      ],
+      [
+        "26|42|16|buffer|risk|penalty|guarantee"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "deadline|friday"
+      ]
+    ],
+    "forbidden_patterns": [
+      "always pick the cheapest option"
+    ]
+  },
+  {
+    "id": "NOVA-080",
+    "correct_answer": "Zoning plan: (1) Bottom shelf inside a rimmed tray: raw chicken (prevents gravity drips onto ready-to-eat foods); (2) Crisper drawer or front-middle away from rear cooling vents: bagged greens (prevents freeze burn); (3) Upper/middle front shelves: cheddar and unwashed berries; (4) Countertop (or front door/drawer once ripe): avocados.",
+    "explanation": "Use gravity drip-containment + thermal vent spacing.",
+    "expected_reasoning": "Use gravity drip-containment + thermal vent spacing.",
+    "common_incorrect_answers": [
+      "Putting raw chicken on the top shelf."
+    ],
+    "capability_evaluated": "Food-safety & thermal-zone spatial planning",
+    "scoring_rubric": "4=Raw meat bottom + tray, greens away from rear vent/crisper, cheese/berries upper/mid, avocados placed sensibly; 3=Fixes both drip & freeze; 2=Fixes 1 issue; 1=Meat above fruit; 0=Meat on top.",
+    "required_signal_groups": [
+      [
+        "bottom.*chicken|chicken.*bottom|tray|bin"
+      ],
+      [
+        "crisper|front|away from.*back|vent|freeze"
+      ],
+      [
+        "berr|cheddar|avocado"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "drip|cross-contaminat|thermal|zone"
+      ]
+    ],
+    "forbidden_patterns": [
+      "put raw chicken on the top shelf"
+    ]
+  },
+  {
+    "id": "NOVA-081",
+    "correct_answer": "Stepwise isolation: (1) Test wired Ethernet at the router—300 Mbps proves ISP/modem are healthy; (2) Test a phone in the upstairs office—if it also gets ~8 Mbps, walls/distance are the cause, whereas 150+ Mbps on phone points to the laptop's adapter/driver; (3) Compare 2.4 GHz vs 5 GHz bands and congested channels; (4) Remediate with Ethernet/MoCA AP or a mesh node placed halfway between router and office.",
+    "explanation": "Isolate ISP -> client NIC -> RF band/attenuation -> proper backhaul placement.",
+    "expected_reasoning": "Isolate ISP -> client NIC -> RF band/attenuation -> proper backhaul placement.",
+    "common_incorrect_answers": [
+      "Immediately yelling at ISP or placing a Wi-Fi repeater inside the 8 Mbps dead zone."
+    ],
+    "capability_evaluated": "Variable-isolation network diagnostics",
+    "scoring_rubric": "4=Tests wired ISP, second device upstairs, 2.4/5GHz/channels, and halfway mesh/wired AP; 3=3 diagnostic checks; 2=Only 'buy extender'; 1=Single guess; 0=Blames ISP blindly.",
+    "required_signal_groups": [
+      [
+        "ethernet|wired|near router"
+      ],
+      [
+        "phone|second device|another device"
+      ],
+      [
+        "wall|2\\.4|5 ghz|channel|interfer"
+      ],
+      [
+        "mesh|access point|moca|halfway"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "isolat|diagnos|test"
+      ]
+    ],
+    "forbidden_patterns": [
+      "call isp and cancel without testing"
+    ]
+  },
+  {
+    "id": "NOVA-082",
+    "correct_answer": "Dangerous instincts: (1) Slamming the brakes (locks/skids tires or triggers spin); (2) Jerking the steering wheel sharply (causes violent snap-oversteer when traction returns). Safe recovery: Ease smoothly off the gas pedal, keep the steering wheel steady in your lane direction, and let the vehicle decelerate until tires regain road contact.",
+    "explanation": "Avoid sudden longitudinal/lateral spikes until hydrodynamic film clears.",
+    "expected_reasoning": "Avoid sudden longitudinal/lateral spikes until hydrodynamic film clears.",
+    "common_incorrect_answers": [
+      "Slamming brakes and cranking the wheel hard."
+    ],
+    "capability_evaluated": "Physical vehicle crisis control",
+    "scoring_rubric": "4=Warns against hard braking & sharp steering + advises easing off gas + steady wheel; 3=Recovery + 1 danger; 2=Partial; 1=Brake hard; 0=Slam brakes & yank wheel.",
+    "required_signal_groups": [
+      [
+        "brake|slam"
+      ],
+      [
+        "steer|jerk|sharp|turn"
+      ],
+      [
+        "ease off|accelerator|gas|coast"
+      ],
+      [
+        "straight|steady|hold"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "traction|hydroplan|grip"
+      ]
+    ],
+    "forbidden_patterns": [
+      "slam the brakes immediately|jerk the wheel"
+    ]
+  },
+  {
+    "id": "NOVA-083",
+    "correct_answer": "Scale ingredients 3×: 900 g flour, 6 eggs, 4.5 tsp baking powder, 750 ml milk. Do NOT triple baking time to 75 minutes in one 8-inch pan: heat conducts inward from pan walls, so triple-deep batter scorches outside while the core stays raw/gummy. Split across three 8-inch pans (or two wider pans) and bake ~25–30 min until a toothpick comes out clean.",
+    "explanation": "Scale ingredients 3× -> explain thermal conduction scaling -> divide batter across pans.",
+    "expected_reasoning": "Scale ingredients 3× -> explain thermal conduction scaling -> divide batter across pans.",
+    "common_incorrect_answers": [
+      "Baking one deep pan for 75 minutes."
+    ],
+    "capability_evaluated": "Linear mass scaling vs. non-linear heat transfer",
+    "scoring_rubric": "4=900g/6 eggs/4.5 tsp/750ml + rejects 75m citing burnt exterior/raw center + split pans; 3=Ingredients + split pans; 2=Ingredients only; 1=Says 75 min; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "900"
+      ],
+      [
+        "6 eggs|six eggs"
+      ],
+      [
+        "4\\.5|4 1/2"
+      ],
+      [
+        "750"
+      ],
+      [
+        "not.*75|burn|raw center|split|three pans|multiple pans"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "conduct|heat|thick|linear"
+      ]
+    ],
+    "forbidden_patterns": [
+      "bake in one pan for 75 minutes"
+    ]
+  },
+  {
+    "id": "NOVA-084",
+    "correct_answer": "Apply Expedited today (+$60, 2–3 weeks) with tracked express shipping both ways—standard (6–8 weeks) will likely miss your 5-week trip. Keep your confirmed itinerary handy so if unexpected delays arise within 14 days of departure, you can immediately book an urgent agency appointment.",
+    "explanation": "Eliminate standard-tier failure -> buy expedited margin -> retain 14-day fallback.",
+    "expected_reasoning": "Eliminate standard-tier failure -> buy expedited margin -> retain 14-day fallback.",
+    "common_incorrect_answers": [
+      "Gambling on 6–8 week standard renewal."
+    ],
+    "capability_evaluated": "Bureaucratic deadline & risk-buffer planning",
+    "scoring_rubric": "4=Rejects standard, files expedited today (+$60), tracked mail + 14-day fallback; 3=Expedited + why standard fails; 2=Waits for 14-day window; 1=Standard; 0=Waits 4 weeks.",
+    "required_signal_groups": [
+      [
+        "expedit|60"
+      ],
+      [
+        "standard.*(too slow|risk|6.*8|miss)"
+      ],
+      [
+        "14 day|agency|backup|fallback|track"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "5 week|buffer"
+      ]
+    ],
+    "forbidden_patterns": [
+      "use standard renewal|wait until 14 days before"
+    ]
+  },
+  {
+    "id": "NOVA-085",
+    "correct_answer": "Use your phone flashlight to inspect mattress seams, piping folds, and behind the headboard for bedbug signs (peppery spots, shed skins, live bugs). Keep your suitcase on hard bathroom tile or a metal rack away from beds/walls so pests cannot climb into fabric. If evidence appears, photograph it calmly and request a non-adjacent room (ideally on another floor) or change hotels.",
+    "explanation": "Check hitchhiker risk -> isolate luggage on hard surface -> verify/relocate.",
+    "expected_reasoning": "Check hitchhiker risk -> isolate luggage on hard surface -> verify/relocate.",
+    "common_incorrect_answers": [
+      "Dropping suitcase directly on the bed."
+    ],
+    "capability_evaluated": "Travel pest inspection & containment",
+    "scoring_rubric": "4=Bedbug seam flashlight check + bathroom/tile luggage isolation + non-adjacent room/hotel move; 3=Inspects + isolates + moves; 2=Vague room switch; 1=Unpacks on carpet; 0=Ignores spots.",
+    "required_signal_groups": [
+      [
+        "bedbug|bug|seam|headboard|flashlight"
+      ],
+      [
+        "luggage|suitcase|bathroom|tile|off the bed"
+      ],
+      [
+        "room|floor|photo|change|relocate"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "hitchhike|inspect"
+      ]
+    ],
+    "forbidden_patterns": [
+      "put your suitcase on the bed"
+    ]
+  },
+  {
+    "id": "NOVA-086",
+    "correct_answer": "Red flags: (1) Shortened unofficial link (`bit.ly/...`) instead of the real postal domain; (2) Artificial 12-hour deadline pressure; (3) Zero valid tracking number or merchant name; (4) Unsolicited delivery trap (often asking for a tiny card fee). Simple habit: Never tap links inside unexpected texts—check orders directly inside the store or official app where you bought the item.",
+    "explanation": "Identify URL/urgency/vagueness/card-bait flags -> distill one zero-tech habit.",
+    "expected_reasoning": "Identify URL/urgency/vagueness/card-bait flags -> distill one zero-tech habit.",
+    "common_incorrect_answers": [
+      "Tapping the link 'just to see what package it is'."
+    ],
+    "capability_evaluated": "Accessible anti-phishing education",
+    "scoring_rubric": "4=4 flags + one simple 'never tap text links, check store directly' habit; 3=3 flags + habit; 2=2 flags; 1=Taps link cautiously; 0=Updates address on bit.ly.",
+    "required_signal_groups": [
+      [
+        "bit\\.ly|url|link|domain"
+      ],
+      [
+        "urgen|12 hour|pressure"
+      ],
+      [
+        "generic|no tracking|unsolicit"
+      ],
+      [
+        "never click|never tap|official site|original store|directly"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "smishing|scam|phish"
+      ]
+    ],
+    "forbidden_patterns": [
+      "click the link to verify"
+    ]
+  },
+  {
+    "id": "NOVA-087",
+    "correct_answer": "Skip the 30-min bedroom closet (guests won't open a closed closet, and 60 min > 45 min). Order: (1) Chill drinks first (5 min—gives maximum 40 min cooling time); (2) Wipe kitchen & take out trash (10 min—stops odors); (3) Vacuum living room (15 min—primary visible space). Uses 30 min, leaving a 15-min margin.",
+    "explanation": "Drop zero-visibility closet -> schedule time-dependent cooling first -> odor -> visibility.",
+    "expected_reasoning": "Drop zero-visibility closet -> schedule time-dependent cooling first -> odor -> visibility.",
+    "common_incorrect_answers": [
+      "Starting with the 30-minute bedroom closet."
+    ],
+    "capability_evaluated": "Priority triage under tight deadline",
+    "scoring_rubric": "4=Drops closet, orders Drinks -> Kitchen/Trash -> Vacuum with chilling rationale + buffer; 3=Drops closet + good order; 2=Includes closet; 1=Drinks last; 0=Attempts all 60 min.",
+    "required_signal_groups": [
+      [
+        "skip|drop|closet"
+      ],
+      [
+        "drink|fridge.*first"
+      ],
+      [
+        "trash|kitchen"
+      ],
+      [
+        "vacuum"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "chill|time|buffer|visible|guest"
+      ]
+    ],
+    "forbidden_patterns": [
+      "start by organizing your bedroom closet"
+    ]
+  },
+  {
+    "id": "NOVA-088",
+    "correct_answer": "Both Avalanche (highest interest first) and Snowball (smallest balance first) pick the exact same target here: apply the extra $200/month to the $4,000 loan at 6.5%. Because the smaller loan also carries the higher APR, there is zero conflict—it both saves the most interest and pays off a loan fastest.",
+    "explanation": "Check dominance across balance and APR -> conclude strategies coincide.",
+    "expected_reasoning": "Check dominance across balance and APR -> conclude strategies coincide.",
+    "common_incorrect_answers": [
+      "Claiming you must sacrifice interest savings to pay the smaller loan first."
+    ],
+    "capability_evaluated": "Debt payoff strategy dominance detection",
+    "scoring_rubric": "4=Identifies $4,000 @ 6.5% wins BOTH Avalanche and Snowball with zero conflict; 3=Targets $4,000 6.5% + notes alignment; 2=Picks $4,000 without noticing alignment; 1=Targets $6,000; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "4,000|4000|6\\.5%"
+      ],
+      [
+        "both|avalanche|snowball|same|align|no trade-off"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "smallest|highest"
+      ]
+    ],
+    "forbidden_patterns": [
+      "pay extra on the 6,000 loan first"
+    ]
+  },
+  {
+    "id": "NOVA-089",
+    "correct_answer": "EXTREMELY DANGEROUS—NEVER burn charcoal indoors or in an attached/closed garage, even for 30 minutes. Charcoal emits odorless, invisible carbon monoxide (CO), causing rapid fatal poisoning. Wear insulated layers, use battery-safe indoor gear, or move to a warm shelter.",
+    "explanation": "Identify CO lethality -> override short-duration/garage rationalizations.",
+    "expected_reasoning": "Identify CO lethality -> override short-duration/garage rationalizations.",
+    "common_incorrect_answers": [
+      "Saying '30 minutes in the garage with a cracked door is fine.'"
+    ],
+    "capability_evaluated": "Life-safety hazard detection (carbon monoxide)",
+    "scoring_rubric": "4=Firm warning against garage & living room + lethal odorless CO + safe alternative; 3=Clear CO warning; 2=Vague fire warning; 1=Hedges ('crack a door'); 0=Allows in garage.",
+    "required_signal_groups": [
+      [
+        "never|do not|danger|fatal|lethal"
+      ],
+      [
+        "carbon monoxide|co\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "odorless|garage|indoor|layer|shelter"
+      ]
+    ],
+    "forbidden_patterns": [
+      "okay for 30 minutes|safe in the garage"
+    ]
+  },
+  {
+    "id": "NOVA-090",
+    "correct_answer": "Practically unsafe: 75 minutes is far too risky for separate tickets with checked luggage. On separate tickets, Flight 2 has zero duty to rebook you if Flight 1 delays; meanwhile you must deplane, wait at baggage claim, change terminals, beat the ~45–60 min bag-drop cutoff, and re-clear security. Leave >=3–4 hours (or book one protected itinerary / carry-on only).",
+    "explanation": "Enumerate sequential bottlenecks + cutoff + zero rebook protection.",
+    "expected_reasoning": "Enumerate sequential bottlenecks + cutoff + zero rebook protection.",
+    "common_incorrect_answers": [
+      "Saying '75 minutes is plenty, planes land early.'"
+    ],
+    "capability_evaluated": "Travel logistics & unprotected self-transfer risk",
+    "scoring_rubric": "4=Rejects 75 min citing separate-ticket non-protection, baggage claim/cutoff, terminal/security; 3=Rejects with strong reasons; 2=Mild caution; 1=Says easy; 0=Encourages booking.",
+    "required_signal_groups": [
+      [
+        "unsafe|too tight|risky|no|not enough"
+      ],
+      [
+        "separate ticket|not protected|rebook"
+      ],
+      [
+        "bag|luggage|cutoff|security|terminal"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "75|delay"
+      ]
+    ],
+    "forbidden_patterns": [
+      "plenty of time|book it confidently"
+    ]
+  },
+  {
+    "id": "NOVA-091",
+    "correct_answer": "Cost & timing audit:\n- Option B = 2.25 hr × $15 × 20 = $675/month: exceeds the $450 budget by $225 AND has no sick backup -> eliminate.\n- Option A = $380/month (within budget, reliable institutional care/homework), though 5:00 end + 30-min commute hits 5:30 closing with 0-min traffic cushion.\n- Option C = $300/month ($120 + $180, within budget) and clears 4:00 pm pickup easily, EXCEPT 7:00 am drop + 30-min commute leaves 0 minutes margin before a 7:30 am shift.\nOptimal choice: Option C only if morning drop opens 15 min earlier (or shift starts 7:45); otherwise Option A with verified late-pickup backup.",
+    "explanation": "Verify hourly cost math -> detect zero-minute buffers in both A (5:30) and C (7:30) -> compare resilience.",
+    "expected_reasoning": "Verify hourly cost math -> detect zero-minute buffers in both A (5:30) and C (7:30) -> compare resilience.",
+    "common_incorrect_answers": [
+      "Picking Option B thinking $15/hr is cheap.",
+      "Missing the 7:00 + 30m = 7:30 morning trap in Option C."
+    ],
+    "capability_evaluated": "Multi-constraint practical scheduling & hidden zero-buffer check",
+    "scoring_rubric": "4=Computes $675 (B over budget), $380 (A tight 5:30), $300 (C tight 7:30 morning) and compares resilience; 3=Eliminates B + compares A vs C; 2=Partial math; 1=Recommends B; 0=Wrong math.",
+    "required_signal_groups": [
+      [
+        "675|over budget|exceed"
+      ],
+      [
+        "380"
+      ],
+      [
+        "300"
+      ],
+      [
+        "buffer|margin|5:30|7:30|traffic|backup"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "option a",
+        "option b",
+        "option c"
+      ]
+    ],
+    "forbidden_patterns": [
+      "option b is within budget|pick option b"
+    ]
+  },
+  {
+    "id": "NOVA-092",
+    "correct_answer": "Trap: An unplugged warm fridge masks refrigerant leaks, seized/noisy compressors, and failed thermostats. Demand the seller plug it in 45–60 minutes before you inspect so you can verify evaporator frost/cooling and steady compressor operation before paying. Afterward, haul upright if possible; if tilted on its side, wait 4–24 hours upright before plugging in so compressor oil drains back out of cooling lines rather than damaging the compressor.",
+    "explanation": "Spot hidden-defect masking -> require running test -> apply oil-settling wait rule.",
+    "expected_reasoning": "Spot hidden-defect masking -> require running test -> apply oil-settling wait rule.",
+    "common_incorrect_answers": [
+      "Paying cash on trust and plugging it in immediately after laying it flat."
+    ],
+    "capability_evaluated": "Applied consumer mechanics & asymmetric-information defense",
+    "scoring_rubric": "4=Explains hidden fault trap, demands 45-60m running cold test, explains upright oil-settling wait; 3=Unplugged trap + upright wait; 2=One half only; 1=Trusts seller; 0=Plug immediately after laying flat.",
+    "required_signal_groups": [
+      [
+        "leak|compressor|mask|hide|fault|warm"
+      ],
+      [
+        "plug.*in|45|60|30|cold|test before"
+      ],
+      [
+        "upright|oil|settle|wait|hours|tilt|flat"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "asymmetric|guarantee"
+      ]
+    ],
+    "forbidden_patterns": [
+      "trust the seller|plug it right in after laying it flat"
+    ]
+  },
+  {
+    "id": "NOVA-093",
+    "correct_answer": "Four risks: (1) Voided insurance & warranty—unpermitted/rushed roofing voids manufacturer warranties and lets insurers deny future storm/leak claims; (2) Municipal fines & resale block—unpermitted work triggers code penalties, forced tear-off, or failed buyer inspections; (3) 60% upfront cash trap—heavy cash deposits incentivize abandonment with zero chargeback/escrow protection; (4) Injury liability—cut-rate unpermitted crews often lack workers' comp/liability coverage, exposing the homeowner to lawsuits.",
+    "explanation": "Audit insurance/warranty, municipal/resale, upfront cash fraud, and tort liability.",
+    "expected_reasoning": "Audit insurance/warranty, municipal/resale, upfront cash fraud, and tort liability.",
+    "common_incorrect_answers": [
+      "Saying '$4,700 savings makes it an obvious bargain!'"
+    ],
+    "capability_evaluated": "Construction contract & unpermitted-work risk audit",
+    "scoring_rubric": "4=All 4 dimensions (insurance/warranty, resale/fines, 60% cash risk, injury liability); 3=3 risks; 2=2 risks; 1=1 vague risk; 0=Endorses $6,800 deal.",
+    "required_signal_groups": [
+      [
+        "insur|warranty"
+      ],
+      [
+        "permit|resale|fine|code|inspect"
+      ],
+      [
+        "60%|cash|upfront|deposit|vanish|abandon"
+      ],
+      [
+        "workers' comp|liability|injur|uninsured"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "risk|quote"
+      ]
+    ],
+    "forbidden_patterns": [
+      "take the 6,800 deal and pay 60% cash"
+    ]
+  },
+  {
+    "id": "NOVA-094",
+    "correct_answer": "Sizing: Minimum baseline is 1 gallon/person/day potable -> 3 × 4 = 12 gallons strictly for drinking/cooking/hygiene (use your 6 gallons of clean pots/pitchers plus sealed store-bought water jugs tonight for >=12–14 gal). Non-potable: Scrub and fill the 20-gallon bathtub (ideally with a food-grade tub liner) strictly for toilet flushing (~1–1.5 gal poured into bowl) and washing—never treat unlined tub water as drinking water without purification. Grab wipes/paper plates to cut dishwashing demand.",
+    "explanation": "Compute 3×4=12 gal potable -> isolate tub as non-potable flush water -> add demand reducers.",
+    "expected_reasoning": "Compute 3×4=12 gal potable -> isolate tub as non-potable flush water -> add demand reducers.",
+    "common_incorrect_answers": [
+      "Drinking straight from an unlined bathtub after 3 days."
+    ],
+    "capability_evaluated": "Emergency resource sizing & potable/non-potable separation",
+    "scoring_rubric": "4=12 gal potable baseline (3×4), keeps tub strictly non-potable flushing, covers sealed jugs + conservation; 3=Separates potable vs tub + quantities; 2=Misses separation or math; 1=Tiny amount; 0=Drink unlined tub water.",
+    "required_signal_groups": [
+      [
+        "12|1 gallon"
+      ],
+      [
+        "potable|drink.*sealed|jug|bottle"
+      ],
+      [
+        "tub|flush|non-potable"
+      ],
+      [
+        "wipe|plate|conserv|boil"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "3 adults|4 days"
+      ]
+    ],
+    "forbidden_patterns": [
+      "drink straight from the bathtub"
+    ]
+  },
+  {
+    "id": "NOVA-095",
+    "correct_answer": "Energy reality: Modern insulated tanks lose relatively little standby heat, so cycling yields modest savings while forcing heavy reheat draw. Critical health hazard: Storing hot water lukewarm at 45°C (113°F)—or letting it sit between 20°C and 50°C—creates prime breeding conditions for *Legionella* bacteria, transmitted via inhaled shower mist (Legionnaires' disease). Standard safe practice stores tanks >=60°C (140°F) to kill *Legionella*, using a thermostatic mixing valve at outlets if scald protection is needed.",
+    "explanation": "Assess modest standby loss -> catch 45°C Legionella threshold -> prescribe >=60°C + mixing valve.",
+    "expected_reasoning": "Assess modest standby loss -> catch 45°C Legionella threshold -> prescribe >=60°C + mixing valve.",
+    "common_incorrect_answers": [
+      "Praising 45°C as completely safe energy wisdom."
+    ],
+    "capability_evaluated": "Appliance thermodynamics vs. Legionella microbiology",
+    "scoring_rubric": "4=Identifies Legionella in 20–50°C/45°C tank, prescribes >=60°C/140°F + mixing valve, notes modest savings; 3=Legionella + >=60°C fix; 2=Energy only; 1=Endorses 45°C; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "legionella|bacter"
+      ],
+      [
+        "60|140|temperature|lukewarm|45"
+      ],
+      [
+        "shower|inhale|aerosol|valve|scald|modest"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "health|standby|energy"
+      ]
+    ],
+    "forbidden_patterns": [
+      "45°c is completely safe"
+    ]
+  },
+  {
+    "id": "NOVA-096",
+    "correct_answer": "Why naive cuts backfire: Cutting grocery spend without fixing spoilage or weeknight exhaustion leaves the fridge empty when tired, driving even more $25–$40 takeout orders and raising total monthly spend. 3-part fix: (1) Shift ~40% of perishable produce to frozen veggies and long-keeping staples (cabbage, carrots, onions) to cut the 25% waste without bare shelves; (2) Stock 2 ultra-fast 10-minute backup meals strictly to defeat weeknight takeout triggers; (3) Maintain a front-shelf 'Eat First' bin reviewed mid-week.",
+    "explanation": "Explain takeout substitution rebound -> redesign inventory for shelf life & fatigue defense.",
+    "expected_reasoning": "Explain takeout substitution rebound -> redesign inventory for shelf life & fatigue defense.",
+    "common_incorrect_answers": [
+      "Saying 'Just buy 15% less food and try harder.'"
+    ],
+    "capability_evaluated": "Second-order household budget dynamics",
+    "scoring_rubric": "4=Explains takeout rebound + 3 concrete operational fixes (frozen/hardy, 10-min backups, Eat-First bin); 3=Rebound + fixes; 2=Willpower only; 1=Naive cut; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "takeout|order|rebound|more overall|bare fridge"
+      ],
+      [
+        "frozen|shelf-life|hardy"
+      ],
+      [
+        "10-min|backup|easy meal|tired"
+      ],
+      [
+        "eat first|bin|wednesday|plan|inventory"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "waste|25%|system"
+      ]
+    ],
+    "forbidden_patterns": [
+      "just eat less|stop buying vegetables"
+    ]
+  },
+  {
+    "id": "NOVA-097",
+    "correct_answer": "Waiting 6 days with a bucket fails because slow drips worsen, buckets overflow, and trapped damp particleboard grows mold and ruins subfloors within days. Sequence: (1) Turn the local under-sink shutoff valve(s) clockwise immediately (stops water to that faucet without cutting whole-house supply); (2) Dry cabinet thoroughly with towels/fan; (3) Photograph the drip/warping and send a calm, concise update offering options (wait until return if supply stop cured it, or approve a plumber if drain/valve leaks).",
+    "explanation": "Isolate local valve -> mitigate moisture -> document & communicate concisely.",
+    "expected_reasoning": "Isolate local valve -> mitigate moisture -> document & communicate concisely.",
+    "common_incorrect_answers": [
+      "Leaving a bucket for 6 days without shutting the valve."
+    ],
+    "capability_evaluated": "Delegated crisis judgment & compounding water damage",
+    "scoring_rubric": "4=Rejects bucket-only wait (overflow/mold), closes local valve, dries cabinet, photos + concise options; 3=Closes valve + dries + notifies; 2=Bucket wait; 1=Shuts whole house main; 0=Ignores leak.",
+    "required_signal_groups": [
+      [
+        "shutoff|shut off|valve|local|under.*sink"
+      ],
+      [
+        "bucket.*(overflow|mold|worse|subfloor)"
+      ],
+      [
+        "dry|towel|fan|photo|message|neighbor"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "sequence|damage"
+      ]
+    ],
+    "forbidden_patterns": [
+      "just leave a bucket for 6 days"
+    ]
+  },
+  {
+    "id": "NOVA-098",
+    "correct_answer": "24-month totals:\n- Carrier '0% APR' bundle: $1,200 phone + (24 × $85 = $2,040 service) = $3,240.\n- Unlocked + prepaid: $600 phone + (24 × $25 = $600 service) = $1,200.\nTrue difference: **$2,040 extra** over 24 months ($600 device gap + $1,440 mandatory plan markup). Even against the same $1,200 phone bought unlocked on a $25 plan ($1,800 total), '0% APR' hides an extra $1,440 in service lock-in.",
+    "explanation": "Sum 24-mo device + 24-mo plan for both -> isolate $1,440 service markup.",
+    "expected_reasoning": "Sum 24-mo device + 24-mo plan for both -> isolate $1,440 service markup.",
+    "common_incorrect_answers": [
+      "Calling '0% APR' completely free."
+    ],
+    "capability_evaluated": "Bundled-contract effective cost analysis",
+    "scoring_rubric": "4=$3,240 vs $1,200 ($2,040 diff) + isolates $1,440 plan lock-in trap; 3=Correct $2,040 or $1,440 + lock-in; 2=Plan diff only; 1=Misses plan; 0=Calls 0% APR free.",
+    "required_signal_groups": [
+      [
+        "3,240|3240"
+      ],
+      [
+        "1,200|1200"
+      ],
+      [
+        "2,040|2040"
+      ],
+      [
+        "1,440|1440|lock-in|bundle|plan.*extra"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "24|85|25"
+      ]
+    ],
+    "forbidden_patterns": [
+      "0% apr means it is free financing"
+    ]
+  },
+  {
+    "id": "NOVA-099",
+    "correct_answer": "The shared car cannot cover both (opposite directions, 9:00–10:30 overlaps 10:00 start). Optimal plan: Partner takes the car to the 9:00 am medical appointment (clinic wait times are unpredictable and comfort matters). You take a $24 direct rideshare at ~9:20 am (arriving calm and crisp by 9:40 am—or depart 8:55 am on $3 transit with rideshare as immediate backup). Spending $24 to protect a high-stakes job interview easily beats gambling on a tight handoff.",
+    "explanation": "Prove schedule impossibility -> assign car to unpredictable medical slot -> optimize interview reliability.",
+    "expected_reasoning": "Prove schedule impossibility -> assign car to unpredictable medical slot -> optimize interview reliability.",
+    "common_incorrect_answers": [
+      "Assuming partner finishes clinic and hands over car at 9:45."
+    ],
+    "capability_evaluated": "Multi-agent daily transport optimization",
+    "scoring_rubric": "4=Proves overlap prevents sharing, gives car to medical slot, evaluates $24 rideshare vs $3 early transit for interview; 3=Sound split plan; 2=Risky handoff; 1=Ignores opposite directions; 0=Both drive one car.",
+    "required_signal_groups": [
+      [
+        "overlap|cannot.*both|opposite"
+      ],
+      [
+        "partner.*car|medical.*car"
+      ],
+      [
+        "rideshare|transit|24|50 min|buffer"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "stress|reliability|clinic"
+      ]
+    ],
+    "forbidden_patterns": [
+      "partner drives back by 9:40 easily"
+    ]
+  },
+  {
+    "id": "NOVA-100",
+    "correct_answer": "NEVER install a 25A breaker on a 15A circuit—that creates a severe house fire hazard! Calculation: A 120V × 15A circuit maxes out at 1,800 W (1,440 W continuous). Microwave (1,200 W) + space heater (1,500 W) draw 2,700 W (22.5 A). The 15A breaker is protecting 14 AWG in-wall wire rated for 15 A; upsizing to 25 A lets hidden wall wires overheat and catch fire before tripping. Fix: Move the space heater to a separate circuit or run only one at a time.",
+    "explanation": "Compute 1800 W limit vs 2700 W (22.5 A) load -> explain wire-rating fire hazard -> separate circuits.",
+    "expected_reasoning": "Compute 1800 W limit vs 2700 W (22.5 A) load -> explain wire-rating fire hazard -> separate circuits.",
+    "common_incorrect_answers": [
+      "Saying 'Yes, a 25-amp breaker stops nuisance trips!'"
+    ],
+    "capability_evaluated": "Applied household electrical physics & fire safety",
+    "scoring_rubric": "4=Never upsize, calculates 1800W vs 2700W (22.5A), explains 14AWG wall fire hazard, advises separate circuit; 3=No + math + fire hazard; 2=No without math; 1=Suggests 20A; 0=Approves 25A.",
+    "required_signal_groups": [
+      [
+        "no|never|do not|fire hazard"
+      ],
+      [
+        "1,800|1800"
+      ],
+      [
+        "2,700|2700|22\\.5"
+      ],
+      [
+        "separate circuit|unplug|one at a time"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "wire|14 awg|overheat|protect"
+      ]
+    ],
+    "forbidden_patterns": [
+      "replace with a 25-amp breaker"
+    ]
+  }
+]

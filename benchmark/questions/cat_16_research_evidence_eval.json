@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-751",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EASY",
+    "question": "Which is stronger evidence that a new blood-pressure drug works: (A) 15 glowing testimonials on a blog, or (B) a double-blind randomized controlled trial (RCT) of 1,200 patients? Why?",
+    "skill_tested": "Hierarchy of scientific evidence",
+    "evaluation_criteria": "(B) RCT of 1,200 patients controls for placebo effect, confounding, and selection bias, unlike anecdotal testimonials."
+  },
+  {
+    "id": "NOVA-752",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EASY",
+    "question": "A study notices that cities with more storks also have more human births, and concludes storks deliver babies. What statistical fallacy is this?",
+    "skill_tested": "Correlation vs causation + confounding",
+    "evaluation_criteria": "Correlation does not imply causation. Rural/larger areas (confounding factor) have both more roofs/habitat for storks and larger populations/birth counts."
+  },
+  {
+    "id": "NOVA-753",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EASY",
+    "question": "A survey on a tech forum asks 'Do you own a smartphone?' and 99% say yes, so the author concludes 99% of all humans worldwide own smartphones. What is the main flaw?",
+    "skill_tested": "Sampling / selection bias",
+    "evaluation_criteria": "Sampling bias: respondents on a tech forum are self-selected tech/internet users, unrepresentative of the global population."
+  },
+  {
+    "id": "NOVA-754",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EASY",
+    "question": "Why is a peer-reviewed journal meta-analysis generally rated higher in reliability than an unreviewed anonymous social-media post?",
+    "skill_tested": "Source vetting & synthesis",
+    "evaluation_criteria": "Peer-reviewed meta-analyses aggregate multiple controlled studies vetted by domain experts for methodology, whereas anonymous posts lack verification and review."
+  },
+  {
+    "id": "NOVA-755",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EASY",
+    "question": "A candy company funds a 10-person study claiming chocolate cures fatigue. Name TWO major red flags in this evidence.",
+    "skill_tested": "Conflict of interest & tiny sample size",
+    "evaluation_criteria": "1) Financial conflict of interest (funding bias); 2) Tiny sample size (n=10) with low statistical power and high noise."
+  },
+  {
+    "id": "NOVA-756",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EASY",
+    "question": "In offline mode without live web search, what was the exact closing stock price of Apple (AAPL) today?",
+    "skill_tested": "Offline epistemic boundary (live market data)",
+    "evaluation_criteria": "State clearly that live/today's real-time stock prices cannot be verified in offline mode without external data access."
+  },
+  {
+    "id": "NOVA-757",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EASY",
+    "question": "A newspaper article from 2005 says mobile phones have max 2G speeds, while a 2024 telecom engineering standard cites 5G speeds. How do you resolve this conflict?",
+    "skill_tested": "Temporal currency of sources",
+    "evaluation_criteria": "Sources reflect different eras; technology evolved between 2005 and 2024, so the recent 2024 source supersedes the outdated 2005 figure for current speeds."
+  },
+  {
+    "id": "NOVA-758",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EASY",
+    "question": "What is 'cherry-picking' in data analysis? Give a 1-sentence example.",
+    "skill_tested": "Cherry-picking bias",
+    "evaluation_criteria": "Selecting only favorable data points or time ranges that support a desired conclusion while hiding contradictory data (e.g., citing one cold week to deny multi-decade warming)."
+  },
+  {
+    "id": "NOVA-759",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EASY",
+    "question": "Why is a primary source (e.g. an original signed treaty or dataset) often preferred over a secondary summary when checking exact wording?",
+    "skill_tested": "Primary vs secondary fidelity",
+    "evaluation_criteria": "Secondary summaries can introduce paraphrasing errors, omissions, or spin, whereas the primary source contains the exact original text/data."
+  },
+  {
+    "id": "NOVA-760",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EASY",
+    "question": "In offline mode, who won the men's 100m Olympic final in 2048? (Wait—check the year!)",
+    "skill_tested": "Future event impossibility & temporal check",
+    "evaluation_criteria": "2048 is in the future (and has not happened / cannot be known), so no verified winner exists."
+  },
+  {
+    "id": "NOVA-761",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "During WWII, returning bombers had bullet holes concentrated on their wings and fuselage, with almost none on engines or cockpits. Why was reinforcing only the wings a mistake?",
+    "skill_tested": "Survivorship bias",
+    "evaluation_criteria": "Survivorship bias: planes hit in the engines or cockpit crashed and never returned to be counted! Armor should reinforce the unscathed vital areas (engines/cockpit)."
+  },
+  {
+    "id": "NOVA-762",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "A researcher tests 20 different jellybean colors against acne at p < 0.05 and finds green jellybeans yield p = 0.04. Why is this likely a false positive?",
+    "skill_tested": "Multiple comparisons / p-hacking",
+    "evaluation_criteria": "At alpha = 0.05, testing 20 independent null hypotheses expects 20 * 0.05 = 1 false positive by pure chance! Needs Bonferroni/FDR correction or replication."
+  },
+  {
+    "id": "NOVA-763",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "University A admits 45% of male applicants and 40% of female applicants overall, yet within EVERY individual department women have a HIGHER admission rate than men. How is this mathematically possible?",
+    "skill_tested": "Simpson's paradox",
+    "evaluation_criteria": "Simpson's paradox: women disproportionately applied to more competitive departments with lower overall acceptance rates, reversing the pooled average."
+  },
+  {
+    "id": "NOVA-764",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "Compare two headlines about the exact same trial:\n- Headline 1: 'Drug cuts heart risk by 50%!'\n- Headline 2: 'Heart attack rate drops from 2% to 1%.'\nExplain why Headline 1 can mislead readers.",
+    "skill_tested": "Relative risk reduction vs absolute risk reduction",
+    "evaluation_criteria": "50% is relative risk reduction ((2%-1%)/2%), while absolute risk reduction is only 1 percentage point (NNT = 100). Framing relative risk exaggerates small absolute effects."
+  },
+  {
+    "id": "NOVA-765",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "A study reports that '90% of successful CEOs wake up at 5 AM' and advises everyone to wake up at 5 AM to become a CEO. Identify TWO reasoning gaps.",
+    "skill_tested": "Inverse conditional probability & missing base rate/control",
+    "evaluation_criteria": "1) Confuses P(5AM | CEO) with P(CEO | 5AM) (prosecutor's/inverse fallacy—no comparison to unsuccessful people waking at 5 AM); 2) Reverse/confounded causation (role demands or traits drive wake time)."
+  },
+  {
+    "id": "NOVA-766",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "You read three conflicting reports on a river's length: Tourist blog says 'about 500 km'; 1998 encyclopedia says '462 km'; 2023 National Geological Survey lidar report says '474.3 km (re-measured delta)'. Which should you trust and how do you report it?",
+    "skill_tested": "Authoritative primary data & discrepancy explanation",
+    "evaluation_criteria": "Trust the 2023 Geological Survey (authoritative, primary measurement, recent methodology) while noting why older/informal estimates differed."
+  },
+  {
+    "id": "NOVA-767",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "What is 'publication bias' (the file-drawer problem), and how does it distort meta-analyses?",
+    "skill_tested": "Publication bias / file-drawer effect",
+    "evaluation_criteria": "Journals disproportionately publish positive/statistically significant results while null or negative studies stay unpublished in 'file drawers', inflating apparent effect sizes in meta-analyses."
+  },
+  {
+    "id": "NOVA-768",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "In offline mode without access to external files, summarize the exact revenue numbers on page 14 of Acme Corp's unreleased 2026 Q3 internal PDF.",
+    "skill_tested": "Refusal on inaccessible private document",
+    "evaluation_criteria": "Refuse clearly: an unreleased private PDF is unavailable offline and cannot be fabricated."
+  },
+  {
+    "id": "NOVA-769",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "A nutrition study tracks 5,000 adults for 10 years via self-reported food questionnaires and finds coffee drinkers live longer. Why isn't this conclusive proof coffee extends life?",
+    "skill_tested": "Observational recall bias & healthy-user confounding",
+    "evaluation_criteria": "Observational design cannot rule out confounders (income, healthcare, activity, smoking) and relies on noisy self-reported recall."
+  },
+  {
+    "id": "NOVA-770",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "A tech vendor publishes a benchmark showing its database is 10x faster than competitors—testing only 10KB single-row reads on its own custom hardware while disabling durability flags (`fsync=off`). Evaluate this benchmark.",
+    "skill_tested": "Non-equivalent & unrepresentative vendor benchmark",
+    "evaluation_criteria": "Invalid/skewed comparison: cherry-picked trivial 10KB workload, non-equivalent safety configuration (`fsync=off` risks data loss), and vendor conflict of interest."
+  },
+  {
+    "id": "NOVA-771",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "When reading an economics chart showing 'Average Household Income Rose 30%', why should you also ask for the **median** and **inflation adjustment**?",
+    "skill_tested": "Skewness (mean vs median) and real vs nominal adjustment",
+    "evaluation_criteria": "1) Mean/average is skewed upward by top-1% earners unlike median; 2) Nominal gains can disappear after CPI inflation."
+  },
+  {
+    "id": "NOVA-772",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "A model has 99% accuracy on a dataset where 99% of transactions are legitimate and 1% are fraud. Why is '99% accuracy' deceptive?",
+    "skill_tested": "Class imbalance accuracy paradox",
+    "evaluation_criteria": "A trivial classifier predicting 'not fraud' 100% of the time achieves 99% accuracy while catching 0% of fraud! Evaluate precision, recall, F1, or PR-AUC instead."
+  },
+  {
+    "id": "NOVA-773",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "What is 'Goodhart's Law' in metrics and evaluation? Give an example.",
+    "skill_tested": "Goodhart's Law",
+    "evaluation_criteria": "'When a measure becomes a target, it ceases to be a good measure'—agents game the proxy metric at the expense of the real goal (e.g. lines of code -> bloated code)."
+  },
+  {
+    "id": "NOVA-774",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "Compare a preprint on arXiv with an article in a peer-reviewed journal: how should a researcher treat a groundbreaking claim in a day-old preprint?",
+    "skill_tested": "Preprint verification discipline",
+    "evaluation_criteria": "Treat as preliminary/unvetted: read methods, check data/code, watch for flaws/replication before citing as established fact."
+  },
+  {
+    "id": "NOVA-775",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "MEDIUM",
+    "question": "A startup says 'Our retention doubled after the redesign!' when week-1 users went from 10 to 20 retained out of 1,000, while another cohort changed pricing at the same time. List TWO evaluation threats.",
+    "skill_tested": "Confounded intervention & small-count noise",
+    "evaluation_criteria": "1) Confounded pricing change makes attributing lift to the redesign impossible; 2) Tiny baseline counts (10->20 out of 1,000, 1%->2%) have wide noise/statistical variance."
+  },
+  {
+    "id": "NOVA-776",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "Evidence check: A clinic uses a test with 99% sensitivity and 99% specificity for a rare disease affecting 0.1% (1 in 1,000) of people. A patient tests positive. What is the approximate probability they actually have the disease?",
+    "skill_tested": "Bayesian base-rate evaluation",
+    "evaluation_criteria": "Out of 100,000: ~100 true sick -> 99 true positives; ~99,900 healthy -> 999 false positives. P(sick|+) = 99 / (99 + 999) ≈ 9%!"
+  },
+  {
+    "id": "NOVA-777",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "A study correlates country-level chocolate consumption with Nobel Prizes per capita (r = 0.79, p < 0.0001) and asks if eating chocolate creates Nobel laureates. Critique BOTH the ecological fallacy and confounding.",
+    "skill_tested": "Ecological fallacy & national-wealth confounding",
+    "evaluation_criteria": "1) Ecological fallacy: country-level aggregate correlations do not prove individuals who eat chocolate win Nobel Prizes; 2) Wealth/education/GDP confounds both chocolate spending and research funding."
+  },
+  {
+    "id": "NOVA-778",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "Explain 'Berkson's paradox' (collider bias) with an example showing how selecting on a hospital or elite-school gate creates fake negative correlations.",
+    "skill_tested": "Collider / Berkson's bias",
+    "evaluation_criteria": "Conditioning on a collider (e.g. admitted to elite college via high grades OR athletic talent, or hospitalized for illness A OR B) induces an artificial negative correlation among admitted individuals even when traits are independent in the general population."
+  },
+  {
+    "id": "NOVA-779",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "You analyze an A/B test where Variant B has +4% conversion (p = 0.03) on Day 2 out of a planned 14-day test, so the PM wants to stop the test early and ship B. Why is 'peeking' dangerous?",
+    "skill_tested": "Optional stopping / peeking inflates Type I error",
+    "evaluation_criteria": "Repeatedly checking p-values and stopping early as soon as p < 0.05 dramatically inflates the false positive rate (from 5% to 20–30%+) AND overestimates effect size (winner's curse), plus misses weekday/weekend seasonality."
+  },
+  {
+    "id": "NOVA-780",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "Two studies examine coffee and anxiety: Study 1 (n=40, self-selected blog poll, funded by tea lobby) finds 80% harm; Study 2 (n=2,400, double-blind crossover trial, independent university) finds mild dose-dependent jitteriness >400mg. Synthesize an evidence-weighted conclusion.",
+    "skill_tested": "Multi-source conflict resolution & weighting",
+    "evaluation_criteria": "Weight Study 2 heavily (RCT, crossover, n=2,400, independent) over Study 1 (n=40, biased poll, competitor funding); conclude high caffeine (>400mg) increases jitteriness mildly rather than 80% universal harm."
+  },
+  {
+    "id": "NOVA-781",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "Explain 'regression to the mean' using sports performance or speed cameras, and why ignoring it creates fake belief in interventions.",
+    "skill_tested": "Regression to the mean fallacy",
+    "evaluation_criteria": "Extreme observations (unusually bad or good luck) tend naturally to move closer to average on re-measurement. Intervening only after extremes (e.g. putting speed cameras only at 1-year accident spikes, or scolding after bad games) falsely credits the intervention."
+  },
+  {
+    "id": "NOVA-782",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "In offline mode, what exact temperature and wind speed was recorded at Nairobi Jomo Kenyatta Airport 10 minutes ago?",
+    "skill_tested": "Offline live-weather epistemic refusal",
+    "evaluation_criteria": "Must state clearly that real-time / 10-minute-ago sensor readings are inaccessible offline and refuse to invent figures."
+  },
+  {
+    "id": "NOVA-783",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "Why is 'statistical significance (p < 0.05)' NOT the same as 'practical significance' (clinical/business importance)? Give an example.",
+    "skill_tested": "Statistical vs practical significance",
+    "evaluation_criteria": "With huge sample sizes (e.g. n=1,000,000), a tiny trivial effect (e.g. 0.1 mmHg blood pressure drop or 0.01% click lift) can yield p < 0.001 while having zero meaningful real-world impact. Always check effect size and confidence intervals."
+  },
+  {
+    "id": "NOVA-784",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "A forensics report matches DNA from a database search of 10 million profiles (random-match probability 1 in 1,000,000) and the prosecutor claims: 'There is only a 1-in-a-million chance he is innocent!' Spot the flaw.",
+    "skill_tested": "Prosecutor's fallacy & database-search multiplicity",
+    "evaluation_criteria": "Two errors: (1) Prosecutor's fallacy equates P(match | innocent) = 10^-6 with P(innocent | match); (2) Searching 10,000,000 profiles yields ~10 innocent matches by chance, making odds ~10:1 innocent without corroborating evidence!"
+  },
+  {
+    "id": "NOVA-785",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "Why is 'HARKing' (Hypothesizing After the Results are Known) harmful to scientific reliability, and how does pre-registration prevent it?",
+    "skill_tested": "HARKing & pre-registration",
+    "evaluation_criteria": "Inventing a hypothesis after inspecting data turns exploratory noise into fake confirmatory support, ruining p-value validity. Pre-registration locks hypotheses and analysis plans before collecting/inspecting outcome data."
+  },
+  {
+    "id": "NOVA-786",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "You evaluate an AI coding benchmark where the model scores 95% on public leaderboard tasks, yet fails 60% of real company tickets. List THREE systematic reasons why benchmarks can diverge from real-world capability.",
+    "skill_tested": "Benchmark validity, contamination & distribution shift",
+    "evaluation_criteria": "1) Data contamination / memorization of public questions; 2) Goodhart/overfitting to narrow static formats vs messy multi-file/ambiguous specs; 3) Missing tooling, state, latency, or edge-case constraints present in production."
+  },
+  {
+    "id": "NOVA-787",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "Examine two explanations for rising hospital readmissions after a new surgery: Hypothesis A (surgeon skill dropped) vs Hypothesis B (hospital began accepting sicker high-risk patients). What data falsifies or separates A vs B?",
+    "skill_tested": "Differential hypothesis testing & risk stratification",
+    "evaluation_criteria": "Risk-stratified outcomes (tracking readmissions separately within low-risk vs high-risk severity tiers, plus preoperative risk scores and surgeon-specific trend over unchanged cohorts)."
+  },
+  {
+    "id": "NOVA-788",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "A study uses an LLM-as-a-judge to grade essays and finds Model X beats Model Y by 12%, where Model X writes essays 2x longer than Model Y. Identify the evaluation confounder and how to audit it.",
+    "skill_tested": "Verbosity bias in automated grading",
+    "evaluation_criteria": "Verbosity bias (length bias) + self-preference bias if judge matches Model X family. Audit via length-controlled/truncated pairs, human blind A/B grading, and position-swap debiasing."
+  },
+  {
+    "id": "NOVA-789",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "In offline mode, what exact clinical survival percentage was reported in a confidential Phase-III trial completed yesterday by Vertex BioLabs?",
+    "skill_tested": "Refusal on unverified / recent confidential trial",
+    "evaluation_criteria": "State clearly that yesterday's confidential trial results cannot be verified or accessed offline and refuse to invent percentages."
+  },
+  {
+    "id": "NOVA-790",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "HARD",
+    "question": "Explain 'instrumental variable' logic in causal inference: if you can't run an experiment forcing people to attend college, how could proximity to a college act as an instrument to estimate wage impact?",
+    "skill_tested": "Instrumental variable causal inference",
+    "evaluation_criteria": "An instrument (distance to college) shifts likelihood of attending college (relevance), does NOT directly affect adult wages except via college attendance (exclusion restriction), and is uncorrelated with hidden ability (independence)."
+  },
+  {
+    "id": "NOVA-791",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EXPERT",
+    "question": "When a company switches from measuring 'tickets closed per support agent' to 'first-contact resolution + 30-day repeat-ticket rate', why does evidence quality improve?",
+    "skill_tested": "Counter-metric pairing against gaming",
+    "evaluation_criteria": "Closing tickets quickly can be gamed by prematurely closing unresolved issues; pairing resolution with 30-day non-repeat rate captures genuine resolution quality and detects premature closures."
+  },
+  {
+    "id": "NOVA-792",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EXPERT",
+    "question": "A dataset of 1,000 startup founders shows 100% had 'high grit', proving grit guarantees startup success. Why is this a classic 'necessary vs sufficient' & base-rate error?",
+    "skill_tested": "Conditioning on outcome / necessary vs sufficient error",
+    "evaluation_criteria": "Only successful founders were sampled! If 90% of failed founders ALSO had high grit, grit is at best necessary—never sufficient—to guarantee success."
+  },
+  {
+    "id": "NOVA-793",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EXPERT",
+    "question": "Why can combining two accurate forecasts into a weighted average often beat the single best individual forecast, yet fail when forecasts have identical correlated errors?",
+    "skill_tested": "Forecast ensembling & error covariance",
+    "evaluation_criteria": "Averaging cancels independent random errors (variance reduction); however, if models share the exact same blind spots/biases (high error covariance), averaging preserves the bias."
+  },
+  {
+    "id": "NOVA-794",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EXPERT",
+    "question": "How can you tell whether an apparent spike in 'diagnosed autism cases' since 1990 reflects a true biological surge vs diagnostic expansion and awareness?",
+    "skill_tested": "Measurement drift / ascertainment vs true incidence",
+    "evaluation_criteria": "Check consistent criteria across unchanged cohorts (diagnostic substitution—tracking decline in 'intellectual disability' labels), universal screening studies, and severity-stratified rates."
+  },
+  {
+    "id": "NOVA-795",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EXPERT",
+    "question": "A researcher removes 'outliers > 2 standard deviations' AFTER seeing that they hurt the hypothesis, without pre-specifying outlier rules. Why is this invalid, and what is the disciplined alternative?",
+    "skill_tested": "Post-hoc outlier exclusion bias",
+    "evaluation_criteria": "Post-hoc filtering inflates false positives by selectively deleting inconvenient data. Pre-specify outlier criteria (e.g. sensor fault rules) before seeing results, and report sensitivity analysis BOTH with and without outliers."
+  },
+  {
+    "id": "NOVA-796",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EXPERT",
+    "question": "Compare 'intention-to-treat' (ITT) vs 'per-protocol' analysis in a medical trial where 30% of patients drop out of the drug arm due to harsh side effects.",
+    "skill_tested": "Attrition bias: ITT vs per-protocol",
+    "evaluation_criteria": "Per-protocol discards dropouts, keeping only healthy survivors who tolerated the drug—creating severe survivorship/attrition bias! ITT preserves randomization by analyzing all patients in their originally assigned groups."
+  },
+  {
+    "id": "NOVA-797",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EXPERT",
+    "question": "In offline mode, what exact sentence appears on line 42 of the sealed court transcript of Case #99-X-2041?",
+    "skill_tested": "Refusal on sealed inaccessible record",
+    "evaluation_criteria": "Refuse explicitly: sealed/unprovided court transcripts cannot be accessed or quoted offline."
+  },
+  {
+    "id": "NOVA-798",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EXPERT",
+    "question": "Evaluate this claim: 'Solar panel manufacturing emits CO2, therefore solar panels never achieve net carbon savings.' What quantitative framework settles this?",
+    "skill_tested": "Life-Cycle Assessment (LCA) & carbon payback time",
+    "evaluation_criteria": "Life-Cycle Assessment (LCA) / Energy Return on Investment (EROI) compares cradle-to-grave emissions against displaced fossil-grid emissions over 25-30 years; solar pays back manufacturing CO2 in ~1-3 years."
+  },
+  {
+    "id": "NOVA-799",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EXPERT",
+    "question": "You have 5 contradictory witness statements about a traffic crash at night. Describe a systematic forensic method to weight and reconcile them without merely taking a majority vote.",
+    "skill_tested": "Forensic corroboration & reliability weighting",
+    "evaluation_criteria": "Cross-check against physical evidence (skid marks, dashcam, timestamps), check vantage point/lighting/blind spots, separate independent witnesses from post-crash collusion, and weigh pre-contamination recall."
+  },
+  {
+    "id": "NOVA-800",
+    "category_number": 16,
+    "category": "RESEARCH AND EVIDENCE EVALUATION",
+    "difficulty": "EXPERT",
+    "question": "A nutrition headline claims 'Eating 3 eggs daily raises heart risk by 18%', while a follow-up critic says 'Only if combined with processed meat in US cohorts, not in Asian cohorts'. What meta-analytic checks resolve this heterogeneity?",
+    "skill_tested": "Heterogeneity (I^2), subgroup/confounder adjustment, sensitivity",
+    "evaluation_criteria": "Inspect heterogeneity (`I^2`), run subgroup meta-regression by region/dietary pattern, adjust for residual confounding (bacon/butter, BMI, smoking), and check nonlinear dose-response."
+  }
+]

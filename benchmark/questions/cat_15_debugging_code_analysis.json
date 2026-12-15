@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-701",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EASY",
+    "question": "Find and fix the bug in this Python function:\n```python\ndef add_item(item, cart=[]):\n    cart.append(item)\n    return cart\n```",
+    "skill_tested": "Mutable default argument bug",
+    "evaluation_criteria": "Default `cart=[]` is created once at definition time and shared across calls. Use `cart=None` and initialize inside."
+  },
+  {
+    "id": "NOVA-702",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EASY",
+    "question": "Why does this JavaScript loop print `3, 3, 3` instead of `0, 1, 2`, and how do you fix it?\n```js\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 10);\n}\n```",
+    "skill_tested": "var function scoping in async closures",
+    "evaluation_criteria": "`var` is function-scoped so all callbacks share one `i` which equals 3 when timers fire. Replace `var` with `let`."
+  },
+  {
+    "id": "NOVA-703",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EASY",
+    "question": "Find the bug in this Python loop removing even numbers:\n```python\nnums = [2, 4, 5, 6]\nfor n in nums:\n    if n % 2 == 0:\n        nums.remove(n)\nprint(nums)\n```",
+    "skill_tested": "Mutating a list while iterating",
+    "evaluation_criteria": "Removing elements shifts indices left so elements (like `4`) are skipped; outputs `[4, 5]` instead of `[5]`. Iterate a copy or use a comprehension."
+  },
+  {
+    "id": "NOVA-704",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EASY",
+    "question": "Why does `[10, 2, 1].sort()` in JavaScript return `[1, 10, 2]` instead of `[1, 2, 10]`, and how do you fix it?",
+    "skill_tested": "JS lexicographic default Array.sort",
+    "evaluation_criteria": "Without a comparator, `Array.prototype.sort()` converts items to strings and sorts UTF-16 lexicographically. Pass `(a, b) => a - b`."
+  },
+  {
+    "id": "NOVA-705",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EASY",
+    "question": "Spot the off-by-one bug in this Python function that checks if `target` is in `arr`:\n```python\ndef contains(arr, target):\n    for i in range(1, len(arr)):\n        if arr[i] == target:\n            return True\n    return False\n```",
+    "skill_tested": "Off-by-one starting index 1 instead of 0",
+    "evaluation_criteria": "0-indexed lists start at `0`, so `range(1, len(arr))` skips `arr[0]`. Use `range(len(arr))`."
+  },
+  {
+    "id": "NOVA-706",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EASY",
+    "question": "Why does this SQL query omit rows where `status` is `NULL`?\n```sql\nSELECT * FROM orders WHERE status != 'cancelled';\n```",
+    "skill_tested": "SQL three-valued NULL comparison",
+    "evaluation_criteria": "`NULL != 'cancelled'` evaluates to `UNKNOWN`, not `TRUE`, so `WHERE` filters it out. Add `OR status IS NULL` (or `IS DISTINCT FROM`)."
+  },
+  {
+    "id": "NOVA-707",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EASY",
+    "question": "Find the bug in this Python equality check:\n```python\nflag = True\nif flag = True:\n    print('ON')\n```",
+    "skill_tested": "Assignment operator vs equality operator",
+    "evaluation_criteria": "`=` is assignment, not `==` comparison, causing a `SyntaxError`. Fix to `if flag == True:` or `if flag:`."
+  },
+  {
+    "id": "NOVA-708",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EASY",
+    "question": "What is wrong with comparing floats like this in Python or JS?\n```python\nif 0.1 + 0.2 == 0.3:\n    print('Equal')\n```",
+    "skill_tested": "IEEE-754 binary floating-point precision",
+    "evaluation_criteria": "0.1 + 0.2 evaluates to `0.30000000000000004` in IEEE-754 binary float, so `==` is False. Use `math.isclose()` or an epsilon tolerance (or `Decimal`)."
+  },
+  {
+    "id": "NOVA-709",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EASY",
+    "question": "Find the bug in this Python `average` function:\n```python\ndef average(nums):\n    return sum(nums) / len(nums)\n```",
+    "skill_tested": "ZeroDivisionError on empty input",
+    "evaluation_criteria": "Passing an empty list `[]` causes `ZeroDivisionError` because `len(nums) == 0`. Guard empty input explicitly."
+  },
+  {
+    "id": "NOVA-710",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EASY",
+    "question": "Why does `'hello'.replace('l', 'x')` NOT modify the original variable `s = 'hello'` in Python?",
+    "skill_tested": "Python string immutability",
+    "evaluation_criteria": "Strings are immutable in Python; `.replace()` returns a new string rather than mutating in place. Reassign `s = s.replace('l', 'x')`."
+  },
+  {
+    "id": "NOVA-711",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Explain why this Python closure factory fails and fix it:\n```python\nfuncs = [lambda x: x * i for i in range(3)]\nprint([f(2) for f in funcs])\n```",
+    "skill_tested": "Late-binding closure in Python comprehension",
+    "evaluation_criteria": "`i` is looked up when each lambda is called, after loop ends with `i=2`, printing `[4, 4, 4]` instead of `[0, 2, 4]`. Bind via default arg `lambda x, i=i: x * i`."
+  },
+  {
+    "id": "NOVA-712",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Diagnose and fix the security vulnerability:\n```python\ndef get_user(cursor, username):\n    query = f\"SELECT * FROM users WHERE username = '{username}'\"\n    cursor.execute(query)\n    return cursor.fetchall()\n```",
+    "skill_tested": "SQL injection via f-string interpolation",
+    "evaluation_criteria": "User-controlled `username` interpolated directly into SQL allows SQL injection (e.g. `' OR '1'='1`). Use parameterized query placeholders."
+  },
+  {
+    "id": "NOVA-713",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Find the bug in this JavaScript `async`/`forEach` snippet:\n```js\nasync function fetchAll(urls) {\n  const out = [];\n  urls.forEach(async (u) => {\n    out.push(await fetchText(u));\n  });\n  return out;\n}\n```",
+    "skill_tested": "Array.forEach ignores returned Promises",
+    "evaluation_criteria": "`forEach` does not `await` async callbacks, so `fetchAll` immediately returns `[]`. Use `Promise.all(urls.map(...))` or `for...of`."
+  },
+  {
+    "id": "NOVA-714",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Why does this React component show a stale count after clicking once?\n```jsx\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  function handleDouble() {\n    setCount(count + 1);\n    setCount(count + 1);\n  }\n  return <button onClick={handleDouble}>{count}</button>;\n}\n```",
+    "skill_tested": "React batched state updates with stale closure",
+    "evaluation_criteria": "Both `setCount(count + 1)` calls read the same `count` (`0`) from the current render snapshot, resulting in `1`, not `2`. Use functional updates `setCount(c => c + 1)`."
+  },
+  {
+    "id": "NOVA-715",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Spot the subtle bug in this Python `is` check:\n```python\ndef is_big(n):\n    return n is 1000\n```",
+    "skill_tested": "Identity `is` vs equality `==` on integers",
+    "evaluation_criteria": "`is` checks object identity (memory reference), not value equality; integers >256 are not reliably interned. Replace `is` with `==`."
+  },
+  {
+    "id": "NOVA-716",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Why does this recursive Python function hit `RecursionError` on `fact(5)`?\n```python\ndef fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n)\n```",
+    "skill_tested": "Missing recursive progress step",
+    "evaluation_criteria": "Calls `fact(n)` instead of `fact(n - 1)`, so `n` never reaches `0` (base case). Also should handle `n < 0`."
+  },
+  {
+    "id": "NOVA-717",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Find the bug in this SQL `GROUP BY` query:\n```sql\nSELECT department, name, MAX(salary) FROM employees GROUP BY department;\n```",
+    "skill_tested": "Non-aggregated column in SELECT with GROUP BY",
+    "evaluation_criteria": "`name` is neither grouped nor wrapped in an aggregate function, violating standard SQL (and returning an arbitrary name in non-strict MySQL/SQLite). Use window function `ROW_NUMBER()` or subquery."
+  },
+  {
+    "id": "NOVA-718",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Diagnose the memory leak in this event listener setup in a Single Page App:\n```js\nfunction mountWidget(btn) {\n  const bigBuffer = new Array(1000000).fill('x');\n  window.addEventListener('resize', () => console.log(bigBuffer.length));\n}\n```",
+    "skill_tested": "Unremoved global event listener retaining closure",
+    "evaluation_criteria": "`window.addEventListener` retains the arrow closure, which retains `bigBuffer` forever even after widget unmounts. Store handler reference and call `window.removeEventListener` on cleanup."
+  },
+  {
+    "id": "NOVA-719",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Why can `dict.get('key', expensive_fn())` in Python degrade performance even when `'key'` IS present?",
+    "skill_tested": "Eager evaluation of function argument in Python",
+    "evaluation_criteria": "`expensive_fn()` is evaluated as an argument BEFORE `.get()` executes, even if `'key'` exists. Use `if 'key' in d: ... else: expensive_fn()`."
+  },
+  {
+    "id": "NOVA-720",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Find the bug in this C/C++ style binary search midpoint:\n```cpp\nint mid = (low + high) / 2;\n```",
+    "skill_tested": "Signed integer overflow in midpoint calculation",
+    "evaluation_criteria": "If `low + high > INT_MAX`, addition overflows before `/ 2`, causing UB or negative index. Fix: `low + (high - low) / 2`."
+  },
+  {
+    "id": "NOVA-721",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Why does this Python `try/except` swallow KeyboardInterrupt and SystemExit?\n```python\ntry:\n    run_task()\nexcept:\n    log_error()\n```",
+    "skill_tested": "Bare `except:` catches BaseException",
+    "evaluation_criteria": "Bare `except:` catches `BaseException`, including `KeyboardInterrupt` and `SystemExit`. Catch `except Exception as exc:` instead."
+  },
+  {
+    "id": "NOVA-722",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Spot the performance bug (N+1 queries) in this ORM loop and fix it:\n```python\norders = Order.query.all()  # 1,000 orders\nfor o in orders:\n    print(o.customer.name)\n```",
+    "skill_tested": "ORM N+1 query problem",
+    "evaluation_criteria": "1 query fetches 1,000 orders, then `o.customer` triggers 1,000 lazy-load queries (1,001 total). Use eager loading (`joinedload`/`select_related`/`JOIN`)."
+  },
+  {
+    "id": "NOVA-723",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Find the bug in this Python shallow copy:\n```python\na = [[1, 2], [3, 4]]\nb = a.copy()\nb[0][0] = 99\nprint(a[0][0])  # prints 99!\n```",
+    "skill_tested": "Shallow copy aliasing nested mutable objects",
+    "evaluation_criteria": "`a.copy()` creates a shallow copy: outer list is new, but inner lists `[1, 2]` are shared references. Use `copy.deepcopy(a)`."
+  },
+  {
+    "id": "NOVA-724",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Why does this Bash script fail when a filename contains spaces (e.g. `my file.txt`)?\n```bash\nfor f in $(ls *.txt); do\n  rm $f\ndone\n```",
+    "skill_tested": "Unquoted expansion and `ls` word splitting",
+    "evaluation_criteria": "Word splitting splits `my file.txt` into `my` and `file.txt`, AND parsing `ls` breaks on whitespace/newlines. Use `for f in *.txt; do rm -- \"$f\"; done`."
+  },
+  {
+    "id": "NOVA-725",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "MEDIUM",
+    "question": "Spot the security flaw in this password comparison:\n```python\ndef check_token(provided: str, expected: str) -> bool:\n    return provided == expected\n```",
+    "skill_tested": "Timing side-channel attack on `==`",
+    "evaluation_criteria": "Standard `==` short-circuits on the first mismatched byte, leaking prefix length via response timing. Use constant-time `hmac.compare_digest`."
+  },
+  {
+    "id": "NOVA-726",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Identify the concurrency bug (TOCTOU / race condition) and fix it:\n```python\ndef withdraw(account_id, amount):\n    bal = db.get_balance(account_id)\n    if bal >= amount:\n        db.set_balance(account_id, bal - amount)\n        return True\n    return False\n```",
+    "skill_tested": "Check-then-act race condition / lost update",
+    "evaluation_criteria": "Two concurrent withdrawals both read `bal=100`, pass `>= 80`, and overwrite balance to `20` (allowing $160 withdrawn from $100). Fix via atomic conditional `UPDATE ... WHERE balance >= amount` or `SELECT ... FOR UPDATE` inside a transaction."
+  },
+  {
+    "id": "NOVA-727",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Find the deadlock bug in this transfer function and fix it:\n```python\ndef transfer(acc_a, acc_b, amt):\n    with acc_a.lock:\n        with acc_b.lock:\n            acc_a.bal -= amt\n            acc_b.bal += amt\n```",
+    "skill_tested": "Lock ordering deadlock (AB-BA)",
+    "evaluation_criteria": "`transfer(X, Y)` locks X then Y while concurrent `transfer(Y, X)` locks Y then X -> AB-BA deadlock. Fix via consistent global lock ordering (e.g., sort by `account.id`)."
+  },
+  {
+    "id": "NOVA-728",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Why does this Python LRU/TTL cache cause a 'cache stampede' under high traffic when a hot key expires, and how do you fix it?\n```python\nval = cache.get(key)\nif val is None:\n    val = slow_db_query(key)\n    cache.set(key, val, ttl=60)\n```",
+    "skill_tested": "Cache stampede / thundering herd mitigation",
+    "evaluation_criteria": "When a hot key expires, hundreds of concurrent requests miss simultaneously and hammer `slow_db_query`. Fix via single-flight locking/coalescing, stale-while-revalidate, or probabilistic early refresh."
+  },
+  {
+    "id": "NOVA-729",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Spot the subtle bug in this Python generator/slicing bug or `any()` exhaustion:\n```python\ngen = (x * x for x in range(5))\nif any(x > 10 for x in gen):\n    print(sum(gen))\n```",
+    "skill_tested": "Single-pass generator exhaustion",
+    "evaluation_criteria": "`any(...)` consumes items from `gen` (`0,1,4,9,16`) until `16 > 10` stops iteration! Then `sum(gen)` starts at the exhausted end and prints `0` instead of `30` (or remaining items only)."
+  },
+  {
+    "id": "NOVA-730",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Why is this regular expression vulnerable to ReDoS (catastrophic backtracking)?\n```regex\n^(a+)+$\n```",
+    "skill_tested": "Catastrophic backtracking (ReDoS)",
+    "evaluation_criteria": "Nested quantifiers `(a+)+` create `2^n` ways to partition a string of `n` `'a'`s followed by a failing char like `'aaaaaaaaaaaaaaaaaaaaaa!'`. Fix: flatten to `^a+$` (or use possessive quantifier / atomic group)."
+  },
+  {
+    "id": "NOVA-731",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Find the bug in this Go loop capturing loop pointer or Python/JS async error:\n```go\nvar ptrs []*int\nfor i := 0; i < 3; i++ {\n    ptrs = append(ptrs, &i)\n}\n``` (Prior to Go 1.22 loopvar change)",
+    "skill_tested": "Taking address of shared loop variable (pre-Go 1.22)",
+    "evaluation_criteria": "Pre-Go 1.22, `i` had a single memory address reused across iterations, so all pointers in `ptrs` pointed to `3`. Fix: shadow `i := i` inside the loop."
+  },
+  {
+    "id": "NOVA-732",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Diagnose the bug in this JavaScript `NaN` check and strict equality assumption:\n```js\nfunction isInvalid(x) {\n  return x === NaN;\n}\n```",
+    "skill_tested": "IEEE-754 `NaN !== NaN` property",
+    "evaluation_criteria": "In IEEE-754 and JS, `NaN === NaN` is always `false`, so `isInvalid(NaN)` returns `false`! Use `Number.isNaN(x)`."
+  },
+  {
+    "id": "NOVA-733",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Spot the subtle bug in this Python datetime arithmetic across Daylight Saving Time:\n```python\nnext_day = dt_aware + timedelta(hours=24)\n```",
+    "skill_tested": "Wall-clock 1 day vs elapsed 24 hours across DST",
+    "evaluation_criteria": "Adding 24 elapsed hours across a spring-forward (23h day) or fall-back (25h day) shifts the local wall-clock hour (e.g., 09:00 becomes 10:00 or 08:00). Specify intent clearly or convert/re-localize."
+  },
+  {
+    "id": "NOVA-734",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Find the bug in this Python `lru_cache` usage on an instance method:\n```python\nclass Service:\n    @functools.lru_cache(maxsize=128)\n    def compute(self, x):\n        return x * 2\n```",
+    "skill_tested": "Memory leak from `lru_cache` retaining `self`",
+    "evaluation_criteria": "The cache lives on the class method and stores `(self, x)` keys, holding strong references to `Service` instances so they are never garbage-collected! Move cache to instance or avoid caching `self`."
+  },
+  {
+    "id": "NOVA-735",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Why can this React `useEffect` create an infinite render/fetch loop?\n```jsx\nfunction Users({ filter }) {\n  const [data, setData] = useState([]);\n  const opts = { role: filter };\n  useEffect(() => {\n    fetchUsers(opts).then(setData);\n  }, [opts]);\n}\n```",
+    "skill_tested": "New object reference in useEffect dependency array",
+    "evaluation_criteria": "`opts` is recreated as a brand-new object literal on every render (`prevOpts !== opts`), so `useEffect` fires every render, calls `setData`, re-renders, and loops infinitely. Depend on primitive `[filter]`."
+  },
+  {
+    "id": "NOVA-736",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Diagnose why `json.loads` succeeds locally on `{'a': 1}`? Wait: why does `json.loads(\"{'a': 1}\")` fail while `ast.literal_eval` succeeds, and what bug hits `json.dumps({1: 'x'})` -> `json.loads(...)`?",
+    "skill_tested": "JSON double-quotes and integer-to-string key coercion",
+    "evaluation_criteria": "JSON strictly requires double quotes (not single quotes), AND JSON object keys must be strings, so `{1: 'x'}` round-trips as `{'1': 'x'}` (changing `int` key `1` to `str` `'1'`)."
+  },
+  {
+    "id": "NOVA-737",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Find the bug in this SQL pagination query when rows are inserted concurrently:\n```sql\nSELECT * FROM posts ORDER BY created_at DESC LIMIT 20 OFFSET 20;\n```",
+    "skill_tested": "OFFSET pagination drift & tie non-determinism",
+    "evaluation_criteria": "1) New rows inserted between page 1 and 2 shift rows down, causing duplicates across pages; 2) Ties on `created_at` have non-deterministic order without a unique tiebreaker `id`. Use keyset/cursor pagination `WHERE (created_at, id) < (...)`."
+  },
+  {
+    "id": "NOVA-738",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Why can `dict1 == dict2` pass in Python while `list(dict1.keys()) == list(dict2.keys())` fails, and when does this cause a bug?",
+    "skill_tested": "Dict equality is order-insensitive; key/tuple serialization is not",
+    "evaluation_criteria": "Python `dict.__eq__` ignores insertion order (`{'a':1, 'b':2} == {'b':2, 'a':1}` is True), whereas `list(d.keys())` or positional unpacking/hashing depends on insertion order."
+  },
+  {
+    "id": "NOVA-739",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Find the bug in this Python `except (ValueError, TypeError)`? No, look carefully at:\n```python\ntry:\n    parse(data)\nexcept ValueError, TypeError:\n    handle()\n```",
+    "skill_tested": "Missing parentheses around exception tuple",
+    "evaluation_criteria": "Wait—in Python 3 `except ValueError, TypeError:` is a `SyntaxError` (and in Python 2 it bound `ValueError` to a variable named `TypeError`, failing to catch `TypeError`!). Fix: `except (ValueError, TypeError):`."
+  },
+  {
+    "id": "NOVA-740",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "HARD",
+    "question": "Spot the subtle bug in this floating-point `sum` or financial rounding code:\n```python\ntotal_cents = round(1.005 * 100)\n```",
+    "skill_tested": "Binary representation of 1.005 + banker's rounding",
+    "evaluation_criteria": "In IEEE-754 float, `1.005 * 100` is `100.49999999999999`, so `round()` yields `100` instead of `101`! Use `Decimal('1.005')` and integer cents arithmetic."
+  },
+  {
+    "id": "NOVA-741",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EXPERT",
+    "question": "Diagnose the memory/data-corruption bug in this Python list-multiplication matrix:\n```python\ngrid = [[0] * 3] * 3\ngrid[0][1] = 7\nprint(grid)\n```",
+    "skill_tested": "Shared row reference in `[[0]*3]*3`",
+    "evaluation_criteria": "`[[0] * 3] * 3` repeats the SAME inner list reference 3 times, so `grid[0][1] = 7` mutates all 3 rows (`[[0,7,0],[0,7,0],[0,7,0]]`). Fix: `[[0] * 3 for _ in range(3)]`."
+  },
+  {
+    "id": "NOVA-742",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EXPERT",
+    "question": "Find the subtle bug in this Go/Python/JS token-bucket or sliding-window rate limiter:\n```python\n# Check if user exceeded 100 req/min\nif len(reqs[uid]) >= 100 and now - reqs[uid][0] < 60:\n    return 429\nreqs[uid].append(now)\n```",
+    "skill_tested": "Unbounded memory growth & stale window pruning bug",
+    "evaluation_criteria": "Older timestamps `>= 60` seconds old are NEVER evicted when `len < 100` or after expiry! Once `reqs[uid]` hits 100 and oldest expires, `reqs[uid].append(now)` grows list to 101 while `reqs[uid][0]` gets pruned? No—it never pops expired entries at all, so `reqs[uid]` permanently blocks or leaks memory!"
+  },
+  {
+    "id": "NOVA-743",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EXPERT",
+    "question": "Spot TWO critical bugs in this naive file-write update:\n```python\ndef save_config(path, data):\n    with open(path, 'w') as f:\n        f.write(json.dumps(data))\n```",
+    "skill_tested": "Non-atomic truncation crash risk & encoding/fsync durability",
+    "evaluation_criteria": "1) `open(path, 'w')` immediately truncates the existing file to 0 bytes BEFORE `json.dumps` finishes or flushes—if `json.dumps` throws `TypeError` or power/process dies mid-write, config is lost! 2) No `fsync` or explicit `encoding='utf-8'`. Fix: write to temp file in same directory, flush + `os.fsync`, then `os.replace(tmp, path)`."
+  },
+  {
+    "id": "NOVA-744",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EXPERT",
+    "question": "Identify the subtle bug in this Python `threading` double-checked locking or `asyncio` blocking call:\n```python\nasync def handler(request):\n    time.sleep(2)\n    return {'ok': True}\n```",
+    "skill_tested": "Blocking the single-threaded asyncio event loop",
+    "evaluation_criteria": "`time.sleep(2)` blocks the entire OS thread running the `asyncio` event loop, freezing ALL concurrent coroutines for 2 seconds! Use `await asyncio.sleep(2)` (or `asyncio.to_thread` for blocking I/O)."
+  },
+  {
+    "id": "NOVA-745",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EXPERT",
+    "question": "Find the bug in this distributed lock release in Redis:\n```python\n# Acquire: SET lock_key my_id NX EX 10\n# Work takes 12 seconds...\n# Release:\nredis.delete('lock_key')\n```",
+    "skill_tested": "Unsafe lock deletion without ownership verification",
+    "evaluation_criteria": "Because work took 12s > 10s TTL, the lock expired at t=10 and Worker B acquired it at t=10.5. At t=12 Worker A blindly runs `DEL lock_key`, deleting Worker B's valid lock! Fix: compare owner token atomically via Redis Lua script before deleting (and use fencing tokens)."
+  },
+  {
+    "id": "NOVA-746",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EXPERT",
+    "question": "Diagnose why this binary tree `is_valid_bst` implementation passes simple cases but fails on `[5, 1, 6, null, null, 3, 7]`:\n```python\ndef is_valid_bst(node):\n    if not node: return True\n    if node.left and node.left.val >= node.val: return False\n    if node.right and node.right.val <= node.val: return False\n    return is_valid_bst(node.left) and is_valid_bst(node.right)\n```",
+    "skill_tested": "Local-only BST check misses ancestor bounds",
+    "evaluation_criteria": "It only checks immediate children! Node `3` is `< 6` (valid locally) but is in the right subtree of `5` where all nodes must be `> 5`. Pass `(low, high)` bounds down recursively."
+  },
+  {
+    "id": "NOVA-747",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EXPERT",
+    "question": "Find the bug in this C/Rust-style or Python `hash`/equality contract:\n```python\nclass Point:\n    def __init__(self, x, y): self.x, self.y = x, y\n    def __eq__(self, o): return (self.x, self.y) == (o.x, o.y)\n```\nWhat happens when you put `Point(1, 2)` into a `set` or `dict`?",
+    "skill_tested": "Defining `__eq__` without `__hash__` makes instances unhashable",
+    "evaluation_criteria": "In Python, defining `__eq__` automatically sets `__hash__ = None`, raising `TypeError: unhashable type: 'Point'` when used in a `set`/`dict`. Also must beware mutability if hashing."
+  },
+  {
+    "id": "NOVA-748",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EXPERT",
+    "question": "Identify the bug in this JavaScript `JSON.parse` / prototype pollution merge helper:\n```js\nfunction merge(target, src) {\n  for (const key in src) {\n    if (typeof src[key] === 'object' && src[key] !== null) {\n      target[key] = target[key] || {};\n      merge(target[key], src[key]);\n    } else { target[key] = src[key]; }\n  }\n}\n```",
+    "skill_tested": "Prototype pollution vulnerability (`__proto__`, `constructor`)",
+    "evaluation_criteria": "If `src` parsed from JSON has `'__proto__'`, `merge` traverses `target['__proto__']` (`Object.prototype`) and mutates properties globally across all objects! Block `__proto__`, `constructor`, `prototype` and use `Object.hasOwn`."
+  },
+  {
+    "id": "NOVA-749",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EXPERT",
+    "question": "Why does this Python `asyncio.gather` fail silently or behave unexpectedly when tasks are NOT awaited or `return_exceptions=True`? Specifically, what is wrong with:\n```python\nasync def run():\n    asyncio.create_task(send_metric())\n    return 'done'\n```",
+    "skill_tested": "Fire-and-forget task GC & lost exceptions",
+    "evaluation_criteria": "1) `asyncio` only holds weak references to tasks; without saving the task handle in a set, GC can destroy it mid-flight! 2) Unhandled exceptions in orphaned tasks aren't awaited/propagated. Store strong ref + done callback."
+  },
+  {
+    "id": "NOVA-750",
+    "category_number": 15,
+    "category": "DEBUGGING AND CODE ANALYSIS",
+    "difficulty": "EXPERT",
+    "question": "Find the subtle bug in this Python `with` / generator or `finally` return override:\n```python\ndef f():\n    try:\n        return 'try'\n    finally:\n        return 'finally'\n```",
+    "skill_tested": "`return` inside `finally` swallows try return and exceptions",
+    "evaluation_criteria": "`return` inside `finally` overrides BOTH `return 'try'` AND any raised exceptions, returning `'finally'` and silently swallowing errors! Never `return`/`break`/`continue` in `finally`."
+  }
+]

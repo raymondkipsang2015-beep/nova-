@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-101",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Read this sentence: 'Although the forecast promised clear skies, Mina packed her umbrella anyway.' What does the word 'Although' signal about the relationship between the two clauses?",
+    "skill_tested": "Concessive conjunction comprehension",
+    "evaluation_criteria": "Identifies contrast/concession: packing the umbrella was unexpected given the clear forecast."
+  },
+  {
+    "id": "NOVA-102",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Identify the grammatical error in: 'Neither of the delivery drivers have arrived yet.' Write the corrected sentence and explain why.",
+    "skill_tested": "Subject-verb agreement with 'neither'",
+    "evaluation_criteria": "Replaces 'have' with singular 'has' because 'neither' is a singular indefinite pronoun."
+  },
+  {
+    "id": "NOVA-103",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "In the sentence 'The committee postponed the vote until Thursday because three members were absent,' what is the exact pronoun or noun phrase to which 'three members' refers? Wait — is there any pronoun here, or are all actors named explicitly?",
+    "skill_tested": "Careful reading & non-existent referent detection",
+    "evaluation_criteria": "Recognizes there is no pronoun in the sentence; 'three members' refers directly to absent members of the committee."
+  },
+  {
+    "id": "NOVA-104",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Which word is closest in meaning to 'ephemeral' in: 'Cherry blossoms are prized partly because their bloom is ephemeral'? Choose: (A) toxic, (B) short-lived, (C) fragrant, (D) predictable.",
+    "skill_tested": "Contextual vocabulary inference",
+    "evaluation_criteria": "Selects (B) short-lived."
+  },
+  {
+    "id": "NOVA-105",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Paraphrase without changing the meaning: 'She declined the promotion solely because it required relocating overseas.'",
+    "skill_tested": "Accurate semantic paraphrasing",
+    "evaluation_criteria": "Preserves refusal, promotion, sole reason ('only because'), and overseas relocation."
+  },
+  {
+    "id": "NOVA-106",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Classify the tone of this memo line: 'Please submit updated timesheets by 4:00 PM Friday so payroll can process everyone on time. Thank you!' (Hostile / Polite & professional / Sarcastic / Informal slang)",
+    "skill_tested": "Register and tone classification",
+    "evaluation_criteria": "Identifies 'Polite & professional'."
+  },
+  {
+    "id": "NOVA-107",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Rearrange these words into a grammatically valid English question: 'yesterday / library / did / return / you / book / the / to / ?'",
+    "skill_tested": "Syntactic word-order reconstruction",
+    "evaluation_criteria": "Produces 'Did you return the book to the library yesterday?' (or 'Yesterday, did you...')."
+  },
+  {
+    "id": "NOVA-108",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Explain the difference in meaning between 'I stopped smoking' and 'I stopped to smoke.'",
+    "skill_tested": "Gerund vs. infinitive complement contrast",
+    "evaluation_criteria": "Explains 'stopped smoking' = quit the habit; 'stopped to smoke' = paused another activity in order to smoke."
+  },
+  {
+    "id": "NOVA-109",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Find the main idea of this paragraph: 'Urban trees do more than beautify streets. Their canopies lower summer pavement temperatures by up to 10°C, absorb stormwater runoff, and filter airborne particulates near busy roads.'",
+    "skill_tested": "Main idea extraction",
+    "evaluation_criteria": "Identifies that urban trees provide multiple practical environmental/functional benefits beyond aesthetics."
+  },
+  {
+    "id": "NOVA-110",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "What figure of speech is used in: 'The server room was an icebox after the AC malfunctioned'? Explain briefly.",
+    "skill_tested": "Figurative language identification",
+    "evaluation_criteria": "Identifies metaphor (equating server room directly to an icebox without 'like'/'as')."
+  },
+  {
+    "id": "NOVA-111",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Passage: 'Elena told Priya that she had won the design grant.' Explain why this sentence is structurally ambiguous and offer two unambiguous rewrites.",
+    "skill_tested": "Pronoun antecedent ambiguity resolution",
+    "evaluation_criteria": "Notes 'she' could refer to Elena or Priya; rewrites clarify each interpretation."
+  },
+  {
+    "id": "NOVA-112",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Read carefully: 'Every student except Marco handed in a draft before noon, and Marco submitted his at 12:15 PM.' Which statements MUST be true? (1) All students eventually submitted a draft. (2) At least one student submitted before noon. (3) Marco was the only late student. (4) No student submitted at 11:30 AM.",
+    "skill_tested": "Strict textual entailment",
+    "evaluation_criteria": "Identifies (1) and (3) as strictly entailed (Wait: if there are >1 students, (2) is implied, check edge case of 1 student! Actually 'Every student except Marco' implies others exist normally, let's check carefully: (1) yes since Marco + every other student submitted; (3) yes since every other student handed in before noon; (2) depends on whether non-Marco students exist—usually yes under existential presupposition, let's verify clearly!)."
+  },
+  {
+    "id": "NOVA-113",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Rewrite this wordy sentence into crisp active voice under 12 words: 'A decision was reached by the engineering team to postpone the launch.'",
+    "skill_tested": "Active-voice conciseness transformation",
+    "evaluation_criteria": "Produces e.g. 'The engineering team decided to postpone the launch.' (8 words)."
+  },
+  {
+    "id": "NOVA-114",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Identify the logical/semantic flaw in: 'I saw a man on a hill with a telescope.' List three distinct literal interpretations.",
+    "skill_tested": "Prepositional phrase attachment ambiguity",
+    "evaluation_criteria": "Explains multiple PP attachments ('on a hill', 'with a telescope') and gives 3 distinct meanings."
+  },
+  {
+    "id": "NOVA-115",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Explain the subtle difference in connotation among 'thrifty', 'frugal', and 'stingy'.",
+    "skill_tested": "Lexical nuance and connotation",
+    "evaluation_criteria": "Contrasts positive/prudent resourcefulness ('thrifty', 'frugal') with negative selfishness/miserliness ('stingy')."
+  },
+  {
+    "id": "NOVA-116",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Read this sentence: 'No fewer than four engineers reviewed the patch.' Does this allow for six engineers having reviewed it? Why?",
+    "skill_tested": "Quantifier & comparative phrase precision",
+    "evaluation_criteria": "Says YES: 'no fewer than 4' means '>= 4', so 6 satisfies the condition."
+  },
+  {
+    "id": "NOVA-117",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Spot the misplaced/dangling modifier and fix it: 'Walking through the server aisle, the flashing red LED caught my eye.'",
+    "skill_tested": "Dangling participle correction",
+    "evaluation_criteria": "Identifies that the LED cannot walk; rewrites so the speaker ('I') is the subject of the main clause."
+  },
+  {
+    "id": "NOVA-118",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "In formal writing, why is the sentence 'If I would have known earlier, I would have stayed' non-standard, and how should it be revised?",
+    "skill_tested": "Third conditional tense structure",
+    "evaluation_criteria": "Notes standard English uses past perfect ('had known') in the 'if'-clause, not 'would have'."
+  },
+  {
+    "id": "NOVA-119",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Interpret the idiom in context: 'After three failed prototypes, the hardware team went back to the drawing board rather than throwing good money after bad.' Explain both idioms.",
+    "skill_tested": "Multi-idiom comprehension",
+    "evaluation_criteria": "Explains 'back to the drawing board' (start design over) and 'throwing good money after bad' (avoiding extra spending on a failing effort)."
+  },
+  {
+    "id": "NOVA-120",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Determine whether the word 'sanction' carries opposing meanings in these two sentences and state each meaning: (1) 'The board decided to sanction the new policy.' (2) 'Regulators voted to sanction the firm for price fixing.'",
+    "skill_tested": "Contronym / auto-antonym disambiguation",
+    "evaluation_criteria": "Identifies auto-antonym: (1) approve/authorize; (2) penalize/punish."
+  },
+  {
+    "id": "NOVA-121",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Read this sentence: 'Only the manager approved two expense reports on Monday.' Move ONLY the word 'only' to change the meaning so that the manager did nothing else except approve (as opposed to signing or forwarding) them—Wait: can moving 'only' before 'approved' achieve that? Explain both meanings.",
+    "skill_tested": "Scope of focus adverb 'only'",
+    "evaluation_criteria": "Shows original restricts who approved ('Only the manager...'); placing 'only' before 'approved' ('The manager only approved...') restricts the action to approval rather than other actions."
+  },
+  {
+    "id": "NOVA-122",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Identify the presupposition hidden in the question: 'Have you stopped ignoring customer safety complaints?' Why is a simple 'Yes' or 'No' misleading?",
+    "skill_tested": "Pragmatic presupposition analysis",
+    "evaluation_criteria": "Identifies presupposition that the listener previously ignored safety complaints; both Yes and No accept that premise."
+  },
+  {
+    "id": "NOVA-123",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Convert this indirect reported speech back into exact direct speech: 'Sam asked his colleague whether she had backed up the database before the migration.'",
+    "skill_tested": "Indirect-to-direct speech transformation",
+    "evaluation_criteria": "Backshifts tense ('had backed up' -> 'Did you back up' / 'Have you backed up') and pronouns ('she' -> 'you')."
+  },
+  {
+    "id": "NOVA-124",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Compare the meanings of 'continual' and 'continuous' in technical writing, and give one accurate example sentence for each.",
+    "skill_tested": "Confusable adjective precision",
+    "evaluation_criteria": "Continual = repeated/frequent with interruptions; Continuous = uninterrupted without break."
+  },
+  {
+    "id": "NOVA-125",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Which sentence uses 'fewer' vs 'less' correctly, and why? (A) 'There were less than ten errors in the log.' (B) 'There were fewer than ten errors in the log.'",
+    "skill_tested": "Countable vs uncountable quantifier usage",
+    "evaluation_criteria": "Selects (B) because 'errors' is a plural countable noun."
+  },
+  {
+    "id": "NOVA-126",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Read carefully: 'The city council refused the demonstrators a permit because they feared violence.' Explain who 'they' most plausibly refers to, why syntax alone does not decide it, and how changing ONE word ('feared' -> 'advocated') flips the antecedent.",
+    "skill_tested": "Winograd-schema semantic pronoun resolution",
+    "evaluation_criteria": "Shows 'feared violence' points to city council; changing 'feared' to 'advocated' shifts 'they' to demonstrators via world/pragmatic knowledge."
+  },
+  {
+    "id": "NOVA-127",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Detect the subtle ambiguity or structural garden-path in: 'The complex houses married and single soldiers and their families.' Parse the true grammatical parts of speech.",
+    "skill_tested": "Garden-path sentence syntactic parsing",
+    "evaluation_criteria": "Identifies 'The complex' (noun phrase: housing complex), 'houses' (transitive verb: accommodates), 'married and single soldiers and their families' (direct object)."
+  },
+  {
+    "id": "NOVA-128",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Analyze the scope ambiguity in: 'Every technician inspected a server.' State the two distinct logical readings (using quantifier order) and explain why they yield different implications.",
+    "skill_tested": "Quantifier scope ambiguity (∀∃ vs ∃∀)",
+    "evaluation_criteria": "Distinguishes 'for every tech there exists some server' (possibly different servers) from 'there exists a single server that every tech inspected'."
+  },
+  {
+    "id": "NOVA-129",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Read this legalistic clause: 'The vendor shall not be liable for delays caused by force majeure, provided written notice is given within 48 hours and mitigation efforts are documented.' Under what conditions IS the vendor liable for a force majeure delay?",
+    "skill_tested": "Deontic & conditional exception negation",
+    "evaluation_criteria": "Applies De Morgan's law to the proviso: vendor IS liable if EITHER written notice is not given within 48h OR mitigation efforts are not documented (or delay wasn't force majeure)."
+  },
+  {
+    "id": "NOVA-130",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Compare the pragmatic meaning of: (1) 'It is not impossible that the deadline will slip.' vs (2) 'It is possible that the deadline will slip.' Why might an author choose (1)?",
+    "skill_tested": "Litotes and epistemic hedging pragmatics",
+    "evaluation_criteria": "Explains double-negative litotes softens certainty/hedges further than direct 'possible', signaling reluctance or guarded caution."
+  },
+  {
+    "id": "NOVA-131",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Read this sentence: 'Far from solving the bottleneck, the caching layer doubled tail latency.' What does 'Far from X, Y' mean structurally, and what is the author's evaluation of the caching layer?",
+    "skill_tested": "Contrastive idiomatic framing",
+    "evaluation_criteria": "Explains 'Far from X, Y' means not only did X fail to happen, the opposite/worse outcome Y occurred; caching layer worsened performance."
+  },
+  {
+    "id": "NOVA-132",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Identify the category error or zeugma in: 'She broke his heart and his laptop on the same afternoon.' Explain why it works stylistically yet mixes semantic senses.",
+    "skill_tested": "Polysemy & zeugma analysis",
+    "evaluation_criteria": "Identifies zeugma/syllepsis using 'broke' simultaneously in figurative (emotional) and literal (physical) senses."
+  },
+  {
+    "id": "NOVA-133",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Read: 'While the audit uncovered no evidence of fraud, it also failed to verify several million dollars in petty cash receipts.' Distinguish what this proves from what it leaves open.",
+    "skill_tested": "Epistemic precision in negative evidence",
+    "evaluation_criteria": "Notes absence of evidence of fraud != proof of innocence; missing verification leaves an unresolved audit gap/risk."
+  },
+  {
+    "id": "NOVA-134",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Analyze why the headline 'Kids Make Nutritious Snacks' is amusingly ambiguous, and write two headlines—one for each meaning.",
+    "skill_tested": "Lexical/syntactic headline ambiguity",
+    "evaluation_criteria": "Explains 'make' = prepare vs constitute (be ingredients of), giving clear rewrites for both."
+  },
+  {
+    "id": "NOVA-135",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Read: 'Seldom have so many analysts agreed so quickly on a forecast that later proved so thoroughly wrong.' Rewrite in normal subject-verb order (without negative inversion) while preserving full emphasis.",
+    "skill_tested": "Negative-adverb inversion reversal",
+    "evaluation_criteria": "Restores normal order: 'So many analysts have seldom agreed so quickly on a forecast that later proved so thoroughly wrong.'"
+  },
+  {
+    "id": "NOVA-136",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Explain why this sentence fails parallelism and rewrite it cleanly: 'The onboarding guide covers setting up your badge, how to configure VPN access, and that expense policies must be read.'",
+    "skill_tested": "Parallel structure repair",
+    "evaluation_criteria": "Rewrites all three items into matched gerund phrases (or noun phrases / infinitives)."
+  },
+  {
+    "id": "NOVA-137",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Read: 'If you think our old database is slow, wait until you migrate without indexing.' What implicit claim is the speaker making about migrating without indexing?",
+    "skill_tested": "Implicature and scalar comparison",
+    "evaluation_criteria": "Identifies conversational implicature: migrating without indexing will be MUCH slower than the old database."
+  },
+  {
+    "id": "NOVA-138",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Contrast the literal meaning with the probable pragmatic intent of a manager writing in a code review: 'Interesting choice to re-implement sorting from scratch in an inner loop.'",
+    "skill_tested": "Pragmatic irony / understated critique",
+    "evaluation_criteria": "Recognizes surface praise ('Interesting choice') masks constructive criticism about reinventing standard sorting inside a hot inner loop."
+  },
+  {
+    "id": "NOVA-139",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Read this sentence: 'Before signing, the tenant must have the landlord repair the leak, not the other way around.' Who repairs the leak, and what reversed scenario is being rejected?",
+    "skill_tested": "Causative 'have X do Y' syntax",
+    "evaluation_criteria": "Landlord repairs the leak (arranged by tenant); rejects landlord making the tenant repair it."
+  },
+  {
+    "id": "NOVA-140",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Identify the logical relation expressed by 'unless' in: 'The backup job will not run unless disk free space exceeds 15%.' Express the exact same rule using 'if ... then' without 'unless'.",
+    "skill_tested": "Conditional equivalence ('not A unless B')",
+    "evaluation_criteria": "Translates 'not A unless B' into 'If disk free space does not exceed 15% (<=15%), then the backup job will not run' (or 'If the backup job runs, disk free space exceeded 15%')."
+  },
+  {
+    "id": "NOVA-141",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Parse this sentence with nested center-embedding: 'The report that the intern whom the director hired drafted contained three errors.' Answer two questions: (1) Who hired the intern? (2) What contained three errors?",
+    "skill_tested": "Center-embedded relative clause parsing",
+    "evaluation_criteria": "Maps inner-to-outer pairs: director hired intern; intern drafted report; report contained three errors."
+  },
+  {
+    "id": "NOVA-142",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Read carefully: 'None of the claims in the brochure is unsubstantiated—Wait: I wouldn't say they aren't unproven.' Untangle the quadruple-negative mess in the second clause ('I wouldn't say they aren't unproven') and identify the contradiction between the two halves.",
+    "skill_tested": "Multi-negation untangling & contradiction detection",
+    "evaluation_criteria": "Decodes first half = 'All claims ARE substantiated'; second half 'wouldn't say they aren't unproven' = leans toward 'they might be unproven' (not proven), creating a contradiction."
+  },
+  {
+    "id": "NOVA-143",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Examine the sentence: 'John promised Mary to leave' vs 'John persuaded Mary to leave.' Who leaves in each sentence, and what linguistic principle explains the difference?",
+    "skill_tested": "Subject-control vs object-control verbs",
+    "evaluation_criteria": "John leaves in 'promised'; Mary leaves in 'persuaded' (subject control vs object control)."
+  },
+  {
+    "id": "NOVA-144",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Read this sentence from a policy: 'Employees may only reimburse meals when traveling out of town, and alcoholic beverages are excluded.' A staffer travels out of town, orders a $20 meal and a $10 juice (non-alcoholic), and asks if they can expense the $10 juice. What literal ambiguity exists in the policy wording?",
+    "skill_tested": "Scope/category ambiguity in legal policy text",
+    "evaluation_criteria": "Notes ambiguity over whether non-alcoholic drinks ordered alongside or separately count as part of 'meals' vs strictly solid food."
+  },
+  {
+    "id": "NOVA-145",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "In the sentence 'The witness claimed that the suspect left before midnight, which turned out to be false,' identify two distinct antecedents to which 'which' could refer and explain how each alters the factual verdict.",
+    "skill_tested": "Broad-reference relative clause ambiguity",
+    "evaluation_criteria": "'which' could refer to (1) the claim itself (the witness lied/was wrong, suspect didn't leave before midnight) or (2) the embedded clause 'the suspect left before midnight'—wait: if (2) is false, both say he didn't leave before midnight; vs (1) 'The witness claimed...' being false (maybe the witness never made that claim!)."
+  },
+  {
+    "id": "NOVA-146",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Read this sentence: 'More people have visited Paris than I have.' Why is this a classic comparative illusion (Escher sentence) rather than a coherent English comparison?",
+    "skill_tested": "Comparative illusion (Escher sentence) analysis",
+    "evaluation_criteria": "Explains 'More people...' compares a quantity of people to the speaker's visits (Wait: 'I have' leaves missing comparative cardinality—I am one person, I can't have visited Paris 'more people' times; mismatched count domain)."
+  },
+  {
+    "id": "NOVA-147",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Analyze how replacing 'even' changes the presuppositions in: (1) 'Even Maya solved the puzzle.' vs (2) 'Maya even solved the puzzle.'",
+    "skill_tested": "Focus-sensitive scalar particle 'even'",
+    "evaluation_criteria": "(1) presupposes Maya was the least likely person among people to solve it; (2) presupposes solving the puzzle was an unexpectedly difficult/impressive action among things Maya did."
+  },
+  {
+    "id": "NOVA-148",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Read this excerpt: 'The committee, though divided on budget cuts, unanimously rejected the tax proposal; however, no member endorsed the alternative bill.' Identify every fact that can be deduced about the members' votes on the alternative bill.",
+    "skill_tested": "Careful quantifier boundary ('no member endorsed')",
+    "evaluation_criteria": "Notes none supported/endorsed the alternative bill, which means 0 endorsements, BUT does not distinguish between explicitly voting against it vs abstaining/not voting on it yet."
+  },
+  {
+    "id": "NOVA-149",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Explain the semantic difference between 'I regret to tell you that your application failed' and 'I regret telling you that your application failed.'",
+    "skill_tested": "Factive vs prospective regret complement",
+    "evaluation_criteria": "'regret to tell' = sorry in advance while delivering bad news now; 'regret telling' = remorse afterward for having told you in the past."
+  },
+  {
+    "id": "NOVA-150",
+    "category_number": 3,
+    "category": "LANGUAGE UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Consider this sentence: 'Every linguist who reads this sentence doubts its clarity—except if they realize it's self-referential, in which case wait: does it suffer from liar-like paradox or just self-reference?' Evaluate rigorously.",
+    "skill_tested": "Self-reference vs semantic paradox distinction",
+    "evaluation_criteria": "Explains it is self-referential without true liar paradox because clarity is subjective/empirical (someone can understand it without contradiction), unlike 'This sentence is false'."
+  }
+]

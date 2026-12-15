@@ -1,0 +1,1335 @@
+[
+  {
+    "id": "NOVA-401",
+    "correct_answer": "1) Bank first (3:10–3:30, before 4:00 PM close); 2) Post Office second (3:35–3:50, before 4:30 PM close); 3) Pharmacy (until 7 PM); 4) Grocery (until 9 PM, keeping perishables cold longest).",
+    "explanation": "Sort by Earliest Due Date / closing time first.",
+    "expected_reasoning": "Sort by Earliest Due Date / closing time first.",
+    "common_incorrect_answers": [
+      "Visiting Grocery first before Bank."
+    ],
+    "capability_evaluated": "Deadline-first (EDD) errand ordering",
+    "scoring_rubric": "4=Bank -> Post Office -> Pharmacy -> Grocery with closing-time justification; 3=Bank then Post Office first; 2=Partial order; 1=Misses deadline; 0=Grocery first.",
+    "required_signal_groups": [
+      [
+        "bank.*post office|bank first"
+      ],
+      [
+        "pharmacy.*grocery|grocery last"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "close|deadline|4:00|4:30"
+      ]
+    ],
+    "forbidden_patterns": [
+      "grocery first"
+    ]
+  },
+  {
+    "id": "NOVA-402",
+    "correct_answer": "55 minutes. Start preheating the oven immediately (15 min), and chop vegetables (10 min) plus season chicken (5 min) IN PARALLEL while the oven preheats (10 + 5 = 15 min fits completely inside preheating). Then bake for 40 min: 15 + 40 = 55 minutes total.",
+    "explanation": "Overlap passive oven preheat with active prep (10+5 <= 15), add 40m bake.",
+    "expected_reasoning": "Overlap passive oven preheat with active prep (10+5 <= 15), add 40m bake.",
+    "common_incorrect_answers": [
+      "70 minutes (doing everything sequentially: 15+10+5+40)"
+    ],
+    "capability_evaluated": "Parallelize prep during oven preheat",
+    "scoring_rubric": "4=55 minutes by overlapping prep with preheat; 3=55 minutes; 2=60 minutes; 1=70 minutes sequential; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "55\\s*min"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "parallel|while.*preheat|during.*preheat"
+      ]
+    ],
+    "forbidden_patterns": [
+      "70 min"
+    ]
+  },
+  {
+    "id": "NOVA-403",
+    "correct_answer": "ONLY in the afternoon window 15:00–16:00 (3:00–4:00 PM), which has 60 minutes of overlap (enough for 45 min). The morning overlap is only 10:00–10:30 (30 minutes), which is too short for a 45-minute call.",
+    "explanation": "Intersect all 3 availability lists and filter by duration >= 45 min.",
+    "expected_reasoning": "Intersect all 3 availability lists and filter by duration >= 45 min.",
+    "common_incorrect_answers": [
+      "10:00–10:30 (too short!)",
+      "14:30–15:30"
+    ],
+    "capability_evaluated": "3-way calendar interval intersection",
+    "scoring_rubric": "4=15:00–16:00 ONLY + explicitly rejects 10:00–10:30 (only 30 min); 3=15:00–16:00; 2=Includes 10:00–10:30; 1=Wrong overlap; 0=Says none.",
+    "required_signal_groups": [
+      [
+        "15:00.*16:00|3:00.*4:00|3.*4\\s*pm"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "30\\s*min|too short|10:00.*10:30"
+      ]
+    ],
+    "forbidden_patterns": [
+      "meet at 10:00"
+    ]
+  },
+  {
+    "id": "NOVA-404",
+    "correct_answer": "1) (C) Write & commit code; 2) (A) Run automated tests; 3) (D) Deploy to staging & smoke-test; 4) (E) Deploy to production; 5) (B) Announce launch to users.",
+    "explanation": "Topological sort of build/test/staging/prod/comms pipeline.",
+    "expected_reasoning": "Topological sort of build/test/staging/prod/comms pipeline.",
+    "common_incorrect_answers": [
+      "Announcing launch before deploying to production."
+    ],
+    "capability_evaluated": "Software release dependency ordering",
+    "scoring_rubric": "4=Exact order C -> A -> D -> E -> B; 3=C, A, D, E, B; 2=Swaps A/D; 1=Prod before staging/tests; 0=Announce first.",
+    "required_signal_groups": [
+      [
+        "c.*a.*d.*e.*b|commit.*test.*staging.*prod.*announce"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "depend|order"
+      ]
+    ],
+    "forbidden_patterns": [
+      "announce.*before.*prod"
+    ]
+  },
+  {
+    "id": "NOVA-405",
+    "correct_answer": "Allocate the bulk of time (~1.75–2 hours) to Chapter 1 (highest weight 50% and lowest mastery 20% -> 40% unlearned score!), ~40–45 minutes to Chapter 3 (20% weight, 50% mastered -> 10% gap), and ~15–20 minutes on a quick review of Chapter 2 (already 90% mastered -> only 3% gap).",
+    "explanation": "Rank by Expected Exam Gap = Weight × (1 − Mastery): Ch1(40%) > Ch3(10%) > Ch2(3%).",
+    "expected_reasoning": "Rank by Expected Exam Gap = Weight × (1 − Mastery): Ch1(40%) > Ch3(10%) > Ch2(3%).",
+    "common_incorrect_answers": [
+      "Splitting 1 hour equally per chapter."
+    ],
+    "capability_evaluated": "Marginal-gain study time prioritization",
+    "scoring_rubric": "4=Most time Ch 1, medium Ch 3, least Ch 2 + explains weight × knowledge gap; 3=Ch1 > Ch3 > Ch2; 2=Just Ch 1 first; 1=Equal 1h each; 0=Focuses on Ch 2.",
+    "required_signal_groups": [
+      [
+        "chapter 1.*most|focus.*chapter 1|bulk.*chapter 1"
+      ],
+      [
+        "chapter 2.*least|quick.*chapter 2|minimal.*chapter 2"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "weight|50%|gap|already know"
+      ]
+    ],
+    "forbidden_patterns": [
+      "1 hour each|equal time|focus most on chapter 2"
+    ]
+  },
+  {
+    "id": "NOVA-406",
+    "correct_answer": "16:40 (4:40 PM). (14:25 + 1h 50m = 16:15 arrival; 16:15 + 25 min walk = 16:40.)",
+    "explanation": "Add base-60 minutes sequentially.",
+    "expected_reasoning": "Add base-60 minutes sequentially.",
+    "common_incorrect_answers": [
+      "16:00",
+      "17:00"
+    ],
+    "capability_evaluated": "Forward schedule addition across hour boundary",
+    "scoring_rubric": "4=16:40 (4:40 PM) with 16:15 arrival; 3=16:40; 2=16:15 forgetting walk; 1=Wrong minute wrap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "16:40|4:40\\s*pm"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "16:15|4:15"
+      ]
+    ],
+    "forbidden_patterns": [
+      "16:15 is the earliest"
+    ]
+  },
+  {
+    "id": "NOVA-407",
+    "correct_answer": "140 minutes (2 hours 20 minutes). Wash Load 1 (0–40), then Load 1 dries (40–90) WHILE Load 2 washes in parallel (40–80). Load 2 waits until 90 for the dryer and dries from 90–140. Total = 140 minutes (vs 180 min unpipelined).",
+    "explanation": "Pipeline Load 2 wash during Load 1 dry (Johnson's 2-machine flow shop).",
+    "expected_reasoning": "Pipeline Load 2 wash during Load 1 dry (Johnson's 2-machine flow shop).",
+    "common_incorrect_answers": [
+      "180 minutes (unpipelined)",
+      "130 minutes (overlapping dryer)"
+    ],
+    "capability_evaluated": "2-machine flow-shop pipelining",
+    "scoring_rubric": "4=140 min (2h 20m) with Load 2 wash overlapped; 3=140 min; 2=130 min (impossible dryer overlap); 1=180 min; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "140\\s*min|2 hour.*20"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "parallel|while.*dr|40.*90|overlap"
+      ]
+    ],
+    "forbidden_patterns": [
+      "180 min|130 min"
+    ]
+  },
+  {
+    "id": "NOVA-408",
+    "correct_answer": "1) Secure a covered tent or indoor fallback venue in case of rain/high wind; 2) Define a clear go/no-go decision deadline (e.g., 24–48 hours prior) and communicate it to guests and vendors; 3) Confirm weatherproof audio/power protection and delivery buffer times with vendors.",
+    "explanation": "Address primary weather hazard, decision governance, and vendor/guest logistics.",
+    "expected_reasoning": "Address primary weather hazard, decision governance, and vendor/guest logistics.",
+    "common_incorrect_answers": [
+      "Just hoping for good weather."
+    ],
+    "capability_evaluated": "Basic event risk planning",
+    "scoring_rubric": "4=3 concrete actionable contingency steps (venue/tent, cutoff time, vendors/guests); 3=2-3 good steps; 2=1 step; 1=Vague; 0=None.",
+    "required_signal_groups": [
+      [
+        "tent|indoor|venue|shelter|rain"
+      ],
+      [
+        "vendor|audio|power|guest|deadline|cutoff|communicat"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "plan|backup"
+      ]
+    ],
+    "forbidden_patterns": [
+      "hope for good weather"
+    ]
+  },
+  {
+    "id": "NOVA-409",
+    "correct_answer": "Shortest to longest: 10, 20, 30, 40, 50 minutes (Shortest Job First / SPT rule). This yields completion times 10, 30, 60, 100, 150 (average 70 minutes), whereas running longest-first yields 50, 90, 120, 140, 150 (average 110 minutes).",
+    "explanation": "Apply SPT optimality theorem for single-machine average completion time.",
+    "expected_reasoning": "Apply SPT optimality theorem for single-machine average completion time.",
+    "common_incorrect_answers": [
+      "Longest first (50, 40, 30, 20, 10)."
+    ],
+    "capability_evaluated": "Shortest Processing Time (SPT) first rule",
+    "scoring_rubric": "4=Shortest-first (10,20,30,40,50) + explains SPT minimizes waiting/avg time; 3=10,20,30,40,50; 2=Vague; 1=Order unclear; 0=Longest first.",
+    "required_signal_groups": [
+      [
+        "10.*20.*30.*40.*50|shortest.*first|sjf|spt"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "wait|average|completion"
+      ]
+    ],
+    "forbidden_patterns": [
+      "50.*40.*30.*20.*10.*minimiz"
+    ]
+  },
+  {
+    "id": "NOVA-410",
+    "correct_answer": "5:00 AM on Tuesday (same calendar day!). Convert departure to UTC: 10:00 AM (UTC+9) − 9h = 01:00 UTC Tuesday. Add 11-hour flight = 12:00 UTC Tuesday. Convert to San Francisco (UTC−7): 12:00 − 7h = 05:00 AM Tuesday.",
+    "explanation": "Convert departure -> UTC, add duration, convert UTC -> destination local.",
+    "expected_reasoning": "Convert departure -> UTC, add duration, convert UTC -> destination local.",
+    "common_incorrect_answers": [
+      "9:00 PM Tuesday (adding 11h without timezone shift)",
+      "Wednesday"
+    ],
+    "capability_evaluated": "Time-zone flight arrival scheduling",
+    "scoring_rubric": "4=5:00 AM Tuesday with UTC conversion; 3=5:00 AM Tuesday; 2=Right clock time wrong day; 1=Wrong timezone offset; 0=9:00 PM.",
+    "required_signal_groups": [
+      [
+        "5:00\\s*am|05:00"
+      ],
+      [
+        "tuesday"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "utc|16 hour|12:00"
+      ]
+    ],
+    "forbidden_patterns": [
+      "9:00 pm|wednesday"
+    ]
+  },
+  {
+    "id": "NOVA-411",
+    "correct_answer": "IMPOSSIBLE—NO schedule can finish all 4 jobs with zero lateness! Notice total required processing time is 3 + 2 + 4 + 2 = 11 hours on a single machine, whereas the latest deadline among all jobs is only hour 9 (even if ordered ideally, at least 2 hours of lateness are mathematically unavoidable!).",
+    "explanation": "Check total duration sum (11h) vs max deadline (9h) BEFORE attempting EDF!",
+    "expected_reasoning": "Check total duration sum (11h) vs max deadline (9h) BEFORE attempting EDF!",
+    "common_incorrect_answers": [
+      "Proposing J2 -> J1 -> J4 -> J3 and claiming 0 lateness."
+    ],
+    "capability_evaluated": "Earliest Deadline First (EDF) scheduling",
+    "scoring_rubric": "4=Proves IMPOSSIBLE because total work (11h) > max deadline (9h); 3=Says impossible with sum 11 > 9; 2=Discovers lateness during EDF without stating impossible; 1=Claims valid schedule; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "impossible|cannot|no schedule|inevitab|at least 2 hour.*late"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "11\\s*hour|3\\s*\\+\\s*2\\s*\\+\\s*4\\s*\\+\\s*2|sum.*exceed"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero lateness achieved"
+    ]
+  },
+  {
+    "id": "NOVA-412",
+    "correct_answer": "Schedule: J2 -> J1 -> J4 -> J3 (Earliest Deadline First). Completion times: J2 finishes at 2h (<= 4h); J1 finishes at 5h (<= 5h); J4 finishes at 7h (<= 10h); J3 finishes at 11h (<= 11h). Zero lateness!",
+    "explanation": "Apply EDF and verify C_i <= d_i for all i.",
+    "expected_reasoning": "Apply EDF and verify C_i <= d_i for all i.",
+    "common_incorrect_answers": [
+      "Running J3 before J4 (puts J4 at 11 > 10)"
+    ],
+    "capability_evaluated": "Feasible EDF verification",
+    "scoring_rubric": "4=J2 -> J1 -> J4 -> J3 with completion times 2, 5, 7, 11; 3=J2->J1->J4->J3 (or J1->J2->J4->J3 wait: J1 first puts J1=3<=5, J2=5>4 FAIL! So J2 MUST be first!); 2=Wrong order; 1=Late; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "j2.*j1.*j4.*j3"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2.*5.*7.*11|edf|deadline"
+      ]
+    ],
+    "forbidden_patterns": [
+      "j1.*j2.*j4.*j3|j3.*j4"
+    ]
+  },
+  {
+    "id": "NOVA-413",
+    "correct_answer": "9 hours. Total work is 6 + 5 + 4 + 3 = 18 hours, so the theoretical minimum for 2 developers is 9 hours—which is achievable by assigning T1 (6h) + T4 (3h) = 9h to one developer and T2 (5h) + T3 (4h) = 9h to the other.",
+    "explanation": "Compare total/2 = 9h against exact subset partition {6,3} vs {5,4}.",
+    "expected_reasoning": "Compare total/2 = 9h against exact subset partition {6,3} vs {5,4}.",
+    "common_incorrect_answers": [
+      "10 hours (greedy LPT assigns 6, 5 -> 5+4=9? Wait greedy LPT: A gets 6, B gets 5, then B gets 4 (9h), then A gets 3 (9h)—actually LPT gets 9h too! Some people guess 11h)."
+    ],
+    "capability_evaluated": "2-machine makespan partitioning",
+    "scoring_rubric": "4=9 hours with {6,3} and {5,4} assignment; 3=9 hours; 2=10 or 11 hours; 1=18 hours; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b9\\s*hour"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "6.*3|5.*4|18"
+      ]
+    ],
+    "forbidden_patterns": [
+      "minimum is 10|minimum is 11|18 hours"
+    ]
+  },
+  {
+    "id": "NOVA-414",
+    "correct_answer": "Wait: let's check both possibilities—the points (0,0), (0,3), (4,3), (4,0) form a 3×4 rectangle, and (2,0) lies right on the edge between (0,0) and (4,0)? Actually let's check what prompt asks! Wait—in the prompt above, stops were P1(3,0), P2(3,4), P3(0,4), P4(6,0)!! Let's compute exact Euclidean distances for THOSE 4 stops D(0,0), P1(3,0), P2(3,4), P3(0,4), P4(6,0)! Let's calculate carefully:\nD(0,0)->P3(0,4)=4; P3(0,4)->P2(3,4)=3; P2(3,4)->P4(6,0)=sqrt(9+16)=5!; P4(6,0)->P1(3,0)=3; P1(3,0)->D(0,0)=3! Total = 4+3+5+3+3 = 18 km! Wait: what about D->P1(3)->P4(3)->P2(5)->P3(3)->D(4) = 18 km (same cycle reversed)! Any other cycle: D->P1(3)->P2(4)->P3(3)->P4(sqrt(36+16)=7.21)->D(6) = 23.21 km. So 18 km is the EXACT optimal TSP tour!!",
+    "explanation": "18 km (exact optimal Euclidean tour: D(0,0) -> P1(3,0) -> P4(6,0) -> P2(3,4) -> P3(0,4) -> D(0,0), or reversed). Segment lengths: 3 + 3 + sqrt((6−3)² + (0−4)²) [= 5] + 3 + 4 = 18 km.",
+    "expected_reasoning": "Solve 5-node Euclidean TSP using 3-4-5 diagonal P2<->P4.",
+    "common_incorrect_answers": [
+      "23.2 km (going D->P1->P2->P3->P4->D)"
+    ],
+    "capability_evaluated": "Geometric tour planning",
+    "scoring_rubric": "4=18 km with D-P1-P4-P2-P3-D (and 3-4-5 = 5 diagonal); 3=18 km; 2=Suboptimal >18 km tour; 1=Wrong distance; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b18\\s*km|\\b18\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "p4.*p2|p2.*p4|\\b5\\b"
+      ]
+    ],
+    "forbidden_patterns": [
+      "optimal.*23"
+    ]
+  },
+  {
+    "id": "NOVA-415",
+    "correct_answer": "Plan A fails the 5-minute downtime limit because dumping, transferring, and restoring 500 GB of data while writes are stopped takes hours, not < 5 minutes. Plan B satisfies the constraint by streaming the bulk load and ongoing changes (CDC/replication) while the old DB stays online, reducing the final write-pause and cutover to seconds or a couple of minutes.",
+    "explanation": "Compare offline O(size) outage vs online sync + O(delta) cutover.",
+    "expected_reasoning": "Compare offline O(size) outage vs online sync + O(delta) cutover.",
+    "common_incorrect_answers": [
+      "Saying Plan A is safer and meets < 5 min downtime."
+    ],
+    "capability_evaluated": "Zero/low-downtime migration architecture planning",
+    "scoring_rubric": "4=Plan B + explains Plan A's 500 GB dump/restore takes hours > 5 min while CDC cutover takes seconds/minutes; 3=Plan B + reason; 2=Picks B vaguely; 1=Confused; 0=Picks Plan A.",
+    "required_signal_groups": [
+      [
+        "plan b"
+      ],
+      [
+        "hours|too long|500\\s*gb.*5\\s*min|exceed.*5|replication|cdc|online"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "downtime|cutover"
+      ]
+    ],
+    "forbidden_patterns": [
+      "plan a meets.*5 min|choose plan a"
+    ]
+  },
+  {
+    "id": "NOVA-416",
+    "correct_answer": "3 classrooms. At 10:15 AM, L1, L2, and L3 are all running simultaneously, so at least 3 rooms are required. Three rooms suffice cleanly: • Room 1: L1 (9:00–10:30), L4 (10:30–12:00) • Room 2: L2 (9:30–11:00), L5 (11:00–12:30) • Room 3: L3 (10:00–11:30), L6 (11:30–13:00).",
+    "explanation": "Find max concurrent clique size (3 at 10:15) and greedily assign by earliest start.",
+    "expected_reasoning": "Find max concurrent clique size (3 at 10:15) and greedily assign by earliest start.",
+    "common_incorrect_answers": [
+      "4 classrooms",
+      "2 classrooms",
+      "6 classrooms"
+    ],
+    "capability_evaluated": "Interval partitioning / graph coloring",
+    "scoring_rubric": "4=3 classrooms + valid non-overlapping room assignment; 3=3 classrooms; 2=4 classrooms; 1=2 or 6 classrooms; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b3\\s*(classroom|room)"
+      ],
+      [
+        "l1.*l4|l2.*l5|l3.*l6"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "overlap|10:15|simultaneous"
+      ]
+    ],
+    "forbidden_patterns": [
+      "minimum.*4|minimum.*2|6 room"
+    ]
+  },
+  {
+    "id": "NOVA-417",
+    "correct_answer": "Remaining discretionary slack is $500 ($10,000 − [$4,000 + $3,000 + $1,000 + $500 + $1,000 reserve] = $500). If Venue costs $4,800 (+$800 above minimum), it exceeds the $500 slack by $300—so you cannot both keep all other minimums AND the full $1,000 reserve without reducing the reserve to $700, negotiating Venue down, or raising total budget.",
+    "explanation": "Sum committed baselines + reserve (9500), subtract from 10000 (500 slack), test +800 shock.",
+    "expected_reasoning": "Sum committed baselines + reserve (9500), subtract from 10000 (500 slack), test +800 shock.",
+    "common_incorrect_answers": [
+      "$1,500 slack (forgetting reserve)",
+      "Saying $4,800 fits within $500 slack."
+    ],
+    "capability_evaluated": "Budget constraint slack & sensitivity analysis",
+    "scoring_rubric": "4=$500 slack + $4,800 creates $300 shortfall vs reserve/other minimums; 3=$500 slack + $300 shortfall; 2=Gets $500 slack only; 1=$1,500 forgetting reserve; 0=Says $4,800 easily fits.",
+    "required_signal_groups": [
+      [
+        "\\$?500\\b"
+      ],
+      [
+        "300|shortfall|exceed|dip.*reserve|700"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "9,?500"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\$?1,?500 slack"
+    ]
+  },
+  {
+    "id": "NOVA-418",
+    "correct_answer": "NO full 1-hour window fits strictly inside 08:00–19:00 for all three! Converting to UTC: • UTC−5 (08:00–19:00) = 13:00–24:00 UTC • London UTC+0 (08:00–19:00) = 08:00–19:00 UTC • Bengaluru UTC+5:30 (08:00–19:00) = 02:30–13:30 UTC. The triple overlap is ONLY 30 minutes: 13:00–13:30 UTC (08:00–08:30 NY, 13:00–13:30 London, 18:30–19:00 Bengaluru). Achieving a full 1-hour meeting requires extending slightly (e.g., NY starting at 07:30 or Bengaluru staying until 19:30).",
+    "explanation": "Convert all three local [08:00,19:00] ranges to UTC and intersect -> [13:00,13:30] UTC (only 30 min!).",
+    "expected_reasoning": "Convert all three local [08:00,19:00] ranges to UTC and intersect -> [13:00,13:30] UTC (only 30 min!).",
+    "common_incorrect_answers": [
+      "Claiming 14:00–15:00 UTC works (that's 19:30–20:30 in Bengaluru!)."
+    ],
+    "capability_evaluated": "3-timezone scheduling overlap",
+    "scoring_rubric": "4=Proves only 30 min (13:00–13:30 UTC) exists -> 1h requires stretching 30m in NY/Bengaluru; 3=Identifies 13:00–13:30 UTC / impossible 1h; 2=Proposes 13:00–14:00 noting 19:30 end; 1=Misses UTC+5:30 half hour; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "13:00.*13:30|30\\s*min|no.*1-hour|no full hour|impossible|extend|19:30|07:30"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "13:00|5:30|18:30"
+      ]
+    ],
+    "forbidden_patterns": [
+      "14:00.*15:00 utc works inside 08:00"
+    ]
+  },
+  {
+    "id": "NOVA-419",
+    "correct_answer": "1) Descope non-critical features (MVP): defer nice-to-have items to v1.1 (trade-off: reduced initial feature set); 2) Fast-track parallel work: overlap Milestone 3 & 4 tasks that were planned sequentially (trade-off: higher rework/integration bug risk); 3) Crash critical-path tasks: reallocate top engineers or automate/buy off-the-shelf components instead of building custom (trade-off: higher budget/onboarding overhead, watching Brooks's Law).",
+    "explanation": "Apply scope/schedule/resource trade-off levers with explicit downsides.",
+    "expected_reasoning": "Apply scope/schedule/resource trade-off levers with explicit downsides.",
+    "common_incorrect_answers": [
+      "Saying 'just tell the team to work twice as fast with zero downsides.'"
+    ],
+    "capability_evaluated": "Iron-triangle project recovery planning",
+    "scoring_rubric": "4=3 concrete levers (scope/fast-track/crash) + explicit trade-off for each; 3=3 levers + trade-offs; 2=Levers without trade-offs; 1=1 lever; 0=Unrealistic command.",
+    "required_signal_groups": [
+      [
+        "scope|mvp|defer|cut feature"
+      ],
+      [
+        "parallel|overlap|fast[- ]track|rework"
+      ],
+      [
+        "resource|crash|outsource|off[- ]the[- ]shelf|cost|brooks"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "trade-?off|risk"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero downsides"
+    ]
+  },
+  {
+    "id": "NOVA-420",
+    "correct_answer": "Actually, check all feasible subsets under 10 kg: • {B, C}: weight = 10 kg, value = 28 + 28 = 56. • {A, D}: weight = 10 kg, value = 30 + 18 = 48. • {B, D} or {C, D}: weight = 9 kg, value = 46. Here BOTH the greedy value-per-kg choice and the true 0-1 knapsack optimum select {B, C} for a maximum value of 56!",
+    "explanation": "Evaluate all subsets <= 10 kg truthfully without assuming greedy always fails.",
+    "expected_reasoning": "Evaluate all subsets <= 10 kg truthfully without assuming greedy always fails.",
+    "common_incorrect_answers": [
+      "Falsely claiming {A, D} = 48 beats {B, C} = 56."
+    ],
+    "capability_evaluated": "0-1 Knapsack vs greedy trap",
+    "scoring_rubric": "4=Computes {B,C}=56 vs {A,D}=48 and correctly concludes greedy equals optimal (56); 3=Finds {B,C}=56 optimal; 2=Picks A+D; 1=Exceeds 10 kg; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "56"
+      ],
+      [
+        "b.*c|b and c"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "48|optimal|same"
+      ]
+    ],
+    "forbidden_patterns": [
+      "a and d is optimal|48 beats 56"
+    ]
+  },
+  {
+    "id": "NOVA-421",
+    "correct_answer": "Run unit tests (1 min) first on every push/PR for rapid fail-fast feedback; if they pass, run integration tests (10 min) as the PR merge gate (ideally sharded/parallelized); run the full 25-minute end-to-end UI suite on merge-to-main, release candidates, and nightly builds (plus targeted smoke E2E on critical PRs).",
+    "explanation": "Sequence fast/cheap checks before slow/expensive checks; separate PR vs nightly cadence.",
+    "expected_reasoning": "Sequence fast/cheap checks before slow/expensive checks; separate PR vs nightly cadence.",
+    "common_incorrect_answers": [
+      "Running 25-min E2E tests sequentially before 1-min unit tests on every keystroke."
+    ],
+    "capability_evaluated": "CI/CD test pyramid scheduling",
+    "scoring_rubric": "4=Unit first (1m fail-fast) -> integration (10m) on PR -> full E2E (25m) on main/nightly; 3=Clear tiered PR vs nightly split; 2=Vague; 1=Runs all 36m serially every push; 0=E2E first.",
+    "required_signal_groups": [
+      [
+        "unit.*first|1[- ]min.*first|fail[- ]fast"
+      ],
+      [
+        "nightly|merge|release|e2e.*later|critical"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "integration|pr"
+      ]
+    ],
+    "forbidden_patterns": [
+      "run e2e tests before unit"
+    ]
+  },
+  {
+    "id": "NOVA-422",
+    "correct_answer": "9 scans total (3 per machine). On one machine starting at 08:00: Scan 1 (08:00–09:00), clean (09:00–09:15); Scan 2 (09:15–10:15), clean (10:15–10:30); Scan 3 (10:30–11:30). Only 30 minutes remain before 12:00, not enough for a 4th 1-hour scan. Across 3 machines: 3 × 3 = 9 scans.",
+    "explanation": "Simulate slot + 15m turnaround within 240 min -> 3 slots/machine × 3 = 9.",
+    "expected_reasoning": "Simulate slot + 15m turnaround within 240 min -> 3 slots/machine × 3 = 9.",
+    "common_incorrect_answers": [
+      "12 scans (ignoring 15-min cleaning)",
+      "6 scans"
+    ],
+    "capability_evaluated": "Turnaround-buffer capacity planning",
+    "scoring_rubric": "4=9 scans with 08:00, 09:15, 10:30 start times; 3=9 scans; 2=Gets 3 per machine without multiplying by 3; 1=12 ignoring clean; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b9\\s*scan|\\b9\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "10:30|11:30|3 per machine"
+      ]
+    ],
+    "forbidden_patterns": [
+      "12 scans|6 scans"
+    ]
+  },
+  {
+    "id": "NOVA-423",
+    "correct_answer": "Minimum total completion time is 180 minutes using Shortest Processing Time first across the 3 docks: • Dock 1: T5 (10m -> finishes at 10), then T4 (40m -> finishes at 50) • Dock 2: T3 (20m -> finishes at 20), then T2 (50m -> finishes at 70) • Dock 3: T1 (30m -> finishes at 30). Sum = 10 + 20 + 30 + 50 + 70 = 180 minutes.",
+    "explanation": "Schedule shortest tasks first into earliest-available docks (10,20,30 then +40, +50 -> 180).",
+    "expected_reasoning": "Schedule shortest tasks first into earliest-available docks (10,20,30 then +40, +50 -> 180).",
+    "common_incorrect_answers": [
+      "Assigning longest trucks first (gives 220 min)"
+    ],
+    "capability_evaluated": "Multi-machine SPT sum-of-completion-times",
+    "scoring_rubric": "4=180 minutes + valid SPT 3-dock assignment; 3=180 minutes; 2=Minimizes makespan (50m) instead -> 220m sum; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "180\\s*min|\\b180\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "50.*70|shortest|t5.*t3.*t1"
+      ]
+    ],
+    "forbidden_patterns": [
+      "minimum.*220"
+    ]
+  },
+  {
+    "id": "NOVA-424",
+    "correct_answer": "NO single charger satisfies all constraints! With a 350 km range and >= 40 km safety buffer, each leg cannot exceed 350 − 40 = 310 km (so a 1-stop trip can cover at most 310 + 310 = 620 km, requiring the stop between 290 km and 310 km!). • 200 km leaves a 400 km second leg (> 350 km!). • 320 km makes the first leg 320 km (leaving only a 30 km buffer < 40 km!). • 480 km exceeds total range. Thus, if >= 40 km buffer is strictly enforced, you must make TWO stops (200 km and 480 km: legs 200, 280, 120 km).",
+    "explanation": "Compute safe leg limit 310 km, check feasible interval [600-310, 310] = [290, 310], note 320 misses by 10 km.",
+    "expected_reasoning": "Compute safe leg limit 310 km, check feasible interval [600-310, 310] = [290, 310], note 320 misses by 10 km.",
+    "common_incorrect_answers": [
+      "Saying 320 km easily meets the 40 km buffer."
+    ],
+    "capability_evaluated": "Range-constrained single-stop refueling",
+    "scoring_rubric": "4=Proves NO single charger meets >=40 km buffer (needs [290,310]; 320 leaves 30km) -> recommends 200+480; 3=Identifies 320 fails 40km buffer & explains 2 stops; 2=Picks 320 forgetting buffer; 1=Picks 200; 0=Picks 480.",
+    "required_signal_groups": [
+      [
+        "no single|none|impossible.*one|two stops|200.*480"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "310|30\\s*km|buffer"
+      ]
+    ],
+    "forbidden_patterns": [
+      "320 km meets the 40 km buffer"
+    ]
+  },
+  {
+    "id": "NOVA-425",
+    "correct_answer": "Putting the urgent 20-min patient LAST saves 20 minutes of total cumulative waiting (150 min vs. 170 min total wait, or 5 min shorter wait per routine patient). However, clinical triage rightly overrides pure wait-time minimization because delay costs are asymmetric: 20–60 minutes of extra delay can cause severe medical harm to an urgent patient, whereas 5 extra minutes is negligible to routine visits.",
+    "explanation": "Compute SPT vs LPT wait difference (20 min) and justify priority weighting by asymmetric harm.",
+    "expected_reasoning": "Compute SPT vs LPT wait difference (20 min) and justify priority weighting by asymmetric harm.",
+    "common_incorrect_answers": [
+      "Saying wait-time math proves urgent patients should wait last."
+    ],
+    "capability_evaluated": "Wait-time math vs priority triage ethics",
+    "scoring_rubric": "4=Saves 20 min total wait (150 vs 170) + clinical harm asymmetry justifies urgent first; 3=20 min saved + harm triage; 2=Triage only without math; 1=Wrong math; 0=Says keep urgent waiting.",
+    "required_signal_groups": [
+      [
+        "20\\s*min|150.*170"
+      ],
+      [
+        "harm|risk|asymmetr|triage|severity|urgent"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "wait"
+      ]
+    ],
+    "forbidden_patterns": [
+      "urgent patients should wait last"
+    ]
+  },
+  {
+    "id": "NOVA-426",
+    "correct_answer": "(1) Critical path: B -> D -> F. (2) Minimum project duration: 12 days (B=4 + D=5 + F=3 = 12). (3) Slack of task C: 2 days. (The A -> C -> E -> F chain takes 2 + 3 + 2 + 3 = 10 days before F? Wait: F starts at day 9 after D finishes, and C->E finishes at day 2+3+2 = 7, leaving 9 − 7 = 2 days of float before delaying F!)",
+    "explanation": "Run forward and backward pass on DAG to get duration 12, path B-D-F, slack(C)=2.",
+    "expected_reasoning": "Run forward and backward pass on DAG to get duration 12, path B-D-F, slack(C)=2.",
+    "common_incorrect_answers": [
+      "Slack of C = 0",
+      "Duration = 19 days"
+    ],
+    "capability_evaluated": "CPM slack/float calculation",
+    "scoring_rubric": "4=Critical path B->D->F, duration 12d, slack(C)=2d; 3=All 3 right; 2=Gets path & 12d without slack(C)=2; 1=Duration 19d; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "b\\s*->\\s*d\\s*->\\s*f|b,?\\s*d,?\\s*f"
+      ],
+      [
+        "12\\s*day"
+      ],
+      [
+        "slack.*2|float.*2|2\\s*days"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "10|7.*9"
+      ]
+    ],
+    "forbidden_patterns": [
+      "duration.*19|slack.*0\\b"
+    ]
+  },
+  {
+    "id": "NOVA-427",
+    "correct_answer": "All three reduce the project from 12 days to 10 days (a 2-day gain)—because secondary paths A->D->F and A->C->E->F both have length 10 days (2 days of slack). However, cutting F is uniquely best if further optimization is planned: F sits on EVERY path, so cutting F drops A->D->F and A->C->E->F to 8 days as well, whereas cutting B or D hits the 10-day ceiling of A->D->F / A->C->E->F.",
+    "explanation": "Check all 3 paths (12, 10, 10) under −2d crashing of B, D, F accurately!",
+    "expected_reasoning": "Check all 3 paths (12, 10, 10) under −2d crashing of B, D, F accurately!",
+    "common_incorrect_answers": [
+      "Claiming cutting D only saves 1 day (actually saves 2 days, hitting 10)."
+    ],
+    "capability_evaluated": "Critical-path crashing secondary bottleneck",
+    "scoring_rubric": "4=Notes all 3 reach 10 days (-2d), AND F is strictly strongest because it shortens all paths (A-D-F & A-C-E-F to 8d); 3=Notes F shortens all paths or all 3 give 10d; 2=Picks F without checking B/D values; 1=Wrong arithmetic; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "10\\s*day"
+      ],
+      [
+        "\\bf\\b"
+      ],
+      [
+        "all path|secondary|10|tie"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "a->c->e->f|a->d->f"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only saves 1 day"
+    ]
+  },
+  {
+    "id": "NOVA-428",
+    "correct_answer": "Maximum meetings on Tuesday = 3. Valid schedule example: (Mon=3, Tue=3, Wed=1, Thu=2, Fri=3). Check: 3 + 3 + 1 + 2 + 3 = 12; max/day <= 3; Wed <= 1; Mon = Fri (3 = 3); Tue (3) > Thu (2).",
+    "explanation": "Test upper bound Tue=3, assign Mon=Fri=3, Wed=1, Thu=2 -> sum=12.",
+    "expected_reasoning": "Test upper bound Tue=3, assign Mon=Fri=3, Wed=1, Thu=2 -> sum=12.",
+    "common_incorrect_answers": [
+      "Max Tuesday = 2",
+      "Max Tuesday = 4 (violating max 3/day)"
+    ],
+    "capability_evaluated": "Integer scheduling under linear & cap constraints",
+    "scoring_rubric": "4=Tue=3 + valid 5-tuple summing to 12; 3=Tue=3; 2=Valid schedule with Tue=2; 1=Violates constraint; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "tue.*3|maximum.*3"
+      ],
+      [
+        "3.*3.*1.*2.*3|mon.*3.*fri.*3"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "12|sum"
+      ]
+    ],
+    "forbidden_patterns": [
+      "maximum.*4|maximum.*2"
+    ]
+  },
+  {
+    "id": "NOVA-429",
+    "correct_answer": "O3 -> O1 -> O2 -> O4 (or O3 -> O1 -> O4 -> O2), giving minimum total cost $1,060. By Smith's rule (Weighted Shortest Processing Time), sort by highest penalty-per-hour-of-duration ratio w_i / t_i: O3 = 40/1 = 40, O1 = 50/2 = 25, O2 = 60/4 = 15, O4 = 45/3 = 15. (O2 and O4 tie at 15, both yielding $1,060.)",
+    "explanation": "Compute w_i/t_i ratios (40, 25, 15, 15) and verify minimum total cost $1,060.",
+    "expected_reasoning": "Compute w_i/t_i ratios (40, 25, 15, 15) and verify minimum total cost $1,060.",
+    "common_incorrect_answers": [
+      "Sorting by highest w_i alone (O2 first: $60/h)."
+    ],
+    "capability_evaluated": "Smith's weighted shortest processing time (WSPT) rule",
+    "scoring_rubric": "4=O3->O1->{O2,O4} + w/t ratios (40,25,15,15) + $1,060; 3=Correct order O3,O1 then O2/O4; 2=Gets O3 first; 1=Sorts by w_i alone (O2 first); 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "o3.*o1.*(o2.*o4|o4.*o2)"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "40|25|15|1,?060|smith|ratio"
+      ]
+    ],
+    "forbidden_patterns": [
+      "o2 first|start with o2"
+    ]
+  },
+  {
+    "id": "NOVA-430",
+    "correct_answer": "Unique schedule: • 9:00: Speaker S3 + Moderator M2 • 9:30: Speaker S2 + Moderator M3 • 10:00: Speaker S1 + Moderator M1. (S3 immediately before S2 cannot be 9:30–10:00 or S1 would be forced into 9:00; hence S3=9:00, S2=9:30, S1=10:00. M1 takes 10:00; M2 refuses S2 at 9:30, forcing M2=9:00 and M3=9:30.)",
+    "explanation": "Anchor S3-S2 block away from S1!=9:00, then assign M1=10:00 and M2!=S2.",
+    "expected_reasoning": "Anchor S3-S2 block away from S1!=9:00, then assign M1=10:00 and M2!=S2.",
+    "common_incorrect_answers": [
+      "Putting S3 at 9:30 and S2 at 10:00."
+    ],
+    "capability_evaluated": "Coupled multi-resource scheduling",
+    "scoring_rubric": "4=Exact 9:00(S3,M2), 9:30(S2,M3), 10:00(S1,M1) with reasoning; 3=All 3 slots right; 2=Speakers right mods swapped; 1=Violates S1!=9:00; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "9:00.*s3.*m2|s3.*m2.*9:00"
+      ],
+      [
+        "9:30.*s2.*m3|s2.*m3.*9:30"
+      ],
+      [
+        "10:00.*s1.*m1|s1.*m1.*10:00"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "s1.*9:00|m2.*s2"
+      ]
+    ],
+    "forbidden_patterns": [
+      "9:00.*s1"
+    ]
+  },
+  {
+    "id": "NOVA-431",
+    "correct_answer": "Just 2 battery packs (with no cache drops needed!). Since the rover has 100 km range on its installed battery AND can carry 1 spare 100 km battery in cargo, it leaves Base with 200 km of total range—driving straight to km 150, swapping in the spare at km 100, and arriving with 50 km of spare charge to spare (1.5 packs actually drained; 2 packs taken from Base).",
+    "explanation": "Compute total carried range (2×100 = 200 km >= 150 km) -> 2 packs direct.",
+    "expected_reasoning": "Compute total carried range (2×100 = 200 km >= 150 km) -> 2 packs direct.",
+    "common_incorrect_answers": [
+      "Claiming 3 or 4 packs with complex round-trips to reach only km 150."
+    ],
+    "capability_evaluated": "Desert-crossing fuel-cache planning",
+    "scoring_rubric": "4=2 battery packs directly (200 km >= 150 km, 50 km left); 3=2 packs; 2=Overcomplicates with drops >2 packs; 1=Says impossible; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b2\\s*(battery|batteries|pack)"
+      ],
+      [
+        "200\\s*km|50\\s*km"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "150"
+      ]
+    ],
+    "forbidden_patterns": [
+      "impossible|requires 3|requires 4"
+    ]
+  },
+  {
+    "id": "NOVA-432",
+    "correct_answer": "Priority order: 1) (B) Network-isolate affected hosts immediately (keeping power on for volatile memory) to halt lateral encryption spread BEFORE anything else; 2) (E) Capture volatile logs/forensics and identify entry vector so reimaged hosts don't get immediately re-infected; 3) (C) Verify clean offline backup integrity; 4) (A) Wipe & restore from verified backups; 5) (D) Notify stakeholders/regulators (note: initial legal triage may start in parallel once confirmed). Containment (B) comes before forensics/recovery because every extra minute online risks encrypting shared servers and backups.",
+    "explanation": "Apply NIST IR lifecycle: Contain (B) -> Investigate/Scope (E) -> Verify Clean State (C) -> Eradicate/Recover (A) -> Formal Comms (D).",
+    "expected_reasoning": "Apply NIST IR lifecycle: Contain (B) -> Investigate/Scope (E) -> Verify Clean State (C) -> Eradicate/Recover (A) -> Formal Comms (D).",
+    "common_incorrect_answers": [
+      "Wiping machines immediately (A first) before isolating or checking backups."
+    ],
+    "capability_evaluated": "Incident-response containment prioritization",
+    "scoring_rubric": "4=B first (stop lateral spread) -> E & C before A (avoid reinfection/data loss) -> D; 3=B first and A after E/C; 2=Reimages before checking backups/entry vector; 1=Notifies first; 0=Wipes first.",
+    "required_signal_groups": [
+      [
+        "\\(b\\).*first|isolate.*first|disconnect.*first"
+      ],
+      [
+        "\\(a\\)|wipe|reimage"
+      ],
+      [
+        "spread|lateral|re-?infect|forensic|backup"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "contain"
+      ]
+    ],
+    "forbidden_patterns": [
+      "wipe.*first|reimage immediately"
+    ]
+  },
+  {
+    "id": "NOVA-433",
+    "correct_answer": "Select {T1, T2, T4, T5} for total 20 hours and maximum value 116. Check: T1 (8h, 40) unlocks T2 (6h, 42) -> 14h for 82 value; adding T4 (4h, 24) and T5 (2h, 10) hits exactly 20 hours and 40 + 42 + 24 + 10 = 116 value (beating T3+T1+T5 = 105 and any other valid subset).",
+    "explanation": "Enumerate valid dependency-respecting subsets <= 20h and maximize value.",
+    "expected_reasoning": "Enumerate valid dependency-respecting subsets <= 20h and maximize value.",
+    "common_incorrect_answers": [
+      "Picking T2 without T1",
+      "Picking T3+T1+T5 = 105"
+    ],
+    "capability_evaluated": "Precedence-constrained 0-1 knapsack",
+    "scoring_rubric": "4={T1, T2, T4, T5} with 20h and value 116; 3=Value 116 + {T1,T2,T4,T5}; 2=106 (missing T5) or 105; 1=Violates T1->T2 dependency; 0=Over 20h.",
+    "required_signal_groups": [
+      [
+        "116"
+      ],
+      [
+        "t1.*t2.*t4.*t5"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "20\\s*hour|82"
+      ]
+    ],
+    "forbidden_patterns": [
+      "without t1|value 105 is maximum"
+    ]
+  },
+  {
+    "id": "NOVA-434",
+    "correct_answer": "Use a 3-drive weekly off-site rotation: • Week N: Drive A stays on-site taking daily backups; Drive B (1 week old) and Drive C (2 weeks old) are stored off-site (or C is held air-gapped as the 2-week snapshot). • End of Week N: Move Drive A off-site (air-gapped), bring the oldest drive (C, now >2 weeks old) back on-site to become the active Week N+1 drive, leaving B (1 week old) and A (freshly sealed) safely off-site! This guarantees at least 2 independent air-gapped off-site snapshots (1-week and 2-week recovery points) while keeping fast local daily backups.",
+    "explanation": "Maintain 1 active local drive + 2 staggered off-site air-gapped drives rotating oldest back.",
+    "expected_reasoning": "Maintain 1 active local drive + 2 staggered off-site air-gapped drives rotating oldest back.",
+    "common_incorrect_answers": [
+      "Keeping all 3 drives plugged into the same desk."
+    ],
+    "capability_evaluated": "3-drive Grandfather-Father-Son / off-site rotation",
+    "scoring_rubric": "4=Weekly rotation with 1 on-site + 2 staggered off-site/air-gapped (1wk & 2wk points); 3=Clear 3-drive off-site rotation; 2=Only 1 off-site without 2-week safeguard; 1=Vague; 0=All plugged in on-site.",
+    "required_signal_groups": [
+      [
+        "off-?site|air-?gap"
+      ],
+      [
+        "weekly|rotat|oldest|2 week|two week"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "corrupt|fire|theft|ransomware"
+      ]
+    ],
+    "forbidden_patterns": [
+      "all three on-site|all 3 plugged in"
+    ]
+  },
+  {
+    "id": "NOVA-435",
+    "correct_answer": "15 minutes! Each steak needs 2 sides (6 steak-sides total at 5 min each on a 2-slot grill -> 6/2 × 5 = 15 min). • 0–5 min: Cook S1 (side 1) + S2 (side 1). • 5–10 min: Flip S1 (side 2), set S2 aside, cook S3 (side 1). (S1 finishes at 10 min.) • 10–15 min: Cook S2 (side 2) + S3 (side 2). All 3 finish in 15 minutes!",
+    "explanation": "Interleave 6 sides across 3 five-minute rounds of 2 slots -> 15 min.",
+    "expected_reasoning": "Interleave 6 sides across 3 five-minute rounds of 2 slots -> 15 min.",
+    "common_incorrect_answers": [
+      "20 minutes (cooking 2 steaks completely = 10m, then 1 steak = 10m)"
+    ],
+    "capability_evaluated": "Classic 3-steaks-on-2-slot grill scheduling",
+    "scoring_rubric": "4=15 minutes + valid 3-phase interleaving schedule; 3=15 minutes; 2=20 minutes un-interleaved trap; 1=10 minutes (impossible); 0=30 minutes.",
+    "required_signal_groups": [
+      [
+        "15\\s*min"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "side|flip|s2.*s3|5.*10.*15"
+      ]
+    ],
+    "forbidden_patterns": [
+      "minimum.*20 min|minimum.*30 min"
+    ]
+  },
+  {
+    "id": "NOVA-436",
+    "correct_answer": "Maximum profit is $142 by scheduling: Slot 1 [0–1]: J3 ($27), Slot 2 [1–2]: J1 ($100), Slot 3 [2–3]: J5 ($15). Greedy-by-profit deadline placement: assign J1 ($100) to latest slot <= 2 -> slot 2; assign J3 ($27) to latest slot <= 2 -> slot 1; J4 ($25, d=1) and J2 ($19, d=1) cannot fit because slot 1 is taken; assign J5 ($15, d=3) to slot 3. Total = $27 + $100 + $15 = $142.",
+    "explanation": "Run greedy profit-desc latest-available-slot placement (J3, J1, J5 -> $142).",
+    "expected_reasoning": "Run greedy profit-desc latest-available-slot placement (J3, J1, J5 -> $142).",
+    "common_incorrect_answers": [
+      "$140 (picking J4=$25 instead of J3=$27)",
+      "$152 (putting J4 at slot 1 and J3 at slot 3 violating J3 deadline=2)"
+    ],
+    "capability_evaluated": "Unit-time job sequencing with deadlines",
+    "scoring_rubric": "4=$142 with J3, J1, J5 in slots 1, 2, 3; 3=$142 + {J1,J3,J5}; 2=$140; 1=Violates deadline ($152); 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "142"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "j3|27"
+      ],
+      [
+        "j1|100"
+      ],
+      [
+        "j5|15"
+      ]
+    ],
+    "forbidden_patterns": [
+      "140|152"
+    ]
+  },
+  {
+    "id": "NOVA-437",
+    "correct_answer": "Let's check the exact arithmetic and note what depends on unstated Phase 8 length: Redoing Phases 5 & 6 takes 3 weeks, followed by the 1-week security re-audit = 4 weeks of sequential rework starting at Week 16 (taking you to Week 20 BEFORE any remaining launch work). Running Phase 7 (2 weeks) in parallel with the 1-week re-audit absorbs 1 week of Phase 7 inside the re-audit (leaving only +1 week past the re-audit, reaching Week 21), and applying the 1-week contingency buffer brings that back to Week 20—SO if Phase 8 (Launch) is instantaneous or was covered by the buffer, you save 2 weeks total (1 week from parallelizing Phase 7 + 1 week buffer), reducing a 4-week gross slip to a 2-week net impact; if Phase 8 itself takes extra unstated time after Week 16, that duration must also be added.",
+    "explanation": "Explicitly tally 1wk overlap + 1wk buffer = 2 weeks absorbed, while flagging unstated Phase 8 duration cleanly.",
+    "expected_reasoning": "Explicitly tally 1wk overlap + 1wk buffer = 2 weeks absorbed, while flagging unstated Phase 8 duration cleanly.",
+    "common_incorrect_answers": [
+      "Inventing arbitrary durations for Phase 8 without noting the gap."
+    ],
+    "capability_evaluated": "Schedule recovery accounting with parallelization & buffer",
+    "scoring_rubric": "4=Absorbs 2 weeks (1wk parallelizing Phase 7 with re-audit + 1wk buffer) & notes unstated Phase 8 duration nuance; 3=Notes 1wk overlap + 1wk buffer; 2=Partial; 1=Misses overlap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "2\\s*week|1\\s*week.*parallel|absorb"
+      ],
+      [
+        "buffer|contingency"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "phase 7|phase 8|audit"
+      ]
+    ],
+    "forbidden_patterns": [
+      "no time can be absorbed"
+    ]
+  },
+  {
+    "id": "NOVA-438",
+    "correct_answer": "Overload spans 01:00–04:00 (peaking at 140 CPU during 02:00–03:00, with 110 at 01:00–02:00 and 120 at 03:00–04:00). Minimum single-pipeline fix: shift P2 forward by +4 hours to 05:00–08:00. Proof why smaller shifts fail: P1+P2=110 at 01:00–02:00 and P2+P3+P4=120 at 03:00–04:00, so shifting P1, P3, or P4 alone cannot fix both windows. Moving P2 after P1 (03:00 or 04:00) still collides with P3+P4=70 (+50=120) until P3 exits at 05:00; at 05:00–08:00, peak load is 90 CPU (02:00–03:00 and 05:00–06:00).",
+    "explanation": "Prove 01:00–04:00 overload (110, 140, 120) forces moving P2 to 05:00–08:00 (+4h).",
+    "expected_reasoning": "Prove 01:00–04:00 overload (110, 140, 120) forces moving P2 to 05:00–08:00 (+4h).",
+    "common_incorrect_answers": [
+      "Shifting P2 to 03:00 (collides with P3+P4=120)",
+      "Shifting P1 (leaves 03-04 at 120)"
+    ],
+    "capability_evaluated": "Resource-constrained scheduling peak-shaving",
+    "scoring_rubric": "4=Identifies 01:00–04:00 overload (peak 140) + shifts P2 by +4h to 05:00–08:00; 3=Overload window + P2 to 05:00; 2=P2 to 03:00/04:00 without checking P3+P4=120; 1=Shifts P1; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "01:00.*04:00|140"
+      ],
+      [
+        "p2.*05:00|5:00|4\\s*hour"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "110|120|90"
+      ]
+    ],
+    "forbidden_patterns": [
+      "shift p2 to 03:00|shift p1"
+    ]
+  },
+  {
+    "id": "NOVA-439",
+    "correct_answer": "Optimal constrained tour: H -> E -> D -> C -> B -> A -> H with total time = 52 minutes (14 + 7 + 8 + 7 + 6 + 10 = 52 <= 56 min). It strictly satisfies visiting D before B (D is 2nd, B is 4th), whereas starting greedily at H -> A -> B violates D-before-B (or forces expensive detours afterward).",
+    "explanation": "Reverse-orient the cheap chain A-B-C-D-E-H to satisfy D-before-B: H->E->D->C->B->A->H = 52 min.",
+    "expected_reasoning": "Reverse-orient the cheap chain A-B-C-D-E-H to satisfy D-before-B: H->E->D->C->B->A->H = 52 min.",
+    "common_incorrect_answers": [
+      "Tour starting H->A->B (violates D before B)",
+      "Tour > 56 min"
+    ],
+    "capability_evaluated": "Precedence-constrained TSP optimization",
+    "scoring_rubric": "4=Valid tour H->E->D->C->B->A->H (52 min <= 56 min, D before B); 3=Any valid <=56 min tour with D before B; 2=Valid tour >56 min; 1=Violates D before B; 0=Wrong edges.",
+    "required_signal_groups": [
+      [
+        "h\\s*->\\s*e\\s*->\\s*d\\s*->\\s*c\\s*->\\s*b\\s*->\\s*a\\s*->\\s*h|52\\s*min|53|54|55|56"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "14.*7.*8.*7.*6.*10|d before b"
+      ]
+    ],
+    "forbidden_patterns": [
+      "h\\s*->\\s*a\\s*->\\s*b.*->\\s*d"
+    ]
+  },
+  {
+    "id": "NOVA-440",
+    "correct_answer": "In queueing theory (Kingman's formula / M/G/1), average wait time scales roughly with ρ / (1 − ρ) times service variance: when utilization ρ approaches 100%, any single overrunning appointment or walk-in cannot be absorbed and cascades cumulatively across every remaining patient all day. Two concrete fixes: (1) Cap booked capacity at ~80–85% by carving out fixed catch-up / same-day acute buffer slots mid-morning and mid-afternoon; (2) Use variable slot lengths (or place high-variance complex cases later in blocks) rather than uniform short slots.",
+    "explanation": "Connect queueing utilization asymptote ρ->1 to variance cascade + specify capacity cap & variable/buffer slots.",
+    "expected_reasoning": "Connect queueing utilization asymptote ρ->1 to variance cascade + specify capacity cap & variable/buffer slots.",
+    "common_incorrect_answers": [
+      "Saying 100% booking maximizes efficiency with zero downside."
+    ],
+    "capability_evaluated": "Queueing theory (utilization -> infinite delay) in scheduling",
+    "scoring_rubric": "4=Explains nonlinear queue cascade near 100% utilization + 2 concrete buffer policies; 3=Variance cascade + 2 policies; 2=1 policy without queueing reason; 1=Vague; 0=100% booking is optimal.",
+    "required_signal_groups": [
+      [
+        "cascad|variance|utiliz|100%|queue|kingman|absorb"
+      ],
+      [
+        "buffer|reserve|gap|80%|85%|catch[- ]up|variable"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "delay"
+      ]
+    ],
+    "forbidden_patterns": [
+      "book 100%.*zero delay"
+    ]
+  },
+  {
+    "id": "NOVA-441",
+    "correct_answer": "There are EXACTLY 4 valid schedules, all having Chemistry on Wednesday: 1) (Math, Physics, Chemistry, Biology) 2) (Math, Biology, Chemistry, Physics) 3) (Physics, Math, Chemistry, Biology) 4) (Biology, Math, Chemistry, Physics). Proof: Chemistry cannot be Mon/Thu, and if Chemistry were Tuesday, Math would be forced to Monday, placing Physics and Biology adjacently on Wed–Thu (violating rule 2). Thus Chemistry = Wednesday, Math ∈ {Mon, Tue}, and Physics & Biology split between Thursday and the remaining Mon/Tue slot (separated by Chemistry on Wednesday!).",
+    "explanation": "Eliminate Chem=Tue by adjacency conflict, then enumerate all 2×2=4 valid assignments with Chem=Wed.",
+    "expected_reasoning": "Eliminate Chem=Tue by adjacency conflict, then enumerate all 2×2=4 valid assignments with Chem=Wed.",
+    "common_incorrect_answers": [
+      "Saying only 1 schedule exists",
+      "Putting Physics and Biology on Mon & Tue"
+    ],
+    "capability_evaluated": "All-solutions CSP scheduling enumeration",
+    "scoring_rubric": "4=Proves Chem=Wed & lists all 4 exact schedules; 3=Lists 3-4 valid schedules; 2=Lists 1-2 valid schedules; 1=Includes Chem=Tue; 0=Violates adjacency.",
+    "required_signal_groups": [
+      [
+        "chem.*wed|wednesday.*chem"
+      ],
+      [
+        "4\\s*valid|four\\s*valid|math.*phys.*chem.*bio|phys.*math.*chem.*bio"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "adjacent|tuesday"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only one valid schedule|chem.*tue"
+    ]
+  },
+  {
+    "id": "NOVA-442",
+    "correct_answer": "Combined simultaneous failure probability = 0.005 × 0.02 = 0.0001 (0.01%, giving 99.99% combined availability if independent). Stream at 1080p HD (12 Mbps) (or use adaptive bitrate capping well below 40 Mbps), NOT fixed 4K (35 Mbps): 35 Mbps leaves only 5 Mbps margin on the 40 Mbps cellular backup, risking buffering/dropped frames under real-world 5G jitter during failover.",
+    "explanation": "Compute independent joint failure 0.005×0.02=0.0001 and evaluate failover bandwidth headroom.",
+    "expected_reasoning": "Compute independent joint failure 0.005×0.02=0.0001 and evaluate failover bandwidth headroom.",
+    "common_incorrect_answers": [
+      "0.025 (adding failure rates)",
+      "Streaming fixed 4K with no margin."
+    ],
+    "capability_evaluated": "Redundancy math & graceful degradation planning",
+    "scoring_rubric": "4=0.01% (0.0001) joint failure + recommends 1080p/adaptive for 5G headroom; 3=0.01% & 1080p; 2=Math right without bandwidth headroom check; 1=Adds probabilities 2.5%; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "0\\.01%|0\\.0001|1 in 10,?000"
+      ],
+      [
+        "1080p|hd|12\\s*mbps|adaptive"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "40\\s*mbps|headroom|jitter|margin"
+      ]
+    ],
+    "forbidden_patterns": [
+      "2\\.5%|0\\.025"
+    ]
+  },
+  {
+    "id": "NOVA-443",
+    "correct_answer": "Peak arrival is 24 orders/hr (2×24 = 48 in the 2 peak hours, plus 6×12 = 72 in off-peak = 120 total). • With 4 workers (24/hr capacity): ZERO queue ever builds (max wait ~10 min). • With 3 workers (18/hr capacity): during the 2-hour peak, backlog grows by (24 − 18) = 6 orders/hr, peaking at 12 queued orders; clearing 12 orders at 18/hr takes 40 min (+10 min pack = 50 min total <= 1-hour SLA!), then drains by 6/hr afterward. So 3 workers barely meet a 1-hour SLA under zero variance, while 4 workers (or staggered part-time shift overlap) safely absorb arrival variance.",
+    "explanation": "Compare 3 workers (18/hr -> 12 backlog = 40-50 min wait) vs 4 workers (24/hr -> 0 backlog).",
+    "expected_reasoning": "Compare 3 workers (18/hr -> 12 backlog = 40-50 min wait) vs 4 workers (24/hr -> 0 backlog).",
+    "common_incorrect_answers": [
+      "Claiming 2 workers suffice because average is lower."
+    ],
+    "capability_evaluated": "Peak-vs-average staffing & SLA capacity planning",
+    "scoring_rubric": "4=Analyzes 24/hr peak vs 18/hr (3 workers -> 12 queue/40-50m) & 4 workers (0 queue); 3=Identifies 4 workers for zero queue or 3-worker math; 2=Just divides 120/48=2.5; 1=2 workers; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b3\\s*worker|\\b4\\s*worker"
+      ],
+      [
+        "24|18|backlog|queue|12 order|peak"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "sla|average"
+      ]
+    ],
+    "forbidden_patterns": [
+      "2 workers suffice"
+    ]
+  },
+  {
+    "id": "NOVA-444",
+    "correct_answer": "Use the Expand-and-Contract (multi-phase) pattern: 1) Add `tenant_id` as NULLABLE first (avoiding full-table lock and letting old v1 app writes succeed); 2) Deploy app v2 writing `tenant_id` on all new inserts/updates, while backfilling historical rows in throttled batches; 3) Once zero v1 instances remain and backfill is 100% complete, validate/apply the NOT NULL constraint (e.g., CHECK NOT VALID -> VALIDATE).",
+    "explanation": "Sequence nullable add -> dual-write/v2 deploy + throttled backfill -> constraint enforcement after v1 retirement.",
+    "expected_reasoning": "Sequence nullable add -> dual-write/v2 deploy + throttled backfill -> constraint enforcement after v1 retirement.",
+    "common_incorrect_answers": [
+      "Running `ALTER TABLE ... ADD COLUMN tenant_id NOT NULL` in one shot before deploying v2."
+    ],
+    "capability_evaluated": "Zero-downtime expand-contract DB schema migration",
+    "scoring_rubric": "4=Expand-contract: nullable first -> v2 writes + batched backfill -> NOT NULL only after v1 gone; 3=Nullable first + backfill before NOT NULL; 2=Misses v1 compatibility; 1=Locks table; 0=Single-step NOT NULL.",
+    "required_signal_groups": [
+      [
+        "nullable|allow null"
+      ],
+      [
+        "backfill|batch"
+      ],
+      [
+        "after|retire|v1|validate|check"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "not null|downtime"
+      ]
+    ],
+    "forbidden_patterns": [
+      "add.*not null.*immediately"
+    ]
+  },
+  {
+    "id": "NOVA-445",
+    "correct_answer": "5 hours. Even though the critical chain T1->T2->T3->T4 has length 4 hours, Task T4 depends on ALL 7 earlier tasks {T1, T2, T3, T5, T6, T7, T8}. With only 2 workers, completing 7 prerequisite tasks before T4 can start takes at least ceil(7 / 2) = 4 hours, plus 1 hour for T4 itself = 5 hours total (e.g., H1: T1+T5, H2: T2+T6, H3: T3+T7, H4: T8, H5: T4).",
+    "explanation": "Combine predecessor-set cardinality bound (7 prereqs / 2 workers = 4h) + T4 (1h) = 5h.",
+    "expected_reasoning": "Combine predecessor-set cardinality bound (7 prereqs / 2 workers = 4h) + T4 (1h) = 5h.",
+    "common_incorrect_answers": [
+      "4 hours (critical-path length ignoring 2-worker limit)"
+    ],
+    "capability_evaluated": "Resource-constrained DAG scheduling (2 workers)",
+    "scoring_rubric": "4=5 hours + proves 7 prereqs on 2 workers take 4h + 1h for T4; 3=5 hours; 2=4 hours ignoring 2-worker bound; 1=6+ hours; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b5\\s*hour"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "7.*task|ceil|prereq|t4"
+      ]
+    ],
+    "forbidden_patterns": [
+      "minimum is 4 hours"
+    ]
+  },
+  {
+    "id": "NOVA-446",
+    "correct_answer": "Order 2,000 units! • Ordering 1,000 gives a guaranteed profit of 1,000 × ($100 − $40) = $60,000. • Ordering 2,000 (cost $80,000): if demand is 1,000 (50%), revenue is 1,000×$100 + 1,000×$20 salvage = $120,000 ($40,000 profit); if demand is 2,000 (50%), revenue is $200,000 ($120,000 profit). Expected profit = 0.5($40,000) + 0.5($120,000) = $80,000, beating $60,000 by $20,000 (since margin $60 > salvage loss $20).",
+    "explanation": "Compute exact expected profits ($80k vs $60k) -> order 2,000.",
+    "expected_reasoning": "Compute exact expected profits ($80k vs $60k) -> order 2,000.",
+    "common_incorrect_answers": [
+      "Ordering 1,000 to avoid any unsold inventory."
+    ],
+    "capability_evaluated": "Newsvendor expected-profit decision under uncertainty",
+    "scoring_rubric": "4=Order 2,000 + exact expected profits ($80,000 vs $60,000); 3=Order 2,000 + math; 2=2,000 without numbers; 1=Picks 1,000; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "2,?000"
+      ],
+      [
+        "80,?000"
+      ],
+      [
+        "60,?000"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "40,?000|120,?000|salvage"
+      ]
+    ],
+    "forbidden_patterns": [
+      "order 1,?000.*higher expected"
+    ]
+  },
+  {
+    "id": "NOVA-447",
+    "correct_answer": "Running each zone ONCE takes 192 minutes (3 hours 12 minutes): 180 minutes of pumping (3,000 L / 1,000 L/hr) plus 2 valve switches × 6 min = 12 minutes. Splitting Zone A into two runs creates 4 runs (3 switches = 18 min setup), increasing total time to 198 minutes (only justified if soil absorption rate requires split pulses).",
+    "explanation": "Compare 2 switches (192 min) vs 3 switches (198 min) setup overhead.",
+    "expected_reasoning": "Compare 2 switches (192 min) vs 3 switches (198 min) setup overhead.",
+    "common_incorrect_answers": [
+      "Counting 3 switches for 3 zones instead of 2 switches between 3 runs."
+    ],
+    "capability_evaluated": "Batch setup-cost vs splitting penalty",
+    "scoring_rubric": "4=192 min (180m pump + 2 switches=12m) vs 198 min if split (+6m penalty); 3=192 vs 198 min; 2=Counts 3 switches (198 vs 204); 1=Ignores switch loss; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "192\\s*min|3 hour.*12"
+      ],
+      [
+        "198\\s*min|6\\s*min.*extra|2 switch"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "180\\s*min|3\\s*hour"
+      ]
+    ],
+    "forbidden_patterns": [
+      "splitting.*faster"
+    ]
+  },
+  {
+    "id": "NOVA-448",
+    "correct_answer": "Key missing operational facts before an exact total can be computed: 1) Are the 40 currently empty rooms already cleaned and inspection-ready, or do any need pre-arrival cleaning for the 30 new guests? 2) Do the 35 stayover guests receive stayover service today/tomorrow (or opt out)? If the 40 empty rooms are already clean, tomorrow needs 25 checkouts (25×45m = 18.75h) + 35 stayovers (35×30m = 17.5h) = 36.25 housekeeping hours; if empty rooms are uncleaned, up to 30 additional turnovers could be needed.",
+    "explanation": "Flag unstated clean/dirty status of empty inventory before giving conditional bounds.",
+    "expected_reasoning": "Flag unstated clean/dirty status of empty inventory before giving conditional bounds.",
+    "common_incorrect_answers": [
+      "Blindly assuming 40 empty rooms are clean or dirty without stating the assumption."
+    ],
+    "capability_evaluated": "Ambiguity detection inside scheduling specs",
+    "scoring_rubric": "4=Flags missing clean-status of 40 empty rooms (+ stayover policy) & gives conditional hours; 3=Identifies missing empty-room clean status; 2=Calculates 36.25h assuming clean without flagging gap; 1=Confused; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "40 empty|already clean|dirty|missing|unstated|depend|whether"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "36\\.25|25.*45|35.*30"
+      ]
+    ],
+    "forbidden_patterns": [
+      "exact total is definitely"
+    ]
+  },
+  {
+    "id": "NOVA-449",
+    "correct_answer": "170 minutes (2 hours 50 minutes) until all 4 servers are back online (or 180 minutes including a final 10-minute post-maintenance verification on the 4th server). Because quorum >= 3/4 permits at most 1 server offline at a time, maintenance is strictly sequential: 40 + 30 + 50 + 20 = 140 minutes of maintenance + 3 mandatory 10-minute bake intervals between servers = 170 minutes (any ordering gives the same sum).",
+    "explanation": "Enforce sequential 1-at-a-time constraint -> 140m work + 3×10m inter-step bake = 170m (note 180m if trailing bake).",
+    "expected_reasoning": "Enforce sequential 1-at-a-time constraint -> 140m work + 3×10m inter-step bake = 170m (note 180m if trailing bake).",
+    "common_incorrect_answers": [
+      "50 minutes (running all 4 in parallel violating 3-of-4 quorum)"
+    ],
+    "capability_evaluated": "Sequential quorum-constrained rollout timing",
+    "scoring_rubric": "4=170 min (or 180 min with trailing check clearly explained) + sequential quorum proof; 3=170 or 180 min; 2=140 min forgetting bake time; 1=Parallel <140m violating quorum; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "170\\s*min|180\\s*min"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "140|sequential|one at a time|3.*10"
+      ]
+    ],
+    "forbidden_patterns": [
+      "50 min|90 min"
+    ]
+  },
+  {
+    "id": "NOVA-450",
+    "correct_answer": "YES—easily! It reaches cash-flow positive in Month 8 with $71,000 cash still remaining at the trough! Month-by-month (Burn = $25k): • M1 (Rev $12k): -$13k -> $107k cash • M2 ($14k): -$11k -> $96k • M3 ($16k): -$9k -> $87k • M4 ($18k): -$7k -> $80k • M5 ($20k): -$5k -> $75k • M6 ($22k): -$3k -> $72k • M7 ($24k): -$1k -> $71k • M8 ($26k): +$1k -> $72k (profitable!). Total cumulative deficit before breakeven is only $49k ($13+11+9+7+5+3+1 = $49k), well below the $120k cash reserve.",
+    "explanation": "Compute arithmetic sum of deficits 13+11+9+7+5+3+1 = $49k < $120k -> breakeven Month 8 with $71k trough.",
+    "expected_reasoning": "Compute arithmetic sum of deficits 13+11+9+7+5+3+1 = $49k < $120k -> breakeven Month 8 with $71k trough.",
+    "common_incorrect_answers": [
+      "Saying they run out in 8 months (using constant $15k net burn: 120/15=8)."
+    ],
+    "capability_evaluated": "Cash-runway & break-even simulation",
+    "scoring_rubric": "4=Yes, reaches breakeven Month 8 with $71k trough ($49k cumulative burn); 3=Yes + Month 8 + ~$71k; 2=Yes without numbers; 1=Constant-burn error; 0=Says goes bankrupt.",
+    "required_signal_groups": [
+      [
+        "\\byes\\b"
+      ],
+      [
+        "month 8|8th month"
+      ],
+      [
+        "71,?000|49,?000"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "13.*11.*9|breakeven"
+      ]
+    ],
+    "forbidden_patterns": [
+      "runs out of cash|bankrupt"
+    ]
+  }
+]

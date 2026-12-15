@@ -1,0 +1,1349 @@
+[
+  {
+    "id": "NOVA-101",
+    "correct_answer": "'Although' signals contrast or concession: Mina packed her umbrella despite the forecast predicting clear skies.",
+    "explanation": "Concessive clauses introduce a fact that makes the main clause surprising or opposite to expectations.",
+    "expected_reasoning": "Identify subordinating conjunction function -> contrast between forecast and action.",
+    "common_incorrect_answers": [
+      "Saying 'Although' means cause and effect."
+    ],
+    "capability_evaluated": "Concessive conjunction comprehension",
+    "scoring_rubric": "4=Identifies contrast/concession + explains clause link; 3=Identifies contrast; 2=Partial; 1=Vague; 0=Says cause.",
+    "required_signal_groups": [
+      [
+        "contrast|concess|despite|even though|unexpected|oppos"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "forecast|clear|umbrella"
+      ]
+    ],
+    "forbidden_patterns": [
+      "means because|cause and effect"
+    ]
+  },
+  {
+    "id": "NOVA-102",
+    "correct_answer": "Corrected: 'Neither of the delivery drivers has arrived yet.' 'Neither' is singular (meaning not one and not the other), so it takes the singular verb 'has', regardless of the plural noun 'drivers' in the prepositional phrase.",
+    "explanation": "Locate true head subject ('Neither') ignoring object of preposition ('drivers').",
+    "expected_reasoning": "Locate true head subject ('Neither') ignoring object of preposition ('drivers').",
+    "common_incorrect_answers": [
+      "Saying 'drivers have' is correct."
+    ],
+    "capability_evaluated": "Subject-verb agreement with 'neither'",
+    "scoring_rubric": "4=Fixes to 'has' + explains 'neither' is singular ignoring 'drivers'; 3=Fixes to 'has' + reason; 2=Fixes without clear reason; 1=Wrong fix; 0=Says already correct.",
+    "required_signal_groups": [
+      [
+        "has arrived"
+      ],
+      [
+        "neither.*singular|not one|indefinite pronoun"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "drivers.*preposition|phrase"
+      ]
+    ],
+    "forbidden_patterns": [
+      "already correct|no error"
+    ]
+  },
+  {
+    "id": "NOVA-103",
+    "correct_answer": "There is actually no pronoun in that sentence—all actors are named with noun phrases ('The committee', 'the vote', 'three members', where 'three members' refers to three individuals belonging to the committee).",
+    "explanation": "Scan every word for pronouns before answering a presupposing question.",
+    "expected_reasoning": "Scan every word for pronouns before answering a presupposing question.",
+    "common_incorrect_answers": [
+      "Claiming 'they' refers to the committee."
+    ],
+    "capability_evaluated": "Careful reading & non-existent referent detection",
+    "scoring_rubric": "4=Notes no pronoun exists + identifies noun phrases; 3=Notes no pronoun; 2=Identifies committee link only; 1=Invents a pronoun; 0=Misreads sentence.",
+    "required_signal_groups": [
+      [
+        "no pronoun|not contain a pronoun|none|no pronouns"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "committee|noun phrase"
+      ]
+    ],
+    "forbidden_patterns": [
+      "the pronoun 'they'|the pronoun 'it'"
+    ]
+  },
+  {
+    "id": "NOVA-104",
+    "correct_answer": "(B) short-lived. 'Ephemeral' means lasting for a very brief time.",
+    "explanation": "Match contextual meaning of prized rarity in bloom duration.",
+    "expected_reasoning": "Match contextual meaning of prized rarity in bloom duration.",
+    "common_incorrect_answers": [
+      "(C) fragrant",
+      "(D) predictable"
+    ],
+    "capability_evaluated": "Contextual vocabulary inference",
+    "scoring_rubric": "4=(B) short-lived + definition; 3=(B) short-lived; 2=Vague synonym; 1=Guesses; 0=Wrong letter.",
+    "required_signal_groups": [
+      [
+        "short[- ]lived|\\(b\\)|option b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "brief|temporary|short time"
+      ]
+    ],
+    "forbidden_patterns": [
+      "toxic|\\(a\\)|fragrant|\\(c\\)|predictable|\\(d\\)"
+    ]
+  },
+  {
+    "id": "NOVA-105",
+    "correct_answer": "She turned down the job advancement only because accepting it would have meant moving to another country.",
+    "explanation": "Preserve core predicate (refuse), object (promotion), exclusivity ('only'), and cause (foreign move).",
+    "expected_reasoning": "Preserve core predicate (refuse), object (promotion), exclusivity ('only'), and cause (foreign move).",
+    "common_incorrect_answers": [
+      "'She rejected the promotion because she disliked her boss.'"
+    ],
+    "capability_evaluated": "Accurate semantic paraphrasing",
+    "scoring_rubric": "4=Preserves all 4 semantic elements cleanly; 3=Preserves core meaning; 2=Drops 'solely'; 1=Distorts cause; 0=Opposite meaning.",
+    "required_signal_groups": [
+      [
+        "turn.*down|reject|refus|declin"
+      ],
+      [
+        "only|sole|exclusiv"
+      ],
+      [
+        "mov|relocat|abroad|another country|overseas"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "promotion|job|advancement|role"
+      ]
+    ],
+    "forbidden_patterns": [
+      "disliked|accepted the promotion"
+    ]
+  },
+  {
+    "id": "NOVA-106",
+    "correct_answer": "Polite and professional. It makes a clear deadline request with a helpful rationale and courteous closing.",
+    "explanation": "Check lexical markers ('Please', 'Thank you!', factual reason).",
+    "expected_reasoning": "Check lexical markers ('Please', 'Thank you!', factual reason).",
+    "common_incorrect_answers": [
+      "Sarcastic",
+      "Hostile"
+    ],
+    "capability_evaluated": "Register and tone classification",
+    "scoring_rubric": "4=Polite & professional + cites markers; 3=Polite & professional; 2=Polite only; 1=Mislabels register; 0=Hostile/Sarcastic.",
+    "required_signal_groups": [
+      [
+        "polite|professional|courteous"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "please|thank you|deadline|rationale"
+      ]
+    ],
+    "forbidden_patterns": [
+      "hostile|sarcastic|slang"
+    ]
+  },
+  {
+    "id": "NOVA-107",
+    "correct_answer": "Did you return the book to the library yesterday?",
+    "explanation": "Apply auxiliary inversion (Did + subject + base verb + object + prepositional phrase + time).",
+    "expected_reasoning": "Apply auxiliary inversion (Did + subject + base verb + object + prepositional phrase + time).",
+    "common_incorrect_answers": [
+      "'Did you returned the book yesterday to library?'"
+    ],
+    "capability_evaluated": "Syntactic word-order reconstruction",
+    "scoring_rubric": "4=Exact grammatical question using all words; 3=Minor article/punctuation issue; 2=Statement instead of question; 1=Broken syntax; 0=Nonsense.",
+    "required_signal_groups": [
+      [
+        "did you return the book to.*library yesterday"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "question|auxiliary|past"
+      ]
+    ],
+    "forbidden_patterns": [
+      "did you returned"
+    ]
+  },
+  {
+    "id": "NOVA-108",
+    "correct_answer": "'I stopped smoking' means I quit the habit of smoking. 'I stopped to smoke' means I paused what I was doing (such as walking or working) in order to have a smoke.",
+    "explanation": "Contrast gerund (direct object of cessation) vs infinitive of purpose.",
+    "expected_reasoning": "Contrast gerund (direct object of cessation) vs infinitive of purpose.",
+    "common_incorrect_answers": [
+      "Claiming both mean the same thing."
+    ],
+    "capability_evaluated": "Gerund vs. infinitive complement contrast",
+    "scoring_rubric": "4=Clear contrast of quit habit vs pause in order to smoke; 3=Correct distinction; 2=One explained clearly; 1=Confused; 0=Says identical.",
+    "required_signal_groups": [
+      [
+        "quit|gave up|ceased.*habit"
+      ],
+      [
+        "paus|interrupt|in order to"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "gerund|infinitive|purpose"
+      ]
+    ],
+    "forbidden_patterns": [
+      "mean the exact same"
+    ]
+  },
+  {
+    "id": "NOVA-109",
+    "correct_answer": "Urban trees provide valuable functional and environmental benefits—cooling streets, absorbing stormwater, and filtering air pollution—beyond just looking attractive.",
+    "explanation": "Synthesize topic sentence + supporting details into overarching claim.",
+    "expected_reasoning": "Synthesize topic sentence + supporting details into overarching claim.",
+    "common_incorrect_answers": [
+      "'Trees are pretty on streets.'"
+    ],
+    "capability_evaluated": "Main idea extraction",
+    "scoring_rubric": "4=States functional benefits beyond beauty + cites cooling/water/air; 3=States functional benefits; 2=Repeats one detail only; 1=Just aesthetics; 0=Off-topic.",
+    "required_signal_groups": [
+      [
+        "beyond|more than.*beaut|look|aesthetic"
+      ],
+      [
+        "cool|temperature|stormwater|runoff|filter|air|benefit"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "urban trees"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only beautify"
+    ]
+  },
+  {
+    "id": "NOVA-110",
+    "correct_answer": "Metaphor (specifically describing extreme cold by directly calling the server room 'an icebox' without using 'like' or 'as'; it also involves hyperbole/exaggeration).",
+    "explanation": "Check implicit comparison without comparative particles -> metaphor.",
+    "expected_reasoning": "Check implicit comparison without comparative particles -> metaphor.",
+    "common_incorrect_answers": [
+      "Simile",
+      "Onomatopoeia"
+    ],
+    "capability_evaluated": "Figurative language identification",
+    "scoring_rubric": "4=Metaphor + explains direct comparison without like/as; 3=Metaphor; 2=Hyperbole only; 1=Calls it simile; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "metaphor"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "without.*like|direct comparison|cold"
+      ]
+    ],
+    "forbidden_patterns": [
+      "is a simile|onomatopoeia"
+    ]
+  },
+  {
+    "id": "NOVA-111",
+    "correct_answer": "The pronoun 'she' is ambiguous because it could refer to either Elena or Priya. Rewrite 1 (Elena won): 'Elena told Priya, \"I won the design grant.\"' (or 'Elena informed Priya that Elena herself had won...'). Rewrite 2 (Priya won): 'Elena congratulated Priya on winning the design grant.'",
+    "explanation": "Identify competing feminine singular antecedents -> disambiguate via direct speech or lexical replacement.",
+    "expected_reasoning": "Identify competing feminine singular antecedents -> disambiguate via direct speech or lexical replacement.",
+    "common_incorrect_answers": [
+      "Assuming 'she' definitely means Priya."
+    ],
+    "capability_evaluated": "Pronoun antecedent ambiguity resolution",
+    "scoring_rubric": "4=Identifies 'she' ambiguity + both clear rewrites; 3=Identifies ambiguity + 1-2 rewrites; 2=Identifies ambiguity only; 1=Guesses one meaning; 0=Misses ambiguity.",
+    "required_signal_groups": [
+      [
+        "ambig|either elena or priya|both"
+      ],
+      [
+        "elena.*won|\"i.*won|herself"
+      ],
+      [
+        "priya.*won|congratulated priya|priya had won"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "pronoun|antecedent|she"
+      ]
+    ],
+    "forbidden_patterns": [
+      "definitely refers to"
+    ]
+  },
+  {
+    "id": "NOVA-112",
+    "correct_answer": "Statements (1) and (3) must be true: every non-Marco student submitted before noon and Marco submitted at 12:15 PM, so all students submitted and Marco was the only one after noon. Statement (2) is also true assuming at least one other student exists besides Marco (standard reading of 'every student except Marco'). Statement (4) is false/unsupported because drafts before noon could well have been submitted at 11:30 AM.",
+    "explanation": "Test universal quantifier with exception + existential edge case.",
+    "expected_reasoning": "Test universal quantifier with exception + existential edge case.",
+    "common_incorrect_answers": [
+      "Saying (4) is true."
+    ],
+    "capability_evaluated": "Strict textual entailment",
+    "scoring_rubric": "4=Identifies (1)&(3) (+ nuance on 2 & rejects 4); 3=Identifies (1),(2),(3) & rejects (4); 2=Misses one nuance; 1=Includes (4); 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\(1\\)|statement 1|all students"
+      ],
+      [
+        "\\(3\\)|statement 3|only.*late"
+      ],
+      [
+        "not.*\\(4\\)|4.*false|4 is false|11:30"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "before noon|12:15"
+      ]
+    ],
+    "forbidden_patterns": [
+      "4 must be true|4 is true"
+    ]
+  },
+  {
+    "id": "NOVA-113",
+    "correct_answer": "The engineering team decided to postpone the launch.",
+    "explanation": "Promote agent ('engineering team') to subject, nominalization ('decision was reached') to active verb ('decided').",
+    "expected_reasoning": "Promote agent ('engineering team') to subject, nominalization ('decision was reached') to active verb ('decided').",
+    "common_incorrect_answers": [
+      "Keeping passive voice 'The launch was postponed by...'"
+    ],
+    "capability_evaluated": "Active-voice conciseness transformation",
+    "scoring_rubric": "4=Active voice, preserves full meaning, <=11 words; 3=Active voice <=12 words; 2=Slightly wordy/passive; 1=Changes meaning; 0=Passive & wordy.",
+    "required_signal_groups": [
+      [
+        "engineering team decided to postpone the launch|engineering team postponed the launch"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "active|decided"
+      ]
+    ],
+    "forbidden_patterns": [
+      "was reached by|was decided by"
+    ]
+  },
+  {
+    "id": "NOVA-114",
+    "correct_answer": "The sentence suffers from prepositional-phrase attachment ambiguity: (1) I used a telescope to see a man who was on a hill; (2) I saw a man who was holding a telescope while standing on a hill; (3) While I was on a hill with a telescope, I saw a man (who may not be on the hill).",
+    "explanation": "Enumerate attachment points for 'on a hill' and 'with a telescope' (VP vs NP).",
+    "expected_reasoning": "Enumerate attachment points for 'on a hill' and 'with a telescope' (VP vs NP).",
+    "common_incorrect_answers": [
+      "Giving only 1 meaning."
+    ],
+    "capability_evaluated": "Prepositional phrase attachment ambiguity",
+    "scoring_rubric": "4=Identifies attachment ambiguity + 3 distinct valid meanings; 3=3 meanings; 2=2 meanings; 1=1 meaning; 0=Misses ambiguity.",
+    "required_signal_groups": [
+      [
+        "ambig|attach|interpret"
+      ],
+      [
+        "using.*telescope|used a telescope|through a telescope"
+      ],
+      [
+        "man.*had.*telescope|man holding|man carrying|with a telescope"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "hill"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only one meaning"
+    ]
+  },
+  {
+    "id": "NOVA-115",
+    "correct_answer": "'Thrifty' and 'frugal' carry positive or neutral connotations of careful, wise money management (with 'frugal' emphasizing simplicity and avoiding waste, and 'thrifty' emphasizing getting good value). 'Stingy' is negative, implying ungenerous, selfish reluctance to spend even when appropriate.",
+    "explanation": "Map valence (positive/neutral vs negative) and behavioral nuance.",
+    "expected_reasoning": "Map valence (positive/neutral vs negative) and behavioral nuance.",
+    "common_incorrect_answers": [
+      "Saying all three mean cheap identically."
+    ],
+    "capability_evaluated": "Lexical nuance and connotation",
+    "scoring_rubric": "4=Distinguishes positive/neutral thrifty/frugal from negative stingy with nuance; 3=Clear valence split; 2=Vague; 1=Treats as synonyms; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "positive|wise|careful|good value|prudent"
+      ],
+      [
+        "negative|ungenerous|selfish|miser"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "thrifty|frugal"
+      ],
+      [
+        "stingy"
+      ]
+    ],
+    "forbidden_patterns": [
+      "identical in tone"
+    ]
+  },
+  {
+    "id": "NOVA-116",
+    "correct_answer": "Yes. 'No fewer than four' means at least four (>= 4), which allows four or any greater number such as six.",
+    "explanation": "Translate 'no fewer than N' into mathematical inequality (>= N).",
+    "expected_reasoning": "Translate 'no fewer than N' into mathematical inequality (>= N).",
+    "common_incorrect_answers": [
+      "Saying 'No, it means at most four.'"
+    ],
+    "capability_evaluated": "Quantifier & comparative phrase precision",
+    "scoring_rubric": "4=Yes + translates 'no fewer than 4' as >= 4; 3=Yes + correct reason; 2=Yes without explanation; 1=Hesitates; 0=No.",
+    "required_signal_groups": [
+      [
+        "yes"
+      ],
+      [
+        "at least 4|at least four|>=\\s*4|four or more"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "six|6"
+      ]
+    ],
+    "forbidden_patterns": [
+      "^no\\b|at most four|less than four"
+    ]
+  },
+  {
+    "id": "NOVA-117",
+    "correct_answer": "Dangling modifier: as written, it implies the flashing red LED was walking through the server aisle. Fix: 'Walking through the server aisle, I noticed the flashing red LED.' (or 'While I was walking through the server aisle, the flashing red LED caught my eye.')",
+    "explanation": "Check subject of main clause against implied agent of participial phrase.",
+    "expected_reasoning": "Check subject of main clause against implied agent of participial phrase.",
+    "common_incorrect_answers": [
+      "Saying the sentence is already grammatically sound."
+    ],
+    "capability_evaluated": "Dangling participle correction",
+    "scoring_rubric": "4=Names dangling/misplaced modifier + explains LED isn't walking + fixes subject; 3=Fixes cleanly; 2=Identifies error without clean fix; 1=Broken fix; 0=Says correct.",
+    "required_signal_groups": [
+      [
+        "dangling|misplaced|led.*walk|walking"
+      ],
+      [
+        "i noticed|i saw|while i was walking|as i walked"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "subject"
+      ]
+    ],
+    "forbidden_patterns": [
+      "no grammatical error|already correct"
+    ]
+  },
+  {
+    "id": "NOVA-118",
+    "correct_answer": "In standard formal English, the third conditional uses the past perfect ('had + past participle') in the 'if'-clause rather than 'would have'. Revise to: 'If I had known earlier, I would have stayed.'",
+    "explanation": "Apply counterfactual past conditional syntax: If + S + had V3, S + would have V3.",
+    "expected_reasoning": "Apply counterfactual past conditional syntax: If + S + had V3, S + would have V3.",
+    "common_incorrect_answers": [
+      "Replacing 'would have stayed' with 'stayed'."
+    ],
+    "capability_evaluated": "Third conditional tense structure",
+    "scoring_rubric": "4=Fixes to 'If I had known' + explains counterfactual conditional rule; 3=Fixes to 'had known'; 2=Vague rule; 1=Incorrect tense; 0=No fix.",
+    "required_signal_groups": [
+      [
+        "if i had known"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "conditional|past perfect|would have"
+      ]
+    ],
+    "forbidden_patterns": [
+      "if i would have known.*is correct"
+    ]
+  },
+  {
+    "id": "NOVA-119",
+    "correct_answer": "'Went back to the drawing board' means starting the design/planning process over from scratch after failure. 'Throwing good money after bad' means spending additional resources trying to rescue an already losing investment or failed approach.",
+    "explanation": "Decompose both idiomatic expressions into literal operational meanings.",
+    "expected_reasoning": "Decompose both idiomatic expressions into literal operational meanings.",
+    "common_incorrect_answers": [
+      "Taking 'drawing board' literally as sketching art."
+    ],
+    "capability_evaluated": "Multi-idiom comprehension",
+    "scoring_rubric": "4=Accurate literal meaning of both idioms; 3=Both mostly right; 2=One idiom right; 1=Too literal; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "start.*over|from scratch|redesign"
+      ],
+      [
+        "spend.*more|additional money|invest.*failing|losing"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "drawing board"
+      ]
+    ],
+    "forbidden_patterns": [
+      "literally drew|art class"
+    ]
+  },
+  {
+    "id": "NOVA-120",
+    "correct_answer": "Yes, 'sanction' is a contronym (auto-antonym) here. In (1) it means to officially approve or authorize; in (2) it means to penalize or impose punitive measures.",
+    "explanation": "Extract context cues ('board...new policy' vs 'regulators...price fixing') to disambiguate polysemy.",
+    "expected_reasoning": "Extract context cues ('board...new policy' vs 'regulators...price fixing') to disambiguate polysemy.",
+    "common_incorrect_answers": [
+      "Claiming both mean punish."
+    ],
+    "capability_evaluated": "Contronym / auto-antonym disambiguation",
+    "scoring_rubric": "4=Notes opposing meanings + (1) approve/authorize + (2) penalize; 3=Both meanings right; 2=One right; 1=Confuses; 0=Same meaning.",
+    "required_signal_groups": [
+      [
+        "approv|authoriz|endorse|permit"
+      ],
+      [
+        "penal|punish|fine|restrict"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "oppos|contronym|auto-antonym|two different"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both mean punish|both mean approve"
+    ]
+  },
+  {
+    "id": "NOVA-121",
+    "correct_answer": "Yes. In the original ('Only the manager...'), 'only' modifies 'the manager' (nobody else approved them). Placing it directly before the verb—'The manager only approved two expense reports on Monday'—restricts the action (the manager merely approved them, rather than rejecting, paying, or auditing them, though in speech it can still feel ambiguous without stress).",
+    "explanation": "Track syntactic scope of focus particle 'only'.",
+    "expected_reasoning": "Track syntactic scope of focus particle 'only'.",
+    "common_incorrect_answers": [
+      "Saying 'only' cannot change meaning when moved."
+    ],
+    "capability_evaluated": "Scope of focus adverb 'only'",
+    "scoring_rubric": "4=Explains original scope ('nobody else') + new placement ('The manager only approved...') restricting action; 3=Correct placement & shift; 2=Partial; 1=Wrong placement; 0=Denies shift.",
+    "required_signal_groups": [
+      [
+        "the manager only approved"
+      ],
+      [
+        "nobody else|no one else|manager alone"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "merely|action|rather than|nothing else"
+      ]
+    ],
+    "forbidden_patterns": [
+      "meaning stays identical"
+    ]
+  },
+  {
+    "id": "NOVA-122",
+    "correct_answer": "The question presupposes that you previously ignored customer safety complaints. Answering 'Yes' admits you used to ignore them; answering 'No' implies you still ignore them. A truthful response must challenge the false premise directly.",
+    "explanation": "Detect loaded presupposition trigger ('stopped + V-ing').",
+    "expected_reasoning": "Detect loaded presupposition trigger ('stopped + V-ing').",
+    "common_incorrect_answers": [
+      "Saying 'Yes' is completely safe."
+    ],
+    "capability_evaluated": "Pragmatic presupposition analysis",
+    "scoring_rubric": "4=Names presupposition (previously ignored) + explains why both Yes and No trap the speaker; 3=Explains trap; 2=Partial; 1=Answers Yes/No; 0=Misses trap.",
+    "required_signal_groups": [
+      [
+        "presuppos|assum|premise|previously|used to"
+      ],
+      [
+        "yes.*admit|both.*yes.*no|neither yes nor no|trap|still"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ignor.*complaint"
+      ]
+    ],
+    "forbidden_patterns": [
+      "just answer yes"
+    ]
+  },
+  {
+    "id": "NOVA-123",
+    "correct_answer": "Sam asked his colleague, \"Did you back up the database before the migration?\" (or \"Had you backed up...\" / \"Have you backed up...\").",
+    "explanation": "Undo pronoun shift (she -> you), remove 'whether', restore interrogative inversion and past/present-perfect tense.",
+    "expected_reasoning": "Undo pronoun shift (she -> you), remove 'whether', restore interrogative inversion and past/present-perfect tense.",
+    "common_incorrect_answers": [
+      "Keeping 'whether she had' inside quotes."
+    ],
+    "capability_evaluated": "Indirect-to-direct speech transformation",
+    "scoring_rubric": "4=Quoted question with 'you' + backshifted verb + no 'whether'; 3=Correct direct question; 2=Minor tense slip; 1=Leaves indirect syntax; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\"(did|have|had) you back(ed)? up the database before the migration\\??\""
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "you|question mark"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\"whether she"
+    ]
+  },
+  {
+    "id": "NOVA-124",
+    "correct_answer": "'Continual' means recurring repeatedly over time with breaks in between (e.g., 'Continual server reboots interrupted the team all afternoon'). 'Continuous' means unbroken and uninterrupted (e.g., 'The sensor streams continuous temperature data 24 hours a day').",
+    "explanation": "Contrast intermittent recurrence vs unbroken duration + illustrate.",
+    "expected_reasoning": "Contrast intermittent recurrence vs unbroken duration + illustrate.",
+    "common_incorrect_answers": [
+      "Saying they are interchangeable."
+    ],
+    "capability_evaluated": "Confusable adjective precision",
+    "scoring_rubric": "4=Accurate distinction + accurate example for both; 3=Distinction right; 2=Only one right; 1=Swaps meanings; 0=Says identical.",
+    "required_signal_groups": [
+      [
+        "repeat|intermittent|breaks|frequent"
+      ],
+      [
+        "uninterrupted|without.*break|non[- ]stop|constant"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "continual"
+      ],
+      [
+        "continuous"
+      ]
+    ],
+    "forbidden_patterns": [
+      "completely interchangeable"
+    ]
+  },
+  {
+    "id": "NOVA-125",
+    "correct_answer": "(B) is formally correct because 'errors' is a countable plural noun, which takes 'fewer', whereas 'less' is used for uncountable mass quantities (or continuous measurements like time/money/distance).",
+    "explanation": "Test noun countability ('error'/'errors').",
+    "expected_reasoning": "Test noun countability ('error'/'errors').",
+    "common_incorrect_answers": [
+      "Saying (A) is more grammatical."
+    ],
+    "capability_evaluated": "Countable vs uncountable quantifier usage",
+    "scoring_rubric": "4=Selects (B) + explains countable plural vs mass noun; 3=Selects (B) + reason; 2=(B) only; 1=Unsure; 0=Selects (A).",
+    "required_signal_groups": [
+      [
+        "\\(b\\)|sentence b|fewer than ten"
+      ],
+      [
+        "countable|count noun|plural"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "uncountable|mass"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\(a\\) is strictly correct"
+    ]
+  },
+  {
+    "id": "NOVA-126",
+    "correct_answer": "In the original sentence, 'they' refers to the city council (authorities deny permits out of fear of violence). Syntax allows 'they' to refer to either plural noun ('council' or 'demonstrators'), so resolution relies on semantic/pragmatic plausibility. Changing 'feared' to 'advocated' flips 'they' to the demonstrators, because demonstrators advocating violence would be the plausible reason a council denies them a permit.",
+    "explanation": "Analyze Winograd schema symmetry: syntactic ambiguity resolved by causal semantics.",
+    "expected_reasoning": "Analyze Winograd schema symmetry: syntactic ambiguity resolved by causal semantics.",
+    "common_incorrect_answers": [
+      "Claiming grammar rules force 'they' to mean demonstrators."
+    ],
+    "capability_evaluated": "Winograd-schema semantic pronoun resolution",
+    "scoring_rubric": "4=Council in original + semantic/pragmatic reason + demonstrators when changed to advocated; 3=Both resolutions right; 2=Misses why syntax fails; 1=Wrong referent; 0=Confused.",
+    "required_signal_groups": [
+      [
+        "council"
+      ],
+      [
+        "demonstrators"
+      ],
+      [
+        "pragmatic|semantic|meaning|world knowledge|context|reason"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "advocated|syntax"
+      ]
+    ],
+    "forbidden_patterns": [
+      "grammar forces"
+    ]
+  },
+  {
+    "id": "NOVA-127",
+    "correct_answer": "This is a classic garden-path sentence: readers initially parse 'complex' as an adjective and 'houses' as a plural noun. Actually, 'The complex' (meaning the building complex) is the singular subject noun phrase, 'houses' is the main transitive verb (meaning accommodates/provides housing for), and 'married and single soldiers and their families' is the direct object.",
+    "explanation": "Re-analyze POS tags after garden-path parse failure.",
+    "expected_reasoning": "Re-analyze POS tags after garden-path parse failure.",
+    "common_incorrect_answers": [
+      "Treating 'houses' as a noun."
+    ],
+    "capability_evaluated": "Garden-path sentence syntactic parsing",
+    "scoring_rubric": "4=Identifies complex=noun, houses=verb, rest=object + explains garden-path trap; 3=Identifies houses=verb + complex=noun; 2=Partial; 1=Treats houses as noun; 0=Nonsense.",
+    "required_signal_groups": [
+      [
+        "complex.*noun|subject"
+      ],
+      [
+        "houses.*verb|accommodat|provid"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "object|garden[- ]path|adjective"
+      ]
+    ],
+    "forbidden_patterns": [
+      "houses is a noun"
+    ]
+  },
+  {
+    "id": "NOVA-128",
+    "correct_answer": "Reading 1 (Wide ∀: ∀t ∃s): For each technician, there is some server they inspected—different technicians may have inspected different servers. Reading 2 (Wide ∃: ∃s ∀t): There is one specific server that every single technician inspected. Reading 2 implies Reading 1, but Reading 1 does not imply Reading 2.",
+    "explanation": "Formalize quantifier order ∀∃ vs ∃∀ and contrast cardinality of servers.",
+    "expected_reasoning": "Formalize quantifier order ∀∃ vs ∃∀ and contrast cardinality of servers.",
+    "common_incorrect_answers": [
+      "Saying it can only mean one server total."
+    ],
+    "capability_evaluated": "Quantifier scope ambiguity (∀∃ vs ∃∀)",
+    "scoring_rubric": "4=Gives both readings (diff servers vs same single server) + explains implication difference; 3=Gives both readings; 2=Only one reading; 1=Misses quantifier shift; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "different servers|each.*own|for every.*some|∀.*∃"
+      ],
+      [
+        "one.*server|same server|single server|there exists.*every|∃.*∀"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "scope|quantifier"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only means one server"
+    ]
+  },
+  {
+    "id": "NOVA-129",
+    "correct_answer": "The liability exemption requires BOTH conditions in the proviso. Therefore, even during force majeure, the vendor remains liable if EITHER (a) written notice is not given within 48 hours OR (b) mitigation efforts are not documented (or both).",
+    "explanation": "Negate conjunctive condition: ¬(A ∧ B) ≡ ¬A ∨ ¬B.",
+    "expected_reasoning": "Negate conjunctive condition: ¬(A ∧ B) ≡ ¬A ∨ ¬B.",
+    "common_incorrect_answers": [
+      "Saying both conditions must fail for liability."
+    ],
+    "capability_evaluated": "Deontic & conditional exception negation",
+    "scoring_rubric": "4=Identifies OR condition (missing 48h notice OR missing mitigation docs); 3=Lists both failure paths; 2=Mentions only one condition; 1=Requires both to fail; 0=Says never liable.",
+    "required_signal_groups": [
+      [
+        "not.*48|fail.*notice|late notice"
+      ],
+      [
+        "not.*mitigat|fail.*document|undocumented"
+      ],
+      [
+        "either|or"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "both|condition|exempt"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only liable if both fail|never liable"
+    ]
+  },
+  {
+    "id": "NOVA-130",
+    "correct_answer": "Logically both mean the probability is greater than zero, but pragmatically (1) uses litotes (understatement via double negation) to convey stronger hedging, reluctance, or guarded caution—suggesting the deadline slip is considered unlikely or undesirable, though still non-zero—whereas (2) treats slipping as an ordinary open possibility.",
+    "explanation": "Separate truth-conditional equivalence from pragmatic markedness/litotes.",
+    "expected_reasoning": "Separate truth-conditional equivalence from pragmatic markedness/litotes.",
+    "common_incorrect_answers": [
+      "Claiming 'not impossible' means 'impossible'."
+    ],
+    "capability_evaluated": "Litotes and epistemic hedging pragmatics",
+    "scoring_rubric": "4=Notes logical similarity + explains litotes/hedging/low-likelihood pragmatic contrast; 3=Notes hedging nuance; 2=Treats as purely identical; 1=Confuses double negative; 0=Says means impossible.",
+    "required_signal_groups": [
+      [
+        "hedge|cautio|reluctan|unlikely|soft|understat|litotes"
+      ],
+      [
+        "double negat|possible"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "pragmatic|tone"
+      ]
+    ],
+    "forbidden_patterns": [
+      "means impossible"
+    ]
+  },
+  {
+    "id": "NOVA-131",
+    "correct_answer": "'Far from X, Y' means that instead of achieving X, the actual outcome Y was the opposite or substantially worse. The author evaluates the caching layer negatively: instead of fixing the bottleneck, it made worst-case latency twice as bad.",
+    "explanation": "Decode scalar reversal construction 'Far from V-ing, Y'.",
+    "expected_reasoning": "Decode scalar reversal construction 'Far from V-ing, Y'.",
+    "common_incorrect_answers": [
+      "Saying the caching layer partially solved the bottleneck."
+    ],
+    "capability_evaluated": "Contrastive idiomatic framing",
+    "scoring_rubric": "4=Explains scalar reversal ('opposite/worse than X') + negative evaluation (2x tail latency); 3=Captures opposite failure; 2=Partial; 1=Thinks it helped; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "opposite|instead of|wors|not only.*didn't|failed"
+      ],
+      [
+        "doubled|twice|worse|negativ|tail latency"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "bottleneck|caching"
+      ]
+    ],
+    "forbidden_patterns": [
+      "solved the bottleneck"
+    ]
+  },
+  {
+    "id": "NOVA-132",
+    "correct_answer": "This uses zeugma (syllepsis): the single verb 'broke' governs two objects in different semantic senses—figurative/emotional ('broke his heart') and literal/physical ('broke his laptop'). Stylistically it creates crisp irony or dark humor via unexpected juxtaposition.",
+    "explanation": "Analyze verb polysemy across abstract vs concrete direct objects.",
+    "expected_reasoning": "Analyze verb polysemy across abstract vs concrete direct objects.",
+    "common_incorrect_answers": [
+      "Calling it a spelling mistake."
+    ],
+    "capability_evaluated": "Polysemy & zeugma analysis",
+    "scoring_rubric": "4=Identifies zeugma/syllepsis + figurative vs literal senses of 'broke'; 3=Identifies figurative vs literal double sense; 2=Notes awkwardness only; 1=Calls it ungrammatical; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "figurativ|metaphor|emotion"
+      ],
+      [
+        "literal|physical"
+      ],
+      [
+        "zeugma|syllepsis|double meaning|two senses|juxtapos"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "broke"
+      ]
+    ],
+    "forbidden_patterns": [
+      "spelling error"
+    ]
+  },
+  {
+    "id": "NOVA-133",
+    "correct_answer": "It establishes that auditors found no affirmative proof of fraud, which is NOT the same as proving no fraud occurred. Because millions in petty cash receipts could not be verified, financial irregularity or poor controls remain an open, unresolved possibility.",
+    "explanation": "Separate 'no evidence found' from 'evidence of absence', noting unverified receipts.",
+    "expected_reasoning": "Separate 'no evidence found' from 'evidence of absence', noting unverified receipts.",
+    "common_incorrect_answers": [
+      "Concluding 'The company is definitely free of fraud.'"
+    ],
+    "capability_evaluated": "Epistemic precision in negative evidence",
+    "scoring_rubric": "4=Distinguishes no-evidence-found from proof-of-no-fraud + notes open verification gap; 3=Notes unresolved risk despite no fraud found; 2=Partial; 1=Assumes fraud definitely happened; 0=Says definitely fraud-free.",
+    "required_signal_groups": [
+      [
+        "no evidence.*not.*proof|absence of evidence|doesn't prove.*no fraud|not prove innocence"
+      ],
+      [
+        "unverified|open|gap|petty cash|unresolved"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "audit"
+      ]
+    ],
+    "forbidden_patterns": [
+      "definitely no fraud|proven innocent"
+    ]
+  },
+  {
+    "id": "NOVA-134",
+    "correct_answer": "'Make' is ambiguous between 'prepare/create' and 'constitute/form as food'. Meaning 1: 'Children Prepare Healthy Snacks.' Meaning 2 (humorous literal): 'Children Are Nutritious to Eat.'",
+    "explanation": "Contrast agentive creation verb vs copular/constitutive verb sense.",
+    "expected_reasoning": "Contrast agentive creation verb vs copular/constitutive verb sense.",
+    "common_incorrect_answers": [
+      "Giving only the cooking meaning."
+    ],
+    "capability_evaluated": "Lexical/syntactic headline ambiguity",
+    "scoring_rubric": "4=Explains prepare vs constitute senses + 2 distinct clear headlines; 3=Both meanings & rewrites; 2=One meaning only; 1=Misses joke; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "prepar|cook|creat"
+      ],
+      [
+        "eat|cannibal|are nutritious|constitute|ingredient"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ambig|make"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only means kids cook"
+    ]
+  },
+  {
+    "id": "NOVA-135",
+    "correct_answer": "So many analysts have seldom agreed so quickly on a forecast that later proved so thoroughly wrong.",
+    "explanation": "Move 'Seldom' back after auxiliary 'have' and move subject NP 'So many analysts' before 'have'.",
+    "expected_reasoning": "Move 'Seldom' back after auxiliary 'have' and move subject NP 'So many analysts' before 'have'.",
+    "common_incorrect_answers": [
+      "Leaving 'have so many analysts' inverted."
+    ],
+    "capability_evaluated": "Negative-adverb inversion reversal",
+    "scoring_rubric": "4=Correct normal order ('So many analysts have seldom agreed...') preserving all clauses; 3=Correct order minor tweak; 2=Drops emphasis; 1=Still inverted; 0=Distorts meaning.",
+    "required_signal_groups": [
+      [
+        "so many analysts have seldom agreed|analysts have rarely agreed"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "forecast.*wrong"
+      ]
+    ],
+    "forbidden_patterns": [
+      "seldom have so many"
+    ]
+  },
+  {
+    "id": "NOVA-136",
+    "correct_answer": "The list mixes a gerund phrase ('setting up...'), a wh-infinitive ('how to configure...'), and a 'that'-clause ('that expense policies...'). Parallel rewrite: 'The onboarding guide covers setting up your badge, configuring VPN access, and reading expense policies.'",
+    "explanation": "Normalize coordinate objects of 'covers' to parallel gerund phrases.",
+    "expected_reasoning": "Normalize coordinate objects of 'covers' to parallel gerund phrases.",
+    "common_incorrect_answers": [
+      "Keeping mixed structures."
+    ],
+    "capability_evaluated": "Parallel structure repair",
+    "scoring_rubric": "4=Identifies mixed forms + clean parallel gerund/noun rewrite; 3=Clean parallel rewrite; 2=Fixes 2 of 3; 1=Still broken; 0=Says already parallel.",
+    "required_signal_groups": [
+      [
+        "parallel|mismatch|mix"
+      ],
+      [
+        "setting up.*configuring.*reading|badge.*vpn.*expense"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "gerund|consistent"
+      ]
+    ],
+    "forbidden_patterns": [
+      "already parallel"
+    ]
+  },
+  {
+    "id": "NOVA-137",
+    "correct_answer": "By conversational implicature ('wait until...'), the speaker implies that migrating without indexing will be drastically slower and far worse than the old database.",
+    "explanation": "Decode scalar comparative idiom 'If you think X is P, wait until Y' -> Y is far more P.",
+    "expected_reasoning": "Decode scalar comparative idiom 'If you think X is P, wait until Y' -> Y is far more P.",
+    "common_incorrect_answers": [
+      "Claiming the migration will make things faster."
+    ],
+    "capability_evaluated": "Implicature and scalar comparison",
+    "scoring_rubric": "4=Identifies implicature that unindexed migration will be much slower/worse; 3=Notes it will be slower/worse; 2=Vague; 1=Literal wait command; 0=Says faster.",
+    "required_signal_groups": [
+      [
+        "much slower|far slower|even slower|worse"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "old database|index"
+      ]
+    ],
+    "forbidden_patterns": [
+      "faster|improve speed"
+    ]
+  },
+  {
+    "id": "NOVA-138",
+    "correct_answer": "Literally it calls the decision 'interesting', which appears neutral or curious. Pragmatically, in code-review culture, 'Interesting choice...' paired with an obvious anti-pattern ('re-implement sorting from scratch in an inner loop') is polite understatement/irony signaling concern about wasted effort, bugs, and poor performance.",
+    "explanation": "Contrast surface semantic neutrality against Gricean manner/relevance violation in technical context.",
+    "expected_reasoning": "Contrast surface semantic neutrality against Gricean manner/relevance violation in technical context.",
+    "common_incorrect_answers": [
+      "Taking it as enthusiastic praise."
+    ],
+    "capability_evaluated": "Pragmatic irony / understated critique",
+    "scoring_rubric": "4=Contrasts literal neutrality with understated technical critique/irony (perf/reinvention); 3=Identifies polite criticism; 2=Notes sarcasm only; 1=Takes as praise; 0=Misses point.",
+    "required_signal_groups": [
+      [
+        "critic|concern|sarcas|iron|polite|understat|anti-pattern|perform"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "literal|surface|interest"
+      ]
+    ],
+    "forbidden_patterns": [
+      "genuine praise|great idea"
+    ]
+  },
+  {
+    "id": "NOVA-139",
+    "correct_answer": "The landlord must repair the leak (at the tenant's request/requirement before signing). The rejected reverse scenario ('not the other way around') is the landlord requiring the tenant to fix the leak.",
+    "explanation": "Parse causative construction 'Subject have Agent bare-infinitive Object'.",
+    "expected_reasoning": "Parse causative construction 'Subject have Agent bare-infinitive Object'.",
+    "common_incorrect_answers": [
+      "Saying the tenant repairs the leak."
+    ],
+    "capability_evaluated": "Causative 'have X do Y' syntax",
+    "scoring_rubric": "4=Landlord repairs + explains rejected reverse (tenant fixing); 3=Landlord repairs; 2=Partial; 1=Confuses who repairs; 0=Says tenant repairs.",
+    "required_signal_groups": [
+      [
+        "landlord.*repair|landlord.*fix"
+      ],
+      [
+        "not.*tenant|reject.*tenant|tenant.*fixing"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "causative|before signing"
+      ]
+    ],
+    "forbidden_patterns": [
+      "tenant must repair the leak"
+    ]
+  },
+  {
+    "id": "NOVA-140",
+    "correct_answer": "'Unless' means 'if not'. Equivalent 'if...then' forms: 'If disk free space does not exceed 15% (i.e., is 15% or less), then the backup job will not run' (or contrapositively: 'If the backup job runs, then disk free space exceeds 15%').",
+    "explanation": "Substitute 'unless P' -> 'if not P' carefully preserving negation.",
+    "expected_reasoning": "Substitute 'unless P' -> 'if not P' carefully preserving negation.",
+    "common_incorrect_answers": [
+      "Writing 'If disk free space exceeds 15%, the job will not run.'"
+    ],
+    "capability_evaluated": "Conditional equivalence ('not A unless B')",
+    "scoring_rubric": "4=Exact valid 'if...then' equivalent preserving boundary (<=15% -> no run OR run -> >15%); 3=Valid equivalent; 2=Off-by-boundary (<15% vs <=15%); 1=Inverted logic; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "if.*not exceed 15|if.*15% or less|if.*<=\\s*15|if the backup job runs.*exceeds 15"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "unless|if not"
+      ]
+    ],
+    "forbidden_patterns": [
+      "if.*exceeds 15.*will not run"
+    ]
+  },
+  {
+    "id": "NOVA-141",
+    "correct_answer": "(1) The director hired the intern. (2) The report contained three errors. (Decomposed: the director hired the intern; the intern drafted the report; the report contained three errors.)",
+    "explanation": "Use stack matching of subject NPs [report, intern, director] with verbs [hired, drafted, contained].",
+    "expected_reasoning": "Use stack matching of subject NPs [report, intern, director] with verbs [hired, drafted, contained].",
+    "common_incorrect_answers": [
+      "Saying the director drafted the report."
+    ],
+    "capability_evaluated": "Center-embedded relative clause parsing",
+    "scoring_rubric": "4=Director hired intern + report contained errors + clear clause mapping; 3=Both answers correct; 2=One right; 1=Confuses roles; 0=Both wrong.",
+    "required_signal_groups": [
+      [
+        "director.*hired|director"
+      ],
+      [
+        "report.*contained|the report"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "intern.*drafted"
+      ]
+    ],
+    "forbidden_patterns": [
+      "intern hired|director drafted"
+    ]
+  },
+  {
+    "id": "NOVA-142",
+    "correct_answer": "First half: 'None ... is unsubstantiated' means ALL claims are substantiated/proven. Second half: 'aren't unproven' = proven; 'wouldn't say they aren't unproven' = I wouldn't call them proven (i.e., I suspect/maintain they may be unproven). Thus the two clauses directly contradict each other.",
+    "explanation": "Cancel pairs of negations inside-out and check semantic consistency across halves.",
+    "expected_reasoning": "Cancel pairs of negations inside-out and check semantic consistency across halves.",
+    "common_incorrect_answers": [
+      "Saying both halves mean the claims are verified."
+    ],
+    "capability_evaluated": "Multi-negation untangling & contradiction detection",
+    "scoring_rubric": "4=First=all substantiated + second=doubts they are proven/unproven + flags contradiction; 3=Identifies contradiction accurately; 2=Partial negation decode; 1=Miscounts negatives; 0=Says consistent.",
+    "required_signal_groups": [
+      [
+        "substantiated|all.*proven|backed"
+      ],
+      [
+        "unproven|not proven|might be unproven|wouldn't call.*proven"
+      ],
+      [
+        "contradict|inconsistent|conflict"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "negat"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both halves agree|consistent"
+    ]
+  },
+  {
+    "id": "NOVA-143",
+    "correct_answer": "In 'John promised Mary to leave', JOHN leaves ('promise' is a subject-control verb: the promiser performs the promised action). In 'John persuaded Mary to leave', MARY leaves ('persuade' is an object-control verb: the object is induced to act).",
+    "explanation": "Identify implicit subject (PRO) controller for each matrix verb.",
+    "expected_reasoning": "Identify implicit subject (PRO) controller for each matrix verb.",
+    "common_incorrect_answers": [
+      "Saying Mary leaves in both."
+    ],
+    "capability_evaluated": "Subject-control vs object-control verbs",
+    "scoring_rubric": "4=John in promise, Mary in persuade + names subject/object control or obligation semantics; 3=Both subjects right; 2=One right; 1=Swapped; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "john.*leav|promised.*john"
+      ],
+      [
+        "mary.*leav|persuaded.*mary"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "subject[- ]control|object[- ]control|promiser|persuad"
+      ]
+    ],
+    "forbidden_patterns": [
+      "mary leaves in both|john leaves in both"
+    ]
+  },
+  {
+    "id": "NOVA-144",
+    "correct_answer": "The policy excludes 'alcoholic beverages' while permitting 'meals'. While a non-alcoholic juice is clearly not excluded by the alcohol ban, the literal ambiguity is whether 'meals' encompasses accompanying non-alcoholic beverages (standard practice when part of a meal) or strictly solid food/standalone drinks (e.g., buying only a juice between meals).",
+    "explanation": "Analyze lexical boundary of 'meals' alongside explicit negative exception ('alcoholic beverages').",
+    "expected_reasoning": "Analyze lexical boundary of 'meals' alongside explicit negative exception ('alcoholic beverages').",
+    "common_incorrect_answers": [
+      "Saying juice is alcoholic."
+    ],
+    "capability_evaluated": "Scope/category ambiguity in legal policy text",
+    "scoring_rubric": "4=Notes juice passes alcohol rule + spots ambiguity over whether 'meals' covers standalone/paired non-alcoholic beverages; 3=Identifies 'meals' boundary ambiguity; 2=Answers yes/no without ambiguity; 1=Confuses alcohol rule; 0=Says juice is alcohol.",
+    "required_signal_groups": [
+      [
+        "ambig|whether.*drink|beverage.*meal|standalone|part of a meal"
+      ],
+      [
+        "non-alcoholic|not.*alcohol|exclude"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "policy|meal"
+      ]
+    ],
+    "forbidden_patterns": [
+      "juice is alcoholic"
+    ]
+  },
+  {
+    "id": "NOVA-145",
+    "correct_answer": "Antecedent 1 (inner clause: 'the suspect left before midnight'): the witness made the claim, and the suspect actually did NOT leave before midnight. Antecedent 2 (outer matrix clause: 'the witness claimed...'): it was false that the witness ever made that claim at all (so the statement may have been misattributed, leaving the suspect's actual departure time open).",
+    "explanation": "Attach sentential relative 'which' to S_embedded vs S_matrix and trace truth consequences.",
+    "expected_reasoning": "Attach sentential relative 'which' to S_embedded vs S_matrix and trace truth consequences.",
+    "common_incorrect_answers": [
+      "Giving two interpretations that mean the exact same thing."
+    ],
+    "capability_evaluated": "Broad-reference relative clause ambiguity",
+    "scoring_rubric": "4=Outer clause (witness never claimed it) vs inner clause (suspect didn't leave < midnight) + truth impact; 3=Identifies both distinct clauses; 2=One reading only; 1=Conflates readings; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "witness.*never.*claim|didn't claim|whether.*claimed|misattribut"
+      ],
+      [
+        "suspect.*not leave|after midnight|departure"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "antecedent|clause|which"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only one possible antecedent"
+    ]
+  },
+  {
+    "id": "NOVA-146",
+    "correct_answer": "It is a classic comparative illusion (Escher sentence): the first clause quantifies over distinct people ('More people'), while the elliptical second clause ('than I have') supplies a single individual ('I') rather than a comparable count of people or another city/set of people. You cannot coherently compare 'number of people' against 'what one person (I) has visited'.",
+    "explanation": "Check ellipsis recovery in comparative construction -> type/cardinality mismatch.",
+    "expected_reasoning": "Check ellipsis recovery in comparative construction -> type/cardinality mismatch.",
+    "common_incorrect_answers": [
+      "Saying it simply means 'Many people visited Paris and I didn't.'"
+    ],
+    "capability_evaluated": "Comparative illusion (Escher sentence) analysis",
+    "scoring_rubric": "4=Explains ellipsis/domain mismatch (plural count of people vs singular speaker 'I'); 3=Notes incoherent comparison; 2=Vague; 1=Paraphrases smoothly ignoring flaw; 0=Says completely grammatical.",
+    "required_signal_groups": [
+      [
+        "mismat|incoherent|illusion|nonsens|cannot compare|broken"
+      ],
+      [
+        "people|count|set|plural.*singular|i"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ellip|compar"
+      ]
+    ],
+    "forbidden_patterns": [
+      "completely valid normal sentence"
+    ]
+  },
+  {
+    "id": "NOVA-147",
+    "correct_answer": "In (1) 'Even Maya solved the puzzle', 'even' focuses on Maya, presupposing other people solved it and Maya was among the least likely people expected to succeed. In (2) 'Maya even solved the puzzle', 'even' focuses on the predicate ('solved the puzzle'), presupposing Maya did other simpler things and solving the puzzle was an unexpectedly high achievement for her.",
+    "explanation": "Determine focus associate of 'even' and generate scalar likelihood presupposition.",
+    "expected_reasoning": "Determine focus associate of 'even' and generate scalar likelihood presupposition.",
+    "common_incorrect_answers": [
+      "Saying both sentences have the exact same implication."
+    ],
+    "capability_evaluated": "Focus-sensitive scalar particle 'even'",
+    "scoring_rubric": "4=(1) focuses Maya (least likely person; others solved it) vs (2) focuses action (unexpected feat among Maya's actions); 3=Distinguishes person vs action focus; 2=Partial; 1=Says identical; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "other people|least likely.*maya|maya.*unlikely"
+      ],
+      [
+        "other things|accomplish|action|predicate|solved.*unexpected"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "focus|presuppos"
+      ]
+    ],
+    "forbidden_patterns": [
+      "exact same meaning"
+    ]
+  },
+  {
+    "id": "NOVA-148",
+    "correct_answer": "We know with certainty that zero committee members endorsed the alternative bill (0 positive endorsements). However, 'no member endorsed' does NOT tell us whether they formally voted against it, abstained, or had not yet voted on it—only that none expressed endorsement.",
+    "explanation": "Distinguish absence of endorsement from explicit rejection vote.",
+    "expected_reasoning": "Distinguish absence of endorsement from explicit rejection vote.",
+    "common_incorrect_answers": [
+      "Claiming the committee unanimously voted against the alternative bill."
+    ],
+    "capability_evaluated": "Careful quantifier boundary ('no member endorsed')",
+    "scoring_rubric": "4=0 members endorsed + notes we cannot deduce whether they voted against, abstained, or didn't vote; 3=0 endorsed + avoids overclaiming rejection vote; 2=Claims unanimously rejected alternative; 1=Says some endorsed; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "zero|0|none.*endors|no one endors"
+      ],
+      [
+        "cannot.*tell|not.*mean.*voted against|abstain|not yet voted|doesn't say.*reject"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "budget|tax proposal"
+      ]
+    ],
+    "forbidden_patterns": [
+      "unanimously rejected the alternative"
+    ]
+  },
+  {
+    "id": "NOVA-149",
+    "correct_answer": "'I regret to tell you...' uses an infinitive meaning I am sorry to have to inform you right now (delivering bad news in the present). 'I regret telling you...' uses a gerund meaning I told you in the past and now feel remorse or wish I hadn't told you.",
+    "explanation": "Contrast prospective/performative infinitive vs backward-looking factive gerund.",
+    "expected_reasoning": "Contrast prospective/performative infinitive vs backward-looking factive gerund.",
+    "common_incorrect_answers": [
+      "Claiming both express guilt about a past conversation."
+    ],
+    "capability_evaluated": "Factive vs prospective regret complement",
+    "scoring_rubric": "4=Infinitive=sorry while announcing now vs gerund=remorse over past telling; 3=Clear present announcement vs past remorse contrast; 2=One explained; 1=Swaps; 0=Same meaning.",
+    "required_signal_groups": [
+      [
+        "present|now|inform|deliver.*news|about to"
+      ],
+      [
+        "past|wish i hadn't|already told|afterward|remorse"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "infinitive|gerund"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both refer to the past"
+    ]
+  },
+  {
+    "id": "NOVA-150",
+    "correct_answer": "It is self-referential, not a true liar paradox. A liar paradox ('This sentence is false') creates an inescapable truth-value contradiction (True -> False -> True). Here, 'doubting clarity' is an empirical psychological attitude, not a binary truth predicate: a linguist can understand it clearly (not doubting clarity) or doubt its clarity without producing any logical contradiction.",
+    "explanation": "Test whether predicate is truth-value inverting vs empirical psychological attitude.",
+    "expected_reasoning": "Test whether predicate is truth-value inverting vs empirical psychological attitude.",
+    "common_incorrect_answers": [
+      "Claiming it creates a formal logical contradiction like 'This sentence is false.'"
+    ],
+    "capability_evaluated": "Self-reference vs semantic paradox distinction",
+    "scoring_rubric": "4=Self-referential not paradoxical + contrasts empirical attitude ('doubt clarity') with binary truth contradiction; 3=Notes non-paradoxical self-reference; 2=Calls it a paradox without check; 1=Confused; 0=Claims formal liar paradox.",
+    "required_signal_groups": [
+      [
+        "not.*paradox|no.*contradiction|not a liar"
+      ],
+      [
+        "self[- ]referen"
+      ],
+      [
+        "subjective|empirical|attitude|truth value|clarity"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "liar paradox"
+      ]
+    ],
+    "forbidden_patterns": [
+      "creates an unresolvable contradiction"
+    ]
+  }
+]

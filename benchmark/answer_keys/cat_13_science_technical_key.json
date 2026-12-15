@@ -1,0 +1,1387 @@
+[
+  {
+    "id": "NOVA-601",
+    "correct_answer": "Nuclear fission splits a heavy atomic nucleus (such as Uranium-235) into smaller nuclei, whereas nuclear fusion joins two light nuclei (such as hydrogen isotopes) together into a heavier nucleus (helium). Both convert a tiny mass deficit into energy (E = mc²).",
+    "explanation": "Contrast splitting heavy nuclei vs merging light nuclei.",
+    "expected_reasoning": "Contrast splitting heavy nuclei vs merging light nuclei.",
+    "common_incorrect_answers": [
+      "Saying power plants use fusion and the Sun uses uranium fission."
+    ],
+    "capability_evaluated": "Nuclear fission vs fusion basics",
+    "scoring_rubric": "4=Fission=splits heavy + Fusion=combines light (+ Sun/plants context); 3=Splits heavy vs joins light; 2=One right; 1=Swapped; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "fission.*split|split.*heavy"
+      ],
+      [
+        "fusion.*(combin|join|merg|fuse).*light|light.*nucle"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "uranium|hydrogen|helium"
+      ]
+    ],
+    "forbidden_patterns": [
+      "power plants use fusion"
+    ]
+  },
+  {
+    "id": "NOVA-602",
+    "correct_answer": "Copper is a ductile, low-resistance electrical conductor that carries current efficiently with minimal heat loss, while PVC/plastic is an electrical insulator that prevents electric shocks and short circuits.",
+    "explanation": "Contrast low-resistivity metallic conductor vs high-resistivity polymer insulator.",
+    "expected_reasoning": "Contrast low-resistivity metallic conductor vs high-resistivity polymer insulator.",
+    "common_incorrect_answers": [
+      "Saying plastic conducts electricity better than copper."
+    ],
+    "capability_evaluated": "Conductors vs insulators in electrical design",
+    "scoring_rubric": "4=Copper=conductor + PVC/plastic=insulator preventing shock/shorts; 3=Conductor vs insulator; 2=One right; 1=Vague; 0=Plastic conducts better.",
+    "required_signal_groups": [
+      [
+        "copper.*conduct|metal.*conduct"
+      ],
+      [
+        "plastic|pvc.*insulat|shock|short"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "wire"
+      ]
+    ],
+    "forbidden_patterns": [
+      "plastic conducts better"
+    ]
+  },
+  {
+    "id": "NOVA-603",
+    "correct_answer": "DNA is the permanent, double-stranded genetic repository stored safely in the nucleus, while mRNA (messenger RNA) is a temporary single-stranded transcript that copies a gene's instructions and carries them to ribosomes in the cytoplasm to build proteins.",
+    "explanation": "Contrast archival repository (DNA) vs transient working message (mRNA -> ribosomes).",
+    "expected_reasoning": "Contrast archival repository (DNA) vs transient working message (mRNA -> ribosomes).",
+    "common_incorrect_answers": [
+      "Saying mRNA permanently rewrites DNA by default in normal cells."
+    ],
+    "capability_evaluated": "Central dogma DNA vs mRNA roles",
+    "scoring_rubric": "4=DNA=permanent blueprint in nucleus + mRNA=temporary copy carrying code to ribosomes for protein; 3=Blueprint vs messenger copy to make proteins; 2=Partial; 1=Swapped; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "dna.*stor|blueprint|archive|nucleus|permanen"
+      ],
+      [
+        "mrna.*messeng|copy|ribosome|protein|temporar"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cell"
+      ]
+    ],
+    "forbidden_patterns": [
+      "mrna permanently alters dna"
+    ]
+  },
+  {
+    "id": "NOVA-604",
+    "correct_answer": "HTTPS wraps HTTP inside TLS to provide: (1) Confidentiality (encrypting traffic so eavesdroppers on Wi-Fi/ISPs cannot read passwords or data); (2) Authentication & Integrity (certificates verify you are actually connected to the real bank server and prevent silent in-transit tampering).",
+    "explanation": "Identify encryption (confidentiality) + certificate identity/integrity.",
+    "expected_reasoning": "Identify encryption (confidentiality) + certificate identity/integrity.",
+    "common_incorrect_answers": [
+      "Saying HTTPS only compresses images faster with no encryption."
+    ],
+    "capability_evaluated": "TLS/HTTPS encryption & authentication",
+    "scoring_rubric": "4=Confidentiality (encryption) + Authentication/Integrity (certificates/tamper detection); 3=Encryption + server verification/integrity; 2=Encryption only; 1=Speed only; 0=No encryption.",
+    "required_signal_groups": [
+      [
+        "encrypt|confidential|eavesdrop|private"
+      ],
+      [
+        "authenticat|certificat|identity|impost|integrit|tamper"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "https"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only compresses|no encryption"
+    ]
+  },
+  {
+    "id": "NOVA-605",
+    "correct_answer": "Mass (in kg, measuring the amount of matter/inertia) stays CONSTANT everywhere. Weight (in Newtons, W = m·g, the gravitational pull on that mass) changes—dropping to ~1/6 on the Moon.",
+    "explanation": "Contrast invariant scalar mass (kg) vs gravity-dependent force weight (N).",
+    "expected_reasoning": "Contrast invariant scalar mass (kg) vs gravity-dependent force weight (N).",
+    "common_incorrect_answers": [
+      "Saying mass drops to 1/6 on the Moon."
+    ],
+    "capability_evaluated": "Mass (inertial matter) vs weight (gravitational force)",
+    "scoring_rubric": "4=Mass stays constant + Weight drops to ~1/6 (gravitational force); 3=Mass constant, weight changes; 2=Partial; 1=Swapped; 0=Mass drops to 1/6.",
+    "required_signal_groups": [
+      [
+        "mass.*constant|mass.*same|mass.*unchanged"
+      ],
+      [
+        "weight.*1/6|weight.*chang|weight.*drop|weight.*gravity"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "moon"
+      ]
+    ],
+    "forbidden_patterns": [
+      "mass drops to 1/6"
+    ]
+  },
+  {
+    "id": "NOVA-606",
+    "correct_answer": "A vaccine safely trains your adaptive immune system—creating memory B-cells (antibodies) and T-cells—without exposing your body to the severe organ damage, complications, or mortality risk of an actual virulent infection, enabling a rapid, protective response if the real pathogen later enters.",
+    "explanation": "Connect harmless antigen priming -> immunological memory -> avoided live-infection harm.",
+    "expected_reasoning": "Connect harmless antigen priming -> immunological memory -> avoided live-infection harm.",
+    "common_incorrect_answers": [
+      "Saying vaccines directly act like chemical bleach killing viruses."
+    ],
+    "capability_evaluated": "Adaptive immune memory priming mechanism",
+    "scoring_rubric": "4=Builds immune memory (antibodies/B/T cells) safely without full disease risk; 3=Trains immune memory without getting dangerously sick; 2=Vague 'boosts immunity'; 1=Chemical bleach; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "memory|antibod|b[- ]cell|t[- ]cell|train|recogniz"
+      ],
+      [
+        "safe|without.*disease|without.*sick|risk|complicat"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "vaccine"
+      ]
+    ],
+    "forbidden_patterns": [
+      "acts like bleach"
+    ]
+  },
+  {
+    "id": "NOVA-607",
+    "correct_answer": "The pH scale measures acidity/alkalinity via the negative base-10 logarithm of hydrogen-ion activity (−log10[H+]). Lemon juice (pH 2) is far more acidic than pure water (pH 7): a 5-unit drop on a base-10 log scale means 10^5 = 100,000 times higher hydrogen-ion concentration.",
+    "explanation": "Define logarithmic −log10[H+] and compute 10^(7−2) = 100,000×.",
+    "expected_reasoning": "Define logarithmic −log10[H+] and compute 10^(7−2) = 100,000×.",
+    "common_incorrect_answers": [
+      "Saying 5 times more acidic (linear instead of logarithmic)."
+    ],
+    "capability_evaluated": "Logarithmic pH scale calculation",
+    "scoring_rubric": "4=Measures [H+] acidity + lemon juice more acidic by 10^5 = 100,000× (base-10 log); 3=Lemon juice + 100,000×; 2=Lemon juice more acidic without 100,000× factor; 1=5× linear trap; 0=Water more acidic.",
+    "required_signal_groups": [
+      [
+        "lemon"
+      ],
+      [
+        "100,?000|10\\^5"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "log|hydrogen|h\\+"
+      ]
+    ],
+    "forbidden_patterns": [
+      "5 times more acidic|water is more acidic"
+    ]
+  },
+  {
+    "id": "NOVA-608",
+    "correct_answer": "• RAM: Volatile (erases immediately when powered off), far faster (nanosecond CPU access), smaller capacity and higher cost per GB—used for active running programs. • SSD: Non-volatile (retains data without power), much slower than RAM (microseconds) though faster than HDDs, larger/cheaper per GB—used for persistent files.",
+    "explanation": "Compare volatility, latency, and capacity/cost.",
+    "expected_reasoning": "Compare volatility, latency, and capacity/cost.",
+    "common_incorrect_answers": [
+      "Saying RAM permanently saves files when unplugged."
+    ],
+    "capability_evaluated": "Memory hierarchy RAM vs SSD",
+    "scoring_rubric": "4=RAM=volatile/faster/smaller vs SSD=non-volatile/slower/larger; 3=Covers volatility + speed difference; 2=Volatility only; 1=Swaps; 0=RAM persists unplugged.",
+    "required_signal_groups": [
+      [
+        "ram.*volat|ram.*los|ram.*eras|clear.*power"
+      ],
+      [
+        "ssd.*non[- ]volat|ssd.*persist|ssd.*retain|keep"
+      ],
+      [
+        "fast|speed|nanosecond"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ssd"
+      ]
+    ],
+    "forbidden_patterns": [
+      "ram permanently saves"
+    ]
+  },
+  {
+    "id": "NOVA-609",
+    "correct_answer": "A red surface appears red under white light because its pigments absorb blue and green wavelengths while reflecting red wavelengths. Under pure blue light, there are no red photons to reflect and the surface absorbs the blue photons, leaving almost no reflected light—making it look black.",
+    "explanation": "Apply wavelength-selective absorption/reflection under monochromatic illumination.",
+    "expected_reasoning": "Apply wavelength-selective absorption/reflection under monochromatic illumination.",
+    "common_incorrect_answers": [
+      "Saying objects emit their own red glow from inside."
+    ],
+    "capability_evaluated": "Selective spectral absorption & reflection",
+    "scoring_rubric": "4=Red pigment reflects red & absorbs blue -> zero red light to reflect under pure blue light -> appears black; 3=Absorbs blue, no red light present -> black; 2=Vague; 1=Emits red glow; 0=Stays bright red.",
+    "required_signal_groups": [
+      [
+        "absorb.*blue|reflect.*red"
+      ],
+      [
+        "no red|nothing to reflect|black"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "blue"
+      ]
+    ],
+    "forbidden_patterns": [
+      "stays bright red|emits its own red"
+    ]
+  },
+  {
+    "id": "NOVA-610",
+    "correct_answer": "CPU caches (L1/L2/L3) are small pools of ultra-fast SRAM placed physically close to CPU cores to hold frequently accessed data (exploiting temporal and spatial locality). You cannot make 32 GB run at L1 speed due to physics and cost: large memory arrays force longer signal propagation distances (wire capacitance & speed-of-light delay), huge expensive silicon area, and massive heat/power.",
+    "explanation": "Connect SRAM locality caching to physical wire-delay, area, and power limits.",
+    "expected_reasoning": "Connect SRAM locality caching to physical wire-delay, area, and power limits.",
+    "common_incorrect_answers": [
+      "Saying CPU manufacturers intentionally slow down RAM for fun."
+    ],
+    "capability_evaluated": "Memory hierarchy physics & cost trade-off",
+    "scoring_rubric": "4=Fast on-die SRAM for locality + physical distance/wire delay, die area/cost, and power/heat limits; 3=SRAM near core + size/cost/latency physics; 2=Cost only; 1=Vague; 0=Intentionally slowed.",
+    "required_signal_groups": [
+      [
+        "sram|local|frequent|close|on-?die|near.*core"
+      ],
+      [
+        "size|distance|cost|area|power|heat|physics|capacitance"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cache"
+      ]
+    ],
+    "forbidden_patterns": [
+      "intentionally slow"
+    ]
+  },
+  {
+    "id": "NOVA-611",
+    "correct_answer": "The Second Law states that total entropy of an isolated system never decreases (ΔS_total >= 0). A living cell is an OPEN system, not isolated: it builds ordered proteins locally by consuming low-entropy food/chemical energy (ATP) and releasing heat and disordered metabolic waste (CO2, H2O) into the surroundings—increasing total entropy of cell + environment overall.",
+    "explanation": "Distinguish isolated-system ΔS >= 0 from open-system local order paid by environmental heat export.",
+    "expected_reasoning": "Distinguish isolated-system ΔS >= 0 from open-system local order paid by environmental heat export.",
+    "common_incorrect_answers": [
+      "Saying life proves physics is wrong."
+    ],
+    "capability_evaluated": "Second Law of Thermodynamics & open-system life",
+    "scoring_rubric": "4=Isolated entropy never decreases + cells are open systems exporting more heat/entropy than local order created; 3=Open system exporting heat so net entropy rises; 2=Vague 'uses energy'; 1=Violates law; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "open system|not isolated|surround|environment"
+      ],
+      [
+        "heat|export|net entropy|total entropy|increas|atp"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "second law"
+      ]
+    ],
+    "forbidden_patterns": [
+      "violates the second law"
+    ]
+  },
+  {
+    "id": "NOVA-612",
+    "correct_answer": "• TCP provides reliable, in-order delivery via handshakes, acknowledgments, retransmissions, and congestion control—ideal for HTTPS web traffic, file transfers, and APIs where missing bytes break correctness. • UDP is connectionless with minimal overhead and no head-of-line retransmission stalls—ideal for live VoIP/video calls, online gaming, and simple DNS lookups where real-time timeliness matters more than recovering a packet from 200 ms ago.",
+    "explanation": "Contrast reliability/ordering/head-of-line delay vs low-latency datagrams + concrete apps.",
+    "expected_reasoning": "Contrast reliability/ordering/head-of-line delay vs low-latency datagrams + concrete apps.",
+    "common_incorrect_answers": [
+      "Saying UDP guarantees 100% packet delivery in order."
+    ],
+    "capability_evaluated": "TCP vs UDP trade-offs in networking",
+    "scoring_rubric": "4=TCP (reliable/ordered/retransmit + web/file app) AND UDP (connectionless/low-latency/no stall + VoIP/gaming/DNS); 3=Both protocols & justified apps; 2=One right; 1=Swapped; 0=UDP guarantees delivery.",
+    "required_signal_groups": [
+      [
+        "tcp.*reliab|tcp.*order|retransmit"
+      ],
+      [
+        "udp.*connectionless|udp.*fast|udp.*low[- ]overhead|no retransmi"
+      ],
+      [
+        "https|http|file|email|ssh"
+      ],
+      [
+        "voip|video|stream|gam|dns|audio"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "udp guarantees.*order"
+    ]
+  },
+  {
+    "id": "NOVA-613",
+    "correct_answer": "Solar radiation from the ~5,800 K Sun arrives mostly as shortwave visible light, which passes right through CO2 and methane (their molecules don't absorb those wavelengths). Earth's ~288 K surface radiates energy back out as longwave thermal INFRARED light, which matches the vibrational absorption bands of greenhouse gas molecules—causing them to absorb and re-radiate heat in all directions, warming the lower atmosphere.",
+    "explanation": "Distinguish incoming shortwave visible transmission from outgoing longwave IR molecular absorption.",
+    "expected_reasoning": "Distinguish incoming shortwave visible transmission from outgoing longwave IR molecular absorption.",
+    "common_incorrect_answers": [
+      "Saying CO2 acts like a solid glass ceiling physically bouncing air currents."
+    ],
+    "capability_evaluated": "Wavelength-selective radiative absorption (shortwave vs longwave IR)",
+    "scoring_rubric": "4=Shortwave visible sunlight passes through + Earth emits longwave infrared absorbed/re-emitted by CO2/CH4; 3=Visible sunlight passes in, infrared heat absorbed going out; 2=Vague 'traps heat'; 1=Physical glass bounce; 0=Blocks sunlight completely.",
+    "required_signal_groups": [
+      [
+        "visible|shortwave|sunlight.*pass"
+      ],
+      [
+        "infrared|longwave|ir"
+      ],
+      [
+        "absorb.*re-?emit|vibrat|trap.*heat"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "co2"
+      ]
+    ],
+    "forbidden_patterns": [
+      "blocks all sunlight|solid glass barrier"
+    ]
+  },
+  {
+    "id": "NOVA-614",
+    "correct_answer": "(1) Series: R_eq = 10 + 10 = 20 Ω. (2) Parallel: 1/R_eq = 1/10 + 1/10 = 2/10 -> R_eq = 5 Ω. Parallel wiring creates two independent conductive paths for charge to flow simultaneously under the same voltage, doubling total current and thus halving effective resistance.",
+    "explanation": "Compute 20 Ω and 5 Ω + explain multiple parallel current paths.",
+    "expected_reasoning": "Compute 20 Ω and 5 Ω + explain multiple parallel current paths.",
+    "common_incorrect_answers": [
+      "Parallel = 20 Ω",
+      "Parallel = 10 Ω"
+    ],
+    "capability_evaluated": "Series vs parallel resistor networks",
+    "scoring_rubric": "4=Series=20 Ω, Parallel=5 Ω + multiple-path current explanation; 3=20 Ω & 5 Ω; 2=One right; 1=Wrong; 0=Both 20 Ω.",
+    "required_signal_groups": [
+      [
+        "20\\s*(ohm|Ω)"
+      ],
+      [
+        "\\b5\\s*(ohm|Ω)"
+      ],
+      [
+        "path|branch|current.*split|two route"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "10"
+      ]
+    ],
+    "forbidden_patterns": [
+      "parallel.*20|parallel.*10"
+    ]
+  },
+  {
+    "id": "NOVA-615",
+    "correct_answer": "Symmetric crypto (AES) uses one shared key and is super fast for large data, but requires securely sharing that key first. Asymmetric crypto (RSA/ECC) uses a public/private key pair to verify identity and exchange secrets openly without pre-shared keys, but is thousands of times slower. TLS uses hybrid encryption: asymmetric crypto authenticates the server and establishes a session key, then fast symmetric crypto encrypts the actual data stream.",
+    "explanation": "Combine key-distribution asymmetry with symmetric bulk speed.",
+    "expected_reasoning": "Combine key-distribution asymmetry with symmetric bulk speed.",
+    "common_incorrect_answers": [
+      "Saying TLS encrypts every gigabyte of video directly with RSA."
+    ],
+    "capability_evaluated": "Hybrid cryptography architecture",
+    "scoring_rubric": "4=Symmetric=fast/shared key + Asymmetric=key exchange/auth/slow + TLS uses asymmetric to agree symmetric session key; 3=Covers both & hybrid TLS flow; 2=One part only; 1=Swapped; 0=RSA encrypts all bulk video.",
+    "required_signal_groups": [
+      [
+        "symmetric.*fast|aes.*fast|bulk"
+      ],
+      [
+        "asymmetric.*key exchange|public.*private|sign|slow"
+      ],
+      [
+        "session key|hybrid|handshake"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "tls"
+      ]
+    ],
+    "forbidden_patterns": [
+      "rsa encrypts gigabytes directly"
+    ]
+  },
+  {
+    "id": "NOVA-616",
+    "correct_answer": "Sound is a mechanical vibration (pressure wave) that propagates only by colliding molecules in a material medium (air, water, solid); in a vacuum there are no molecules to transmit vibrations. Light and radio waves are electromagnetic waves—self-sustaining oscillating electric and magnetic fields that travel freely through empty space without any medium.",
+    "explanation": "Contrast mechanical particle-collision wave vs self-propagating EM field wave.",
+    "expected_reasoning": "Contrast mechanical particle-collision wave vs self-propagating EM field wave.",
+    "common_incorrect_answers": [
+      "Saying sound just moves too slowly in space to notice."
+    ],
+    "capability_evaluated": "Mechanical longitudinal waves vs electromagnetic waves",
+    "scoring_rubric": "4=Sound=mechanical needing matter/medium + Light/radio=electromagnetic fields needing no medium; 3=Sound needs medium vs EM needs none; 2=Only says space has no air; 1=Weak; 0=Sound just slow.",
+    "required_signal_groups": [
+      [
+        "medium|molecule|particle|matter|mechanical"
+      ],
+      [
+        "electromagnetic|electric.*magnetic|field|no medium"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "vacuum"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sound moves slowly in vacuum"
+    ]
+  },
+  {
+    "id": "NOVA-617",
+    "correct_answer": "Accuracy is how close measurements are to the true ground-truth value (low bias), while precision is how tightly repeated measurements cluster together (low random spread/variance). Example: a miscalibrated scale weighing a 70.0 kg object that repeatedly reads 75.01, 75.00, 75.01 kg has very high precision (0.01 kg repeatability) but poor accuracy (consistent +5 kg bias).",
+    "explanation": "Distinguish closeness-to-truth (bias) from repeatability (variance) with biased tight-spread example.",
+    "expected_reasoning": "Distinguish closeness-to-truth (bias) from repeatability (variance) with biased tight-spread example.",
+    "common_incorrect_answers": [
+      "Saying accuracy and precision are identical synonyms."
+    ],
+    "capability_evaluated": "Measurement accuracy vs precision",
+    "scoring_rubric": "4=Accuracy=closeness to true value + Precision=repeatability/tightness + concrete high-precision/low-accuracy example; 3=Both defined + example; 2=Definitions without example; 1=Swapped; 0=Synonyms.",
+    "required_signal_groups": [
+      [
+        "accura.*true|correct|actual|bias"
+      ],
+      [
+        "precis.*repeat|consisten|cluster|tight|spread|variance"
+      ],
+      [
+        "example|scale|thermometer|clock|target|dart"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "measur"
+      ]
+    ],
+    "forbidden_patterns": [
+      "identical synonyms"
+    ]
+  },
+  {
+    "id": "NOVA-618",
+    "correct_answer": "Their carbon atoms are bonded in completely different geometries: • Diamond has a rigid 3D tetrahedral (sp³) covalent network where every atom bonds strongly to 4 neighbors—making it ultra-hard and locking all valence electrons (insulator). • Graphite consists of flat 2D hexagonal (sp²) sheets held together ONLY by weak van der Waals forces—allowing sheets to shear easily onto paper—while delocalized pi-electrons glide along the sheets, conducting electricity.",
+    "explanation": "Compare 3D sp³ tetrahedral locked lattice vs 2D sp² layered sheets + delocalized π electrons.",
+    "expected_reasoning": "Compare 3D sp³ tetrahedral locked lattice vs 2D sp² layered sheets + delocalized π electrons.",
+    "common_incorrect_answers": [
+      "Saying graphite contains lots of lead metal."
+    ],
+    "capability_evaluated": "Allotrope crystal bonding & delocalized electrons",
+    "scoring_rubric": "4=3D tetrahedral covalent network (diamond hard/locked electrons) vs 2D sheets with weak interlayer forces (soft) + free/delocalized electrons (conductive); 3=Covers 3D network vs weak-layered sheets + electrons; 2=Only hardness explained; 1=Says graphite is lead; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "3d|tetrahedral|sp3|network|four"
+      ],
+      [
+        "sheet|layer|van der waals|slide|shear|sp2"
+      ],
+      [
+        "delocal|free electron|mobile electron|conduct"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "carbon"
+      ]
+    ],
+    "forbidden_patterns": [
+      "graphite contains lead"
+    ]
+  },
+  {
+    "id": "NOVA-619",
+    "correct_answer": "Each process operates in its own isolated virtual address space. The OS maintains a separate page table per process, and the CPU's Memory Management Unit (MMU) translates Process A's virtual address `0x400000` to one physical RAM frame while translating Process B's `0x400000` to a completely different physical frame—providing hardware isolation.",
+    "explanation": "Trace per-process page tables + MMU translation to disjoint physical frames.",
+    "expected_reasoning": "Trace per-process page tables + MMU translation to disjoint physical frames.",
+    "common_incorrect_answers": [
+      "Saying both processes literally share the same physical transistor."
+    ],
+    "capability_evaluated": "Virtual-to-physical address translation",
+    "scoring_rubric": "4=Per-process page tables + MMU translate same virtual address to different physical RAM frames; 3=Virtual addresses map to separate physical memory; 2=Vague 'OS separates them'; 1=Same physical cell; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "virtual|page table|mmu|translat|map"
+      ],
+      [
+        "physical|frame|different|isolat|separate"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0x400000"
+      ]
+    ],
+    "forbidden_patterns": [
+      "share the same physical cell"
+    ]
+  },
+  {
+    "id": "NOVA-620",
+    "correct_answer": "For a fixed transmitted power P = V × I, stepping voltage V up dramatically lowers current I. Because resistive heat loss in power lines scales with the SQUARE of current (P_loss = I²R), raising voltage 1,000× cuts current 1,000× and slashes wasted transmission heat loss by 1,000,000× (also letting thinner, cheaper cables be used).",
+    "explanation": "Combine P = V·I and P_loss = I²·R to prove quadratic loss reduction.",
+    "expected_reasoning": "Combine P = V·I and P_loss = I²·R to prove quadratic loss reduction.",
+    "common_incorrect_answers": [
+      "Saying high voltage moves electrons faster at 0 resistance."
+    ],
+    "capability_evaluated": "I²R Joule heating transmission loss math",
+    "scoring_rubric": "4=P=VI lowers current I + P_loss=I²R drops quadratically; 3=Higher V lowers I, cutting I²R heat losses; 2=Vague 'loses less energy'; 1=Zero resistance; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "i\\^2\\s*r|i²r|square.*current|current.*lower|smaller current"
+      ],
+      [
+        "p\\s*=\\s*v|loss|heat|resist"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "volt"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero resistance|electrons move faster"
+    ]
+  },
+  {
+    "id": "NOVA-621",
+    "correct_answer": "By the '10% rule' of trophic energy transfer, roughly 90% of energy at each level is lost to cellular respiration, body heat, movement, and indigestible waste, leaving only ~10% stored as biomass for the next predator. After 4–5 levels, only ~0.01% of the original plant energy remains—too little to support a sustainable population of higher predators.",
+    "explanation": "Apply ~10% trophic efficiency / ~90% metabolic loss across 4–5 multiplicative steps.",
+    "expected_reasoning": "Apply ~10% trophic efficiency / ~90% metabolic loss across 4–5 multiplicative steps.",
+    "common_incorrect_answers": [
+      "Saying hawks refuse to eat snakes."
+    ],
+    "capability_evaluated": "Ecological 10% trophic energy transfer pyramid",
+    "scoring_rubric": "4=~10% transferred (~90% lost to heat/respiration/waste per step) leaves too little energy after 4-5 levels; 3=Energy loss per trophic level leaves insufficient energy; 2=Vague 'not enough food'; 1=Wrong; 0=Hawks refuse.",
+    "required_signal_groups": [
+      [
+        "10%|90%|energy.*los|heat|respirat|metabol"
+      ],
+      [
+        "trophic|level|biomass|not enough energy|insufficient"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "food chain"
+      ]
+    ],
+    "forbidden_patterns": [
+      "refuse to eat"
+    ]
+  },
+  {
+    "id": "NOVA-622",
+    "correct_answer": "Bare `SHA256(password)` fails in two major ways: (1) Without a unique per-user salt, identical passwords hash identically and fall instantly to precomputed rainbow tables; (2) SHA-256 is engineered to be blazingly fast—modern GPUs compute billions of hashes per second, cracking weak passwords rapidly. Unique salts defeat rainbow tables, and slow/memory-hard KDFs like Argon2id or bcrypt make brute-force guessing orders of magnitude costlier.",
+    "explanation": "Explain rainbow-table/duplicate defense (salt) + GPU brute-force throttling (slow/memory-hard KDF).",
+    "expected_reasoning": "Explain rainbow-table/duplicate defense (salt) + GPU brute-force throttling (slow/memory-hard KDF).",
+    "common_incorrect_answers": [
+      "Saying SHA-256 is reversible so attackers just decrypt it."
+    ],
+    "capability_evaluated": "Password hashing security (salts & slow KDFs)",
+    "scoring_rubric": "4=Salt stops rainbow tables/identical hashes + slow/memory-hard KDF stops fast GPU brute-forcing (vs fast SHA-256); 3=Both rainbow-table salt & speed brute-force risks; 2=Salt only; 1=Calls SHA-256 reversible/decryptable; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "rainbow|identic|precomput|same password"
+      ],
+      [
+        "fast|gpu|brute[- ]force|billions|slow|memory[- ]hard"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "salt|argon|bcrypt"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sha-256 is reversible|decrypt sha-256"
+    ]
+  },
+  {
+    "id": "NOVA-623",
+    "correct_answer": "Bernoulli and Newton describe two consistent sides of the same phenomenon: an airfoil at positive angle of attack forces air downward (downwash), so by Newton's 3rd Law the air pushes the wing upward. That downward flow deflection requires a pressure gradient—lower pressure above the wing and higher pressure below it—which via Bernoulli's principle corresponds to faster airflow over the curved upper surface.",
+    "explanation": "Unify pressure differential (upper low / lower high) and downwash reaction (Newton III).",
+    "expected_reasoning": "Unify pressure differential (upper low / lower high) and downwash reaction (Newton III).",
+    "common_incorrect_answers": [
+      "Claiming Bernoulli and Newton contradict each other or planes can't fly upside down."
+    ],
+    "capability_evaluated": "Dual consistent aerodynamics of lift",
+    "scoring_rubric": "4=Both pressure difference (low top/high bottom) AND downward airflow deflection/Newton 3rd Law consistently integrated; 3=Covers both pressure and downward deflection; 2=One view only; 1=Says wings can't fly upside down; 0=Contradict.",
+    "required_signal_groups": [
+      [
+        "pressure|bernoulli"
+      ],
+      [
+        "downwash|downward|deflect|newton|3rd law|third law"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "lift|wing"
+      ]
+    ],
+    "forbidden_patterns": [
+      "contradict each other|impossible upside down"
+    ]
+  },
+  {
+    "id": "NOVA-624",
+    "correct_answer": "A 95% confidence interval estimates the plausible range for the single true POPULATION MEAN (under repeated sampling, 95% of constructed CIs capture μ, shrinking as sample size n grows via SE = s/√n). It does NOT mean 95% of individuals fall inside that narrow band—individual variation (governed by standard deviation s, not SE) stays wide even with n = 1,000,000!",
+    "explanation": "Contrast mean parameter precision (∝ 1/√n) against individual population spread (σ).",
+    "expected_reasoning": "Contrast mean parameter precision (∝ 1/√n) against individual population spread (σ).",
+    "common_incorrect_answers": [
+      "Saying 95% CI always covers 95% of individuals."
+    ],
+    "capability_evaluated": "Standard error of mean vs population dispersion",
+    "scoring_rubric": "4=Estimates population mean (not individuals) + narrows with 1/√n while individual spread stays governed by SD; 3=About mean uncertainty, not 95% of individuals; 2=Vague; 1=Wrong; 0=Covers 95% of people.",
+    "required_signal_groups": [
+      [
+        "mean|average|parameter|mu|μ"
+      ],
+      [
+        "not.*individual|spread|standard deviation|1/√n|sqrt\\(n\\)|standard error"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "95%"
+      ]
+    ],
+    "forbidden_patterns": [
+      "95% of individuals fall inside"
+    ]
+  },
+  {
+    "id": "NOVA-625",
+    "correct_answer": "B-trees store keys in sorted order with linked leaf nodes, so finding 25 (or `'ali'`) takes O(log N) and then scanning sequentially up to 35 (or `'ali...'`) takes O(k) hits. Hash indexes scramble keys pseudo-randomly into hash buckets—supporting O(1) exact `=` matches, while destroying sort order so range or prefix queries must scan everything.",
+    "explanation": "Contrast sorted leaf-linked B-tree order against scrambled unordered hash buckets.",
+    "expected_reasoning": "Contrast sorted leaf-linked B-tree order against scrambled unordered hash buckets.",
+    "common_incorrect_answers": [
+      "Saying hash indexes store numbers sorted sequentially."
+    ],
+    "capability_evaluated": "B-tree ordered traversal vs hash unordered buckets",
+    "scoring_rubric": "4=B-tree keeps sorted order for range/prefix scans vs hash scrambles keys for exact `=` only; 3=B-tree sorted vs hash unordered/equality-only; 2=Partial; 1=Says hash is sorted; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "sort|order|range|sequen"
+      ],
+      [
+        "hash.*equal|hash.*exact|unorder|bucket|scatter"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "b-?tree"
+      ]
+    ],
+    "forbidden_patterns": [
+      "hash indexes are sorted"
+    ]
+  },
+  {
+    "id": "NOVA-626",
+    "correct_answer": "Classical wave theory predicted brighter red light would eventually eject electrons, but Einstein showed light energy arrives in discrete packets (photons) with energy E = h·f proportional to FREQUENCY, not intensity. Red photons (~1.8–2.0 eV) each have less than the 2.3 eV work function, so even trillions of them cannot liberate an electron; each violet photon (~3.0 eV > 2.3 eV) immediately ejects an electron upon arrival.",
+    "explanation": "Contrast photon frequency threshold (h·f >= φ) against classical intensity.",
+    "expected_reasoning": "Contrast photon frequency threshold (h·f >= φ) against classical intensity.",
+    "common_incorrect_answers": [
+      "Saying red light has higher frequency than violet."
+    ],
+    "capability_evaluated": "Quantum photon energy E=hf vs classical intensity",
+    "scoring_rubric": "4=Quantized photons E=hf: red <2.3 eV threshold regardless of intensity, violet >2.3 eV ejects immediately; 3=Photon frequency energy > work function; 2=Vague 'violet stronger'; 1=Red higher freq; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "photon|quant|h\\s*f|frequency"
+      ],
+      [
+        "work function|threshold|2\\.3|red.*below|violet.*above|intensity"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "electron"
+      ]
+    ],
+    "forbidden_patterns": [
+      "red light has higher frequency"
+    ]
+  },
+  {
+    "id": "NOVA-627",
+    "correct_answer": "In IEEE-754 base-2 floating point, fractions with denominator factors of 5 (like 1/10 = 0.1 and 2/10 = 0.2) repeat infinitely in binary (`0.000110011...₂`) and must be rounded to 53 bits of significand precision, leaving `0.1 + 0.2 = 0.30000000000000004`. Financial code must avoid binary floats by storing integer cents (minor units) or using exact base-10 `Decimal` types.",
+    "explanation": "Explain non-terminating base-2 binary fractions (1/10, 1/5) + integer cents / base-10 Decimal fix.",
+    "expected_reasoning": "Explain non-terminating base-2 binary fractions (1/10, 1/5) + integer cents / base-10 Decimal fix.",
+    "common_incorrect_answers": [
+      "Saying binary hardware just does bad addition randomly."
+    ],
+    "capability_evaluated": "IEEE-754 binary representation & decimal money fix",
+    "scoring_rubric": "4=Non-terminating binary/base-2 representation of 0.1/0.2 + integer cents or base-10 Decimal fix; 3=Base-2 representation rounding + Decimal/cents fix; 2=Only says use round(); 1=Random CPU bug; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "binary|base[- ]?2|ieee|repeating|represent"
+      ],
+      [
+        "decimal|integer|cent|minor unit"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0\\.1"
+      ]
+    ],
+    "forbidden_patterns": [
+      "random hardware bug"
+    ]
+  },
+  {
+    "id": "NOVA-628",
+    "correct_answer": "The Ω(n log n) lower bound applies ONLY to comparison-based sorting algorithms (where each binary comparison yields at most 1 bit of order information to distinguish n! permutations, requiring log₂(n!) = Ω(n log n) steps). Radix and Counting sort are NON-comparison algorithms: they inspect integer digits or key values directly to index buckets in O(d(n + b)) / O(n + k) time, assuming bounded key width/universe rather than arbitrary opaque comparators.",
+    "explanation": "Identify decision-tree pairwise-comparison assumption vs direct digit/bucket indexing.",
+    "expected_reasoning": "Identify decision-tree pairwise-comparison assumption vs direct digit/bucket indexing.",
+    "common_incorrect_answers": [
+      "Saying Radix sort proves Big-O math is broken."
+    ],
+    "capability_evaluated": "Comparison vs non-comparison sorting lower bound",
+    "scoring_rubric": "4=Ω(n log n) applies only to comparison/decision-tree sorting; Radix/Counting inspects digits/buckets directly with key-size bounds; 3=Comparison-only lower bound vs non-comparison digit indexing; 2=Vague; 1=Says Radix is actually O(n log n); 0=Math broken.",
+    "required_signal_groups": [
+      [
+        "comparison|decision tree"
+      ],
+      [
+        "non-?comparison|digit|bucket|key|radix|bound|range"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "n log n"
+      ]
+    ],
+    "forbidden_patterns": [
+      "violates the theorem|big-o is broken"
+    ]
+  },
+  {
+    "id": "NOVA-629",
+    "correct_answer": "Earlier ZFNs and TALENs required laboriously engineering a brand-new custom protein for each DNA target. CRISPR-Cas9 decouples targeting from cutting: the same Cas9 enzyme is reprogrammed to any DNA locus simply by changing a short ~20-nucleotide guide RNA (gRNA) complementary to the target. Major clinical challenges include off-target DNA cleavage (cutting similar genomic sites), delivery/viral vector limits, and immune responses or unintended chromosomal rearrangements.",
+    "explanation": "Contrast protein re-engineering vs programmable gRNA + off-target/delivery/immune risk.",
+    "expected_reasoning": "Contrast protein re-engineering vs programmable gRNA + off-target/delivery/immune risk.",
+    "common_incorrect_answers": [
+      "Saying CRISPR requires rebuilding a new protein from scratch every target."
+    ],
+    "capability_evaluated": "CRISPR RNA-guided programmability & off-target risk",
+    "scoring_rubric": "4=Constant Cas9 + programmable guide RNA (vs custom ZFN/TALEN proteins) + concrete risk (off-target cuts/delivery/immune); 3=Guide RNA programmability + 1 clinical risk; 2=Misses comparison or risk; 1=Vague; 0=New protein each time.",
+    "required_signal_groups": [
+      [
+        "guide rna|grna|rna[- ]guided|short rna|programmab"
+      ],
+      [
+        "off-?target|deliver|immun|rearrang|mosaic|unintend"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "crispr|cas9"
+      ]
+    ],
+    "forbidden_patterns": [
+      "rebuild a new protein each time"
+    ]
+  },
+  {
+    "id": "NOVA-630",
+    "correct_answer": "1) Vacuum thrust: By Newton's 3rd Law / conservation of momentum, the rocket pushes against its own onboard propellant mass, hurling exhaust backward to propel the hull forward—external air is actually a drag hindrance, not needed to push against. 2) Exceeding exhaust speed: By the Tsiolkovsky rocket equation Δv = v_e · ln(m_0 / m_f), every subsequent burn accelerates a lighter remaining ship in its current co-moving reference frame; whenever initial/final mass ratio m_0/m_f > e (≈2.72), Δv exceeds v_e.",
+    "explanation": "Explain internal-propellant momentum reaction + Tsiolkovsky logarithmic velocity ratio > 1.",
+    "expected_reasoning": "Explain internal-propellant momentum reaction + Tsiolkovsky logarithmic velocity ratio > 1.",
+    "common_incorrect_answers": [
+      "Saying rockets push against air molecules and can never exceed exhaust speed."
+    ],
+    "capability_evaluated": "Rocket propulsion & Tsiolkovsky conservation of momentum",
+    "scoring_rubric": "4=Pushes against own exhaust (momentum/Newton III) AND exceeds v_e when m0/mf > e (decreasing mass / co-moving frame / Tsiolkovsky); 3=Momentum against exhaust + Tsiolkovsky/lighter mass lets v > v_e; 2=Only vacuum answered; 1=Needs air; 0=Cannot exceed v_e.",
+    "required_signal_groups": [
+      [
+        "exhaust|propellant|momentum|newton.*3|third law"
+      ],
+      [
+        "tsiolkovsky|ln\\(|mass ratio|lighter|co-?moving|exceed|faster"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "vacuum"
+      ]
+    ],
+    "forbidden_patterns": [
+      "pushes against air|never exceed exhaust"
+    ]
+  },
+  {
+    "id": "NOVA-631",
+    "correct_answer": "• Proportional (P): scales thrust to current altitude error; alone, it suffers from steady-state offset (e.g., constant gravity/wind requires nonzero lift, forcing a P-only controller to hover slightly below target so error stays nonzero). • Integral (I): accumulates past error over time to trim away persistent steady-state offset. • Derivative (D): responds to rate of error change (vertical velocity), adding anticipatory damping/braking as the drone nears target to curb overshoot and oscillation.",
+    "explanation": "Map P->current error/steady-state droop, I->accumulated offset removal, D->velocity damping/overshoot.",
+    "expected_reasoning": "Map P->current error/steady-state droop, I->accumulated offset removal, D->velocity damping/overshoot.",
+    "common_incorrect_answers": [
+      "Saying I causes zero overshoot and D fixes steady-state droop."
+    ],
+    "capability_evaluated": "Control theory PID roles",
+    "scoring_rubric": "4=P (current error + steady-state offset), I (eliminates steady-state error), D (damps rate/reduces overshoot); 3=All 3 terms correctly distinguished; 2=2 terms right; 1=Swapped; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "steady[- ]state|offset|droop"
+      ],
+      [
+        "integral.*accum|integral.*past|integral.*offset|eliminat"
+      ],
+      [
+        "derivative.*rate|derivative.*damp|overshoot|velocit"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "pid"
+      ]
+    ],
+    "forbidden_patterns": [
+      "derivative fixes steady-state"
+    ]
+  },
+  {
+    "id": "NOVA-632",
+    "correct_answer": "Enzymes alter KINETICS, not THERMODYNAMICS: they bind and stabilize the transition state, lowering the activation energy barrier (ΔG‡) for BOTH the forward and reverse reactions by the same amount. Both directions speed up proportionally, reaching equilibrium vastly faster while leaving ΔG° and the equilibrium constant K_eq completely unchanged.",
+    "explanation": "Separate transition-state barrier ΔG‡ (kinetics) from endpoint energy difference ΔG° (equilibrium).",
+    "expected_reasoning": "Separate transition-state barrier ΔG‡ (kinetics) from endpoint energy difference ΔG° (equilibrium).",
+    "common_incorrect_answers": [
+      "Saying enzymes shift ΔG° to create extra free energy."
+    ],
+    "capability_evaluated": "Catalyst kinetics vs thermodynamic equilibrium",
+    "scoring_rubric": "4=Lowers activation energy equally forward & reverse (faster kinetics) while ΔG°/Keq unchanged; 3=Lowers activation energy without changing ΔG°/equilibrium; 2=Activation energy only; 1=Changes ΔG°; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "activation energy|barrier|transition state"
+      ],
+      [
+        "forward.*reverse|both direction|equilibr.*unchang|ΔG|delta g|thermodynam"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "enzyme"
+      ]
+    ],
+    "forbidden_patterns": [
+      "changes equilibrium|alters delta g"
+    ]
+  },
+  {
+    "id": "NOVA-633",
+    "correct_answer": "Vertical scaling upgrades CPU/RAM on one node (simple, hits hardware ceilings and leaves a single point of failure); horizontal scaling adds machines in parallel. Stateless API tiers scale horizontally trivially because instances keep no durable per-node state (any server handles any request). Primary SQL databases are hard to scale horizontally because of shared mutable state—preserving ACID consistency, joins, and transactions across shards requires costly distributed coordination or sharding trade-offs.",
+    "explanation": "Link statelessness to horizontal ease vs shared mutable ACID state to horizontal DB difficulty.",
+    "expected_reasoning": "Link statelessness to horizontal ease vs shared mutable ACID state to horizontal DB difficulty.",
+    "common_incorrect_answers": [
+      "Saying SQL databases need zero coordination across shards."
+    ],
+    "capability_evaluated": "Horizontal vs vertical scaling & shared mutable state",
+    "scoring_rubric": "4=Vertical vs horizontal + stateless API easy vs DB shared mutable state/ACID/joins/sharding hard; 3=Contrasts scale-up/out + stateless vs stateful DB; 2=Definitions without state distinction; 1=Weak; 0=DBs need zero coordination.",
+    "required_signal_groups": [
+      [
+        "vertical|scale up"
+      ],
+      [
+        "horizontal|scale out"
+      ],
+      [
+        "stateless"
+      ],
+      [
+        "stateful|mutable state|acid|consisten|shard|coordinat"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "sql databases scale horizontally with zero"
+    ]
+  },
+  {
+    "id": "NOVA-634",
+    "correct_answer": "Going from f/2 to f/8 divides aperture diameter by 4 (4 stops): (1) Brightness: aperture opening AREA scales with diameter squared (1/4)² = 1/16, admitting 16× less light and requiring 16× longer exposure (or ISO); (2) Depth of field: the narrower cone of light rays produces much smaller blur circles (circles of confusion) for objects in front of or behind the focal plane, bringing foreground and background into sharper focus.",
+    "explanation": "Derive 4× diameter drop -> (1/4)^2 = 1/16 area + narrower ray cone shrinking circle of confusion.",
+    "expected_reasoning": "Derive 4× diameter drop -> (1/4)^2 = 1/16 area + narrower ray cone shrinking circle of confusion.",
+    "common_incorrect_answers": [
+      "Saying f/8 is a 4× wider hole than f/2."
+    ],
+    "capability_evaluated": "Aperture f-stop geometry: area (1/N²) vs circle of confusion",
+    "scoring_rubric": "4=4× smaller diameter -> 1/16 area (needs 16× light/time) + narrower ray cone/smaller blur circle deepens DOF; 3=16× area drop + narrower rays deepen focus; 2=1 half only; 1=Says f/8 is wider; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "1/16|16|4\\^2|area.*diameter|square"
+      ],
+      [
+        "cone|circle of confusion|blur|ray|angle|depth of field"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "f/8|f/2"
+      ]
+    ],
+    "forbidden_patterns": [
+      "f/8 is wider|4 times less light"
+    ]
+  },
+  {
+    "id": "NOVA-635",
+    "correct_answer": "Modern deeply pipelined CPUs guess (`predict`) `if`-branch directions and execute instructions speculatively ahead of time rather than stalling. If the guess is wrong, the pipeline must flush all in-flight speculative instructions and restart from the true branch (~15–20 wasted cycles). Spectre arises because while CPU registers roll back cleanly on misprediction, speculative memory loads still populate the CPU CACHE—allowing attackers to infer forbidden secrets via cache timing side channels.",
+    "explanation": "Connect deep pipeline stall avoidance -> speculative flush -> microarchitectural cache side channel (Spectre).",
+    "expected_reasoning": "Connect deep pipeline stall avoidance -> speculative flush -> microarchitectural cache side channel (Spectre).",
+    "common_incorrect_answers": [
+      "Saying Spectre steals passwords directly out of hard drives via Wi-Fi."
+    ],
+    "capability_evaluated": "CPU pipelining, branch misprediction & Spectre",
+    "scoring_rubric": "4=Speculative pipeline fetch -> flush penalty + Spectre reads cache side-effects left after rollback; 3=Branch prediction flush + Spectre cache timing leak; 2=Prediction only; 1=Wrong Spectre claim; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "pipelin|speculat|flush|discard"
+      ],
+      [
+        "cache|side[- ]channel|timing|spectre|microarchitect"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "branch"
+      ]
+    ],
+    "forbidden_patterns": [
+      "via wi-fi"
+    ]
+  },
+  {
+    "id": "NOVA-636",
+    "correct_answer": "In the classical bias-variance regime, increasing model capacity lowers bias but inflates variance as the network memorizes random training noise, hurting test generalization (U-shaped test error curve). However, past the 'interpolation threshold' (where parameters roughly equal training samples and training loss hits ~0, producing a sharp test-error spike), heavily overparameterized networks exhibit DOUBLE DESCENT: implicit bias of gradient descent selects smoother, minimum-norm interpolating solutions, causing test error to fall a second time.",
+    "explanation": "Cover classical overfitting variance explosion AND modern overparameterized interpolation double descent.",
+    "expected_reasoning": "Cover classical overfitting variance explosion AND modern overparameterized interpolation double descent.",
+    "common_incorrect_answers": [
+      "Saying more parameters ALWAYS monotonically increase test error past interpolation."
+    ],
+    "capability_evaluated": "Classical bias-variance U-curve & modern double descent",
+    "scoring_rubric": "4=Classical variance/noise memorization + double descent (spike at interpolation threshold, then test error drops via smooth/min-norm implicit bias); 3=Covers both overfitting variance & double descent drop; 2=Classical bias-variance only; 1=Vague; 0=Always worsens past interpolation.",
+    "required_signal_groups": [
+      [
+        "overfit|variance|noise|memoriz"
+      ],
+      [
+        "double descent|interpolat|overparameter|minimum[- ]norm|drop.*again|second"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "bias"
+      ]
+    ],
+    "forbidden_patterns": [
+      "always monotonically worsens"
+    ]
+  },
+  {
+    "id": "NOVA-637",
+    "correct_answer": "Two opposing relativistic shifts occur: (1) Special Relativity (orbital velocity ~3.9 km/s) makes satellite clocks tick SLOWER (~−7 μs/day); (2) General Relativity (weaker gravitational potential at 20,200 km altitude) makes satellite clocks tick FASTER (~+45 μs/day). Net offset = +38 microseconds/day! Because light travels ~300 meters per microsecond, ignoring a 38 μs/day drift accumulates ~11 km of positioning error every single day.",
+    "explanation": "Distinguish SR slowing (−7 μs/d) vs GR speeding (+45 μs/d), net +38 μs/d -> ~11 km/day drift.",
+    "expected_reasoning": "Distinguish SR slowing (−7 μs/d) vs GR speeding (+45 μs/d), net +38 μs/d -> ~11 km/day drift.",
+    "common_incorrect_answers": [
+      "Saying both speed and gravity slow the satellite clock."
+    ],
+    "capability_evaluated": "GPS Special vs General Relativistic time dilation",
+    "scoring_rubric": "4=SR ticks slower (~7 μs/d) + GR ticks faster (~45 μs/d) -> net ~+38 μs/d -> ~10–11 km/day error; 3=Correct directions (SR slow, GR fast) + rapid km/day drift; 2=Knows net drift without opposing signs; 1=Both same sign; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "special.*slow|speed.*slow|velocity.*slow|-?7"
+      ],
+      [
+        "general.*fast|gravity.*fast|weaker gravity.*fast|\\+?45"
+      ],
+      [
+        "38|km.*day|11\\s*km|10\\s*km|meter.*microsecond"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "gps"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both slow the clock"
+    ]
+  },
+  {
+    "id": "NOVA-638",
+    "correct_answer": "Reference counting tracks incoming pointers per object and frees memory immediately at count = 0 (predictable incremental latency), but leaks REFERENCE CYCLES (if A points to B and B points to A with no external roots, both counts stay >= 1 forever). Tracing GC (mark-and-sweep / generational) determines reachability from live roots, collecting cycles automatically—at the trade-off of periodic pause spikes, write-barrier CPU cost, and extra heap memory overhead.",
+    "explanation": "Contrast ref-counting cycles leak + immediate free vs tracing cycle collection + pause/heap overhead.",
+    "expected_reasoning": "Contrast ref-counting cycles leak + immediate free vs tracing cycle collection + pause/heap overhead.",
+    "common_incorrect_answers": [
+      "Saying reference counting collects cycles automatically with zero extra cycle detector."
+    ],
+    "capability_evaluated": "Tracing GC vs Reference Counting trade-offs",
+    "scoring_rubric": "4=Ref-count leaks reference cycles + tracing GC collects cycles via reachability at pause/memory cost; 3=Covers cycles leak vs GC pause/overhead; 2=One side only; 1=Wrong; 0=Ref-counting handles cycles naturally.",
+    "required_signal_groups": [
+      [
+        "cycl|circular"
+      ],
+      [
+        "reachab|root|mark|trace"
+      ],
+      [
+        "pause|stop[- ]the[- ]world|overhead|headroom|latency"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "reference count"
+      ]
+    ],
+    "forbidden_patterns": [
+      "automatically collects cycles"
+    ]
+  },
+  {
+    "id": "NOVA-639",
+    "correct_answer": "At sub-zero temperatures (<0°C), solid-state diffusion of Li+ ions into the graphite anode slows dramatically. Pushing high fast-charge current forces Li+ ions to deposit onto the anode surface as metallic LITHIUM PLATING instead of intercalating safely inside graphite. This permanently consumes active lithium (capacity loss) and can grow sharp metallic dendrites that puncture the separator, risking an internal short circuit and thermal runaway.",
+    "explanation": "Trace slow anode diffusion -> metallic lithium plating -> irreversible capacity loss + dendrite short.",
+    "expected_reasoning": "Trace slow anode diffusion -> metallic lithium plating -> irreversible capacity loss + dendrite short.",
+    "common_incorrect_answers": [
+      "Saying charging at -10°C cleans the battery and increases capacity."
+    ],
+    "capability_evaluated": "Cold lithium plating & dendrite thermal runaway hazard",
+    "scoring_rubric": "4=Lithium plating on anode (slow intercalation) -> permanent capacity loss + dendrite separator puncture/short/thermal runaway; 3=Metallic lithium plating + capacity loss/short hazard; 2=Vague 'damages cells'; 1=Improves capacity; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "plating|metallic lithium"
+      ],
+      [
+        "intercalat|graphit|diffus|anode"
+      ],
+      [
+        "dendrit|short|thermal runaway|capacity"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0°c|cold"
+      ]
+    ],
+    "forbidden_patterns": [
+      "increases capacity"
+    ]
+  },
+  {
+    "id": "NOVA-640",
+    "correct_answer": "Without Forward Secrecy (static RSA key transport), an attacker can record encrypted traffic today and store it; if the server's static private key is ever stolen, leaked, or subpoenaed years later, the attacker can retroactively decrypt EVERY past session! Ephemeral Diffie-Hellman (ECDHE) derives a unique, temporary per-session key using short-lived keys discarded immediately after the handshake—so compromising the server's long-term signing key later cannot decrypt past traffic.",
+    "explanation": "Contrast retroactive 'harvest now, decrypt later' vulnerability vs ephemeral per-session ECDHE.",
+    "expected_reasoning": "Contrast retroactive 'harvest now, decrypt later' vulnerability vs ephemeral per-session ECDHE.",
+    "common_incorrect_answers": [
+      "Saying static RSA hides past sessions forever even if its private key leaks."
+    ],
+    "capability_evaluated": "Forward secrecy (ECDHE) vs static RSA compromise",
+    "scoring_rubric": "4=Static RSA allows retroactive decryption of recorded traffic if private key leaks later; ECDHE uses temporary discarded keys so past sessions stay safe; 3=Explains retroactive traffic decryption vs ephemeral keys; 2=Vague 'more secure'; 1=Wrong; 0=Static RSA protects past traffic.",
+    "required_signal_groups": [
+      [
+        "record|past|retroactiv|later|harvest|stor"
+      ],
+      [
+        "ephemeral|temporar|ecdhe|session|discard|static.*rsa"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "forward secrecy"
+      ]
+    ],
+    "forbidden_patterns": [
+      "past sessions stay safe under static rsa"
+    ]
+  },
+  {
+    "id": "NOVA-641",
+    "correct_answer": "In working muscles, higher CO2 and lactic acid lower blood pH (more H+) alongside elevated temperature. Protons (H+) and CO2 bind hemoglobin allosterically, stabilizing its low-affinity 'T' state and shifting the oxygen-hemoglobin dissociation curve to the RIGHT—forcing hemoglobin to release more O2 precisely to metabolically active tissue. In the lungs, exhaling CO2 raises pH back up, shifting hemoglobin to high affinity to load O2.",
+    "explanation": "Explain CO2/H+ allosteric right-shift lowering O2 affinity in muscle vs left-shift loading in lungs.",
+    "expected_reasoning": "Explain CO2/H+ allosteric right-shift lowering O2 affinity in muscle vs left-shift loading in lungs.",
+    "common_incorrect_answers": [
+      "Saying CO2 makes hemoglobin grip oxygen tighter inside active muscles."
+    ],
+    "capability_evaluated": "Allosteric hemoglobin Bohr effect",
+    "scoring_rubric": "4=Higher CO2/lower pH (+heat) shifts dissociation curve right / lowers affinity to unload O2 in muscle vs loads in lungs; 3=Low pH/CO2 lowers O2 affinity in active muscle; 2=Partial; 1=Says CO2 tightens O2 grip in muscle; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "bohr|right.*shift|curve.*right|affinity.*drop|lower.*affinity|releas.*more|unload"
+      ],
+      [
+        "ph|h\\+|acid|co2|muscle|lung"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "hemoglobin"
+      ]
+    ],
+    "forbidden_patterns": [
+      "grips oxygen tighter in muscle"
+    ]
+  },
+  {
+    "id": "NOVA-642",
+    "correct_answer": "`R + W > N` guarantees (by the pigeonhole principle) that every read quorum of R nodes intersects the most recent write quorum of W nodes on at least one node, ensuring the reader sees the latest written version. With `N = 3, W = 2, R = 1`, `R + W = 3` (NOT `> 3`): a write can succeed on Nodes 1 and 2 while a 1-node read hits Node 3 alone, silently returning stale data.",
+    "explanation": "Apply pigeonhole overlap (R+W>N) and construct N=3,W=2,R=1 disjoint {N1,N2} vs {N3} stale read.",
+    "expected_reasoning": "Apply pigeonhole overlap (R+W>N) and construct N=3,W=2,R=1 disjoint {N1,N2} vs {N3} stale read.",
+    "common_incorrect_answers": [
+      "Saying N=3, W=2, R=1 guarantees strict linearizable fresh reads."
+    ],
+    "capability_evaluated": "Dynamo quorum intersection math (R + W > N)",
+    "scoring_rubric": "4=Pigeonhole overlap >=1 node + N=3,W=2,R=1 allows W={1,2} & R={3} disjoint stale read; 3=Overlap guarantee + stale read on Node 3; 2=Formula only without example; 1=Wrong; 0=Guarantees fresh read.",
+    "required_signal_groups": [
+      [
+        "overlap|intersect|pigeonhole|at least one"
+      ],
+      [
+        "stale|outdated|old|node 3|third node|not.*fresh"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "r \\+ w|quorum"
+      ]
+    ],
+    "forbidden_patterns": [
+      "guarantees fresh reads"
+    ]
+  },
+  {
+    "id": "NOVA-643",
+    "correct_answer": "With a low power factor (cos φ = 0.5), inductive loads pull large reactive current out of phase with voltage—energy sloshes back and forth each AC cycle without doing net mechanical work. To deliver the same real power P = V · I · cos φ, RMS current I must DOUBLE (1 / 0.5 = 2×), causing 4× higher I²R heating losses in utility lines, switchgear, and transformers.",
+    "explanation": "Derive I = P/(V·cosφ) -> 2× current -> 4× I²R thermal waste from out-of-phase reactive power.",
+    "expected_reasoning": "Derive I = P/(V·cosφ) -> 2× current -> 4× I²R thermal waste from out-of-phase reactive power.",
+    "common_incorrect_answers": [
+      "Saying reactive current produces zero heat in resistive copper wires."
+    ],
+    "capability_evaluated": "Reactive power (VAR) vs real power (W) I²R losses",
+    "scoring_rubric": "4=Out-of-phase reactive power doubles current (1/0.5=2×) -> 4× I²R copper heating losses; 3=Higher current for same real watts increases I²R line losses; 2=Vague 'wasted power'; 1=Zero heat; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "reactive|phase|apparent|cos"
+      ],
+      [
+        "double|2x|twice.*current|4x|i\\^2\\s*r|heat|copper loss"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "power factor|0\\.5"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero heat in wires"
+    ]
+  },
+  {
+    "id": "NOVA-644",
+    "correct_answer": "Moving water inside a long pipe carries high momentum; snapping a valve shut forces a virtually incompressible liquid column to decelerate in milliseconds (Δt -> 0), generating a massive pressure spike (F = Δp/Δt, Joukowsky equation ΔP = ρ·c·Δv) that slams like a hammer down rigid pipes. A water-hammer arrestor provides a sealed compressible air/gas pocket that cushions the shock, stretching deceleration time Δt and absorbing kinetic energy.",
+    "explanation": "Apply momentum impulse F=Δp/Δt on incompressible fluid + compressible air pocket lengthening Δt.",
+    "expected_reasoning": "Apply momentum impulse F=Δp/Δt on incompressible fluid + compressible air pocket lengthening Δt.",
+    "common_incorrect_answers": [
+      "Saying water hammer is caused by tiny hammers inside the valve."
+    ],
+    "capability_evaluated": "Water hammer impulse & compressible air-cushioning",
+    "scoring_rubric": "4=Incompressible momentum + tiny stopping Δt creates pressure shockwave + air pocket cushions/extends Δt; 3=Sudden momentum stop -> pressure spike + air cushion; 2=Vague 'pressure buildup'; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "momentum|incompress|impulse|shock ?wave|pressure spike|joukowsky|delta t|Δt"
+      ],
+      [
+        "air|gas|compress|cushion|absorb"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "valve|pipe"
+      ]
+    ],
+    "forbidden_patterns": [
+      "literal hammer"
+    ]
+  },
+  {
+    "id": "NOVA-645",
+    "correct_answer": "• RNAi (siRNA/miRNA) targets mRNA transcripts in the cytoplasm, causing temporary, reversible gene 'knockdown' (translation drops only while siRNA persists; the underlying DNA stays untouched and is not permanently altered across cell divisions). • CRISPR-Cas9 cuts chromosomal DNA directly, creating a permanent, irreversible (in that cell lineage) and heritable genetic knockout.",
+    "explanation": "Compare target (mRNA vs DNA), duration (transient vs permanent), and reversibility.",
+    "expected_reasoning": "Compare target (mRNA vs DNA), duration (transient vs permanent), and reversibility.",
+    "common_incorrect_answers": [
+      "Saying siRNA permanently deletes chromosomal DNA."
+    ],
+    "capability_evaluated": "siRNA/RNAi post-transcriptional silencing vs CRISPR DNA edit",
+    "scoring_rubric": "4=RNAi targets mRNA (temporary/reversible/non-heritable) vs CRISPR targets DNA (permanent/irreversible/heritable); 3=mRNA temporary vs DNA permanent; 2=One side only; 1=Swaps; 0=siRNA deletes DNA.",
+    "required_signal_groups": [
+      [
+        "rnai|sirna.*mrna|mrna.*tempor|revers"
+      ],
+      [
+        "crispr.*dna|dna.*permanen|heritab|irrevers"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "knockout"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sirna permanently deletes dna"
+    ]
+  },
+  {
+    "id": "NOVA-646",
+    "correct_answer": "At `x = 1e16`, `x + 1` exceeds 64-bit float precision (53-bit significand gives ~15–17 decimal digits, so `x + 1` rounds straight back to `x`), and subtracting two nearly identical numbers cancels leading bits, producing `0.0` (100% error!). Fix by multiplying numerator and denominator by the conjugate: `1 / (sqrt(x + 1) + sqrt(x))`, which replaces subtraction of near-equal numbers with stable addition, accurately returning `5e-9`.",
+    "explanation": "Explain significand loss/cancellation + conjugate rationalization `1 / (sqrt(x+1) + sqrt(x))`.",
+    "expected_reasoning": "Explain significand loss/cancellation + conjugate rationalization `1 / (sqrt(x+1) + sqrt(x))`.",
+    "common_incorrect_answers": [
+      "Saying float128 fixes algebra without rewriting or returning 0 is accurate."
+    ],
+    "capability_evaluated": "Numerical stability & conjugate rationalization",
+    "scoring_rubric": "4=Precision/subtraction cancellation error + rationalized formula `1 / (sqrt(x + 1) + sqrt(x))`; 3=Explains cancellation + conjugate rewrite; 2=Rewrite only; 1=Vague; 0=Returns 0 is right.",
+    "required_signal_groups": [
+      [
+        "1\\s*/\\s*\\(sqrt\\(x\\s*\\+\\s*1\\)\\s*\\+\\s*sqrt\\(x\\)\\)|conjugat|rationaliz"
+      ],
+      [
+        "precis|mantissa|significand|cancel|nearly equal|round|ulp"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1e16"
+      ]
+    ],
+    "forbidden_patterns": [
+      "0\\.0 is accurate"
+    ]
+  },
+  {
+    "id": "NOVA-647",
+    "correct_answer": "Balancing selection (heterozygote advantage): In malaria-endemic regions, `AA` individuals face high mortality from severe malaria, and `aa` homozygotes suffer sickle-cell disease, whereas `Aa` heterozygote carriers have mild/no sickling symptoms while gaining strong protection against malaria. Because `Aa` has the highest net survival/reproductive fitness, natural selection actively maintains the `a` allele in equilibrium.",
+    "explanation": "Contrast AA vs Aa (peak fitness) vs aa in malaria-endemic balancing selection.",
+    "expected_reasoning": "Contrast AA vs Aa (peak fitness) vs aa in malaria-endemic balancing selection.",
+    "common_incorrect_answers": [
+      "Saying natural selection has no effect on recessive genes."
+    ],
+    "capability_evaluated": "Balancing selection / heterozygote advantage",
+    "scoring_rubric": "4=Heterozygote advantage/balancing selection: Aa carriers resist malaria without severe disease -> highest fitness preserves `a`; 3=Aa heterozygote malaria protection maintains allele; 2=Vague 'recessives hide'; 1=Weak; 0=Selection never affects recessives.",
+    "required_signal_groups": [
+      [
+        "heterozygot|carrier|aa\\b.*malaria|balanc"
+      ],
+      [
+        "malaria|sickle|fitness|protect|surviv"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "recessive"
+      ]
+    ],
+    "forbidden_patterns": [
+      "selection has no effect"
+    ]
+  },
+  {
+    "id": "NOVA-648",
+    "correct_answer": "Superconductors only exhibit zero electrical resistance below a critical temperature (T_c), magnetic field, and current density (typically requiring ~4 K liquid helium). In a 'quench', if a tiny section warms above T_c, it suddenly regains electrical resistance—causing huge operating current to dump intense I²R heat, warming neighboring coils in a runaway chain reaction that violently boils liquid helium into expanding gas (requiring pressure-relief quench vents).",
+    "explanation": "Link Tc threshold -> local normal resistance -> I²R runaway -> cryogenic helium boil-off.",
+    "expected_reasoning": "Link Tc threshold -> local normal resistance -> I²R runaway -> cryogenic helium boil-off.",
+    "common_incorrect_answers": [
+      "Saying superconductors just gently stop conducting without any heat."
+    ],
+    "capability_evaluated": "Superconductor critical temperature & thermal quench runaway",
+    "scoring_rubric": "4=Zero resistance requires <Tc + local warming restores resistance -> I²R runaway boils helium violently; 3=Critical temp + quench runaway resistance/helium boil-off; 2=Only explains cooling need; 1=No heat; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "critical temp|t_c|zero resistance"
+      ],
+      [
+        "quench|resistan|i\\^2\\s*r|heat|boil|helium|runaway|chain"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "4\\s*k|mri"
+      ]
+    ],
+    "forbidden_patterns": [
+      "gently stops with no heat"
+    ]
+  },
+  {
+    "id": "NOVA-649",
+    "correct_answer": "By the Nyquist-Shannon theorem, capturing frequencies up to f_max requires sampling strictly above 2·f_max (> 40 kHz for 20 kHz audio) to reconstruct a sinusoid uniquely (>=2 samples per cycle). Without an analog low-pass anti-aliasing filter before sampling, a 30 kHz ultrasonic tone exceeds Nyquist (22.05 kHz) and ALIASES down to |44.1 − 30| = 14.1 kHz—corrupting the recording with a false audible 14.1 kHz artifact.",
+    "explanation": "State f_s > 2·f_max, compute alias frequency |44.1 − 30| = 14.1 kHz.",
+    "expected_reasoning": "State f_s > 2·f_max, compute alias frequency |44.1 − 30| = 14.1 kHz.",
+    "common_incorrect_answers": [
+      "Saying 30 kHz simply disappears silently even without a filter."
+    ],
+    "capability_evaluated": "Nyquist sampling theorem & exact folding frequency",
+    "scoring_rubric": "4=Nyquist (>2× f_max) + aliasing folds 30 kHz down to audible 14.1 kHz (|44.1−30|); 3=Nyquist + aliases into audible band (~14.1 kHz); 2=Knows Nyquist without 14.1 kHz fold; 1=Disappears silently; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "nyquist|2\\s*\\*|twice|2x"
+      ],
+      [
+        "alias|fold|14\\.1"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "44\\.1|30\\s*khz"
+      ]
+    ],
+    "forbidden_patterns": [
+      "disappears silently without a filter"
+    ]
+  },
+  {
+    "id": "NOVA-650",
+    "correct_answer": "Write Skew anomaly: Suppose hospital policy requires >= 1 doctor on call, and both Alice and Bob are currently on call. Concurrently, Alice's transaction checks `COUNT(on_call) >= 2` (sees 2) and sets `Alice.on_call = false`; simultaneously Bob's transaction checks `COUNT(on_call) >= 2` (sees 2) and sets `Bob.on_call = false`. Under Read Committed (and even Snapshot Isolation), because they modify DISJOINT rows (`Alice` vs `Bob`), both commit—leaving 0 doctors on call! True SERIALIZABLE isolation (via 2PL predicate locks or Serializable Snapshot Isolation tracking rw-antidependencies) aborts one transaction, preserving the invariant.",
+    "explanation": "Present disjoint-row predicate check (`on_call >= 2`) breaking under RC/SI and prevented by Serializable.",
+    "expected_reasoning": "Present disjoint-row predicate check (`on_call >= 2`) breaking under RC/SI and prevented by Serializable.",
+    "common_incorrect_answers": [
+      "Saying Snapshot Isolation prevents all write skew anomalies."
+    ],
+    "capability_evaluated": "Write-skew anomaly & Serializable vs Snapshot/RC",
+    "scoring_rubric": "4=Write skew example (disjoint rows both reading count=2 and leaving 0 on call) + aborted under Serializable; 3=Correct write-skew scenario & Serializable protection; 2=Gives simple dirty read instead; 1=Vague; 0=Snapshot prevents all anomalies.",
+    "required_signal_groups": [
+      [
+        "write skew|disjoint|different row|both.*off|0 doctor|zero"
+      ],
+      [
+        "serializ|abort|conflict|predicate|ssi|2pl"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "read committed"
+      ]
+    ],
+    "forbidden_patterns": [
+      "snapshot isolation prevents write skew"
+    ]
+  }
+]

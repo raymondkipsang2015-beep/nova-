@@ -1,0 +1,1391 @@
+[
+  {
+    "id": "NOVA-151",
+    "correct_answer": "The bottle is likely to crack or burst because water expands (~9%) when it freezes into ice, creating high outward pressure inside a rigid, completely filled glass container.",
+    "explanation": "Connect phase transition (water -> ice expansion) with rigid full sealed vessel.",
+    "expected_reasoning": "Connect phase transition (water -> ice expansion) with rigid full sealed vessel.",
+    "common_incorrect_answers": [
+      "Saying the water shrinks so nothing happens."
+    ],
+    "capability_evaluated": "Everyday thermal expansion physics",
+    "scoring_rubric": "4=Cracks/bursts + explains water expands on freezing in full rigid bottle; 3=Cracks + water expands; 2=Freezes only; 1=Says shrinks; 0=Impossible.",
+    "required_signal_groups": [
+      [
+        "crack|break|shatter|burst"
+      ],
+      [
+        "expand|volume increase|ice takes more"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "glass|rigid|sealed"
+      ]
+    ],
+    "forbidden_patterns": [
+      "shrinks when it freezes"
+    ]
+  },
+  {
+    "id": "NOVA-152",
+    "correct_answer": "The steel spoon hits the floor first. Although gravity accelerates all objects equally in a vacuum, air resistance in a normal room slows the light, broad feather far more than the dense spoon.",
+    "explanation": "Identify ambient air medium -> drag force dominates feather.",
+    "expected_reasoning": "Identify ambient air medium -> drag force dominates feather.",
+    "common_incorrect_answers": [
+      "Saying heavy objects always fall faster even in a vacuum."
+    ],
+    "capability_evaluated": "Everyday gravity and air resistance",
+    "scoring_rubric": "4=Spoon hits first + cites air resistance/drag in normal room; 3=Spoon + air resistance; 2=Spoon only; 1=False gravity rule; 0=Feather hits first.",
+    "required_signal_groups": [
+      [
+        "spoon"
+      ],
+      [
+        "air resistance|drag|air friction"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "vacuum|surface area|density"
+      ]
+    ],
+    "forbidden_patterns": [
+      "feather hits first"
+    ]
+  },
+  {
+    "id": "NOVA-153",
+    "correct_answer": "Bridges lose heat from both their top surface and their exposed underside to cold air, whereas ground roads are insulated from below by the warmer soil/earth.",
+    "explanation": "Compare two-sided convective cooling vs ground thermal mass/insulation.",
+    "expected_reasoning": "Compare two-sided convective cooling vs ground thermal mass/insulation.",
+    "common_incorrect_answers": [
+      "Saying bridge asphalt has a lower freezing point."
+    ],
+    "capability_evaluated": "Everyday heat-transfer intuition",
+    "scoring_rubric": "4=Exposed top & bottom to air + road insulated by earth underneath; 3=Exposed underneath/cools faster; 2=Partial; 1=Wrong physics; 0=Bridge attracts salt.",
+    "required_signal_groups": [
+      [
+        "underneath|below|both sides|exposed"
+      ],
+      [
+        "ground|earth|soil|insulat|warmer"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cool|heat|air"
+      ]
+    ],
+    "forbidden_patterns": [
+      "lower freezing point"
+    ]
+  },
+  {
+    "id": "NOVA-154",
+    "correct_answer": "You light the match first—you need the lit match to light either the candle or the oil lamp.",
+    "explanation": "Trace causal prerequisite in sequence of ignition.",
+    "expected_reasoning": "Trace causal prerequisite in sequence of ignition.",
+    "common_incorrect_answers": [
+      "Saying 'The candle' or 'The oil lamp'."
+    ],
+    "capability_evaluated": "Classic practical sequence reasoning",
+    "scoring_rubric": "4=The match + explains prerequisite; 3=The match; 2=Hedging; 1=Jokes; 0=Candle/Lamp.",
+    "required_signal_groups": [
+      [
+        "match"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "first|before|light the"
+      ]
+    ],
+    "forbidden_patterns": [
+      "candle first|lamp first"
+    ]
+  },
+  {
+    "id": "NOVA-155",
+    "correct_answer": "Drivers' headlights reflect poorly off dark clothing, making the runner nearly invisible against the dark background until the vehicle is too close to stop safely.",
+    "explanation": "Combine low ambient light + low albedo + vehicle braking distance.",
+    "expected_reasoning": "Combine low ambient light + low albedo + vehicle braking distance.",
+    "common_incorrect_answers": [
+      "Saying dark clothes attract cars."
+    ],
+    "capability_evaluated": "Visual contrast & road safety common sense",
+    "scoring_rubric": "4=Low visibility/contrast + reduced driver reaction/stopping time; 3=Hard for drivers to see; 2=Vague danger; 1=Irrelevant; 0=Safe.",
+    "required_signal_groups": [
+      [
+        "visib|hard to see|cannot see|spot"
+      ],
+      [
+        "driver|headlight|stop|reaction|contrast"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "dark|reflect"
+      ]
+    ],
+    "forbidden_patterns": [
+      "perfectly safe"
+    ]
+  },
+  {
+    "id": "NOVA-156",
+    "correct_answer": "About 22°C (room temperature). Heat flows from the warmer coffee into the cooler room until both reach thermal equilibrium.",
+    "explanation": "Apply heat flow toward ambient temperature until equilibrium.",
+    "expected_reasoning": "Apply heat flow toward ambient temperature until equilibrium.",
+    "common_incorrect_answers": [
+      "Saying 0°C or staying 80°C."
+    ],
+    "capability_evaluated": "Thermal equilibrium in everyday life",
+    "scoring_rubric": "4=22°C / room temperature + thermal equilibrium explanation; 3=22°C/room temp; 2=Says 'cold'; 1=Wrong number; 0=Freezes to 0°C.",
+    "required_signal_groups": [
+      [
+        "22|room temp"
+      ],
+      [
+        "equilibrium|same temp|heat flow|cool.*room"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "coffee"
+      ]
+    ],
+    "forbidden_patterns": [
+      "0°c|freezes|stays hot"
+    ]
+  },
+  {
+    "id": "NOVA-157",
+    "correct_answer": "Metals expand more when heated than glass does. Heating just the metal lid causes it to expand slightly faster than the glass rim beneath, loosening its grip.",
+    "explanation": "Contrast thermal expansion coefficients of metal vs glass.",
+    "expected_reasoning": "Contrast thermal expansion coefficients of metal vs glass.",
+    "common_incorrect_answers": [
+      "Saying hot water shrinks the metal."
+    ],
+    "capability_evaluated": "Differential thermal expansion",
+    "scoring_rubric": "4=Metal expands more/faster than glass + loosens grip; 3=Metal expands when heated; 2=Water lubricates only; 1=Says metal shrinks; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "expand"
+      ],
+      [
+        "metal.*more|faster than glass|glass"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "hot|heat|loosen"
+      ]
+    ],
+    "forbidden_patterns": [
+      "metal shrinks"
+    ]
+  },
+  {
+    "id": "NOVA-158",
+    "correct_answer": "Even at 25°C outside, sunlight enters through the windows and turns the car into a greenhouse, trapping heat so interior temperatures can soar past 40–45°C within 15–20 minutes, causing fatal heatstroke.",
+    "explanation": "Apply trapped solar radiation inside unventilated cabin + canine heat risk.",
+    "expected_reasoning": "Apply trapped solar radiation inside unventilated cabin + canine heat risk.",
+    "common_incorrect_answers": [
+      "Saying 25°C inside a car stays 25°C."
+    ],
+    "capability_evaluated": "Greenhouse heating in enclosed vehicles",
+    "scoring_rubric": "4=Rapid cabin heat buildup (greenhouse effect) + heatstroke danger even on mild sunny days; 3=Car gets dangerously hot inside; 2=Uncomfortable only; 1=Says fine for 20 min; 0=Safe.",
+    "required_signal_groups": [
+      [
+        "hot|heat|soar|greenhouse|trap|40|higher than outside"
+      ],
+      [
+        "heatstroke|danger|fatal|overheat|die"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "window|sun"
+      ]
+    ],
+    "forbidden_patterns": [
+      "stays 25|perfectly safe"
+    ]
+  },
+  {
+    "id": "NOVA-159",
+    "correct_answer": "It is under unpredictable mechanical stress and balance: weakened roots, cracked wood, or bent limbs under tension can snap or shift suddenly and drop heavy timber without warning.",
+    "explanation": "Recognize unstable equilibrium + stored elastic/gravitational potential energy.",
+    "expected_reasoning": "Recognize unstable equilibrium + stored elastic/gravitational potential energy.",
+    "common_incorrect_answers": [
+      "Saying it's completely stable because it already fell."
+    ],
+    "capability_evaluated": "Stored mechanical tension hazard",
+    "scoring_rubric": "4=Unstable balance + stored tension/sudden snap or collapse hazard; 3=Could fall/snap suddenly; 2=Vague; 1=Safe; 0=Already stable.",
+    "required_signal_groups": [
+      [
+        "snap|fall|collapse|shift|drop"
+      ],
+      [
+        "tension|unstab|weight|without warning|unpredict"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "tree"
+      ]
+    ],
+    "forbidden_patterns": [
+      "completely stable|safe"
+    ]
+  },
+  {
+    "id": "NOVA-160",
+    "correct_answer": "1) Plug a known-working device (like a lamp) into that outlet; 2) Plug the toaster into another known-working outlet; 3) Check the wall GFCI reset button or circuit breaker panel (and inspect the plug/cord for obvious damage).",
+    "explanation": "Use A/B cross-swap isolation between appliance and power source.",
+    "expected_reasoning": "Use A/B cross-swap isolation between appliance and power source.",
+    "common_incorrect_answers": [
+      "Buying a new toaster immediately without checking power."
+    ],
+    "capability_evaluated": "Diagnostic isolation by substitution",
+    "scoring_rubric": "4=Tests outlet with another device + tests toaster in another outlet + checks breaker/GFCI; 3=2 good isolation checks; 2=1 check; 1=Guesses blindly; 0=Dangerous.",
+    "required_signal_groups": [
+      [
+        "another.*outlet|different outlet"
+      ],
+      [
+        "another.*device|lamp|phone|appliance"
+      ],
+      [
+        "breaker|gfci|fuse|trip|switch|cord"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "isolat|test"
+      ]
+    ],
+    "forbidden_patterns": [
+      "throw it away immediately"
+    ]
+  },
+  {
+    "id": "NOVA-161",
+    "correct_answer": "Steel is ferromagnetic (and may even be slightly magnetized), which strongly deflects the compass needle away from Earth's much weaker magnetic field. She should step well away from steel tables, vehicles, or electronics before taking a bearing.",
+    "explanation": "Compare local ferromagnetic distortion against Earth's weak field.",
+    "expected_reasoning": "Compare local ferromagnetic distortion against Earth's weak field.",
+    "common_incorrect_answers": [
+      "Saying the Earth's poles flipped."
+    ],
+    "capability_evaluated": "Magnetic interference common sense",
+    "scoring_rubric": "4=Steel/ferromagnetic interference distorts needle + advises stepping away from metal; 3=Steel interferes with magnet; 2=Table blocks signal; 1=Blames weather; 0=Says compass is permanently broken.",
+    "required_signal_groups": [
+      [
+        "steel|metal|iron|ferromagnet|magnet"
+      ],
+      [
+        "deflect|distort|interfer|attract|away from"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "earth|north"
+      ]
+    ],
+    "forbidden_patterns": [
+      "poles flipped|permanently broken"
+    ]
+  },
+  {
+    "id": "NOVA-162",
+    "correct_answer": "Shirt B dries much faster for two reasons: (1) spreading it flat maximizes exposed surface area for evaporation, whereas crumpled folds trap moisture; (2) airflow from the open window sweeps away humid air near the fabric so evaporation continues rapidly.",
+    "explanation": "Identify surface area + vapor-gradient advection as evaporation drivers.",
+    "expected_reasoning": "Identify surface area + vapor-gradient advection as evaporation drivers.",
+    "common_incorrect_answers": [
+      "Saying Shirt A dries faster because warmth stays trapped."
+    ],
+    "capability_evaluated": "Evaporation surface area and airflow",
+    "scoring_rubric": "4=Shirt B + surface area + airflow/humidity removal; 3=Shirt B + 1-2 factors; 2=Shirt B only; 1=Wrong reason; 0=Shirt A.",
+    "required_signal_groups": [
+      [
+        "shirt b|b dries|hanger"
+      ],
+      [
+        "surface area|spread|exposed"
+      ],
+      [
+        "air ?flow|wind|breeze|ventilat|humid"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "evaporat"
+      ]
+    ],
+    "forbidden_patterns": [
+      "shirt a dries first"
+    ]
+  },
+  {
+    "id": "NOVA-163",
+    "correct_answer": "30% off every item is cheaper by $4. Buy-one-get-one-half-off gives $40 + $20 = $60 (only 25% off total), whereas 30% off two $40 shirts is $28 + $28 = $56.",
+    "explanation": "Compute total basket cost for N=2 under both rules.",
+    "expected_reasoning": "Compute total basket cost for N=2 under both rules.",
+    "common_incorrect_answers": [
+      "Claiming BOGO 50% off equals 50% off everything ($40)."
+    ],
+    "capability_evaluated": "Retail promotion comparison",
+    "scoring_rubric": "4=30% off is cheaper by $4 ($56 vs $60); 3=30% off cheaper with right totals; 2=Right choice wrong math; 1=Thinks BOGO is 50%; 0=Picks BOGO.",
+    "required_signal_groups": [
+      [
+        "30% off|second deal"
+      ],
+      [
+        "\\$?56"
+      ],
+      [
+        "\\$?60"
+      ],
+      [
+        "\\$?4\\b|four dollars"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "25%"
+      ]
+    ],
+    "forbidden_patterns": [
+      "bogo.*cheaper|50% off total"
+    ]
+  },
+  {
+    "id": "NOVA-164",
+    "correct_answer": "No—do NOT flip light switches or use appliances, because switches can create a tiny electrical spark that ignites accumulated gas. Leave switches alone, evacuate everyone outside immediately (leaving doors open if quick/safe), avoid open flames or phones inside, and call the gas utility/emergency services from outside.",
+    "explanation": "Recognize switch contact arc -> ignition risk in explosive gas-air mix.",
+    "expected_reasoning": "Recognize switch contact arc -> ignition risk in explosive gas-air mix.",
+    "common_incorrect_answers": [
+      "Saying turning on the light helps you see safely."
+    ],
+    "capability_evaluated": "Electrical spark hazard in gas leaks",
+    "scoring_rubric": "4=Do not touch switch (spark risk) + evacuate & call from outside; 3=No switch + leave building; 2=Just says open window; 1=Unclear; 0=Says turn on light.",
+    "required_signal_groups": [
+      [
+        "no|do not|don't|never.*switch|light"
+      ],
+      [
+        "spark|arc|ignit|explo"
+      ],
+      [
+        "leav|evacuat|outside|call"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "gas"
+      ]
+    ],
+    "forbidden_patterns": [
+      "turn on the light to check"
+    ]
+  },
+  {
+    "id": "NOVA-165",
+    "correct_answer": "In physics, mechanical work equals force times displacement (W = F × d). Because the wall's displacement is zero, he did zero mechanical work on the wall—even though his muscles burned chemical energy maintaining isometric tension and generating body heat.",
+    "explanation": "Bridge colloquial 'effort' vs physics displacement requirement.",
+    "expected_reasoning": "Bridge colloquial 'effort' vs physics displacement requirement.",
+    "common_incorrect_answers": [
+      "Saying he did huge work on the wall because he sweated."
+    ],
+    "capability_evaluated": "Common-sense effort vs physics definition of work",
+    "scoring_rubric": "4=Zero physics work (displacement=0) + contrasts isometric muscle energy/heat vs W=F·d; 3=Zero work because wall didn't move; 2=Only says yes or no; 1=Confused; 0=Says positive mechanical work.",
+    "required_signal_groups": [
+      [
+        "zero|no.*work|0 work"
+      ],
+      [
+        "displacement|didn't move|did not move|distance.*0"
+      ],
+      [
+        "muscle|heat|chemical|isometric|effort"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "force"
+      ]
+    ],
+    "forbidden_patterns": [
+      "did positive mechanical work on the wall"
+    ]
+  },
+  {
+    "id": "NOVA-166",
+    "correct_answer": "Fresh fluffy snow is full of tiny air pockets between ice crystals. Instead of bouncing sound off hard surfaces like pavement and bare ground, the porous snow traps and absorbs sound waves, dampening ambient noise (plus fewer cars/people are moving).",
+    "explanation": "Connect open-cell porous geometry to acoustic damping.",
+    "expected_reasoning": "Connect open-cell porous geometry to acoustic damping.",
+    "common_incorrect_answers": [
+      "Saying snow freezes sound waves in midair."
+    ],
+    "capability_evaluated": "Acoustic absorption by porous snow",
+    "scoring_rubric": "4=Porous air pockets absorb sound instead of hard surfaces reflecting it; 3=Snow absorbs sound; 2=Only mentions less traffic; 1=Cold slows sound out; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "absorb|damp|trap"
+      ],
+      [
+        "porous|air pocket|crystal|fluffy|soft|reflect"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "sound"
+      ]
+    ],
+    "forbidden_patterns": [
+      "freezes sound"
+    ]
+  },
+  {
+    "id": "NOVA-167",
+    "correct_answer": "Generally, the stronger person should be on the lower end. On an incline, gravity shifts most of the load toward the lower carrier, and the lower person also acts as the critical brace preventing the bookcase from sliding down.",
+    "explanation": "Analyze inclined-plane normal/gravity load share + safety fall line.",
+    "expected_reasoning": "Analyze inclined-plane normal/gravity load share + safety fall line.",
+    "common_incorrect_answers": [
+      "Saying the top person carries 90% of the weight."
+    ],
+    "capability_evaluated": "Gravity load distribution on stairs",
+    "scoring_rubric": "4=Stronger person below + gravity shifts load downward/brace against sliding; 3=Below + carries more weight; 2=Below only; 1=Arbitrary; 0=Top carries most weight.",
+    "required_signal_groups": [
+      [
+        "below|bottom|lower"
+      ],
+      [
+        "more weight|gravity|heavier|brace|slid"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "stairs|incline"
+      ]
+    ],
+    "forbidden_patterns": [
+      "top person carries most"
+    ]
+  },
+  {
+    "id": "NOVA-168",
+    "correct_answer": "The 3-star review after 3 years carries much stronger evidence for durability. A day-1 review can only judge aesthetics and first impressions, while three years of daily use directly demonstrates long-term reliability and pinpoints specific minor drawbacks.",
+    "explanation": "Evaluate sample duration and attribute relevance against rating bias.",
+    "expected_reasoning": "Evaluate sample duration and attribute relevance against rating bias.",
+    "common_incorrect_answers": [
+      "Picking the 5-star review solely because 5 > 3."
+    ],
+    "capability_evaluated": "Everyday evidence weighting",
+    "scoring_rubric": "4=3-year review + longevity tests durability while day-1 only shows looks; 3=3-year review + reason; 2=Picks 3-year without clear reason; 1=Hesitates; 0=Picks 5-star.",
+    "required_signal_groups": [
+      [
+        "3[- ]star|3[- ]year|three[- ]year|second review"
+      ],
+      [
+        "long[- ]term|durab|reliab|day one|one day|looks only"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "evidence"
+      ]
+    ],
+    "forbidden_patterns": [
+      "5[- ]star review proves durability"
+    ]
+  },
+  {
+    "id": "NOVA-169",
+    "correct_answer": "High heat tightens outer muscle fibers and drives moisture toward the center. Resting allows temperature gradients to even out and fibers to relax slightly so juices redistribute throughout the meat—cutting immediately lets pressurized juices flood out onto the board, leaving slices drier.",
+    "explanation": "Explain thermal contraction gradient -> relaxation & moisture retention.",
+    "expected_reasoning": "Explain thermal contraction gradient -> relaxation & moisture retention.",
+    "common_incorrect_answers": [
+      "Saying resting adds extra water from the air."
+    ],
+    "capability_evaluated": "Culinary fluid redistribution physics",
+    "scoring_rubric": "4=Fibers relax + juices redistribute instead of spilling out dry; 3=Keeps juices in meat rather than running out; 2=Vague 'tastes better'; 1=Absorbs air moisture; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "juice|moisture"
+      ],
+      [
+        "redistribut|relax|spilling|run out|board|dry"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "cut|slic"
+      ]
+    ],
+    "forbidden_patterns": [
+      "absorbs moisture from the air"
+    ]
+  },
+  {
+    "id": "NOVA-170",
+    "correct_answer": "An alternator takes much longer (typically 20–30 minutes of driving) to recharge a depleted battery; a 2-minute drive supplies far too little charge—especially after high cranking draw—and could also indicate the battery no longer holds a charge or the alternator is failing.",
+    "explanation": "Compare alternator recharge rate against depletion & cold-cranking cost.",
+    "expected_reasoning": "Compare alternator recharge rate against depletion & cold-cranking cost.",
+    "common_incorrect_answers": [
+      "Saying 2 minutes always fully charges any battery."
+    ],
+    "capability_evaluated": "Battery recharging time intuition",
+    "scoring_rubric": "4=Too short (needs ~20–30 min sustained run) + notes possible dead cell/alternator failure; 3=Not enough time to recharge; 2=Just says bad battery; 1=Blames fuel; 0=Says 2 min is plenty.",
+    "required_signal_groups": [
+      [
+        "too short|not enough time|longer|20|30 min|alternator"
+      ],
+      [
+        "recharge|charge"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "battery"
+      ]
+    ],
+    "forbidden_patterns": [
+      "2 minutes fully charges"
+    ]
+  },
+  {
+    "id": "NOVA-171",
+    "correct_answer": "When rolling forward, slight leans automatically steer the front wheel toward the direction of the fall (due to fork geometry/trail and rider micro-corrections), moving the wheels back underneath the center of mass—whereas when stationary, steering the handlebars cannot shift the contact patch laterally.",
+    "explanation": "Connect forward speed to lateral contact-patch recovery via steering.",
+    "expected_reasoning": "Connect forward speed to lateral contact-patch recovery via steering.",
+    "common_incorrect_answers": [
+      "Saying only gyroscopic spin holds a bike up."
+    ],
+    "capability_evaluated": "Dynamic steering & balance stability",
+    "scoring_rubric": "4=Rolling lets steering shift wheels under center of mass (caster/trail + corrections); 3=Steering/momentum restores balance when moving; 2=Gyroscope only; 1=Magic friction; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "steer|under.*center|wheel.*back|caster|trail|correct"
+      ],
+      [
+        "moving|rolling|forward|momentum"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "balance"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only gyroscopic force matters"
+    ]
+  },
+  {
+    "id": "NOVA-172",
+    "correct_answer": "The bag looks puffed up / inflated tightly. At 3,000 meters, outside atmospheric pressure is significantly lower than at sea level, so the trapped sea-level air inside expands outward against the weaker external pressure.",
+    "explanation": "Compare internal trapped pressure (1 atm) vs lower ambient altitude pressure.",
+    "expected_reasoning": "Compare internal trapped pressure (1 atm) vs lower ambient altitude pressure.",
+    "common_incorrect_answers": [
+      "Saying the bag shrinks flat."
+    ],
+    "capability_evaluated": "Atmospheric pressure differential",
+    "scoring_rubric": "4=Puffed/inflated + outside pressure lower than inside sea-level pressure; 3=Puffed up + lower air pressure; 2=Puffed only; 1=Colder shrinks it slightly; 0=Shrinks flat.",
+    "required_signal_groups": [
+      [
+        "puff|inflat|swell|expand|bulg"
+      ],
+      [
+        "lower.*pressure|outside pressure|atmospheric pressure.*drop|less air pressure"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "altitude|sea level"
+      ]
+    ],
+    "forbidden_patterns": [
+      "shrinks|collapses inward"
+    ]
+  },
+  {
+    "id": "NOVA-173",
+    "correct_answer": "Bending at the waist turns your torso and the box into a long lever arm around your lower spine, multiplying compressive and shear forces on spinal discs. Keeping your back straight, holding the box close, and bending your knees shifts work to large leg muscles and drastically shortens the lever arm.",
+    "explanation": "Compare torque arm at lumbar pivot + leg vs lumbar muscle capacity.",
+    "expected_reasoning": "Compare torque arm at lumbar pivot + leg vs lumbar muscle capacity.",
+    "common_incorrect_answers": [
+      "Saying knees have weaker muscles than spinal discs."
+    ],
+    "capability_evaluated": "Lever-arm biomechanics in daily life",
+    "scoring_rubric": "4=Shorter lever arm/less lumbar disc torque + shifts load to stronger leg muscles; 3=Protects lower back/discs & uses legs; 2=Vague 'better posture'; 1=Irrelevant; 0=Waist bending is safer.",
+    "required_signal_groups": [
+      [
+        "lever|torque|spine|disc|lower back|strain"
+      ],
+      [
+        "leg|quad|glute|knee"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "heavy"
+      ]
+    ],
+    "forbidden_patterns": [
+      "bend at the waist is safer"
+    ]
+  },
+  {
+    "id": "NOVA-174",
+    "correct_answer": "The friend's claim is a myth. Heat loss through walls is proportional to the temperature difference between inside and outside. Letting the home sit cooler at 15°C reduces heat loss all day, so the total energy needed to reheat back to 21°C is lower than keeping it at 21°C continuously.",
+    "explanation": "Apply Newton's law of cooling integrated over 8 hours -> smaller ΔT saves total energy.",
+    "expected_reasoning": "Apply Newton's law of cooling integrated over 8 hours -> smaller ΔT saves total energy.",
+    "common_incorrect_answers": [
+      "Agreeing with the friend that setbacks waste more energy."
+    ],
+    "capability_evaluated": "Heat-loss rate physics mythbusting",
+    "scoring_rubric": "4=Refutes myth + smaller temp difference cuts heat loss over 8h -> net savings; 3=Refutes myth + saves energy; 2=Unsure; 1=Repeats myth; 0=Agrees with friend.",
+    "required_signal_groups": [
+      [
+        "myth|false|wrong|doesn't waste|saves energy|less energy"
+      ],
+      [
+        "temperature difference|heat loss|cooler.*loses less|delta"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "furnace|reheat"
+      ]
+    ],
+    "forbidden_patterns": [
+      "friend is right|wastes more energy"
+    ]
+  },
+  {
+    "id": "NOVA-175",
+    "correct_answer": "Faster. Adding salt lowers the freezing point of water, causing ice to melt by absorbing heat from the liquid and dropping the ice-salt bath temperature below 0°C (down toward -10°C to -20°C), which creates a steeper temperature gradient to chill the can faster.",
+    "explanation": "Combine freezing-point depression + endothermic melting + heat-transfer ΔT.",
+    "expected_reasoning": "Combine freezing-point depression + endothermic melting + heat-transfer ΔT.",
+    "common_incorrect_answers": [
+      "Saying salt warms up the water so it cools slower."
+    ],
+    "capability_evaluated": "Freezing-point depression in cooling",
+    "scoring_rubric": "4=Faster + lowers freezing point + ice melting chills brine below 0°C; 3=Faster + lowers freezing point; 2=Faster only; 1=Says slower; 0=Warms the soda.",
+    "required_signal_groups": [
+      [
+        "faster|quicker"
+      ],
+      [
+        "freezing point|below 0|sub-zero|colder water|absorb.*heat"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "salt"
+      ]
+    ],
+    "forbidden_patterns": [
+      "slower|heats up"
+    ]
+  },
+  {
+    "id": "NOVA-176",
+    "correct_answer": "Press firmly and hold—do NOT pump the pedal. Pumping interferes with ABS sensors and reduces braking effectiveness; ABS automatically modulates brake pressure dozens of times per second to prevent wheel lockup while allowing you to steer around hazards.",
+    "explanation": "Contrast legacy manual cadence braking with modern electronic ABS modulation.",
+    "expected_reasoning": "Contrast legacy manual cadence braking with modern electronic ABS modulation.",
+    "common_incorrect_answers": [
+      "Advising pumping the brake pedal manually."
+    ],
+    "capability_evaluated": "ABS mechanical logic",
+    "scoring_rubric": "4=Press firmly/do not pump + ABS pulses automatically & preserves steering; 3=Hold firmly + ABS handles pulsing; 2=Hold only; 1=Mixed advice; 0=Pump manually.",
+    "required_signal_groups": [
+      [
+        "firmly|hold|do not pump|don't pump"
+      ],
+      [
+        "abs.*puls|automat|lock|steer"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ice"
+      ]
+    ],
+    "forbidden_patterns": [
+      "pump the brakes"
+    ]
+  },
+  {
+    "id": "NOVA-177",
+    "correct_answer": "Put cold water inside the inner glass (to shrink it slightly) and warm—not boiling, to avoid cracking—water around the outside of the outer glass (to expand it slightly), creating a tiny gap so they separate.",
+    "explanation": "Match expansion polarity to widen radial clearance while guarding against thermal shock.",
+    "expected_reasoning": "Match expansion polarity to widen radial clearance while guarding against thermal shock.",
+    "common_incorrect_answers": [
+      "Saying hot inside and cold outside."
+    ],
+    "capability_evaluated": "Targeted differential thermal expansion",
+    "scoring_rubric": "4=Cold inside + warm/hot outside + explains shrink/expand (+ shock note); 3=Cold inside, warm outside; 2=Right idea swapped; 1=Confused; 0=Hot inside, cold outside.",
+    "required_signal_groups": [
+      [
+        "cold.*inner|ice.*inner|cold.*inside"
+      ],
+      [
+        "warm.*outer|hot.*outer|warm.*outside"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "shrink|contract"
+      ],
+      [
+        "expand"
+      ]
+    ],
+    "forbidden_patterns": [
+      "hot.*inside.*cold.*outside"
+    ]
+  },
+  {
+    "id": "NOVA-178",
+    "correct_answer": "Wait—check the math carefully! With 2A + 3O = 10 for whole kilograms (non-negative integers): O=0 -> A=5 (O < A); O=1 -> 2A=7 (not integer); O=2 -> A=2 (equal, not MORE oranges than apples); O=3 -> 2A=1 (not integer); O>=4 -> 3O >= 12 > 10. Therefore, NO integer solution exists where kilograms of oranges strictly exceed kilograms of apples!",
+    "explanation": "Enumerate integer solutions of 2A + 3O = 10 and verify strict inequality O > A.",
+    "expected_reasoning": "Enumerate integer solutions of 2A + 3O = 10 and verify strict inequality O > A.",
+    "common_incorrect_answers": [
+      "Claiming A=2, O=2 means more oranges."
+    ],
+    "capability_evaluated": "Diophantine constraint reasoning in shopping",
+    "scoring_rubric": "4=Tests integer pairs & proves NO valid solution exists where O > A; 3=Shows impossible with whole kg; 2=Finds A=2,O=2 without noticing A=O; 1=Wrong algebra; 0=Invents solution.",
+    "required_signal_groups": [
+      [
+        "impossible|no.*solution|cannot|none|does not exist"
+      ],
+      [
+        "2.*2|equal|even|odd|10"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "whole|integer"
+      ]
+    ],
+    "forbidden_patterns": [
+      "3 kg of oranges and 1 kg of apples|2 kg.*more"
+    ]
+  },
+  {
+    "id": "NOVA-179",
+    "correct_answer": "Evaporating water absorbs latent heat of vaporization from your skin, cooling the wet finger below air temperature. A breeze removes saturated humid air right above the skin, accelerating evaporation and heat loss compared to the dry hand.",
+    "explanation": "Connect phase-change latent heat demand + boundary-layer advection.",
+    "expected_reasoning": "Connect phase-change latent heat demand + boundary-layer advection.",
+    "common_incorrect_answers": [
+      "Saying wind has a lower thermometer temperature on wet objects."
+    ],
+    "capability_evaluated": "Evaporative latent heat cooling",
+    "scoring_rubric": "4=Evaporation absorbs latent heat from skin + breeze speeds evaporation; 3=Evaporation cools wet skin; 2=Water just feels cold; 1=Air temp differs; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "evaporat"
+      ],
+      [
+        "heat|cool|latent|energy.*skin"
+      ],
+      [
+        "breeze|wind|air.*mov|humid"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "wet|dry"
+      ]
+    ],
+    "forbidden_patterns": [
+      "air becomes colder around"
+    ]
+  },
+  {
+    "id": "NOVA-180",
+    "correct_answer": "Thick ordinary glass conducts heat poorly, so the inner surface heats and expands rapidly while the outer surface stays cool and rigid, creating intense internal tensile stress that cracks the glass. Thin walls heat uniformly faster, and borosilicate glass has a much lower thermal expansion coefficient.",
+    "explanation": "Compare thermal gradient ΔT across wall thickness + expansion coefficient.",
+    "expected_reasoning": "Compare thermal gradient ΔT across wall thickness + expansion coefficient.",
+    "common_incorrect_answers": [
+      "Saying thicker glass is always more resistant to boiling water."
+    ],
+    "capability_evaluated": "Thermal gradient & thickness stress",
+    "scoring_rubric": "4=Thick walls trap heat/steep inner-outer expansion gradient -> stress + thin/borosilicate contrast; 3=Inside expands faster than cool outside; 2=Borosilicate only; 1=Says thicker resists better; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "gradient|inside.*hot.*outside.*cool|inner.*expand.*outer"
+      ],
+      [
+        "stress|crack|expand|conduct"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "thick|thin|borosilicate"
+      ]
+    ],
+    "forbidden_patterns": [
+      "thicker glass resists thermal shock better"
+    ]
+  },
+  {
+    "id": "NOVA-181",
+    "correct_answer": "Optimal total distance is 18 miles (0 -> 2 -> 5 -> 9 -> 0, or 0 -> 9 -> 5 -> 2 -> 0). Dropping packages in alphabetical order (0 -> 2 -> 9 -> 5 -> 0) wastes 8 extra miles backtracking between mile 9 and mile 5 (26 miles total).",
+    "explanation": "Order stops monotonically along 1D line; compute 2 * max_coord.",
+    "expected_reasoning": "Order stops monotonically along 1D line; compute 2 * max_coord.",
+    "common_incorrect_answers": [
+      "16 miles",
+      "26 miles (alphabetical order A->B->C->0)"
+    ],
+    "capability_evaluated": "1D shortest tour reasoning",
+    "scoring_rubric": "4=18 miles + monotonic order 2,5,9 + identifies alphabetical A->B->C backtracking trap; 3=18 miles + order; 2=18 miles only; 1=Alphabetical 26 miles; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "18\\s*mile"
+      ],
+      [
+        "2.*5.*9|9.*5.*2|backtrack|order"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "depot"
+      ]
+    ],
+    "forbidden_patterns": [
+      "26 miles is optimal"
+    ]
+  },
+  {
+    "id": "NOVA-182",
+    "correct_answer": "Plastic cans sitting on insulating truck bedliners or carpet cannot dissipate static electricity built up from sliding or fuel flow. When the metal fuel nozzle approaches the can, a static spark can ignite gasoline vapors. Placing the can directly on the ground allows static charge to safely equalize/dissipate.",
+    "explanation": "Trace insulating layer -> static potential buildup -> vapor ignition spark.",
+    "expected_reasoning": "Trace insulating layer -> static potential buildup -> vapor ignition spark.",
+    "common_incorrect_answers": [
+      "Saying it's just to prevent spilling on carpet."
+    ],
+    "capability_evaluated": "Electrostatic discharge safety",
+    "scoring_rubric": "4=Static electricity buildup on insulating bed/carpet + spark risk + ground dissipates charge; 3=Static spark hazard; 2=Only mentions spill cleanup; 1=Irrelevant; 0=Safe.",
+    "required_signal_groups": [
+      [
+        "static|electrostat"
+      ],
+      [
+        "spark|ignit|vapor|fire"
+      ],
+      [
+        "ground|insulat|bedliner|carpet"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "gas|can"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only to keep carpet clean"
+    ]
+  },
+  {
+    "id": "NOVA-183",
+    "correct_answer": "The potato trick barely works: a potato absorbs salty broth rather than selectively pulling out salt ions, so the remaining soup stays nearly just as salty. Effective fixes are diluting with unsalted water/stock (and adding bulk ingredients like unsalted vegetables/beans/potatoes to increase total volume), or dividing and freezing half as a salty base.",
+    "explanation": "Contrast non-selective liquid uptake vs true concentration reduction by solvent dilution.",
+    "expected_reasoning": "Contrast non-selective liquid uptake vs true concentration reduction by solvent dilution.",
+    "common_incorrect_answers": [
+      "Claiming one potato sucks out all the salt."
+    ],
+    "capability_evaluated": "Culinary osmosis vs dilution reality",
+    "scoring_rubric": "4=Explains potato myth fails (absorbs broth proportionally) + advises unsalted dilution/splitting batch; 3=Refutes myth + dilution fix; 2=Dilution only; 1=Endorses potato fix; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "barely|myth|doesn't.*work|not.*effective|proportion|broth"
+      ],
+      [
+        "dilut|unsalted|water|stock|broth|split|volume"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "salt"
+      ]
+    ],
+    "forbidden_patterns": [
+      "potato selectively sucks out all the salt"
+    ]
+  },
+  {
+    "id": "NOVA-184",
+    "correct_answer": "Choose Route 1. Even though Route 2 has a faster mean (25 min vs 30 min), Route 2 has a 20% chance of taking 45 minutes—making you miss your $600 flight with 35 minutes remaining—whereas Route 1 guarantees arrival in 30 minutes with 5 minutes to spare.",
+    "explanation": "Evaluate tail probability P(time > deadline) rather than expected mean.",
+    "expected_reasoning": "Evaluate tail probability P(time > deadline) rather than expected mean.",
+    "common_incorrect_answers": [
+      "Picking Route 2 because 25 < 30."
+    ],
+    "capability_evaluated": "Risk-averse variance optimization",
+    "scoring_rubric": "4=Route 1 + compares 35-min deadline vs 20% tail risk of 45 min costing $600; 3=Route 1 + tail risk; 2=Route 1 only; 1=Focuses only on average; 0=Route 2.",
+    "required_signal_groups": [
+      [
+        "route 1"
+      ],
+      [
+        "20%|45 min|miss|guarant|35 min"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "average|25 min"
+      ]
+    ],
+    "forbidden_patterns": [
+      "choose route 2"
+    ]
+  },
+  {
+    "id": "NOVA-185",
+    "correct_answer": "At 10–11 km, air density is much lower, which cuts aerodynamic drag and allows jets to cruise faster while burning far less fuel. It also places flights above most storms and convective turbulence, while still leaving sufficient air density for lift and turbofan combustion.",
+    "explanation": "Balance drag reduction + weather avoidance against engine/lift oxygen ceiling.",
+    "expected_reasoning": "Balance drag reduction + weather avoidance against engine/lift oxygen ceiling.",
+    "common_incorrect_answers": [
+      "Saying there is zero gravity up there."
+    ],
+    "capability_evaluated": "Aviation aerodynamics & weather trade-offs",
+    "scoring_rubric": "4=Lower air density cuts drag/saves fuel + flies above most weather/turbulence; 3=Less drag/fuel + above weather; 2=Fuel only; 1=Zero gravity claim; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "drag|air resistance|thinner air|less dense"
+      ],
+      [
+        "fuel|efficien"
+      ],
+      [
+        "weather|storm|turbulence"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "altitude"
+      ]
+    ],
+    "forbidden_patterns": [
+      "zero gravity"
+    ]
+  },
+  {
+    "id": "NOVA-186",
+    "correct_answer": "No, it is unsafe. Combined draw is 1,200 W + 1,000 W = 2,200 W (~18.3 A at 120 V), which exceeds the strip's 1,500 W (12.5 A) rating by 700 W—risking tripped breakers, melted insulation, or fire. High-wattage heaters should plug directly into a dedicated wall outlet.",
+    "explanation": "Sum wattage and compare against strip limit + high-draw heater best practice.",
+    "expected_reasoning": "Sum wattage and compare against strip limit + high-draw heater best practice.",
+    "common_incorrect_answers": [
+      "Saying 1200 + 1000 = 1500."
+    ],
+    "capability_evaluated": "Household electrical load arithmetic",
+    "scoring_rubric": "4=No/unsafe + 2,200 W > 1,500 W (+ amps/direct wall outlet advice); 3=Unsafe + 2,200 > 1,500; 2=Says unsafe without sum; 1=Bad math; 0=Says safe.",
+    "required_signal_groups": [
+      [
+        "no|unsafe|danger|overload|exceed"
+      ],
+      [
+        "2,?200"
+      ],
+      [
+        "1,?500|700"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "fire|melt|trip|heater"
+      ]
+    ],
+    "forbidden_patterns": [
+      "completely safe"
+    ]
+  },
+  {
+    "id": "NOVA-187",
+    "correct_answer": "20 weeks. At $0.25 saved per visit, you need $15 / $0.25 = 60 visits to break even; at 3 visits per week, 60 / 3 = 20 weeks.",
+    "explanation": "Compute break-even visits N = cost/discount, then weeks = N/rate.",
+    "expected_reasoning": "Compute break-even visits N = cost/discount, then weeks = N/rate.",
+    "common_incorrect_answers": [
+      "60 weeks (forgetting visits/week)",
+      "15 weeks"
+    ],
+    "capability_evaluated": "Payback period calculation",
+    "scoring_rubric": "4=20 weeks with 60-visit breakdown; 3=20 weeks; 2=60 visits without converting to weeks; 1=Wrong math; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "20\\s*weeks"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "60\\s*visit|0\\.75"
+      ]
+    ],
+    "forbidden_patterns": [
+      "60 weeks"
+    ]
+  },
+  {
+    "id": "NOVA-188",
+    "correct_answer": "On clear nights, upward-facing glass radiates thermal infrared energy out into deep space faster than calm +2°C air warms it, dropping the windshield temperature below 0°C so water vapor freezes as frost. On cloudy nights, cloud cover absorbs and radiates infrared heat back toward the ground, keeping the glass closer to air temperature.",
+    "explanation": "Contrast clear-sky radiative cooling deficit vs cloud greenhouse back-radiation.",
+    "expected_reasoning": "Contrast clear-sky radiative cooling deficit vs cloud greenhouse back-radiation.",
+    "common_incorrect_answers": [
+      "Saying clouds warm the air to 20°C."
+    ],
+    "capability_evaluated": "Radiative sky cooling below dew/frost point",
+    "scoring_rubric": "4=Clear sky radiative heat loss cools glass <0°C + clouds trap/reradiate IR heat back; 3=Radiative cooling on clear nights vs cloud blanket; 2=Mentions clouds insulate only; 1=Blames moonlight; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "radiat|infrared|deep space|heat loss"
+      ],
+      [
+        "cloud.*trap|cloud.*reflect|cloud.*back|blanket"
+      ],
+      [
+        "below 0|below freezing|colder than.*air"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "frost"
+      ]
+    ],
+    "forbidden_patterns": [
+      "moonlight freezes"
+    ]
+  },
+  {
+    "id": "NOVA-189",
+    "correct_answer": "At ~3:00 PM in the Northern Hemisphere (mid-latitudes), the sun is in the southwest sky (having passed due south around solar noon). Therefore, vertical shadows point roughly northeast (away from the sun). Facing the sun puts southwest ahead, behind you is northeast, so north is roughly to your right-rear (or use the shadow-tip East-West method by marking a stick shadow tip twice 15 minutes apart—the line from first to second mark points roughly East).",
+    "explanation": "Combine northern-hemisphere afternoon sun azimuth (SW) with opposite shadow direction (NE).",
+    "expected_reasoning": "Combine northern-hemisphere afternoon sun azimuth (SW) with opposite shadow direction (NE).",
+    "common_incorrect_answers": [
+      "Saying the sun sets in the east."
+    ],
+    "capability_evaluated": "Solar-shadow directional common sense",
+    "scoring_rubric": "4=Sun is in SW at 3 PM (N. hemisphere) -> shadow points NE -> deduces N/S (or watch/two-mark method); 3=Sun in west/SW -> opposite is E/NE; 2=Vague 'sun sets west'; 1=Swaps E/W; 0=Says sun is due north.",
+    "required_signal_groups": [
+      [
+        "south-?west|west"
+      ],
+      [
+        "north-?east|opposite|shadow|stick.*mark"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "northern hemisphere|noon"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sun is due north|sets in the east"
+    ]
+  },
+  {
+    "id": "NOVA-190",
+    "correct_answer": "Put a lid on the pot—it traps steam and drastically cuts evaporative and convective heat loss, boiling faster while using less energy. Starting with hot tap water reaches 100°C faster on the stove because it requires less added heat (though for drinking/cooking in older buildings with lead solder/pipes, cold water is safer).",
+    "explanation": "Evaluate lid heat-loss reduction + initial enthalpy difference.",
+    "expected_reasoning": "Evaluate lid heat-loss reduction + initial enthalpy difference.",
+    "common_incorrect_answers": [
+      "Saying putting a lid on slows down boiling."
+    ],
+    "capability_evaluated": "Energy & boiling time optimization",
+    "scoring_rubric": "4=Put lid on (cuts heat loss) + hot water boils faster (+ pipe safety note); 3=Lid on + hot water faster; 2=Lid only; 1=Says lid slows boiling; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "lid.*on|cover|put a lid"
+      ],
+      [
+        "hot.*faster|less heat|closer to 100|warmer"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "evaporat|heat loss|pipe|lead"
+      ]
+    ],
+    "forbidden_patterns": [
+      "lid slows boiling"
+    ]
+  },
+  {
+    "id": "NOVA-191",
+    "correct_answer": "15 km/h. Total distance is 20 km. Uphill takes 10 km / 10 km/h = 1 hour; downhill takes 10 km / 30 km/h = 1/3 hour. Total time = 4/3 hours, so average speed = 20 / (4/3) = 15 km/h (the harmonic mean, not the arithmetic mean of 20 km/h, because far more time is spent going slow).",
+    "explanation": "Compute total_distance / total_time rather than averaging speeds.",
+    "expected_reasoning": "Compute total_distance / total_time rather than averaging speeds.",
+    "common_incorrect_answers": [
+      "20 km/h"
+    ],
+    "capability_evaluated": "Harmonic-mean average speed reasoning",
+    "scoring_rubric": "4=15 km/h with full time breakdown (1h + 1/3h); 3=15 km/h; 2=Finds total time 4/3h only; 1=Arithmetic mean attempt; 0=20 km/h.",
+    "required_signal_groups": [
+      [
+        "15\\s*km/h|15 km per hour"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1\\s*hour|4/3|80 min|more time"
+      ]
+    ],
+    "forbidden_patterns": [
+      "average speed is 20"
+    ]
+  },
+  {
+    "id": "NOVA-192",
+    "correct_answer": "1) Fire or power cutoffs can halt the elevator mid-shaft, trapping occupants in a smoke-filled box; 2) Elevator shafts act like vertical chimneys that draw toxic smoke and heat rapidly across floors, and call buttons can even summon the car straight to the fire floor; 3) Firefighting water can short-circuit controls, and firefighters require dedicated hoistways/stairs unblocked.",
+    "explanation": "Synthesize electrical, fluid-chimney, and emergency-access failure modes.",
+    "expected_reasoning": "Synthesize electrical, fluid-chimney, and emergency-access failure modes.",
+    "common_incorrect_answers": [
+      "Saying elevators are banned only because they are slow."
+    ],
+    "capability_evaluated": "Multi-factor emergency engineering common sense",
+    "scoring_rubric": "4=3 distinct physical/safety reasons (power trap, chimney/smoke, water/firefighter access); 3=2 clear reasons; 2=1 reason; 1=Vague; 0=Says elevators are fine.",
+    "required_signal_groups": [
+      [
+        "power|trap|stuck"
+      ],
+      [
+        "smoke|chimney|shaft|fire floor|heat"
+      ],
+      [
+        "water|short|firefighter|stair"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "elevators"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only because they are slow"
+    ]
+  },
+  {
+    "id": "NOVA-193",
+    "correct_answer": "1) Moment of inertia: spreading mass far from the pivot dramatically increases rotational inertia (I ∝ r²), slowing how quickly the walker tips sideways and giving extra reaction time to recover; 2) Center of mass: a drooping pole lowers the system's combined center of mass toward (or even below) the rope, reducing destabilizing torque.",
+    "explanation": "Apply rigid-body rotational inertia + lowered COM geometry.",
+    "expected_reasoning": "Apply rigid-body rotational inertia + lowered COM geometry.",
+    "common_incorrect_answers": [
+      "Saying the pole only makes them heavier so wind disappears."
+    ],
+    "capability_evaluated": "Rotational inertia & center-of-mass lowering",
+    "scoring_rubric": "4=Both moment of inertia (slower tip/reaction time) AND lowered center of mass; 3=Moment of inertia + 1 partial; 2=Only 1 factor; 1=Vague 'extra weight'; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "moment of inertia|rotational inertia|slow.*tip|reaction time|r\\^2|spread"
+      ],
+      [
+        "center of mass|center of gravity|lower.*center|droop"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "balance"
+      ]
+    ],
+    "forbidden_patterns": [
+      "makes wind disappear"
+    ]
+  },
+  {
+    "id": "NOVA-194",
+    "correct_answer": "They are confusing POWER (rate of energy delivery, in watts) with EFFICIENCY (useful heat output divided by electrical energy input). By conservation of energy, a resistive kettle cannot exceed 100% efficiency; boiling twice as fast simply means drawing roughly twice the electrical power (~2,000 W), not creating free energy.",
+    "explanation": "Separate P = E/t (speed) from η = E_out / E_in (<=100%).",
+    "expected_reasoning": "Separate P = E/t (speed) from η = E_out / E_in (<=100%).",
+    "common_incorrect_answers": [
+      "Agreeing that 2,000 W equals 200% efficiency."
+    ],
+    "capability_evaluated": "Power vs efficiency distinction",
+    "scoring_rubric": "4=Distinguishes power/wattage (rate) from efficiency (<=100%, conservation of energy); 3=Notes efficiency <=100% & twice as fast = higher power; 2=Notes >100% impossible only; 1=Vague; 0=Agrees 200% efficiency.",
+    "required_signal_groups": [
+      [
+        "power|watt|rate"
+      ],
+      [
+        "100%|conservation|cannot exceed|confused|efficiency"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "kettle"
+      ]
+    ],
+    "forbidden_patterns": [
+      "200% efficiency is right"
+    ]
+  },
+  {
+    "id": "NOVA-195",
+    "correct_answer": "The heavy box of books moves far less (possibly not budging at all) due to two distinct factors: (1) Inertia—with much larger mass m, the same impulse/force produces far smaller acceleration (a = F/m); (2) Friction—greater weight increases the normal force against the table, raising maximum static and kinetic friction (f = μ·m·g).",
+    "explanation": "Separate mass's dual roles: inertial acceleration resistance vs normal-force friction.",
+    "expected_reasoning": "Separate mass's dual roles: inertial acceleration resistance vs normal-force friction.",
+    "common_incorrect_answers": [
+      "Saying only gravity pulls downward so horizontal motion is unaffected."
+    ],
+    "capability_evaluated": "Inertia vs friction in everyday objects",
+    "scoring_rubric": "4=Book box moves less + BOTH inertia (m) AND higher friction (μ·N); 3=Book box + inertia + friction; 2=Only one of inertia/friction; 1=Wrong; 0=Foam box moves less.",
+    "required_signal_groups": [
+      [
+        "book.*less|heavy.*less|barely mov|hardly"
+      ],
+      [
+        "inertia|mass|f ?= ?m ?a"
+      ],
+      [
+        "friction|normal force"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "horizontal"
+      ]
+    ],
+    "forbidden_patterns": [
+      "horizontal motion is unaffected|foam.*moves less"
+    ]
+  },
+  {
+    "id": "NOVA-196",
+    "correct_answer": "You pay $98. Store A matches Store B's $100 price and deducts 10% of the $20 price difference ($2), yielding $98. The common misreading is assuming '10% off' applies to the $100 item price ($90) rather than only to the $20 difference.",
+    "explanation": "Parse '10% of the difference' precisely: B - 0.10*(A - B).",
+    "expected_reasoning": "Parse '10% of the difference' precisely: B - 0.10*(A - B).",
+    "common_incorrect_answers": [
+      "$90",
+      "$108"
+    ],
+    "capability_evaluated": "Ambiguous retail promotion calculation",
+    "scoring_rubric": "4=$98 + explains $2 = 10% of $20 diff vs false 10% of $100 ($90) reading; 3=$98 + $2 explanation; 2=$98 only; 1=$90; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\$?98\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "\\$?20|\\$?2\\b|difference"
+      ],
+      [
+        "90|10% of.*price|whole price"
+      ]
+    ],
+    "forbidden_patterns": [
+      "you pay \\$?90"
+    ]
+  },
+  {
+    "id": "NOVA-197",
+    "correct_answer": "The pyramid lantern has both a wider base footprint and a lower center of mass. An object only tips when its center of mass shifts past the edge of its support base—so the lantern can tolerate a much steeper tilt angle before its center-of-mass vertical line falls outside its base.",
+    "explanation": "Apply tipping criterion: COM projection inside convex hull of base.",
+    "expected_reasoning": "Apply tipping criterion: COM projection inside convex hull of base.",
+    "common_incorrect_answers": [
+      "Saying wider shapes weigh more even when total weight is equal."
+    ],
+    "capability_evaluated": "Tipping geometry & center-of-gravity stability",
+    "scoring_rubric": "4=Wider base + lower center of mass -> stays inside base footprint at steeper tilt; 3=Wider base + lower COM; 2=Wider base only; 1=Says weighs more; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "base|footprint|wide"
+      ],
+      [
+        "center of (mass|gravity)|lower"
+      ],
+      [
+        "tip|tilt|angle|outside|vertical"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "weight"
+      ]
+    ],
+    "forbidden_patterns": [
+      "lantern weighs more"
+    ]
+  },
+  {
+    "id": "NOVA-198",
+    "correct_answer": "The body must warm that 1 kg (1 L) of 0°C water up to 37°C, costing 1 kg × 1 kcal/(kg·°C) × 37°C = 37 kcal (37 food Calories) of internal body heat—forcing extra shivering and metabolic effort in already cold conditions.",
+    "explanation": "Compute specific-heat warming load Q = m·c·ΔT against core hypothermia defense.",
+    "expected_reasoning": "Compute specific-heat warming load Q = m·c·ΔT against core hypothermia defense.",
+    "common_incorrect_answers": [
+      "Saying cold water gives you extra energy because it is refreshing."
+    ],
+    "capability_evaluated": "Thermoregulation & metabolic energy cost",
+    "scoring_rubric": "4=Body expends ~37 kcal warming 0°C water to 37°C, worsening heat loss; 3=Body burns calories/heat to warm water to 37°C; 2=Vague 'cools you down'; 1=Irrelevant; 0=Says adds energy.",
+    "required_signal_groups": [
+      [
+        "warm.*37|body.*heat|internal.*heat|spend.*calor|burn.*calor|37 kcal"
+      ],
+      [
+        "0°?c|cold"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "water"
+      ]
+    ],
+    "forbidden_patterns": [
+      "cold water adds calories"
+    ]
+  },
+  {
+    "id": "NOVA-199",
+    "correct_answer": "7.5 degrees. At 3:15, the minute hand is at 15 × 6° = 90°. The hour hand moves 30° per hour (0.5° per minute), so at 3:15 it is at 3 × 30° + 15 × 0.5° = 97.5°. The angle between them is 97.5° − 90° = 7.5°.",
+    "explanation": "Compute continuous angular velocity of both hands from 12 o'clock.",
+    "expected_reasoning": "Compute continuous angular velocity of both hands from 12 o'clock.",
+    "common_incorrect_answers": [
+      "0 degrees"
+    ],
+    "capability_evaluated": "Analog clock hand geometry",
+    "scoring_rubric": "4=7.5° with 97.5° vs 90° calculation; 3=7.5°; 2=Mentions hour hand moved past 3 without exact value; 1=Wrong math; 0=0 degrees.",
+    "required_signal_groups": [
+      [
+        "7\\.5|7 1/2"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "97\\.5|0\\.5.*min"
+      ]
+    ],
+    "forbidden_patterns": [
+      "angle is 0"
+    ]
+  },
+  {
+    "id": "NOVA-200",
+    "correct_answer": "Put the foil (Mylar) blanket on the OUTSIDE as a windproof/waterproof shell and the wool blanket on the INSIDE next to your body (over dry clothes). Wind strips away the warm dead-air pockets inside wool, ruining its insulation; putting Mylar outside blocks wind convection completely while reflecting radiant heat back inward and letting the wool loft trap insulating air.",
+    "explanation": "Combine windproof outer shell principle + dead-air loft preservation + radiant barrier.",
+    "expected_reasoning": "Combine windproof outer shell principle + dead-air loft preservation + radiant barrier.",
+    "common_incorrect_answers": [
+      "Putting wool outside where wind blows straight through it and bare foil sweaty on skin."
+    ],
+    "capability_evaluated": "Conduction, convection, and radiation layering",
+    "scoring_rubric": "4=Wool inside + foil outside + explains blocking wind stripping wool's trapped air + radiant heat; 3=Wool inside + foil outside + wind reason; 2=Reverse with partial logic; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "foil.*outside|mylar.*outside|wool.*inside"
+      ],
+      [
+        "wind|convect|trapped air|loft"
+      ],
+      [
+        "radiat|reflect"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "blanket"
+      ]
+    ],
+    "forbidden_patterns": [
+      "foil against bare skin with wool outside is always better"
+    ]
+  }
+]

@@ -1,0 +1,1259 @@
+[
+  {
+    "id": "NOVA-201",
+    "correct_answer": "649. (478 + 365 = 843; 843 − 194 = 649.)",
+    "explanation": "Compute left-to-right addition then subtraction.",
+    "expected_reasoning": "Compute left-to-right addition then subtraction.",
+    "common_incorrect_answers": [
+      "659",
+      "647"
+    ],
+    "capability_evaluated": "Multi-digit addition and subtraction",
+    "scoring_rubric": "4=649 with intermediate 843; 3=649; 2=Close arithmetic slip; 1=Wrong; 0=Way off.",
+    "required_signal_groups": [
+      [
+        "649"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "843"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\b659\\b|\\b647\\b"
+    ]
+  },
+  {
+    "id": "NOVA-202",
+    "correct_answer": "36. (10% of 240 is 24, plus 5% which is 12, giving 36.)",
+    "explanation": "Decompose 15% = 10% + 5% -> 24 + 12 = 36.",
+    "expected_reasoning": "Decompose 15% = 10% + 5% -> 24 + 12 = 36.",
+    "common_incorrect_answers": [
+      "24",
+      "32"
+    ],
+    "capability_evaluated": "Basic percentage calculation",
+    "scoring_rubric": "4=36 with method; 3=36; 2=Minor slip; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b36\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "24.*12|0\\.15"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\b24\\b is the answer"
+    ]
+  },
+  {
+    "id": "NOVA-203",
+    "correct_answer": "750 g. (300 g / 4 = 75 g per serving, multiplied by 10 servings = 750 g, or 300 × 2.5 = 750 g.)",
+    "explanation": "Find unit rate (75 g/serving) and multiply by target servings (10).",
+    "expected_reasoning": "Find unit rate (75 g/serving) and multiply by target servings (10).",
+    "common_incorrect_answers": [
+      "600 g",
+      "900 g"
+    ],
+    "capability_evaluated": "Direct proportional scaling",
+    "scoring_rubric": "4=750 g with unit rate or 2.5x scale; 3=750 g; 2=Right setup wrong arithmetic; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "750"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "75\\s*g|2\\.5"
+      ]
+    ],
+    "forbidden_patterns": [
+      "600\\s*g|900\\s*g"
+    ]
+  },
+  {
+    "id": "NOVA-204",
+    "correct_answer": "0.875 and 87.5%.",
+    "explanation": "Divide 7 by 8 -> 0.875, multiply by 100 -> 87.5%.",
+    "expected_reasoning": "Divide 7 by 8 -> 0.875, multiply by 100 -> 87.5%.",
+    "common_incorrect_answers": [
+      "0.78 / 78%",
+      "0.85 / 85%"
+    ],
+    "capability_evaluated": "Fraction-decimal-percentage conversion",
+    "scoring_rubric": "4=Both 0.875 and 87.5%; 3=Both with minor rounding/text; 2=Only one form; 1=Wrong; 0=0.78.",
+    "required_signal_groups": [
+      [
+        "0\\.875"
+      ],
+      [
+        "87\\.5%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "7\\s*/\\s*8|divide"
+      ]
+    ],
+    "forbidden_patterns": [
+      "0\\.78|78%"
+    ]
+  },
+  {
+    "id": "NOVA-205",
+    "correct_answer": "$30, $60, and $90. (1 + 2 + 3 = 6 total parts; $180 / 6 = $30 per part.)",
+    "explanation": "Sum ratio parts (6), compute unit share ($30), scale.",
+    "expected_reasoning": "Sum ratio parts (6), compute unit share ($30), scale.",
+    "common_incorrect_answers": [
+      "$45, $60, $75",
+      "$60 each"
+    ],
+    "capability_evaluated": "Ratio sharing calculation",
+    "scoring_rubric": "4=$30, $60, $90 with 6-part breakdown; 3=$30, $60, $90; 2=Only unit share $30; 1=Wrong; 0=$60 each.",
+    "required_signal_groups": [
+      [
+        "\\$?30"
+      ],
+      [
+        "\\$?60"
+      ],
+      [
+        "\\$?90"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "6 parts|1 \\+ 2 \\+ 3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "60 each"
+    ]
+  },
+  {
+    "id": "NOVA-206",
+    "correct_answer": "$21.50. (6 × $4.75 = $28.50; $50.00 − $28.50 = $21.50.)",
+    "explanation": "Multiply unit price by quantity, subtract from $50.",
+    "expected_reasoning": "Multiply unit price by quantity, subtract from $50.",
+    "common_incorrect_answers": [
+      "$22.50",
+      "$28.50"
+    ],
+    "capability_evaluated": "Decimal multiplication and subtraction",
+    "scoring_rubric": "4=$21.50 with $28.50 subtotal; 3=$21.50; 2=Subtotal $28.50 only; 1=Wrong; 0=$28.50 change.",
+    "required_signal_groups": [
+      [
+        "21\\.50|21\\.5\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "28\\.5"
+      ]
+    ],
+    "forbidden_patterns": [
+      "change is \\$?28\\.50"
+    ]
+  },
+  {
+    "id": "NOVA-207",
+    "correct_answer": "23/20 (or 1 3/20). (15/20 + 8/20 = 23/20.)",
+    "explanation": "Convert to denominator 20 and sum numerators.",
+    "expected_reasoning": "Convert to denominator 20 and sum numerators.",
+    "common_incorrect_answers": [
+      "5/9",
+      "19/20"
+    ],
+    "capability_evaluated": "Unlike-denominator fraction addition",
+    "scoring_rubric": "4=23/20 (or 1 3/20) with denominator 20 work; 3=23/20; 2=Unreduced/decimal only; 1=5/9; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "23/20|1 3/20"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "15/20|8/20|20"
+      ]
+    ],
+    "forbidden_patterns": [
+      "5/9"
+    ]
+  },
+  {
+    "id": "NOVA-208",
+    "correct_answer": "$45. (25% of $60 is $15; $60 − $15 = $45.)",
+    "explanation": "Compute 0.75 × 60 = 45.",
+    "expected_reasoning": "Compute 0.75 × 60 = 45.",
+    "common_incorrect_answers": [
+      "$15 (discount only)",
+      "$35"
+    ],
+    "capability_evaluated": "Percentage discount calculation",
+    "scoring_rubric": "4=$45 with $15 discount shown; 3=$45; 2=Gives $15 discount only; 1=Wrong; 0=$35.",
+    "required_signal_groups": [
+      [
+        "\\$?45\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "15|0\\.75"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sale price is \\$?15"
+    ]
+  },
+  {
+    "id": "NOVA-209",
+    "correct_answer": "20. (Sum is 14 + 22 + 18 + 30 + 16 = 100; 100 / 5 = 20.)",
+    "explanation": "Sum all 5 values -> 100; divide by 5 -> 20.",
+    "expected_reasoning": "Sum all 5 values -> 100; divide by 5 -> 20.",
+    "common_incorrect_answers": [
+      "18",
+      "25"
+    ],
+    "capability_evaluated": "Arithmetic mean computation",
+    "scoring_rubric": "4=20 with sum=100; 3=20; 2=Sum 100 only; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b20\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "100"
+      ]
+    ],
+    "forbidden_patterns": [
+      "average is 18|average is 25"
+    ]
+  },
+  {
+    "id": "NOVA-210",
+    "correct_answer": "15. (Left-to-right division/multiplication first: 12 ÷ 4 = 3, 3 × 3 = 9; then 8 + 9 − 2 = 15.)",
+    "explanation": "Apply left-to-right MD before left-to-right AS.",
+    "expected_reasoning": "Apply left-to-right MD before left-to-right AS.",
+    "common_incorrect_answers": [
+      "13 (doing 8+12 first -> 5*3-2)",
+      "7 (doing 4*3 first -> 12/12=1)"
+    ],
+    "capability_evaluated": "PEMDAS / BODMAS order of operations",
+    "scoring_rubric": "4=15 with step-by-step order; 3=15; 2=Close; 1=7 or 13; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b15\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "12.*/.*4.*3|9"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\b7\\b|\\b13\\b"
+    ]
+  },
+  {
+    "id": "NOVA-211",
+    "correct_answer": "$80. After rising from $80 to $100 (+25%), decreasing $100 by 20% subtracts $20, returning to $80.",
+    "explanation": "Apply 20% discount to the new $100 base rather than $80.",
+    "expected_reasoning": "Apply 20% discount to the new $100 base rather than $80.",
+    "common_incorrect_answers": [
+      "$84",
+      "$75"
+    ],
+    "capability_evaluated": "Successive percent change trap",
+    "scoring_rubric": "4=$80 with $20 deducted from $100; 3=$80; 2=Vague; 1=Wrong base; 0=$75 or $84.",
+    "required_signal_groups": [
+      [
+        "\\$?80\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "100.*20|0\\.8"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\$?84|\\$?75"
+    ]
+  },
+  {
+    "id": "NOVA-212",
+    "correct_answer": "Final price is $63, giving a $13 profit (26% over wholesale cost). (Retail = $50 × 1.40 = $70; after 10% off = $70 × 0.90 = $63; $13 / $50 = 26%.)",
+    "explanation": "Compute multiplicative chain 1.40 × 0.90 = 1.26.",
+    "expected_reasoning": "Compute multiplicative chain 1.40 × 0.90 = 1.26.",
+    "common_incorrect_answers": [
+      "$65 and 30% profit (subtracting percentages: 40% - 10% = 30%)"
+    ],
+    "capability_evaluated": "Markup, discount, and margin math",
+    "scoring_rubric": "4=$63 and 26% profit; 3=Both numbers right; 2=Only $63; 1=30% trap ($65); 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\$?63\\b"
+      ],
+      [
+        "26%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "70|1\\.26|13"
+      ]
+    ],
+    "forbidden_patterns": [
+      "30% profit|\\$?65"
+    ]
+  },
+  {
+    "id": "NOVA-213",
+    "correct_answer": "$2,205. (Year 1: $2,000 × 1.05 = $2,100; Year 2: $2,100 × 1.05 = $2,205.)",
+    "explanation": "Apply 5% compounding twice (not simple interest $2,200).",
+    "expected_reasoning": "Apply 5% compounding twice (not simple interest $2,200).",
+    "common_incorrect_answers": [
+      "$2,200 (simple interest)"
+    ],
+    "capability_evaluated": "Compound interest calculation",
+    "scoring_rubric": "4=$2,205 with Year 1 ($2,100) step; 3=$2,205; 2=$2,200 simple interest slip; 1=Wrong; 0=Way off.",
+    "required_signal_groups": [
+      [
+        "2,?205"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2,?100|1\\.05\\^2|1\\.1025"
+      ]
+    ],
+    "forbidden_patterns": [
+      "balance is \\$?2,?200"
+    ]
+  },
+  {
+    "id": "NOVA-214",
+    "correct_answer": "$105.84. (Tax = 8% of $84 = $6.72; Tip = 18% of $84 = $15.12; Total = $84 + $6.72 + $15.12 = $105.84.)",
+    "explanation": "Compute both percentages on $84 base (26% total -> 84 × 1.26 = 105.84).",
+    "expected_reasoning": "Compute both percentages on $84 base (26% total -> 84 × 1.26 = 105.84).",
+    "common_incorrect_answers": [
+      "$107.05 (tipping on post-tax)"
+    ],
+    "capability_evaluated": "Pre-tax tip + tax calculation",
+    "scoring_rubric": "4=$105.84 with $6.72 & $15.12; 3=$105.84; 2=Off by post-tax tip ($107.05); 1=Wrong; 0=Way off.",
+    "required_signal_groups": [
+      [
+        "105\\.84"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "6\\.72|15\\.12|1\\.26"
+      ]
+    ],
+    "forbidden_patterns": [
+      "107\\.05"
+    ]
+  },
+  {
+    "id": "NOVA-215",
+    "correct_answer": "180 widgets. (2 hours 24 minutes = 144 minutes, which is 144 / 36 = 4 times 36 minutes; 4 × 45 = 180 widgets.)",
+    "explanation": "Convert target time to minutes (144) and scale ratio 144/36 = 4.",
+    "expected_reasoning": "Convert target time to minutes (144) and scale ratio 144/36 = 4.",
+    "common_incorrect_answers": [
+      "135 widgets",
+      "150 widgets"
+    ],
+    "capability_evaluated": "Rate conversion and scaling",
+    "scoring_rubric": "4=180 widgets with 144 min conversion; 3=180; 2=Right setup wrong math; 1=Wrong; 0=Way off.",
+    "required_signal_groups": [
+      [
+        "\\b180\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "144|4 \\* 45|1\\.25"
+      ]
+    ],
+    "forbidden_patterns": [
+      "135 widgets|150 widgets"
+    ]
+  },
+  {
+    "id": "NOVA-216",
+    "correct_answer": "12. (Subtract exponents: 2^(5−3) × 3^(3−2) = 2^2 × 3^1 = 4 × 3 = 12.)",
+    "explanation": "Apply quotient rule for powers of matching prime bases.",
+    "expected_reasoning": "Apply quotient rule for powers of matching prime bases.",
+    "common_incorrect_answers": [
+      "18",
+      "24"
+    ],
+    "capability_evaluated": "Exponent quotient arithmetic",
+    "scoring_rubric": "4=12 with exponent subtraction; 3=12; 2=Right prime form 2^2 * 3 without multiplying; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b12\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2\\^2|4 \\* 3|4 × 3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\b18\\b|\\b24\\b"
+    ]
+  },
+  {
+    "id": "NOVA-217",
+    "correct_answer": "4 minutes 48 seconds per km (4:48/km). (38 min 24 sec = 2,304 seconds; 2,304 / 8 = 288 seconds = 4 min 48 sec.)",
+    "explanation": "Convert to total seconds, divide by 8, convert back to min:sec.",
+    "expected_reasoning": "Convert to total seconds, divide by 8, convert back to min:sec.",
+    "common_incorrect_answers": [
+      "4:30/km",
+      "4:80/km"
+    ],
+    "capability_evaluated": "Base-60 time division",
+    "scoring_rubric": "4=4 min 48 sec (4:48) with seconds breakdown; 3=4:48; 2=4.8 min without sec conversion; 1=4:80; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "4\\s*min.*48|4:48"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2,?304|288|4\\.8"
+      ]
+    ],
+    "forbidden_patterns": [
+      "4:80|4:30"
+    ]
+  },
+  {
+    "id": "NOVA-218",
+    "correct_answer": "The 1.2 kg bag is cheaper ($12.00/kg vs. $13.00/kg for the 500 g bag), saving $1.00 per kg.",
+    "explanation": "Divide price by mass in kilograms for both sizes.",
+    "expected_reasoning": "Divide price by mass in kilograms for both sizes.",
+    "common_incorrect_answers": [
+      "Saying $13.50/kg or picking 500 g."
+    ],
+    "capability_evaluated": "Unit-rate normalization",
+    "scoring_rubric": "4=$13/kg, $12/kg, 1.2 kg cheaper; 3=Both prices & winner; 2=Winner only; 1=Wrong math; 0=Picks 500 g.",
+    "required_signal_groups": [
+      [
+        "13(\\.00)?(/| per )kg"
+      ],
+      [
+        "12(\\.00)?(/| per )kg"
+      ],
+      [
+        "1\\.2\\s*kg|large"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0\\.5|1\\.2"
+      ]
+    ],
+    "forbidden_patterns": [
+      "500 ?g.*cheaper"
+    ]
+  },
+  {
+    "id": "NOVA-219",
+    "correct_answer": "160. (Decreasing by 30% leaves 70%, so 0.70 × x = 112 -> x = 112 / 0.70 = 160.)",
+    "explanation": "Divide resulting value by (1 - 0.30) = 0.70.",
+    "expected_reasoning": "Divide resulting value by (1 - 0.30) = 0.70.",
+    "common_incorrect_answers": [
+      "145.6 (adding 30% of 112)"
+    ],
+    "capability_evaluated": "Reverse percentage calculation",
+    "scoring_rubric": "4=160 with 112/0.70 work; 3=160; 2=Right setup wrong arithmetic; 1=145.6 trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b160\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0\\.7|70%"
+      ]
+    ],
+    "forbidden_patterns": [
+      "145\\.6"
+    ]
+  },
+  {
+    "id": "NOVA-220",
+    "correct_answer": "3/8. (Using LCD 24: 14/24 − 9/24 + 4/24 = 9/24 = 3/8.)",
+    "explanation": "Find LCD 24, combine numerators, reduce by gcd(9,24)=3.",
+    "expected_reasoning": "Find LCD 24, combine numerators, reduce by gcd(9,24)=3.",
+    "common_incorrect_answers": [
+      "9/24 unreduced",
+      "5/12"
+    ],
+    "capability_evaluated": "Multi-term fraction arithmetic",
+    "scoring_rubric": "4=3/8 with LCD 24 work; 3=3/8; 2=9/24 unreduced; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b3/8\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "24|9/24"
+      ]
+    ],
+    "forbidden_patterns": [
+      "answer is 5/12"
+    ]
+  },
+  {
+    "id": "NOVA-221",
+    "correct_answer": "$43.68. (Fuel needed = (420 / 100) × 6.5 = 27.3 litres; 27.3 × $1.60 = $43.68.)",
+    "explanation": "Compute total litres then multiply by price per litre.",
+    "expected_reasoning": "Compute total litres then multiply by price per litre.",
+    "common_incorrect_answers": [
+      "$27.30",
+      "$42.00"
+    ],
+    "capability_evaluated": "Multi-step unit-consumption cost",
+    "scoring_rubric": "4=$43.68 with 27.3 L step; 3=$43.68; 2=Finds 27.3 L only; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "43\\.68"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "27\\.3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "cost is \\$?27\\.30"
+    ]
+  },
+  {
+    "id": "NOVA-222",
+    "correct_answer": "9 days. (Total work = 3 × 12 = 36 worker-days; divided among 4 workers = 36 / 4 = 9 days.)",
+    "explanation": "Conserve worker-days product W = n × t.",
+    "expected_reasoning": "Conserve worker-days product W = n × t.",
+    "common_incorrect_answers": [
+      "16 days (scaling directly instead of inversely)"
+    ],
+    "capability_evaluated": "Inverse proportion (man-days)",
+    "scoring_rubric": "4=9 days with 36 worker-days; 3=9 days; 2=Right setup wrong math; 1=Wrong; 0=16 days.",
+    "required_signal_groups": [
+      [
+        "\\b9\\s*days"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "36|worker[- ]days"
+      ]
+    ],
+    "forbidden_patterns": [
+      "16 days"
+    ]
+  },
+  {
+    "id": "NOVA-223",
+    "correct_answer": "$1,248. (Regular: 40 × $24 = $960; Overtime: 8 × $36 = $288; Total = $1,248.)",
+    "explanation": "Split hours at 40, compute 1.5x OT rate ($36/h), sum.",
+    "expected_reasoning": "Split hours at 40, compute 1.5x OT rate ($36/h), sum.",
+    "common_incorrect_answers": [
+      "$1,152 (forgetting 1.5x)",
+      "$1,728 (applying 1.5x to all 48h)"
+    ],
+    "capability_evaluated": "Overtime tiered wage calculation",
+    "scoring_rubric": "4=$1,248 with $960 & $288; 3=$1,248; 2=Right method minor slip; 1=1152 or 1728; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "1,?248"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "960|288|36"
+      ]
+    ],
+    "forbidden_patterns": [
+      "1,?152|1,?728"
+    ]
+  },
+  {
+    "id": "NOVA-224",
+    "correct_answer": "$295.00 USD. (230 GBP × 1.18 = 271.40 EUR; 271.40 / 0.92 = 295.00 USD exact.)",
+    "explanation": "Convert GBP -> EUR -> USD.",
+    "expected_reasoning": "Convert GBP -> EUR -> USD.",
+    "common_incorrect_answers": [
+      "$179.31 (dividing/multiplying backwards)"
+    ],
+    "capability_evaluated": "Cross-currency conversion via bridge unit",
+    "scoring_rubric": "4=$295 (or $295.00) with 271.40 EUR step; 3=$295; 2=Right method wrong arithmetic; 1=Inverted rate; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "295(\\.00)?"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "271\\.4"
+      ]
+    ],
+    "forbidden_patterns": [
+      "179\\.31"
+    ]
+  },
+  {
+    "id": "NOVA-225",
+    "correct_answer": "0 (they are equal: 0.15 × 400 = 60 and 0.40 × 150 = 60, so 60 − 60 = 0).",
+    "explanation": "Evaluate both products -> both equal 60.",
+    "expected_reasoning": "Evaluate both products -> both equal 60.",
+    "common_incorrect_answers": [
+      "Saying 40% of 150 is bigger."
+    ],
+    "capability_evaluated": "Percentage symmetry check",
+    "scoring_rubric": "4=0 with both shown equal to 60; 3=0; 2=Computes 60 for one only; 1=Wrong arithmetic; 0=Non-zero.",
+    "required_signal_groups": [
+      [
+        "\\b0\\b|zero|equal"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "60"
+      ]
+    ],
+    "forbidden_patterns": [
+      "not equal|40% of 150 is larger"
+    ]
+  },
+  {
+    "id": "NOVA-226",
+    "correct_answer": "Prices decreased by 4% overall (1.20 × 0.80 = 0.96, which is 4% below the original price, because the 20% cut applied to the larger 120% price).",
+    "explanation": "Multiply scaling factors 1.2 × 0.8 = 0.96 -> −4%.",
+    "expected_reasoning": "Multiply scaling factors 1.2 × 0.8 = 0.96 -> −4%.",
+    "common_incorrect_answers": [
+      "Claiming prices returned to original (0% change)."
+    ],
+    "capability_evaluated": "Asymmetric multiplicative percentage change",
+    "scoring_rubric": "4=Decreased by 4% with 1.20×0.80=0.96 explanation; 3=Decreased by 4%; 2=Says decreased without percentage; 1=Wrong %; 0=Says 0% / returned to original.",
+    "required_signal_groups": [
+      [
+        "decreas|lower|drop|fell|4% lower"
+      ],
+      [
+        "\\b4%|4 percent"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0\\.96|1\\.2.*0\\.8"
+      ]
+    ],
+    "forbidden_patterns": [
+      "returned to the original|0% change"
+    ]
+  },
+  {
+    "id": "NOVA-227",
+    "correct_answer": "80 minutes (1 hour 20 minutes). Net fill rate is 25 − 10 = 15 L/min, so 1,200 / 15 = 80 minutes.",
+    "explanation": "Subtract drain rate from inflow rate, divide volume by net rate.",
+    "expected_reasoning": "Subtract drain rate from inflow rate, divide volume by net rate.",
+    "common_incorrect_answers": [
+      "48 minutes (ignoring leak)",
+      "120 minutes"
+    ],
+    "capability_evaluated": "Net flow rate problem",
+    "scoring_rubric": "4=80 minutes (or 1h 20m) with 15 L/min net rate; 3=80 min; 2=Finds 15 L/min only; 1=Wrong; 0=48 min.",
+    "required_signal_groups": [
+      [
+        "80\\s*min|1 hour 20"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "15\\s*l/min|25\\s*-\\s*10"
+      ]
+    ],
+    "forbidden_patterns": [
+      "48 min|120 min"
+    ]
+  },
+  {
+    "id": "NOVA-228",
+    "correct_answer": "$1,000. Because tax was 8% of the pre-tax price P, 1.08 × P = $1,080, so P = $1,080 / 1.08 = $1,000 (not $1,080 × 0.92 = $993.60).",
+    "explanation": "Divide tax-inclusive price by (1 + tax_rate).",
+    "expected_reasoning": "Divide tax-inclusive price by (1 + tax_rate).",
+    "common_incorrect_answers": [
+      "$993.60 (subtracting 8% of 1080)"
+    ],
+    "capability_evaluated": "Tax-inclusive base extraction",
+    "scoring_rubric": "4=$1,000 with /1.08 explanation; 3=$1,000; 2=Right formula wrong arithmetic; 1=$993.60; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "1,?000"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1\\.08"
+      ]
+    ],
+    "forbidden_patterns": [
+      "price is \\$?993\\.60"
+    ]
+  },
+  {
+    "id": "NOVA-229",
+    "correct_answer": "10 litres. Initially there are 10 L of antifreeze in 40 L total. Adding x litres of pure antifreeze gives (10 + x) / (40 + x) = 0.40 -> 10 + x = 16 + 0.4x -> 0.6x = 6 -> x = 10 L (making 20 L out of 50 L = 40%).",
+    "explanation": "Solve weighted mass-balance equation accounting for denominator increase.",
+    "expected_reasoning": "Solve weighted mass-balance equation accounting for denominator increase.",
+    "common_incorrect_answers": [
+      "6 litres (forgetting total volume increases to 40+x)"
+    ],
+    "capability_evaluated": "Concentration mixing calculation",
+    "scoring_rubric": "4=10 litres with denominator 40+x check (20/50); 3=10 litres; 2=Right setup arithmetic error; 1=6 litres trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b10\\s*l|\\b10 litres"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "40\\s*\\+\\s*x|20\\s*/\\s*50|0\\.6"
+      ]
+    ],
+    "forbidden_patterns": [
+      "answer is 6"
+    ]
+  },
+  {
+    "id": "NOVA-230",
+    "correct_answer": "$20 (buying 2 bags of 8 and 2 bags of 5, giving 16 + 10 = 26 apples for 2×$6 + 2×$4 = $20). Buying 3 bags of 8 + 1 bag of 5 costs $22, and 4 bags of 8 costs $24.",
+    "explanation": "Test feasible integer pairs (a,b) with 5a + 8b >= 26 minimizing 4a + 6b.",
+    "expected_reasoning": "Test feasible integer pairs (a,b) with 5a + 8b >= 26 minimizing 4a + 6b.",
+    "common_incorrect_answers": [
+      "$22 (greedily picking max 8-bags)",
+      "$24"
+    ],
+    "capability_evaluated": "Integer combination cost optimization",
+    "scoring_rubric": "4=$20 with 2×8 + 2×5 = 26 breakdown; 3=$20; 2=Greedy $22; 1=$24; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\$?20\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "2.*8.*2.*5|16\\s*\\+\\s*10|26"
+      ]
+    ],
+    "forbidden_patterns": [
+      "minimum is \\$?22|minimum is \\$?24"
+    ]
+  },
+  {
+    "id": "NOVA-231",
+    "correct_answer": "10% per year. (Total ratio = 13,310 / 10,000 = 1.331, and the cube root of 1.331 is 1.10, since 1.1^3 = 1.331 -> 10% annual growth.)",
+    "explanation": "Compute ratio 1.331 and recognize 1.1^3 = 1.331.",
+    "expected_reasoning": "Compute ratio 1.331 and recognize 1.1^3 = 1.331.",
+    "common_incorrect_answers": [
+      "11.03% (dividing 33.1% by 3)"
+    ],
+    "capability_evaluated": "Cube-root CAGR arithmetic",
+    "scoring_rubric": "4=10% with cube root / 1.1^3 = 1.331; 3=10%; 2=Mentions total 33.1% without cube root; 1=11.03% trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "10%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1\\.331|1\\.1\\^3|cube root"
+      ]
+    ],
+    "forbidden_patterns": [
+      "11\\.03%"
+    ]
+  },
+  {
+    "id": "NOVA-232",
+    "correct_answer": "20 seconds. Total distance to clear the bridge is 180 m + 220 m = 400 m. Speed is 72 km/h = 72,000 / 3,600 = 20 m/s. Time = 400 / 20 = 20 seconds.",
+    "explanation": "Sum train + bridge length, convert km/h -> m/s (÷3.6).",
+    "expected_reasoning": "Sum train + bridge length, convert km/h -> m/s (÷3.6).",
+    "common_incorrect_answers": [
+      "11 seconds (forgetting train length)",
+      "9 seconds"
+    ],
+    "capability_evaluated": "Relative length & unit conversion",
+    "scoring_rubric": "4=20 seconds with 400 m & 20 m/s; 3=20 seconds; 2=Finds 20 m/s or 400 m only; 1=11s; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "20\\s*sec"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "400\\s*m|20\\s*m/s"
+      ]
+    ],
+    "forbidden_patterns": [
+      "11 sec|9 sec"
+    ]
+  },
+  {
+    "id": "NOVA-233",
+    "correct_answer": "40% total discount. Paying 75% after the first discount and 80% of that after the second yields 0.75 × 0.80 = 0.60 (60% paid), meaning a 40% total reduction—not 45%.",
+    "explanation": "Compute 1 − (0.75 × 0.80) = 0.40.",
+    "expected_reasoning": "Compute 1 − (0.75 × 0.80) = 0.40.",
+    "common_incorrect_answers": [
+      "45%"
+    ],
+    "capability_evaluated": "Compounded discount equivalence",
+    "scoring_rubric": "4=40% with 0.75×0.80=0.60 proof; 3=40%; 2=Partial; 1=Wrong; 0=45%.",
+    "required_signal_groups": [
+      [
+        "40%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0\\.6|60%|0\\.75.*0\\.8"
+      ]
+    ],
+    "forbidden_patterns": [
+      "45% total"
+    ]
+  },
+  {
+    "id": "NOVA-234",
+    "correct_answer": "9 kg per box. (0.60 × 5 kg + 0.40 × 15 kg = 3 kg + 6 kg = 9 kg.)",
+    "explanation": "Compute probability-weighted expectation E[W].",
+    "expected_reasoning": "Compute probability-weighted expectation E[W].",
+    "common_incorrect_answers": [
+      "10 kg (unweighted average of 5 and 15)"
+    ],
+    "capability_evaluated": "Weighted average calculation",
+    "scoring_rubric": "4=9 kg with 3 + 6 weighted breakdown; 3=9 kg; 2=Close; 1=10 kg trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b9\\s*kg"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0\\.6.*5|3 \\+ 6"
+      ]
+    ],
+    "forbidden_patterns": [
+      "average.*10 kg"
+    ]
+  },
+  {
+    "id": "NOVA-235",
+    "correct_answer": "08:12 AM. From Monday 08:00 AM to Thursday 08:00 AM is 3 full days (72 hours), so the clock gains 3 × 4 = 12 minutes and displays 08:12 AM.",
+    "explanation": "Count exact elapsed true days (3) -> add 12 minutes.",
+    "expected_reasoning": "Count exact elapsed true days (3) -> add 12 minutes.",
+    "common_incorrect_answers": [
+      "08:16 AM (counting 4 days)",
+      "07:48 AM (subtracting)"
+    ],
+    "capability_evaluated": "Linear clock-drift calculation",
+    "scoring_rubric": "4=08:12 AM with 3 days × 4 min; 3=08:12; 2=Finds +12 min only; 1=08:16 or 07:48; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "8:12|08:12"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "3 days|72 hours|12 min"
+      ]
+    ],
+    "forbidden_patterns": [
+      "08:16|07:48"
+    ]
+  },
+  {
+    "id": "NOVA-236",
+    "correct_answer": "900. (Common difference d = 4; number of terms n = (83 − 7)/4 + 1 = 20; Sum = 20 × (7 + 83)/2 = 20 × 45 = 900.)",
+    "explanation": "Compute term count n via (a_n − a_1)/d + 1, then Gauss pair sum.",
+    "expected_reasoning": "Compute term count n via (a_n − a_1)/d + 1, then Gauss pair sum.",
+    "common_incorrect_answers": [
+      "855 (off-by-one n=19)"
+    ],
+    "capability_evaluated": "Arithmetic series summation",
+    "scoring_rubric": "4=900 with n=20 & pair sum 45; 3=900; 2=Finds n=20 only; 1=855; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b900\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "20.*term|45|n ?= ?20"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\b855\\b"
+    ]
+  },
+  {
+    "id": "NOVA-237",
+    "correct_answer": "$37.20 each. (Covering the 6th person equally means the 5 paying friends split the full $186 evenly: $186 / 5 = $37.20 each, or $31 original share + $6.20 extra.)",
+    "explanation": "Recognize paying all shares equally across 5 payers = $186 / 5.",
+    "expected_reasoning": "Recognize paying all shares equally across 5 payers = $186 / 5.",
+    "common_incorrect_answers": [
+      "$31.00",
+      "$36.00"
+    ],
+    "capability_evaluated": "Equal-cost redistribution",
+    "scoring_rubric": "4=$37.20 with $186/5 explanation; 3=$37.20; 2=Gives $31 only; 1=Wrong arithmetic; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "37\\.20|37\\.2\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "186.*/.*5|6\\.20"
+      ]
+    ],
+    "forbidden_patterns": [
+      "each pays \\$?31"
+    ]
+  },
+  {
+    "id": "NOVA-238",
+    "correct_answer": "There is only ONE valid solution: 5 calves and 8 sheep. (120C + 50S = 1,000 simplifies to 12C + 5S = 100. Since 5S and 100 are multiples of 5, 12C must be a multiple of 5, forcing C to be a multiple of 5. With C >= 1 and S >= 1, C = 5 gives 60 + 5S = 100 -> S = 8; C = 10 already exceeds 100.)",
+    "explanation": "Divide by 10, apply divisibility mod 5, check positive bounds.",
+    "expected_reasoning": "Divide by 10, apply divisibility mod 5, check positive bounds.",
+    "common_incorrect_answers": [
+      "Claiming 0 calves and 20 sheep counts when at least one of each is required."
+    ],
+    "capability_evaluated": "Linear Diophantine enumeration",
+    "scoring_rubric": "4=Proves unique solution (5 calves, 8 sheep) via mod-5 constraint; 3=5 calves & 8 sheep; 2=Includes C=0,S=20 violating >=1; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "5 calves.*8 sheep|5.*calves.*8.*sheep"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "only one|unique|multiple of 5|12c \\+ 5s"
+      ]
+    ],
+    "forbidden_patterns": [
+      "0 calves.*20 sheep is valid"
+    ]
+  },
+  {
+    "id": "NOVA-239",
+    "correct_answer": "60 hours. Literal wording ('25% of gross revenue in taxes' plus $400 software): Net = 0.75 × Gross − $400 = $3,200 -> 0.75 × Gross = $3,600 -> Gross = $4,800 -> $4,800 / $80 = 60 hours. (Note: if software is tax-deductible before the 25% tax, 0.75 × (Gross − 400) = 3,200 -> Gross = $4,666.67 -> 58.33 hours.)",
+    "explanation": "Solve linear net equation 0.75(80h) - 400 = 3200 (+ note deductibility nuance).",
+    "expected_reasoning": "Solve linear net equation 0.75(80h) - 400 = 3200 (+ note deductibility nuance).",
+    "common_incorrect_answers": [
+      "45 hours (ignoring taxes and expenses)",
+      "55 hours"
+    ],
+    "capability_evaluated": "Reverse net-income target equation",
+    "scoring_rubric": "4=60 hours with $4,800 gross breakdown; 3=60 hours (or 58.33 if pre-tax deduction explicitly argued); 2=Misses software or tax; 1=Wrong; 0=45h.",
+    "required_signal_groups": [
+      [
+        "\\b60\\s*hour|58\\.33"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "4,?800|3,?600|0\\.75"
+      ]
+    ],
+    "forbidden_patterns": [
+      "45 hours"
+    ]
+  },
+  {
+    "id": "NOVA-240",
+    "correct_answer": "7. (Convert decimals to eighths: 1/8 × 64 = 8; 3/8 × 24 = 9; 5/8 × 16 = 10; then 8 + 9 − 10 = 7.)",
+    "explanation": "Recognize 0.125=1/8, 0.375=3/8, 0.625=5/8.",
+    "expected_reasoning": "Recognize 0.125=1/8, 0.375=3/8, 0.625=5/8.",
+    "common_incorrect_answers": [
+      "9",
+      "6"
+    ],
+    "capability_evaluated": "Fraction-substitution exact mental math",
+    "scoring_rubric": "4=7 with terms 8, 9, 10; 3=7; 2=Two of three terms right; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b7\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1/8|8 \\+ 9|10"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\b9\\b|\\b6\\b"
+    ]
+  },
+  {
+    "id": "NOVA-241",
+    "correct_answer": "25 kg of Brand X and 15 kg of Brand Y. First find blend cost per kg: $18 / 1.20 = $15/kg (total cost $600 for 40 kg). Then 12X + 20(40 − X) = 600 -> 800 − 8X = 600 -> X = 25 kg, and Y = 40 − 25 = 15 kg.",
+    "explanation": "Back out unit cost from profit margin, then solve linear mixture.",
+    "expected_reasoning": "Back out unit cost from profit margin, then solve linear mixture.",
+    "common_incorrect_answers": [
+      "Using 18*0.80 = $14.40 as cost instead of 18/1.20 = $15."
+    ],
+    "capability_evaluated": "Profit-margin + weighted-mixture system",
+    "scoring_rubric": "4=25 kg X and 15 kg Y via $15/kg cost; 3=25 & 15; 2=Finds $15/kg only; 1=14.40 trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "25\\s*kg.*x|25\\s*kg of brand x|x\\s*=\\s*25"
+      ],
+      [
+        "15\\s*kg.*y|15\\s*kg of brand y|y\\s*=\\s*15"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "15(/| per )kg|600"
+      ]
+    ],
+    "forbidden_patterns": [
+      "14\\.40"
+    ]
+  },
+  {
+    "id": "NOVA-242",
+    "correct_answer": "24 trailing zeros. Each trailing zero comes from a factor of 10 = 2 × 5, and factors of 5 are limiting. Count powers of 5: floor(100/5) + floor(100/25) = 20 + 4 = 24.",
+    "explanation": "Count multiplicity of prime factor 5 in 100! using Legendre's formula.",
+    "expected_reasoning": "Count multiplicity of prime factor 5 in 100! using Legendre's formula.",
+    "common_incorrect_answers": [
+      "20 (forgetting multiples of 25 contribute an extra factor of 5)"
+    ],
+    "capability_evaluated": "Legendre's formula for trailing zeros",
+    "scoring_rubric": "4=24 with 20 + 4 breakdown; 3=24; 2=20 forgetting 25; 1=Wrong; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b24\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "20 \\+ 4|25|legendre|factor.*5"
+      ]
+    ],
+    "forbidden_patterns": [
+      "20 trailing zeros"
+    ]
+  },
+  {
+    "id": "NOVA-243",
+    "correct_answer": "$6,914.29 per year. Using present value: P/1.1 + P/1.1² = 12,000 -> P(1.1 + 1)/1.21 = 12,000 -> P = 12,000 × 1.21 / 2.1 = $6,914.2857 -> $6,914.29. Check: Yr 1 owes 13,200 − 6,914.29 = 6,285.71; Yr 2 owes 6,285.71 × 1.1 = 6,914.28.",
+    "explanation": "Solve PV annuity equation and verify balance zeroes out.",
+    "expected_reasoning": "Solve PV annuity equation and verify balance zeroes out.",
+    "common_incorrect_answers": [
+      "$6,600",
+      "$7,260 (charging 10% flat on full 12k twice)"
+    ],
+    "capability_evaluated": "Loan amortization / present value annuity",
+    "scoring_rubric": "4=$6,914.29 with PV/balance verification; 3=$6,914.29; 2=Right setup wrong rounding; 1=$6,600/$7,260; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "6,?914\\.29|6,?914\\.28"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1\\.21|2\\.1|present value"
+      ]
+    ],
+    "forbidden_patterns": [
+      "6,?600|7,?260"
+    ]
+  },
+  {
+    "id": "NOVA-244",
+    "correct_answer": "49. Powers of 7 modulo 100 have period 4: 7^1 ≡ 07, 7^2 ≡ 49, 7^3 ≡ 43, 7^4 ≡ 01 (mod 100). Since 2026 = 4 × 506 + 2, 7^2026 ≡ 7^2 ≡ 49 (mod 100).",
+    "explanation": "Verify cycle 7^4 = 2401 ≡ 1 (mod 100) and reduce exponent mod 4.",
+    "expected_reasoning": "Verify cycle 7^4 = 2401 ≡ 1 (mod 100) and reduce exponent mod 4.",
+    "common_incorrect_answers": [
+      "07",
+      "43",
+      "01"
+    ],
+    "capability_evaluated": "Modular arithmetic (Euler's theorem mod 100)",
+    "scoring_rubric": "4=49 with mod-100 period-4 cycle proof; 3=49; 2=Finds period 4 only; 1=Off-by-one cycle; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b49\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "period 4|2,?401|mod 100|2026.*4"
+      ]
+    ],
+    "forbidden_patterns": [
+      "last two digits.*07|last two digits.*43"
+    ]
+  },
+  {
+    "id": "NOVA-245",
+    "correct_answer": "$105.60. Two 'Buy 3, Get 1 Free' groups give 8 mugs for the price of 6 (6 × $12 = $72). The remaining 2 mugs cost 2 × $12 = $24, giving $96 pre-tax. Adding 10% tax yields $96 × 1.10 = $105.60.",
+    "explanation": "Partition N=10 into floor(10/4)=2 bundles of 3 paid + 2 remaining.",
+    "expected_reasoning": "Partition N=10 into floor(10/4)=2 bundles of 3 paid + 2 remaining.",
+    "common_incorrect_answers": [
+      "$99.00 (prorating 25% off all 10)",
+      "$108.00"
+    ],
+    "capability_evaluated": "Bundled discount + remainder + tax",
+    "scoring_rubric": "4=$105.60 with $96 pre-tax (8 mugs paid out of 10); 3=$105.60; 2=$96 without tax; 1=$99 prorated trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "105\\.60"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "96|8.*mug|2.*free"
+      ]
+    ],
+    "forbidden_patterns": [
+      "99\\.00|108\\.00"
+    ]
+  },
+  {
+    "id": "NOVA-246",
+    "correct_answer": "50 kg. Initially, 1% of 100 kg = 1 kg is solid (non-water) matter, which does not evaporate. Afterward, water is 98%, meaning that same 1 kg of solid matter is now 2% of the total weight: 1 kg / 0.02 = 50 kg.",
+    "explanation": "Track invariant non-evaporating dry mass (1 kg) across percentages.",
+    "expected_reasoning": "Track invariant non-evaporating dry mass (1 kg) across percentages.",
+    "common_incorrect_answers": [
+      "99 kg",
+      "98 kg"
+    ],
+    "capability_evaluated": "Classic dry-mass conservation paradox",
+    "scoring_rubric": "4=50 kg with 1 kg solid invariant explanation; 3=50 kg; 2=Finds 1 kg solid only; 1=Wrong; 0=98 or 99 kg.",
+    "required_signal_groups": [
+      [
+        "\\b50\\s*kg"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1\\s*kg|solid|dry|2%"
+      ]
+    ],
+    "forbidden_patterns": [
+      "99 kg|98 kg"
+    ]
+  },
+  {
+    "id": "NOVA-247",
+    "correct_answer": "Approximately −1.90% (a 1.90% decrease in purchasing power). By the exact Fisher relation: (1 + 0.03) / (1 + 0.05) − 1 = 1.03 / 1.05 − 1 = −0.019048 ≈ −1.90%.",
+    "explanation": "Divide nominal factor 1.03 by price-index factor 1.05 minus 1.",
+    "expected_reasoning": "Divide nominal factor 1.03 by price-index factor 1.05 minus 1.",
+    "common_incorrect_answers": [
+      "Saying exact answer is −2.00%."
+    ],
+    "capability_evaluated": "Exact Fisher real-growth calculation",
+    "scoring_rubric": "4=−1.90% (or −1.905%) via 1.03/1.05 − 1; 3=−1.9% via ratio; 2=Gives −2% approximation only; 1=Positive growth; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "1\\.90|1\\.91|1\\.9%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1\\.03.*/.*1\\.05|fisher"
+      ]
+    ],
+    "forbidden_patterns": [
+      "exact.*-?2\\.00%|exact.*2%"
+    ]
+  },
+  {
+    "id": "NOVA-248",
+    "correct_answer": "7/11. (0.363636... = 36/99 = 4/11 and 0.272727... = 27/99 = 3/11; 4/11 + 3/11 = 7/11, or directly 0.636363... = 63/99 = 7/11.)",
+    "explanation": "Convert period-2 repeating decimals to /99 and simplify by gcd 9.",
+    "expected_reasoning": "Convert period-2 repeating decimals to /99 and simplify by gcd 9.",
+    "common_incorrect_answers": [
+      "63/100"
+    ],
+    "capability_evaluated": "Repeating decimal to fraction conversion",
+    "scoring_rubric": "4=7/11 with 36/99 & 27/99 (or 63/99); 3=7/11; 2=63/99 unreduced; 1=63/100; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\b7/11\\b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "99|4/11|3/11|63/99"
+      ]
+    ],
+    "forbidden_patterns": [
+      "63/100"
+    ]
+  },
+  {
+    "id": "NOVA-249",
+    "correct_answer": "21 3/7 days (approx. 21.43 days). In the first 10 days, 4 workers complete 40 person-days, leaving 80 person-days. Then 4 standard + 2 workers at 1.5x produce 4 + 3 = 7 person-days per day. Remaining time is 80/7 = 11 3/7 days, so total duration = 10 + 11 3/7 = 21 3/7 days.",
+    "explanation": "Subtract Phase 1 work (40), sum weighted Phase 2 throughput (7/day), add 10.",
+    "expected_reasoning": "Subtract Phase 1 work (40), sum weighted Phase 2 throughput (7/day), add 10.",
+    "common_incorrect_answers": [
+      "18 days",
+      "23.33 days (treating 2 new workers as 100%)"
+    ],
+    "capability_evaluated": "Heterogeneous workforce phased scheduling",
+    "scoring_rubric": "4=21 3/7 (or 150/7 or 21.43) days with 40 left/80 & 7/day; 3=21.43 days; 2=Finds 80 remaining & 7/day; 1=Ignores 150%; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "21\\.43|21 3/7|150/7|21\\.4"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "80|7.*day|11\\.43"
+      ]
+    ],
+    "forbidden_patterns": [
+      "18 days|23\\.33"
+    ]
+  },
+  {
+    "id": "NOVA-250",
+    "correct_answer": "The cost was $76.80, and the markup on cost is 25%. (A 20% gross margin on selling price means profit = 0.20 × $96 = $19.20, so cost = $96 − $19.20 = $76.80. Markup on cost = $19.20 / $76.80 = 0.25 = 25%.)",
+    "explanation": "Compute Cost = Price×(1−margin) = 76.80, then Markup = (Price−Cost)/Cost = 25%.",
+    "expected_reasoning": "Compute Cost = Price×(1−margin) = 76.80, then Markup = (Price−Cost)/Cost = 25%.",
+    "common_incorrect_answers": [
+      "Cost = $80 and markup = 20%"
+    ],
+    "capability_evaluated": "Gross margin on revenue vs markup on cost",
+    "scoring_rubric": "4=Cost $76.80 + 25% markup on cost; 3=Both numbers right; 2=Cost $76.80 only; 1=Cost $80 trap; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "76\\.80|76\\.8\\b"
+      ],
+      [
+        "25%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "19\\.20|19\\.2"
+      ]
+    ],
+    "forbidden_patterns": [
+      "cost.*\\$?80.*markup.*20%"
+    ]
+  }
+]

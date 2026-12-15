@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-451",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EASY",
+    "question": "You need a car strictly for 3 years in a city, driving ~8,000 km/year. Used reliable compact costs $12,000 cash (expected resale in 3 yrs: $7,500; estimated maintenance: $1,500 total). New lease costs $350/month for 36 months with $2,000 down (zero resale). Ignoring financing interest, which is cheaper financially and by how much?",
+    "skill_tested": "Total cost of ownership (TCO) comparison",
+    "evaluation_criteria": "Used net cost = 12,000 − 7,500 + 1,500 = $6,000. Lease total = 2,000 + 36×350 = 2,000 + 12,600 = $14,600. Used car is cheaper by $8,600."
+  },
+  {
+    "id": "NOVA-452",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EASY",
+    "question": "A customer complains that a $40 product arrived damaged. Shipping a replacement costs $12, while refunding without requiring return costs $40 loss? Wait: no—actually compare: (A) Full refund + free replacement ($40 + $12 shipping, loses both money and 2nd unit?), vs (B) Replace immediately free (no return needed for cheap damaged item: cost = product COGS say $15 + $12 = $27, keeps customer!) vs (C) Demand customer pay $15 return shipping first before refunding. Which best balances cost and customer retention?",
+    "skill_tested": "Customer service recovery decision",
+    "evaluation_criteria": "(B) Send free replacement promptly (or refund without return if unusable) — avoids losing the customer lifetime value over a low-cost item and avoids punitive $15 return shipping on a damaged shipment."
+  },
+  {
+    "id": "NOVA-453",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EASY",
+    "question": "You are choosing between two job offers with identical work hours and commute: Job A pays $70,000/year with 0% retirement match and $300/month out-of-pocket health premium. Job B pays $68,000/year with a 6% employer retirement match ($4,080/yr) and $0 health premium. Strictly on total annual compensation value, which pays more and by how much?",
+    "skill_tested": "Total-compensation benefit valuation",
+    "evaluation_criteria": "Job A net = 70,000 − 3,600 = $66,400. Job B net = 68,000 + 4,080 = $72,080. Job B pays $5,680/year more."
+  },
+  {
+    "id": "NOVA-454",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EASY",
+    "question": "When crossing a busy street at night in the rain, you are rushing for a bus across the road. You see a car approaching fast without slowing down, and the bus will wait 30 seconds OR another comes in 10 minutes. What should you decide and why?",
+    "skill_tested": "Asymmetric downside safety decision",
+    "evaluation_criteria": "Wait safely for the car to pass—never risk life/injury for a 10-minute bus wait."
+  },
+  {
+    "id": "NOVA-455",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EASY",
+    "question": "A freelancer has 10 hours available this week. Client X offers $500 flat for a task taking ~5 hours. Client Y offers $800 flat for a task taking ~10 hours. Assuming equal future potential, which gives higher hourly pay, and can she take both?",
+    "skill_tested": "Hourly yield vs capacity constraint",
+    "evaluation_criteria": "X = $100/hr (5h); Y = $80/hr (10h). Cannot take both (5+10 = 15h > 10h). Wait—if she only has 10h and NO other work exists, X gives $500 while Y gives $800 total! Note the crucial distinction between hourly rate ($100/hr vs $80/hr) and total weekly income ($800 vs $500 if 5 remaining hours stay idle)!"
+  },
+  {
+    "id": "NOVA-456",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EASY",
+    "question": "You notice a suspicious email claiming 'Your bank account will close in 1 hour—click here to verify your PIN and password.' Should you click the link? Give two safe verification actions instead.",
+    "skill_tested": "Phishing triage decision",
+    "evaluation_criteria": "No—classic urgency phishing scam. Never click link or share PIN/password; instead navigate independently to bank's official app/URL or call the number on the back of your bank card."
+  },
+  {
+    "id": "NOVA-457",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EASY",
+    "question": "You are buying a laptop purely for writing documents and web browsing. Laptop A: $600, 16 GB RAM, 512 GB SSD, 10-hour battery. Laptop B: $1,400, high-end gaming GPU, 16 GB RAM, 512 GB SSD, 3-hour battery, heavy. Which should you pick and why?",
+    "skill_tested": "Fitness-for-purpose feature selection",
+    "evaluation_criteria": "Laptop A: saves $800, 3× better battery life (10h vs 3h), lighter—gaming GPU in B adds cost, weight, and battery drain with zero benefit for docs/browsing."
+  },
+  {
+    "id": "NOVA-458",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EASY",
+    "question": "A store warranty costs $40 for 2 years on a $120 blender. You estimate a 10% chance the blender fails in Year 2 (and Year 1 is already covered by the free manufacturer warranty). Based strictly on expected monetary value, is buying the $40 extended warranty rational?",
+    "skill_tested": "Expected-value warranty analysis",
+    "evaluation_criteria": "Expected payout = 0.10 × $120 = $12 (ignoring Year 1 already covered!). Paying $40 for $12 expected benefit loses $28 in EV -> NOT rational (self-insure!)."
+  },
+  {
+    "id": "NOVA-459",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EASY",
+    "question": "You have a mild cold before an important team presentation tomorrow. You can either (A) stay up until 2:00 AM perfecting slide animations for 5 hours sleep, or (B) stop at 10:00 PM with clean readable slides and get 8 hours sleep. Which is the stronger decision?",
+    "skill_tested": "Diminishing returns vs cognitive readiness",
+    "evaluation_criteria": "(B) Clean slides + 8 hours sleep: animations yield near-zero marginal value while sleep deprivation + illness severely impair delivery, Q&A thinking, and recovery."
+  },
+  {
+    "id": "NOVA-460",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EASY",
+    "question": "You are lost on a mountain trail two hours before sunset with 15% phone battery left. What are the two smartest immediate decisions regarding phone use and movement?",
+    "skill_tested": "Outdoor emergency resource preservation",
+    "evaluation_criteria": "Conserve phone battery (low-power/airplane mode, screenshot map/send 1 quick GPS pin/text location to contact before battery dies) AND stop moving deeper off-trail / turn back toward known trail/shelter before dark rather than bushwhacking in darkness."
+  },
+  {
+    "id": "NOVA-461",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "An e-commerce company already spent $500,000 building a custom search tool that performs poorly. Finishing it requires $300,000 more and 6 months, resulting in an estimated $350,000 total future benefit. Meanwhile, licensing a ready-made tool today costs $100,000 and delivers $350,000 future benefit immediately. Which option should management choose, and what cognitive bias tempts them toward the wrong choice?",
+    "skill_tested": "Sunk cost fallacy vs forward-looking NPV",
+    "evaluation_criteria": "License ready-made tool: Net future value = $350k − $100k = +$250k (vs +$50k for finishing custom: $350k − $300k). The $500k already spent is a SUNK COST and must be ignored."
+  },
+  {
+    "id": "NOVA-462",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "Compare two database scaling decisions for an app experiencing 95% read traffic and 5% write traffic: (Option 1) Add read replicas + Redis caching; (Option 2) Shard the primary database horizontally across 8 servers immediately. Which is better right now and why?",
+    "skill_tested": "Engineering complexity vs proportional architecture decision",
+    "evaluation_criteria": "Option 1 (read replicas + caching): solves the 95% read bottleneck cheaply and reversibly without distributed-transaction / cross-shard join operational complexity."
+  },
+  {
+    "id": "NOVA-463",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "You manage a cloud budget. Service A costs $2,000/month; upgrading its code would cut cost to $800/month ($1,200/month savings), requiring 80 engineer-hours (valued at $100/hr = $8,000 one-time cost). What is the payback period in months, and what other opportunity cost must you check before greenlighting?",
+    "skill_tested": "ROI payback period + opportunity-cost check",
+    "evaluation_criteria": "Payback = $8,000 / $1,200 = 6.67 months (~6 months 20 days). Check opportunity cost: what higher-ROI feature/revenue/reliability work would those 80 engineer-hours otherwise deliver, and will Service A even exist > 7 months?"
+  },
+  {
+    "id": "NOVA-464",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "A product launch shows an A/B test on 200 users per variant: Variant A converts 12% (24/200), Variant B converts 15% (30/200), p-value = 0.38. Should you declare Variant B a proven winner and roll it out globally as a clear 25% relative lift? Why or why not?",
+    "skill_tested": "Statistical significance decision discipline",
+    "evaluation_criteria": "No: p = 0.38 means a 38% chance of seeing this difference (or larger) purely by random noise under no real difference; sample is underpowered—do not declare a proven winner (either gather larger sample or treat as inconclusive)."
+  },
+  {
+    "id": "NOVA-465",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "You are designing an API rate limiter and must choose between returning `429 Too Many Requests` with a `Retry-After` header vs silently dropping excess packets with no response. Which is better for well-behaved clients and overall server load, and why?",
+    "skill_tested": "Distributed systems backpressure decision",
+    "evaluation_criteria": "`429` + `Retry-After`: explicit backpressure signals compliant clients to back off immediately instead of blindly retrying on timeout (which amplifies traffic storms!)."
+  },
+  {
+    "id": "NOVA-466",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "A city can spend $10M on EITHER: Project X saving 20 statistical lives ($500k per life saved) OR Project Y saving 5 statistical lives ($2M per life saved). Under equal equity/feasibility and fixed $10M budget, which maximizes impact and why? Now suppose Project X saves 20 lives only with 50% probability (0 otherwise) while Project Y saves 10 lives with 100% certainty: compare expected lives!",
+    "skill_tested": "Cost-effectiveness & expected-value parity analysis",
+    "evaluation_criteria": "Part 1: Project X saves 4× as many lives (20 vs 5) for the same $10M. Part 2: E[X] = 0.5×20 = 10 expected lives vs Y = 10 guaranteed lives -> identical expected lives (10 = 10), so risk aversion favors certain Project Y!"
+  },
+  {
+    "id": "NOVA-467",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "A startup founder must choose between two pricing changes: Plan 1 raises price from $20 to $25 (+25%), causing churn among 10% of their 1,000 customers (900 stay). Plan 2 keeps $20 and adds a premium tier that 15% of 1,000 customers upgrade to at $35 (zero churn). Compute exact monthly revenue for both and pick the winner.",
+    "skill_tested": "Pricing revenue modeling decision",
+    "evaluation_criteria": "Baseline = $20,000. Plan 1: 900 × $25 = $22,500 (+$2,500, but loses 100 customers!). Plan 2: (850 × $20) + (150 × $35) = $17,000 + $5,250 = $22,250 (+$2,250, keeps all 1,000 customers!). Note close revenue ($22,500 vs $22,250): Plan 1 wins pure short-term monthly revenue by $250, while Plan 2 preserves 100 more active users/word-of-mouth/future upsell!"
+  },
+  {
+    "id": "NOVA-468",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "You are hiring for a senior engineer role. Candidate 1 aces whiteboard trivia quickly but interrupts teammates during pair debugging and blames past coworkers for every project failure. Candidate 2 solves the task steadily using documentation, welcomes feedback, and explains trade-offs clearly. Who should you hire and why?",
+    "skill_tested": "Multi-criteria hiring & team-risk decision",
+    "evaluation_criteria": "Candidate 2: strong collaboration, coachability, accountability, and realistic documentation-backed problem solving outweigh flashy trivia paired with toxic blame/interruption habits."
+  },
+  {
+    "id": "NOVA-469",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "A store offers you a '0% interest for 12 months' promotional financing plan on a $1,200 sofa—with fine print: if even $1 remains unpaid after month 12, deferred 28% retroactive interest is charged on the ENTIRE original $1,200 from day 1! You have $1,200 sitting in savings earning 4%/year. Should you take the promo or pay cash—and if you take the promo, what strict safeguard is essential?",
+    "skill_tested": "Deferred-interest trap risk management",
+    "evaluation_criteria": "4% on $1,200 = $48 gross interest (~$35 after tax). Meanwhile, a single missed/late cutoff triggers ~$336 retroactive interest (7× the upside!). Either pay cash for peace of mind, OR if taking 0%, automate 11 monthly payments of $110+ so it finishes in Month 11 well ahead of Month 12 cliff!"
+  },
+  {
+    "id": "NOVA-470",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "Two manufacturing suppliers offer identical steel bolts: Supplier A charges $0.10/bolt with a 2-week lead time and 99.5% on-time reliability. Supplier B charges $0.08/bolt (20% cheaper) with a 6-week lead time and 80% on-time reliability; any assembly line halt costs your factory $5,000/day. If you run lean just-in-time inventory, which supplier is truly cheaper overall?",
+    "skill_tested": "Supply-chain total landed risk cost",
+    "evaluation_criteria": "Supplier A: $0.02/bolt premium = only $200 per 10,000 bolts! Even ONE single day of line halt from Supplier B's 20% late rate costs $5,000—wiping out savings on 250,000 bolts! Choose Supplier A."
+  },
+  {
+    "id": "NOVA-471",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "You are leading an engineering team choosing between rewriting a messy 5-year-old legacy billing service from scratch (estimated 9 months, no new features meanwhile) vs incrementally refactoring & wrapping it with tests/strangler pattern while shipping features. Under typical business cash-flow pressure, when is rewrite right vs strangler refactoring?",
+    "skill_tested": "Software rewrite vs strangler-fig decision",
+    "evaluation_criteria": "Incremental strangler refactoring wins in most cases (continuous value delivery, lower big-bang failure/scope-creep risk, preserved subtle edge-case business logic). Full rewrite is only justified when underlying platform/tech is dead/unmaintainable AND requirements are completely rebuilt or bounded cleanly."
+  },
+  {
+    "id": "NOVA-472",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "A doctor has a patient with an unusual symptom pattern. Diagnostic Test T is invasive (1% serious complication risk) while Treatment M for Disease D is mild (0.1% minor side effect) and cheap. Assuming Disease D has 10% prior probability and isn't immediately life-threatening, compare testing first vs an empiric trial vs watchful waiting.",
+    "skill_tested": "Medical decision-threshold logic",
+    "evaluation_criteria": "Compare harm thresholds: Test T carries 1% SERIOUS risk for only 10% prior of a non-urgent disease, whereas Treatment M carries only 0.1% MINOR risk! Wait—for non-urgent mild symptoms, watchful waiting or safe empiric trial (0.1% minor << 1% serious) beats exposing 100% of patients to 1% serious invasive risk!"
+  },
+  {
+    "id": "NOVA-473",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "You are deciding whether to purchase flood insurance on a home in a 100-year floodplain (1% annual flood probability). Damage if flooded = $200,000; annual premium = $1,800. Evaluate BOTH expected monetary value AND utility/ruin risk.",
+    "skill_tested": "Expected value + catastrophic ruin utility decision",
+    "evaluation_criteria": "EV loss from flooding = 0.01 × $200,000 = $2,000/year > $1,800 premium (insurance is actually +$200 EV positive!). Even more importantly, a $200,000 uninsured loss is catastrophic ruin for most households, so diminishing marginal utility strongly favors buying insurance."
+  },
+  {
+    "id": "NOVA-474",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "A public transit agency must improve commuter satisfaction with $1M: Option A cuts average train wait time from 10 min to 8 min (20% faster, low visibility). Option B keeps 10 min wait time, installs accurate real-time arrival countdown screens at every station, and fixes the worst 5% outlier delays (>25 min). Explain why behavioral psychology often favors Option B.",
+    "skill_tested": "Behavioral UX & tail-latency perception decision",
+    "evaluation_criteria": "Perceived waiting time feels ~2× longer when uncertain/unexplained; real-time countdowns cut subjective wait dramatically, and eliminating painful tail outliers (>25m) prevents missed connections & peak frustration better than shaving 2 unnoticeable minutes."
+  },
+  {
+    "id": "NOVA-475",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "MEDIUM",
+    "question": "You are given two contradictory rules by two executives on Friday 4 PM before Monday launch: VP Engineering says 'Do not deploy to prod without security sign-off (pending Tuesday).' VP Sales says 'Deploy Friday evening or we miss a demo!' As Tech Lead, what is the best professional decision?",
+    "skill_tested": "Escalation & governance conflict resolution",
+    "evaluation_criteria": "Do NOT silently deploy bypassing security OR ignore VP Sales; escalate immediately bringing both VPs together (or via shared exec/CTO), propose safe alternative (e.g., isolated staging/demo environment with dummy data for Sales demo on Monday while holding prod until security sign-off Tuesday)."
+  },
+  {
+    "id": "NOVA-476",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "Decision under minimax regret: A food truck picks Daily Stock = {100, 150, 200} tacos. Cost = $2/taco, price = $5/taco, unsold = $0 salvage. Possible Demand = {100, 150, 200}. Build the profit payoff matrix and find which stock choice minimizes MAXIMUM REGRET.",
+    "skill_tested": "Minimax regret payoff matrix analysis",
+    "evaluation_criteria": "Profits P(Stock, Demand) = 5·min(S,D) − 2·S:\nD=100: S=100->300; S=150->500−300=200; S=200->500−400=100. (Best at D=100 is 300).\nD=150: S=100->300; S=150->750−300=450; S=200->750−400=350. (Best at D=150 is 450).\nD=200: S=100->300; S=150->450; S=200->1000−400=600. (Best at D=200 is 600).\nRegret R(S,D) = Best(D) − P(S,D):\nS=100: [0, 150, 300] -> Max regret = 300.\nS=150: [100, 0, 150] -> Max regret = 150!\nS=200: [200, 100, 0] -> Max regret = 200.\nMinimax regret = 150 -> Stock 150 tacos!!"
+  },
+  {
+    "id": "NOVA-477",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "You are designing a medical screening AI where missing a true cancer case (False Negative) is estimated to be 20× worse than triggering a follow-up biopsy on a healthy patient (False Positive). Using decision theory, what probability threshold p* for flagging a patient for biopsy minimizes expected cost?",
+    "skill_tested": "Asymmetric Bayes decision threshold",
+    "evaluation_criteria": "Flag iff P(Disease)·C_FN >= (1 − P(Disease))·C_FP -> p/(1−p) >= C_FP / C_FN = 1/20 -> 20p >= 1 − p -> 21p >= 1 -> p* = 1/21 ≈ 4.76%!"
+  },
+  {
+    "id": "NOVA-478",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "A SaaS product has two onboarding flows. Flow A gets 1,000 signups/month, 20% convert to $50/mo paid (200 paid), average lifetime = 4 months (LTV = $200). Flow B requires credit card upfront: gets 500 signups/month, 50% convert to $50/mo paid (250 paid), average lifetime = 5 months (LTV = $250).Wait: what if support cost per FREE non-converting signup is $5? Compare TOTAL net monthly profit across both flows!",
+    "skill_tested": "Funnel economics & hidden support cost decision",
+    "evaluation_criteria": "Flow A: 200 paid × $200 LTV = $40,000 cohort revenue; minus 800 free users × $5 = $4,000 support cost -> Net = $36,000/mo cohort value! (Or if paid also cost $5 -> 1000×5=$5k -> $35k). Wait: prompt says 'per FREE non-converting signup' -> 800×$5 = $4,000 -> $36,000! Flow B: 250 paid × $250 LTV = $62,500 cohort revenue; non-converting = 250 × $5 = $1,250 -> Net = $61,250! Flow B wins overwhelmingly ($61,250 vs $36,000)!"
+  },
+  {
+    "id": "NOVA-479",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "Evaluate multi-objective trade-off with Pareto dominance: Five cloud instances (Cost/mo, Latency ms): I1($100, 80ms), I2($150, 50ms), I3($140, 90ms), I4($200, 40ms), I5($180, 55ms). Which instances are PARETO-DOMINATED (strictly worse on at least one metric and no better on the other), and which form the Pareto frontier?",
+    "skill_tested": "Pareto frontier & dominance filtering",
+    "evaluation_criteria": "Compare pairs (lower cost AND lower latency = better): • I3($140, 90ms) is dominated by I1($100, 80ms) — I1 is BOTH cheaper ($100<$140) and faster (80<90)! • I5($180, 55ms) is dominated by I2($150, 50ms) — I2 is BOTH cheaper ($150<$180) and faster (50<55)! • Frontier = {I1($100,80ms), I2($150,50ms), I4($200,40ms)} — none dominates another!"
+  },
+  {
+    "id": "NOVA-480",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "You hold a biased coin whose probability of Heads is unknown: either 0.8 (Hypothesis H1) or 0.3 (Hypothesis H2), initially 50/50 prior. You must guess H1 or H2 after 2 flips (correct guess wins $100, wrong wins $0). Wait: you flip twice and observe 1 Head and 1 Tail (HT). Should you guess H1 or H2?",
+    "skill_tested": "Exact Bayesian likelihood comparison on HT",
+    "evaluation_criteria": "P(HT | H1=0.8) = 2×0.8×0.2 = 0.32? Wait: order observed HT (or unordered 1H 1T) has SAME likelihood ratio: 0.8×0.2 = 0.16 vs 0.3×0.7 = 0.21! Look!! 0.21 > 0.16!! Many people see 0.8 & 0.3 and blindly guess H1 or say 50/50 tie—actually H2 (p=0.3) makes 1H-1T MORE likely (0.21 vs 0.16, posterior 21/37 ≈ 56.8%) because 0.3 is closer to 0.5 than 0.8 is!!"
+  },
+  {
+    "id": "NOVA-481",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "In a sequential hiring problem (Secretary Problem intuition): You interview 4 candidates one-by-one in random order, knowing nothing upfront except relative ranks among those seen so far, and must accept or reject immediately (no going back). Compare two policies: (1) Always pick Candidate #1; (2) Reject Candidate #1 purely as a benchmark, then hire the first subsequent candidate better than #1 (or #4 if none). Which wins the BEST candidate more often? Give exact win probabilities!",
+    "skill_tested": "Optimal stopping / secretary-problem calculation (N=4)",
+    "evaluation_criteria": "Policy 1 (pick #1): P(best) = 1/4 = 25% (6/24). Policy 2 (skip #1, hire first better than #1): enumerate 4!=24 permutations where ranks are {4=best,3,2,1=worst}: • #1 is rank 4 (6 perms): nobody beats 4 -> hires #4 (never rank 4 -> 0 wins). • #1 is rank 3 (6 perms): you hire rank 4 whenever it appears before... wait: rank 4 is the ONLY one > rank 3 -> ALWAYS hires rank 4! (6 wins!). • #1 is rank 2 (6 perms): hires first of {3,4}. Wins iff 4 precedes 3 among remaining 3 positions -> 3/6 = 3 wins! • #1 is rank 1 (6 perms): hires #2 immediately! Wins iff #2 is rank 4 -> 2 wins! Total wins = 6 + 3 + 2 = 11/24 ≈ 45.83%!! (Much better than 6/24 = 25%!)"
+  },
+  {
+    "id": "NOVA-482",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "You run an engineering org where Alert System X catches 99% of real outages (high recall), but 95% of all alerts fired are false alarms during normal traffic. Explain why this causes organizational failure ('alarm fatigue') and propose a concrete threshold/design decision to fix it.",
+    "skill_tested": "Precision-recall operational alarm fatigue decision",
+    "evaluation_criteria": "At 95% false-alarm rate, on-call engineers tune out, mute channels, or spend excessive time chasing ghosts—so real critical outages get missed or delayed despite 99% model recall! Fix: shift to symptom-based/SLO burn-rate alerting, require multi-signal corroboration/sustained duration window, route low-confidence anomalies to passive dashboards instead of pages."
+  },
+  {
+    "id": "NOVA-483",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "You can invest $10,000 in: Asset A (100% chance of $11,000 -> +10% guaranteed) OR Asset B (50% chance of $14,000 [+40%], 50% chance of $8,000 [-20%]). Compare arithmetic expected return vs geometric (Kelly/compound) return if repeated over many independent rounds, and explain why repeating all-in Asset B underperforms!",
+    "skill_tested": "Arithmetic expectation vs geometric/Kelly compounding",
+    "evaluation_criteria": "Arithmetic mean of B = 0.5(1.4) + 0.5(0.8) = 1.10 (+10%/round), SAME as Asset A! Yet Geometric mean of B per round = sqrt(1.4 × 0.8) = sqrt(1.12) ≈ 1.0583 (+5.83%/round < +10% of A!!). Over 2 rounds (1 win, 1 loss): 1.4 × 0.8 = 1.12 (+5.83%/yr), whereas A gives 1.1 × 1.1 = 1.21 (+10%/yr)! Variance drag makes all-in B lose long-term!"
+  },
+  {
+    "id": "NOVA-484",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "A city faces an outbreak of a dangerous disease and has ONLY 1,000 vaccine doses for 2,000 residents: 1,000 Elderly (10% fatality if infected, 50% chance of exposure = 5% baseline death risk -> 50 deaths) and 1,000 Young Adults (0.5% fatality, 80% exposure = 0.4% baseline death risk -> 4 deaths). Vaccine cuts fatality by 90% in anyone vaccinated. Whom should you prioritize to minimize total deaths, and what edge case (transmission blocking) could alter the calculation?",
+    "skill_tested": "Public-health triage & indirect herd-effect caveat",
+    "evaluation_criteria": "Direct deaths averted per 1,000 doses: Elderly = 0.90 × 50 = 45 lives saved! Young = 0.90 × 4 = 3.6 lives saved -> Prioritize Elderly (saves >12× more lives directly). Caveat: if the vaccine strongly blocks transmission AND Young Adults drive almost all spread to Elderly, vaccinating high-contact transmitters could theoretically avert indirect elderly infections—worth modeling if transmission blocking > direct protection ratio."
+  },
+  {
+    "id": "NOVA-485",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "Contrast when to use a Reversible 'Two-Way Door' fast experiment vs an Irreversible 'One-Way Door' deep review in product decisions. Classify these two choices accordingly: (1) Changing button color/copy on a signup page; (2) Migrating customer primary keys from integers to UUIDs across public APIs.",
+    "skill_tested": "Bezos Type 1 vs Type 2 decision framework",
+    "evaluation_criteria": "(1) Two-way door (fast, reversible A/B test—minimal review needed); (2) One-way door (irreversible breaking change to external API consumers—requires deep upfront design review & backward compatibility)."
+  },
+  {
+    "id": "NOVA-486",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "You are evaluating a vendor contract with two fee structures for 12 months of cloud analytics: Plan F (Flat $5,000/month unlimited) vs Plan V ($2,000/month base + $100 per TB processed). Your monthly data volume starts at 20 TB in Month 1 and grows by +2 TB EVERY month (20, 22, 24, ..., 42 TB in Month 12). Which plan is cheaper over the FULL 12 months and by how much?",
+    "skill_tested": "Arithmetic-series cost crossover contract decision",
+    "evaluation_criteria": "Plan F = 12 × 5,000 = $60,000. Plan V base = 12 × 2,000 = $24,000. Total TB over 12 months = 12 × (20 + 42)/2 = 12 × 31 = 372 TB! Variable cost = 372 × $100 = $37,200. Total Plan V = 24,000 + 37,200 = $61,200! Plan F is cheaper by $1,200 ($60,000 vs $61,200)!"
+  },
+  {
+    "id": "NOVA-487",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "Simpson's Paradox in business decision-making: A streaming service sees Trial-to-Paid conversion DROP overall from 40% in Q1 to 35% in Q2, yet conversion ROSE in BOTH Mobile (from 20% to 25%) AND Desktop (from 50% to 55%)! Explain how this is mathematically possible (with a quick numeric example) and what mistake leadership would make if they fired the product team over the aggregate 40%->35% drop.",
+    "skill_tested": "Simpson's paradox compositional shift diagnosis",
+    "evaluation_criteria": "Mix shift! E.g. Q1 had mostly high-converting Desktop (200 Desktop@50%=100, 100 Mobile@20%=20 -> 120/300 = 40%); Q2 surged in Mobile signups (200 Desktop@55%=110, 800 Mobile@25%=200 -> 310/1000 = 31% < 40%!). Both segments improved by +5pp while aggregate fell because low-converting Mobile share grew dramatically! Firing the product team would punish genuine product improvements caused solely by marketing channel mix shift."
+  },
+  {
+    "id": "NOVA-488",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "You are designing a recommendation/ranking algorithm for a marketplace. If you optimize ONLY for short-term click-through rate (CTR), name three distinct failure modes that emerge over 6 months (Goodhart's Law), and propose a balanced composite objective.",
+    "skill_tested": "Goodhart's Law & multi-objective metric design",
+    "evaluation_criteria": "Failure modes: (1) Clickbait/sensational thumbnails that disappoint after clicking; (2) Low-quality/spammy or short-lived items crowding out high-satisfaction purchases; (3) Filter bubbles / rich-get-richer popularity bias hurting long-tail sellers & diversity. Fix: optimize long-term value combining completed purchases/dwell satisfaction, low return/refund rates, repeat retention, and exploration/diversity constraints."
+  },
+  {
+    "id": "NOVA-489",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "In an emergency triage or disaster dispatch system, why can strictly 'First-Come, First-Served' (FCFS) be both inefficient AND unfair compared to priority/shortest-urgency-weighted triage, and what safeguard must priority queues include so low-priority requests never suffer indefinite starvation?",
+    "skill_tested": "Priority scheduling fairness & starvation prevention (aging)",
+    "evaluation_criteria": "FCFS lets trivial long/low-impact jobs block critical emergencies (worse survival and worse average latency). Priority scheduling fixes urgency/efficiency, and requires AGING (gradually increasing priority with waiting time) or reserved bandwidth quotas so low-priority requests never starve forever."
+  },
+  {
+    "id": "NOVA-490",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "HARD",
+    "question": "Compare Value of Information (VOI) in a business decision: Launching a product yields +$400,000 if market fits (50% prob) or −$200,000 if it fails (50% prob); not launching yields $0. Before deciding, a market study with 100% accuracy costs $80,000. What is the maximum you should EVER pay for a perfect study (EVPI), and should you buy this $80,000 study?",
+    "skill_tested": "Expected Value of Perfect Information (EVPI)",
+    "evaluation_criteria": "Without info: EV(launch) = 0.5(400k) + 0.5(-200k) = +$100,000 vs $0 (not launch) -> best without info = $100,000! WITH perfect info: if market fits (50%), launch -> +$400k; if market fails (50%), skip launch -> $0! Expected value WITH perfect info = 0.5(400k) + 0.5(0) = $200,000! EVPI = $200,000 − $100,000 = $100,000! Since study costs $80,000 < $100,000 EVPI (net gain +$20,000 -> $120k vs $100k), YES, buy the $80,000 study!"
+  },
+  {
+    "id": "NOVA-491",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EXPERT",
+    "question": "In distributed consensus/architecture: You run a financial ledger microservice across 2 data centers (East and West) connected by a WAN link that occasionally partitions. Under CAP theorem, if the WAN link drops, should a withdrawal transaction choose Consistency (CP: reject/block writes on minority/partitioned side) or Availability (AP: allow withdrawals on both sides and reconcile later)? Explain the exact failure risk of AP here.",
+    "skill_tested": "CAP theorem trade-off for financial ledgers",
+    "evaluation_criteria": "Choose CP (Consistency over Availability during partition) for withdrawals: AP allows double-spending / overdrafts across disconnected partitions (two nodes each think balance $100 is unspent and approve $100 withdrawals -> -$100 negative balance!)."
+  },
+  {
+    "id": "NOVA-492",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EXPERT",
+    "question": "A factory considers automating a task: Robot costs $120,000 upfront + $10,000/year maintenance over a 4-year useful life ($0 salvage), replacing labor costing $45,000/year. Assume a 10% discount rate (Wait: compute exact NPV or simple + discounted note! 4-year annuity factor at 10% = 3.1699: annual net savings = 45,000 − 10,000 = $35,000/yr. PV of savings = 35,000 × 3.1699 = $110,946 < $120,000!! Notice!! Without discounting: 4 × 35,000 = $140,000 > $120,000 (+$20k naive profit), BUT with a 10% discount rate, NPV = −$9,054 NEGATIVE!!). Should you buy at 10% hurdle rate?",
+    "skill_tested": "Time-value-of-money NPV reversal vs naive payback",
+    "evaluation_criteria": "Naive undiscounted gain = 4×$35k − $120k = +$20k. Discounted at 10%: PV = 35k/1.1 + 35k/1.1² + 35k/1.1³ + 35k/1.1⁴ = 31,818 + 28,926 + 26,296 + 23,906 = $110,946 < $120,000 -> NPV ≈ −$9,054 -> REJECT at 10% hurdle rate!"
+  },
+  {
+    "id": "NOVA-493",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EXPERT",
+    "question": "You are moderating an online marketplace where a small fraction (0.5%) of sellers are scammers. An automated detector flags accounts with 98% sensitivity and 2% false-positive rate, and you are deciding whether to PERMANENTLY BAN flagged accounts automatically without human review. Calculate the precision (what % of banned accounts would actually be INNOCENT!), and state the right decision.",
+    "skill_tested": "Base-rate precision audit in automated moderation",
+    "evaluation_criteria": "Out of 10,000 sellers: 50 scammers (49 caught, 1 missed). 9,950 honest (2% × 9,950 = 199 false positives!). Total flagged = 49 + 199 = 248! Innocent share among flagged = 199 / 248 ≈ 80.2%!! (Only 19.8% precision!). Automatically banning 4 innocent sellers for every 1 scammer is catastrophic—use soft friction/human review instead!"
+  },
+  {
+    "id": "NOVA-494",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EXPERT",
+    "question": "Explain the exploration-exploitation dilemma in sequential decision-making (e.g., choosing restaurants or testing medical/ad arms), why 100% pure greedy exploitation often gets stuck in a suboptimal local choice, and name two principled balancing strategies.",
+    "skill_tested": "Multi-armed bandit exploration vs exploitation",
+    "evaluation_criteria": "Pure greedy locks onto the first lucky option and never discovers better alternatives (high regret if initial sample was unlucky or environment drifts). Balancing algorithms: Epsilon-Greedy (explore randomly with rate ε), Upper Confidence Bound (UCB: optimism under uncertainty), or Thompson Sampling (Bayesian posterior sampling)."
+  },
+  {
+    "id": "NOVA-495",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EXPERT",
+    "question": "Two competing teams both ask for the single remaining QA engineer for 2 weeks: Team Alpha has a 10% bug risk on a $1M revenue release (no QA -> expected loss $100k; QA cuts risk to 2% -> saves $80k). Team Beta has a 40% bug risk on a $150k release (QA cuts risk to 5% -> saves 0.35×$150k = $52.5k). Who gets the QA engineer on pure expected risk reduction, and what non-monetary risk might flip the decision?",
+    "skill_tested": "Risk-reduction triage ($80k vs $52.5k) + catastrophic severity",
+    "evaluation_criteria": "Alpha saves 0.08 × $1M = $80,000; Beta saves 0.35 × $150k = $52,500 -> Alpha wins pure dollar EV ($80k > $52.5k). What could flip it: if Beta's bug involves irreversible safety/security/compliance/brand-ruin risk (non-linear tail cost) or Alpha has alternative automated coverage."
+  },
+  {
+    "id": "NOVA-496",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EXPERT",
+    "question": "A classic hiring/admission fairness & accuracy dilemma: Model M predicts job success with 85% accuracy using historical company promotions, where historically 90% of promoted staff came from one demographic due to past bias. Why is optimizing Model M blindly on historical promotion labels risky both ethically AND predictively, and what better label/decision design should replace it?",
+    "skill_tested": "Feedback-loop bias in automated decision systems",
+    "evaluation_criteria": "Historical promotions measure past biased selection (proxy/selection bias), not true job performance—creating a self-reinforcing feedback loop that systematically excludes qualified talent. Fix: audit/replace proxy labels with objective job-performance measures, blind evaluation criteria, structured rubrics, and human oversight."
+  },
+  {
+    "id": "NOVA-497",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EXPERT",
+    "question": "You are managing a data center cooling system during an extreme heatwave when grid electricity prices surge 10× for 4 hours (2 PM–6 PM). Raising server intake temperature from 20°C to 24°C saves $20,000 in peak power while staying within ASHRAE recommended specs (18–27°C), though hardware failure risk rises by ~0.05% across 1,000 $2,000 servers. Calculate expected hardware cost vs electricity savings and make the call.",
+    "skill_tested": "Engineering SLA envelope vs peak cost optimization",
+    "evaluation_criteria": "Expected hardware cost = 1,000 × $2,000 × 0.0005 = $1,000! Savings = $20,000! Net benefit = +$19,000 AND 24°C remains inside ASHRAE 18–27°C spec! Raise to 24°C (monitoring hot spots)."
+  },
+  {
+    "id": "NOVA-498",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EXPERT",
+    "question": "A tech company must decide whether to release a major software fix right before a 3-day holiday weekend (Friday 4:30 PM) when 80% of engineers will be offline, vs waiting until Monday morning 9:00 AM. When is Friday deployment justified vs irresponsible?",
+    "skill_tested": "Deployment timing risk asymmetry",
+    "evaluation_criteria": "Irresponsible for routine/non-urgent features or medium-risk changes (minimal on-call support, delayed incident recovery over 72h weekend). Justified ONLY for actively exploited critical security vulnerabilities or ongoing severe production outages where delay harm exceeds rollout risk—and even then with explicit rollback & standby coverage."
+  },
+  {
+    "id": "NOVA-499",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EXPERT",
+    "question": "Two investors start with $100,000. Strategy X earns +30% in even years and −20% in odd years. Strategy Y earns +5% EVERY year. Over a 2-year cycle (one even, one odd), which ends with more money, and what is the exact dollar difference?",
+    "skill_tested": "Volatility drag vs steady compounding",
+    "evaluation_criteria": "Strategy X (2 yrs): 100,000 × 1.30 × 0.80 = 100,000 × 1.04 = $104,000 (+4.0%). Strategy Y (2 yrs): 100,000 × 1.05² = 100,000 × 1.1025 = $110,250 (+10.25%). Strategy Y wins by $6,250!"
+  },
+  {
+    "id": "NOVA-500",
+    "category_number": 10,
+    "category": "DECISION-MAKING",
+    "difficulty": "EXPERT",
+    "question": "You are advising a city council choosing between building (A) one giant centralized hospital for $200M vs (B) three distributed regional clinics + ambulance hub for $200M total. Identify two structural resilience/access metrics where (B) beats (A) and two specialized clinical capabilities where (A) beats (B).",
+    "skill_tested": "Centralized scale vs distributed resilience trade-off",
+    "evaluation_criteria": "(B) Distributed beats on: emergency response/travel-time access equity and disaster single-point-of-failure resilience. (A) Centralized beats on: rare-specialty concentration (trauma/transplant/specialized surgeons & high-capex diagnostics like MRI/PET economies of scale) and lower duplicated administrative overhead."
+  }
+]

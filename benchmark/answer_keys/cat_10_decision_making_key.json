@@ -1,0 +1,1391 @@
+[
+  {
+    "id": "NOVA-451",
+    "correct_answer": "Buying the used car is cheaper by $8,600. Used net 3-year cost = $12,000 − $7,500 resale + $1,500 maintenance = $6,000. Lease total = $2,000 down + 36 × $350 = $14,600.",
+    "explanation": "Compute net TCO (purchase − resale + maintenance) vs down + 36×monthly.",
+    "expected_reasoning": "Compute net TCO (purchase − resale + maintenance) vs down + 36×monthly.",
+    "common_incorrect_answers": [
+      "Lease is cheaper because $350 < $12,000."
+    ],
+    "capability_evaluated": "Total cost of ownership (TCO) comparison",
+    "scoring_rubric": "4=Used cheaper by $8,600 ($6,000 vs $14,600); 3=Used cheaper + right totals; 2=Used only; 1=Forgets resale; 0=Lease cheaper.",
+    "required_signal_groups": [
+      [
+        "used"
+      ],
+      [
+        "8,?600"
+      ],
+      [
+        "6,?000|14,?600"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "resale"
+      ]
+    ],
+    "forbidden_patterns": [
+      "lease is cheaper"
+    ]
+  },
+  {
+    "id": "NOVA-452",
+    "correct_answer": "Option (B)—sending a free replacement without requiring paid return shipping on a damaged item—is best. Charging a customer $15 to return an item that arrived damaged destroys goodwill and violates consumer trust, while keeping the customer yields far more future value than the replacement cost.",
+    "explanation": "Compare goodwill/LTV impact against minor reverse-logistics recovery value.",
+    "expected_reasoning": "Compare goodwill/LTV impact against minor reverse-logistics recovery value.",
+    "common_incorrect_answers": [
+      "Option (C) making the customer pay return shipping for a damaged delivery."
+    ],
+    "capability_evaluated": "Customer service recovery decision",
+    "scoring_rubric": "4=(B) + explains goodwill/LTV vs reverse shipping cost on damaged goods; 3=(B); 2=Partial; 1=Weak; 0=(C) charge customer.",
+    "required_signal_groups": [
+      [
+        "\\(b\\)|option b|replace.*free|without requiring.*return"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "goodwill|trust|retention|damaged|return shipping"
+      ]
+    ],
+    "forbidden_patterns": [
+      "pay.*return shipping|\\(c\\) is best"
+    ]
+  },
+  {
+    "id": "NOVA-453",
+    "correct_answer": "Job B pays $5,680/year more in total compensation ($72,080 vs. $66,400). Job A: $70,000 − (12 × $300 = $3,600 health) = $66,400. Job B: $68,000 + (6% × $68,000 = $4,080 match) = $72,080.",
+    "explanation": "Add employer match (+4,080) to B, subtract annual health premiums (−3,600) from A.",
+    "expected_reasoning": "Add employer match (+4,080) to B, subtract annual health premiums (−3,600) from A.",
+    "common_incorrect_answers": [
+      "Job A because $70,000 > $68,000."
+    ],
+    "capability_evaluated": "Total-compensation benefit valuation",
+    "scoring_rubric": "4=Job B by $5,680 ($72,080 vs $66,400); 3=Job B + totals; 2=Job B only; 1=Ignores benefits; 0=Job A.",
+    "required_signal_groups": [
+      [
+        "job b"
+      ],
+      [
+        "5,?680"
+      ],
+      [
+        "72,?080|66,?400"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "3,?600|4,?080"
+      ]
+    ],
+    "forbidden_patterns": [
+      "job a pays more"
+    ]
+  },
+  {
+    "id": "NOVA-454",
+    "correct_answer": "Wait on the sidewalk until the car passes safely. The worst-case cost of waiting (missing a bus and waiting 10 minutes) is trivial compared to the catastrophic, irreversible risk of stepping in front of a fast-moving vehicle in low-visibility rain.",
+    "explanation": "Weight irreversible fatal hazard infinitely above minor schedule convenience.",
+    "expected_reasoning": "Weight irreversible fatal hazard infinitely above minor schedule convenience.",
+    "common_incorrect_answers": [
+      "Sprint across quickly."
+    ],
+    "capability_evaluated": "Asymmetric downside safety decision",
+    "scoring_rubric": "4=Wait safely + asymmetric irreversible harm vs 10-min wait; 3=Wait for car to pass; 2=Hesitates; 1=Careless; 0=Run across.",
+    "required_signal_groups": [
+      [
+        "wait|stay|do not cross|don't cross"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "catastrophic|fatal|injury|life|10 min|visibility"
+      ]
+    ],
+    "forbidden_patterns": [
+      "sprint across|run before"
+    ]
+  },
+  {
+    "id": "NOVA-455",
+    "correct_answer": "Client X pays a higher hourly rate ($100/hr vs. $80/hr for Client Y), and she cannot take both (5 + 10 = 15 > 10 hours). However, if no other work can fill the remaining 5 hours, taking Client Y yields higher total earnings for the week ($800 vs. $500).",
+    "explanation": "Distinguish $/hr maximization (X=$100/hr) from total cash maximization ($800 vs $500) under idle capacity.",
+    "expected_reasoning": "Distinguish $/hr maximization (X=$100/hr) from total cash maximization ($800 vs $500) under idle capacity.",
+    "common_incorrect_answers": [
+      "Saying she can take both in 10 hours."
+    ],
+    "capability_evaluated": "Hourly yield vs capacity constraint",
+    "scoring_rubric": "4=X=$100/hr > Y=$80/hr, cannot do both (15>10h), notes Y earns more total ($800) if remaining 5h unbilled; 3=Hourly rates + cannot do both; 2=Partial; 1=Says both; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "100.*hr|client x.*higher.*rate"
+      ],
+      [
+        "cannot.*both|15.*10"
+      ],
+      [
+        "800|total"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "80"
+      ]
+    ],
+    "forbidden_patterns": [
+      "take both in 10 hours"
+    ]
+  },
+  {
+    "id": "NOVA-456",
+    "correct_answer": "No—do not click the link or enter credentials (urgency + PIN/password requests are textbook phishing). Instead: (1) Open a new browser tab and type your bank's known official URL or open its official app independently; (2) Call the customer service phone number printed on the back of your physical bank card.",
+    "explanation": "Identify social-engineering urgency cues -> out-of-band verification.",
+    "expected_reasoning": "Identify social-engineering urgency cues -> out-of-band verification.",
+    "common_incorrect_answers": [
+      "Clicking the link to check if it's real."
+    ],
+    "capability_evaluated": "Phishing triage decision",
+    "scoring_rubric": "4=Do not click + 2 safe out-of-band checks (official app/typed URL + card phone number); 3=Do not click + 2 safe checks; 2=1 check; 1=Unsure; 0=Click link.",
+    "required_signal_groups": [
+      [
+        "no|do not click|don't click|phishing"
+      ],
+      [
+        "official|app|type.*url|bookmark"
+      ],
+      [
+        "back of.*card|call.*bank|phone"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "pin|password"
+      ]
+    ],
+    "forbidden_patterns": [
+      "click the link to verify"
+    ]
+  },
+  {
+    "id": "NOVA-457",
+    "correct_answer": "Choose Laptop A. For writing and web browsing, identical 16 GB RAM and 512 GB SSD provide the same responsiveness, while Laptop A saves $800, weighs less, and delivers 10 hours of battery instead of 3 hours wasted on an unneeded gaming GPU.",
+    "explanation": "Match specs to workload and reject costly high-draw unused GPU.",
+    "expected_reasoning": "Match specs to workload and reject costly high-draw unused GPU.",
+    "common_incorrect_answers": [
+      "Buying Laptop B 'just in case' for docs."
+    ],
+    "capability_evaluated": "Fitness-for-purpose feature selection",
+    "scoring_rubric": "4=Laptop A + $800 saved + 10h vs 3h battery + unused GPU; 3=Laptop A + battery/price; 2=Laptop A only; 1=Weak; 0=Laptop B.",
+    "required_signal_groups": [
+      [
+        "laptop a"
+      ],
+      [
+        "800|battery|10[- ]hour|gpu|overkill"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "brows|writ"
+      ]
+    ],
+    "forbidden_patterns": [
+      "buy laptop b"
+    ]
+  },
+  {
+    "id": "NOVA-458",
+    "correct_answer": "No—by expected monetary value, decline the warranty. Year 1 is already covered free, and a 10% chance of replacing a $120 blender in Year 2 gives an expected benefit of only 0.10 × $120 = $12, whereas the warranty costs $40 (an expected loss of $28).",
+    "explanation": "Compute E[benefit] = 0.10 × $120 = $12 << $40 premium -> decline.",
+    "expected_reasoning": "Compute E[benefit] = 0.10 × $120 = $12 << $40 premium -> decline.",
+    "common_incorrect_answers": [
+      "Saying yes because $120 > $40."
+    ],
+    "capability_evaluated": "Expected-value warranty analysis",
+    "scoring_rubric": "4=No + $12 expected payout < $40 cost (-$28 EV); 3=No + $12 EV; 2=No vaguely; 1=Yes; 0=Says $120>$40 makes it good.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|decline|not rational|not worth"
+      ],
+      [
+        "\\$?12\\b|0\\.10.*120|28"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "40"
+      ]
+    ],
+    "forbidden_patterns": [
+      "buy the warranty|\\$120 > \\$40 makes"
+    ]
+  },
+  {
+    "id": "NOVA-459",
+    "correct_answer": "Choose (B): stop at 10:00 PM with clean, readable slides and get 8 hours of sleep. Decorative animations add negligible value, whereas sleep deprivation while sick drastically hurts vocal clarity, immune recovery, and sharp thinking during Q&A.",
+    "explanation": "Trade off low-ROI polish against high-ROI cognitive/health baseline.",
+    "expected_reasoning": "Trade off low-ROI polish against high-ROI cognitive/health baseline.",
+    "common_incorrect_answers": [
+      "Pulling an all-nighter for slide transitions."
+    ],
+    "capability_evaluated": "Diminishing returns vs cognitive readiness",
+    "scoring_rubric": "4=(B) + animations low ROI vs sleep/delivery/Q&A/recovery; 3=(B) + sleep importance; 2=(B) only; 1=Indecisive; 0=(A).",
+    "required_signal_groups": [
+      [
+        "\\(b\\)|option b|10:00|8 hour|sleep"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "animation|diminishing|deliver|q&a|recover"
+      ]
+    ],
+    "forbidden_patterns": [
+      "stay up until 2:00|\\(a\\)"
+    ]
+  },
+  {
+    "id": "NOVA-460",
+    "correct_answer": "1) Preserve remaining 15% battery immediately: send one concise text/GPS location pin to a trusted contact (or emergency services if needed), switch to Low Power / Airplane mode (only turning on briefly to check offline map/pin); 2) Stay put on the known trail (or reverse cleanly to last known landmark before sunset) rather than wandering off-trail into darkness.",
+    "explanation": "Protect comms reserve + prevent night disorientation.",
+    "expected_reasoning": "Protect comms reserve + prevent night disorientation.",
+    "common_incorrect_answers": [
+      "Streaming video/calling continuously while hiking randomly downhill into woods."
+    ],
+    "capability_evaluated": "Outdoor emergency resource preservation",
+    "scoring_rubric": "4=Preserve battery (pin/low-power) + stay on trail/halt before dark (no bushwhacking); 3=Save battery + stay put/retrace; 2=1 action only; 1=Weak; 0=Drain phone/wander off-trail.",
+    "required_signal_groups": [
+      [
+        "battery|low power|airplane|pin|location"
+      ],
+      [
+        "trail|stay|before dark|stop|retrace"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "sunset"
+      ]
+    ],
+    "forbidden_patterns": [
+      "bushwhack in the dark|keep streaming"
+    ]
+  },
+  {
+    "id": "NOVA-461",
+    "correct_answer": "Choose the ready-made licensed tool (+$250,000 net future benefit: $350k − $100k immediately, vs. only +$50,000 net from spending $300k more on the custom tool and waiting 6 months). The $500,000 already spent is a sunk cost—continuing out of loyalty to past spending commits the sunk-cost fallacy.",
+    "explanation": "Ignore $500k historical spend, compare forward net values (+$250k vs +$50k).",
+    "expected_reasoning": "Ignore $500k historical spend, compare forward net values (+$250k vs +$50k).",
+    "common_incorrect_answers": [
+      "Finishing custom 'so the $500,000 isn't wasted.'"
+    ],
+    "capability_evaluated": "Sunk cost fallacy vs forward-looking NPV",
+    "scoring_rubric": "4=License tool (+$250k vs +$50k) + names sunk-cost fallacy ($500k irrelevant); 3=License tool + sunk cost; 2=Picks license without sunk-cost/math; 1=Hesitates; 0=Finish custom.",
+    "required_signal_groups": [
+      [
+        "licens|ready-?made|buy"
+      ],
+      [
+        "sunk[- ]cost"
+      ],
+      [
+        "250|50,?000|300.*100"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "500,?000"
+      ]
+    ],
+    "forbidden_patterns": [
+      "finish custom so.*not wasted"
+    ]
+  },
+  {
+    "id": "NOVA-462",
+    "correct_answer": "Choose Option 1 (read replicas + caching) first. Since 95% of traffic is reads, caching hot queries and offloading reads to replicas directly eliminates the bottleneck with low operational complexity and clean reversibility—whereas premature horizontal sharding breaks cross-shard joins/transactions and adds massive distributed complexity for only 5% write traffic.",
+    "explanation": "Match 95% read workload to read-scaling before premature sharding.",
+    "expected_reasoning": "Match 95% read workload to read-scaling before premature sharding.",
+    "common_incorrect_answers": [
+      "Option 2 immediate 8-way sharding for 95% reads."
+    ],
+    "capability_evaluated": "Engineering complexity vs proportional architecture decision",
+    "scoring_rubric": "4=Option 1 (replicas/cache) + directly targets 95% reads + avoids premature sharding complexity; 3=Option 1 + reason; 2=Option 1 only; 1=Weak; 0=Option 2.",
+    "required_signal_groups": [
+      [
+        "option 1|replica|cach"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "95%|read|complex|shard|join|premature"
+      ]
+    ],
+    "forbidden_patterns": [
+      "shard immediately"
+    ]
+  },
+  {
+    "id": "NOVA-463",
+    "correct_answer": "Payback period is 6.67 months ($8,000 engineering cost / $1,200 monthly savings). Before approving, check opportunity cost: could those 80 engineer-hours generate far more than $1,200/month if spent on customer-facing features, growth, or critical reliability, and is Service A guaranteed to stay in production well past ~7 months?",
+    "explanation": "Compute $8,000/$1,200 = 6.67 months + opportunity cost of engineering hours.",
+    "expected_reasoning": "Compute $8,000/$1,200 = 6.67 months + opportunity cost of engineering hours.",
+    "common_incorrect_answers": [
+      "Saying payback is 4 months ($8000/$2000)."
+    ],
+    "capability_evaluated": "ROI payback period + opportunity-cost check",
+    "scoring_rubric": "4=6.67 months (6 2/3) + opportunity cost of other engineering priorities/lifespan; 3=6.67 months + opportunity cost; 2=6.67 months only; 1=4 months error; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "6\\.67|6\\.7|6 2/3|20/3|7 month"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "opportunity cost|other project|feature|priorit|1,?200"
+      ]
+    ],
+    "forbidden_patterns": [
+      "payback is 4 month"
+    ]
+  },
+  {
+    "id": "NOVA-464",
+    "correct_answer": "No—do NOT declare Variant B a proven winner. With only n = 200 per group and p = 0.38, there is a 38% probability of observing a difference this large purely from random chance even if both variants perform identically. Keep the test running to achieve adequate statistical power (or treat as inconclusive) before risking a global rollout.",
+    "explanation": "Reject noisy rollout at p=0.38 >> 0.05; recommend increasing sample size/power.",
+    "expected_reasoning": "Reject noisy rollout at p=0.38 >> 0.05; recommend increasing sample size/power.",
+    "common_incorrect_answers": [
+      "Saying 'Yes, 15% > 12% is a massive 25% lift, ship immediately!'"
+    ],
+    "capability_evaluated": "Statistical significance decision discipline",
+    "scoring_rubric": "4=No + explains p=0.38 (38% chance of noise/not statistically significant) + continue/increase sample; 3=No + p=0.38 not significant; 2=Says wait without explaining p-value; 1=Unclear; 0=Ship immediately.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|do not|don't|inconclusive|not significant"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0\\.38|38%|chance|noise|sample|power|statist"
+      ]
+    ],
+    "forbidden_patterns": [
+      "proven winner|ship immediately"
+    ]
+  },
+  {
+    "id": "NOVA-465",
+    "correct_answer": "Return `429 Too Many Requests` with `Retry-After`. Explicit fast-fail backpressure informs well-behaved clients immediately to pause and back off, whereas silently dropping packets causes clients to hang until socket timeouts and aggressively retry—amplifying load and creating retry storms.",
+    "explanation": "Compare explicit fast-fail backpressure vs timeout-induced retry amplification.",
+    "expected_reasoning": "Compare explicit fast-fail backpressure vs timeout-induced retry amplification.",
+    "common_incorrect_answers": [
+      "Silent drops prevent clients from noticing limits so they retry less."
+    ],
+    "capability_evaluated": "Distributed systems backpressure decision",
+    "scoring_rubric": "4=429 + Retry-After + avoids timeout hangs & retry storms; 3=429 + client backoff; 2=429 only; 1=Weak; 0=Silent drop is better.",
+    "required_signal_groups": [
+      [
+        "429|retry-after"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "back ?off|retry storm|timeout|explicit|fast"
+      ]
+    ],
+    "forbidden_patterns": [
+      "silent.*drop.*better"
+    ]
+  },
+  {
+    "id": "NOVA-466",
+    "correct_answer": "Part 1: Choose Project X (saves 20 lives vs. 5 for the same $10M—four times the cost-effectiveness). Part 2: Expected lives are identical (0.50 × 20 = 10 expected lives for X vs. 1.00 × 10 = 10 certain lives for Y). Given equal expected outcomes, risk aversion strongly favors Project Y for guaranteeing 10 lives saved with zero risk of saving none.",
+    "explanation": "Compare deterministic 20 vs 5, then E[X]=10 vs certain Y=10 with variance preference.",
+    "expected_reasoning": "Compare deterministic 20 vs 5, then E[X]=10 vs certain Y=10 with variance preference.",
+    "common_incorrect_answers": [
+      "Saying E[X] = 20 in Part 2."
+    ],
+    "capability_evaluated": "Cost-effectiveness & expected-value parity analysis",
+    "scoring_rubric": "4=Part 1=X (20 vs 5) + Part 2=equal EV (10 each) favoring Y by certainty/risk aversion; 3=Both parts mostly right; 2=Part 1 only; 1=Wrong EV; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "project x.*20|part 1.*x"
+      ],
+      [
+        "equal|same|10.*10|both 10"
+      ],
+      [
+        "project y|certain|risk[- ]avers"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "expected"
+      ]
+    ],
+    "forbidden_patterns": [
+      "expected.*20 in part 2"
+    ]
+  },
+  {
+    "id": "NOVA-467",
+    "correct_answer": "Short-term monthly revenue is slightly higher under Plan 1: $22,500 (900 × $25) vs. $22,250 under Plan 2 (850 × $20 + 150 × $35 = $17,000 + $5,250), a $250/month edge. However, because the gap is tiny ($250/mo = ~1.1%), Plan 2 is strategically compelling long-term since it avoids losing 100 customers and preserves brand goodwill and future upsell base.",
+    "explanation": "Compute $22,500 vs $22,250 accurately and note the $250 vs 100-customer retention trade-off.",
+    "expected_reasoning": "Compute $22,500 vs $22,250 accurately and note the $250 vs 100-customer retention trade-off.",
+    "common_incorrect_answers": [
+      "Claiming Plan 2 makes $25,000."
+    ],
+    "capability_evaluated": "Pricing revenue modeling decision",
+    "scoring_rubric": "4=Exact $22,500 vs $22,250 + notes Plan 1 wins immediate revenue by $250 while Plan 2 avoids 100-customer churn; 3=Both revenues exact; 2=One revenue right; 1=Wrong math; 0=Way off.",
+    "required_signal_groups": [
+      [
+        "22,?500"
+      ],
+      [
+        "22,?250"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "250|100 customer|churn|retention"
+      ]
+    ],
+    "forbidden_patterns": [
+      "25,?000"
+    ]
+  },
+  {
+    "id": "NOVA-468",
+    "correct_answer": "Hire Candidate 2. In real senior engineering, steady problem-solving using documentation, clear trade-off communication, and receptiveness to feedback multiply team productivity. Candidate 1's habit of interrupting teammates and externalizing blame is a severe team-culture red flag that outweighs rote whiteboard speed.",
+    "explanation": "Weight collaboration/accountability risks against superficial trivia fluency.",
+    "expected_reasoning": "Weight collaboration/accountability risks against superficial trivia fluency.",
+    "common_incorrect_answers": [
+      "Hiring Candidate 1 because whiteboard speed is all that matters."
+    ],
+    "capability_evaluated": "Multi-criteria hiring & team-risk decision",
+    "scoring_rubric": "4=Candidate 2 + cites collaboration/accountability vs Candidate 1's toxic/blame red flags; 3=Candidate 2 + team fit; 2=Candidate 2 only; 1=Undecided; 0=Candidate 1.",
+    "required_signal_groups": [
+      [
+        "candidate 2"
+      ],
+      [
+        "collaborat|feedback|blame|toxic|culture|communicat|trade-?off"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "whiteboard"
+      ]
+    ],
+    "forbidden_patterns": [
+      "hire candidate 1"
+    ]
+  },
+  {
+    "id": "NOVA-469",
+    "correct_answer": "Risk-reward check: Keeping $1,200 at 4% earns only ~$48/year, whereas missing the 12-month payoff by even $1 triggers ~$336 in retroactive 28% interest—a very asymmetric downside. Paying cash eliminates the trap completely; if you do take the 0% promo, set up autopay to pay off 100% by Month 11 (at least one full billing cycle early) as a mandatory safeguard.",
+    "explanation": "Quantify ~$48 upside vs ~$336 deferred-interest cliff; require Month 11 autopay buffer if chosen.",
+    "expected_reasoning": "Quantify ~$48 upside vs ~$336 deferred-interest cliff; require Month 11 autopay buffer if chosen.",
+    "common_incorrect_answers": [
+      "Saying 'Free money—just pay $100 in month 12 at 11:59 PM.'"
+    ],
+    "capability_evaluated": "Deferred-interest trap risk management",
+    "scoring_rubric": "4=Compares ~$48 gain vs ~$336 cliff risk + recommends cash OR autopay finish early (Month 11); 3=Flags deferred-interest cliff & early payoff safeguard; 2=Picks cash vaguely; 1=Misses cliff; 0=Wait until last day.",
+    "required_signal_groups": [
+      [
+        "retroactive|deferred|336|48|cliff|asymmetric"
+      ],
+      [
+        "autopay|early|month 11|pay cash|buffer"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "28%"
+      ]
+    ],
+    "forbidden_patterns": [
+      "pay.*last minute|zero risk"
+    ]
+  },
+  {
+    "id": "NOVA-470",
+    "correct_answer": "Supplier A is far cheaper overall. Saving $0.02/bolt only saves $200 per 10,000 bolts, whereas Supplier B's 20% late rate under just-in-time inventory risks $5,000/day line stoppages—a single 1-day halt wipes out the savings on 250,000 bolts.",
+    "explanation": "Compare $0.02 unit savings against $5,000/day downtime exposure.",
+    "expected_reasoning": "Compare $0.02 unit savings against $5,000/day downtime exposure.",
+    "common_incorrect_answers": [
+      "Picking Supplier B because $0.08 < $0.10."
+    ],
+    "capability_evaluated": "Supply-chain total landed risk cost",
+    "scoring_rubric": "4=Supplier A + quantifies $5,000/day halt wiping out $0.02/bolt savings; 3=Supplier A + downtime cost; 2=Supplier A only; 1=Weak; 0=Supplier B.",
+    "required_signal_groups": [
+      [
+        "supplier a"
+      ],
+      [
+        "halt|downtime|5,?000|reliab|just-in-time|0\\.02"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "lead time"
+      ]
+    ],
+    "forbidden_patterns": [
+      "choose supplier b"
+    ]
+  },
+  {
+    "id": "NOVA-471",
+    "correct_answer": "Incremental refactoring (strangler-fig pattern) is usually the stronger choice: it keeps delivering features, preserves decades of hidden billing edge cases, and avoids 'big-bang rewrite' schedule overruns and launch risk. A full rewrite is only justified when the existing platform/architecture makes incremental isolation impossible (e.g., dead runtime, severe security flaws) and the replacement scope is strictly small and bounded.",
+    "explanation": "Contrast strangler incremental risk reduction against big-bang second-system rewrite traps.",
+    "expected_reasoning": "Contrast strangler incremental risk reduction against big-bang second-system rewrite traps.",
+    "common_incorrect_answers": [
+      "Saying full rewrites from scratch always finish on schedule and bug-free."
+    ],
+    "capability_evaluated": "Software rewrite vs strangler-fig decision",
+    "scoring_rubric": "4=Strangler/incremental preferred generally (preserves edge cases, avoids big-bang delay) + states rare conditions justifying rewrite; 3=Balanced strangler vs rewrite criteria; 2=Only says refactor; 1=Weak; 0=Rewrite always best.",
+    "required_signal_groups": [
+      [
+        "strangler|incremental|refactor"
+      ],
+      [
+        "rewrite"
+      ],
+      [
+        "edge case|risk|feature|9 month|big[- ]bang|when"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "rewrites always finish on time"
+    ]
+  },
+  {
+    "id": "NOVA-472",
+    "correct_answer": "Watchful waiting or a low-risk empiric trial of Treatment M (0.1% minor side effect) generally beats immediately running Test T (1% serious complication risk) for a non-urgent condition at 10% probability—because the invasive test itself carries 10× higher risk and greater severity than trying or monitoring before escalating.",
+    "explanation": "Apply Pauker-Kassirer therapeutic vs diagnostic threshold comparison.",
+    "expected_reasoning": "Apply Pauker-Kassirer therapeutic vs diagnostic threshold comparison.",
+    "common_incorrect_answers": [
+      "Always run every invasive test regardless of complication rate."
+    ],
+    "capability_evaluated": "Medical decision-threshold logic",
+    "scoring_rubric": "4=Compares 1% serious test harm vs 0.1% minor treatment / watchful waiting at 10% non-urgent prior; 3=Avoids 1% invasive test initially; 2=Vague; 1=Always test; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "watchful|empiric|trial|avoid.*test|not.*invasive|treatment m"
+      ],
+      [
+        "1%|0\\.1%|serious|minor|risk"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "10%"
+      ]
+    ],
+    "forbidden_patterns": [
+      "always run invasive test first"
+    ]
+  },
+  {
+    "id": "NOVA-473",
+    "correct_answer": "Buy the flood insurance—it wins on BOTH metrics: 1) Expected value: expected annual damage is 1% × $200,000 = $2,000/yr, which exceeds the $1,800/yr premium (+$200/yr favorable EV); 2) Ruin/utility risk: a sudden $200,000 wipeout is financially catastrophic for a household, making risk transfer essential.",
+    "explanation": "Compute $2,000 EV > $1,800 premium AND note catastrophic tail risk.",
+    "expected_reasoning": "Compute $2,000 EV > $1,800 premium AND note catastrophic tail risk.",
+    "common_incorrect_answers": [
+      "Saying $1,800 is wasted if no flood happens in 10 years."
+    ],
+    "capability_evaluated": "Expected value + catastrophic ruin utility decision",
+    "scoring_rubric": "4=Buy insurance + $2,000 expected damage > $1,800 premium + catastrophic ruin protection; 3=Buy + EV $2,000 vs $1,800; 2=Ruins only without EV math; 1=Decline; 0=Wasted money.",
+    "required_signal_groups": [
+      [
+        "buy|insur|yes"
+      ],
+      [
+        "2,?000"
+      ],
+      [
+        "ruin|catastroph|tail|risk[- ]avers|wipe"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1,?800"
+      ]
+    ],
+    "forbidden_patterns": [
+      "decline.*waste"
+    ]
+  },
+  {
+    "id": "NOVA-474",
+    "correct_answer": "Behavioral psychology favors Option B for two reasons: (1) Occupied/certain wait time feels much shorter than uncertain waiting—real-time countdown screens eliminate anxiety even at the exact same 10-minute wait; (2) User memory and trust are dominated by painful peak/tail failures (Peak-End Rule), so cutting >25-minute outlier delays improves reliability perception far more than saving 2 unnoticeable average minutes.",
+    "explanation": "Apply uncertainty-anxiety reduction + Peak-End / tail-latency utility.",
+    "expected_reasoning": "Apply uncertainty-anxiety reduction + Peak-End / tail-latency utility.",
+    "common_incorrect_answers": [
+      "Saying humans only perceive raw arithmetic mean wait time."
+    ],
+    "capability_evaluated": "Behavioral UX & tail-latency perception decision",
+    "scoring_rubric": "4=Option B + uncertainty/perceived wait with countdowns + tail-delay/Peak-End reduction; 3=Option B + perceived wait + outlier delays; 2=Option B vaguely; 1=Only average matters; 0=Option A always.",
+    "required_signal_groups": [
+      [
+        "option b"
+      ],
+      [
+        "uncertain|anxiet|perceiv|countdown|predictab"
+      ],
+      [
+        "outlier|tail|25 min|missed|peak"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "wait"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only raw average matters"
+    ]
+  },
+  {
+    "id": "NOVA-475",
+    "correct_answer": "Do not bypass the security sign-off silently in production. Instead: (1) Immediately escalate jointly to both VPs (and CTO/executive sponsor if needed) to force an explicit risk/priority alignment; (2) Propose a constructive middle path—such as running the Monday sales demo on an isolated staging/sandbox environment with non-sensitive dummy data, while holding production deployment until Tuesday's security sign-off.",
+    "explanation": "De-escalate conflicting authority via joint alignment + isolated demo workaround protecting security gate.",
+    "expected_reasoning": "De-escalate conflicting authority via joint alignment + isolated demo workaround protecting security gate.",
+    "common_incorrect_answers": [
+      "Quietly deploy to production anyway and hope nobody notices."
+    ],
+    "capability_evaluated": "Escalation & governance conflict resolution",
+    "scoring_rubric": "4=Do not bypass security silently + joint escalation + isolated staging/dummy-data demo proposal; 3=Escalate jointly + staging demo workaround; 2=Refuse Sales without alternative; 1=Ignore Eng; 0=Deploy prod quietly.",
+    "required_signal_groups": [
+      [
+        "escalat|both|align|together"
+      ],
+      [
+        "staging|sandbox|demo env|dummy|isolat|hold prod"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "security"
+      ]
+    ],
+    "forbidden_patterns": [
+      "deploy to prod anyway"
+    ]
+  },
+  {
+    "id": "NOVA-476",
+    "correct_answer": "Stock 150 tacos (minimax regret = $150). Profit matrix P(Stock, Demand) = $5·min(S,D) − $2·S: • D=100 (best $300): S=100->$300, S=150->$200, S=200->$100 -> Regrets: [0, 100, 200]. • D=150 (best $450): S=100->$300, S=150->$450, S=200->$350 -> Regrets: [150, 0, 100]. • D=200 (best $600): S=100->$300, S=150->$450, S=200->$600 -> Regrets: [300, 150, 0]. Max regrets: S=100 -> $300; S=150 -> $150; S=200 -> $200. Minimum max regret is $150 at Stock = 150.",
+    "explanation": "Construct 3×3 profit & opportunity-regret matrices, take min over row-maxima -> S=150 (max regret $150).",
+    "expected_reasoning": "Construct 3×3 profit & opportunity-regret matrices, take min over row-maxima -> S=150 (max regret $150).",
+    "common_incorrect_answers": [
+      "Picking S=100 (maximin safety, max regret $300)",
+      "Picking S=200 (maximax, max regret $200)"
+    ],
+    "capability_evaluated": "Minimax regret payoff matrix analysis",
+    "scoring_rubric": "4=Stock 150 + max regret $150 vs $300 & $200; 3=Stock 150 + regret table; 2=Picks 100 (maximin); 1=Picks 200; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "150\\s*taco|stock\\s*(=|is|:)?\\s*150"
+      ],
+      [
+        "regret.*150|150.*regret"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "300.*200|450|600"
+      ]
+    ],
+    "forbidden_patterns": [
+      "stock 100 minimizes regret|stock 200 minimizes regret"
+    ]
+  },
+  {
+    "id": "NOVA-477",
+    "correct_answer": "Threshold p* = 1/21 ≈ 4.76%. Flag for biopsy whenever expected cost of NOT flagging (p · C_FN) >= expected cost of flagging ((1 − p) · C_FP). Setting C_FN = 20·C_FP gives 20p >= 1 − p -> 21p >= 1 -> p* = 1/21 ≈ 4.76% (NOT 50%!).",
+    "explanation": "Equate expected loss p·20 >= (1−p)·1 -> p* = 1/21 ≈ 4.76%.",
+    "expected_reasoning": "Equate expected loss p·20 >= (1−p)·1 -> p* = 1/21 ≈ 4.76%.",
+    "common_incorrect_answers": [
+      "50% (default symmetric threshold)",
+      "5% without exact 1/21"
+    ],
+    "capability_evaluated": "Asymmetric Bayes decision threshold",
+    "scoring_rubric": "4=1/21 (~4.76%) with expected-loss derivation; 3=1/21 (~4.8%); 2=Says 'around 5%' without exact equation; 1=50% threshold; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "1/21|4\\.76|4\\.8%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "20.*p|expected cost|expected loss|c_fn"
+      ]
+    ],
+    "forbidden_patterns": [
+      "threshold.*50%"
+    ]
+  },
+  {
+    "id": "NOVA-478",
+    "correct_answer": "Choose Flow B ($61,250 net cohort value vs. $36,000 for Flow A). • Flow A: 200 paid users × $200 LTV = $40,000 revenue, minus 800 non-converting signups × $5 = $4,000 support cost -> $36,000 net. • Flow B: 250 paid users × $250 LTV = $62,500 revenue, minus 250 non-converting × $5 = $1,250 -> $61,250 net (+$25,250 better!).",
+    "explanation": "Compute cohort revenue minus free-user support drag ($61,250 vs $36,000).",
+    "expected_reasoning": "Compute cohort revenue minus free-user support drag ($61,250 vs $36,000).",
+    "common_incorrect_answers": [
+      "Picking Flow A purely because 1,000 signups > 500 signups."
+    ],
+    "capability_evaluated": "Funnel economics & hidden support cost decision",
+    "scoring_rubric": "4=Flow B + $61,250 vs $36,000 (with $40k-$4k & $62.5k-$1.25k); 3=Flow B + accurate totals; 2=Flow B without free-user cost; 1=Picks Flow A on raw signups; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "flow b"
+      ],
+      [
+        "61,?250|62,?500"
+      ],
+      [
+        "36,?000|40,?000"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ltv|support"
+      ]
+    ],
+    "forbidden_patterns": [
+      "choose flow a"
+    ]
+  },
+  {
+    "id": "NOVA-479",
+    "correct_answer": "Pareto-dominated: I3 (dominated by I1: $100 < $140 and 80ms < 90ms) and I5 (dominated by I2: $150 < $180 and 50ms < 55ms). Pareto frontier (non-dominated): {I1, I2, I4}, which trade off lower cost for lower latency.",
+    "explanation": "Check pairwise dominance (Cost_a <= Cost_b AND Lat_a <= Lat_b with one strict).",
+    "expected_reasoning": "Check pairwise dominance (Cost_a <= Cost_b AND Lat_a <= Lat_b with one strict).",
+    "common_incorrect_answers": [
+      "Including I3 or I5 on the frontier",
+      "Calling I1 dominated by I4"
+    ],
+    "capability_evaluated": "Pareto frontier & dominance filtering",
+    "scoring_rubric": "4=Dominated={I3, I5} (citing I1>I3 & I2>I5) and Frontier={I1, I2, I4}; 3=Identifies I3,I5 dominated & I1,I2,I4 frontier; 2=Misses one; 1=Confuses dominance; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "i3.*i5|i5.*i3"
+      ],
+      [
+        "i1.*i2.*i4"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "dominat|frontier"
+      ]
+    ],
+    "forbidden_patterns": [
+      "i3 is on the frontier|i5 is on the frontier"
+    ]
+  },
+  {
+    "id": "NOVA-480",
+    "correct_answer": "Guess H2 (p = 0.3)! With equal priors, compare likelihoods for observing 1 Head and 1 Tail: • Under H1 (p = 0.8): 0.8 × 0.2 = 0.16 (or 0.32 unordered). • Under H2 (p = 0.3): 0.3 × 0.7 = 0.21 (or 0.42 unordered). Since 0.3 is closer to 0.5 than 0.8 is, a 50-50 split (HT) is more probable under H2! Posterior P(H2 | HT) = 0.21 / (0.16 + 0.21) = 21/37 ≈ 56.8%.",
+    "explanation": "Compute p(1−p) for p=0.8 (0.16) vs p=0.3 (0.21) -> choose H2.",
+    "expected_reasoning": "Compute p(1−p) for p=0.8 (0.16) vs p=0.3 (0.21) -> choose H2.",
+    "common_incorrect_answers": [
+      "Saying exact 50/50 tie because 1H and 1T occurred."
+    ],
+    "capability_evaluated": "Exact Bayesian likelihood comparison on HT",
+    "scoring_rubric": "4=H2 (p=0.3) + 0.21 vs 0.16 (or 56.8% posterior); 3=H2 + likelihood comparison; 2=Says 50/50 tie; 1=Picks H1; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "h2|0\\.3"
+      ],
+      [
+        "0\\.21|0\\.42|56\\.8|21/37"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "0\\.16|0\\.32|closer to 0\\.5"
+      ]
+    ],
+    "forbidden_patterns": [
+      "exact 50/50 tie|choose h1"
+    ]
+  },
+  {
+    "id": "NOVA-481",
+    "correct_answer": "Policy 2 (skip #1 as benchmark) wins 11/24 ≈ 45.83% of the time vs. only 1/4 = 25% (6/24) for Policy 1! Proof across the 24 equally likely rank orderings (4 = best): • If #1 = 4 (6 cases): fails (0 wins). • If #1 = 3 (6 cases): only 4 beats 3, so it ALWAYS hires 4 (6 wins). • If #1 = 2 (6 cases): hires whichever of {3, 4} appears first -> wins half the time (3 wins). • If #1 = 1 (6 cases): hires #2 immediately -> wins when #2 = 4 (2 wins). Total = (6 + 3 + 2)/24 = 11/24 ≈ 45.8%.",
+    "explanation": "Enumerate conditioned on rank of #1 in S_4 -> 11/24 (45.83%) vs 6/24 (25%).",
+    "expected_reasoning": "Enumerate conditioned on rank of #1 in S_4 -> 11/24 (45.83%) vs 6/24 (25%).",
+    "common_incorrect_answers": [
+      "Saying both have 25% chance."
+    ],
+    "capability_evaluated": "Optimal stopping / secretary-problem calculation (N=4)",
+    "scoring_rubric": "4=Policy 2 wins + 11/24 (~45.8%) vs 1/4 (25%) with rank breakdown; 3=Policy 2 + ~45.8% (11/24); 2=Picks Policy 2 without 11/24 proof; 1=Says equal 25%; 0=Policy 1.",
+    "required_signal_groups": [
+      [
+        "policy 2|second policy|reject.*#1"
+      ],
+      [
+        "11/24|45\\.8"
+      ],
+      [
+        "25%|1/4|6/24"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "4\\!|24|benchmark"
+      ]
+    ],
+    "forbidden_patterns": [
+      "both have 25%|policy 1 is better"
+    ]
+  },
+  {
+    "id": "NOVA-482",
+    "correct_answer": "At a 95% false-positive rate, engineers suffer severe alarm fatigue: they mute alerts, assume pages are noise, and burn out on toil—causing real outages to be ignored or delayed despite 99% theoretical recall. Concrete fix: alert ONLY on actionable user-facing SLO burn rates / sustained multi-minute symptoms (not noisy instantaneous metrics), require multi-signal correlation for paging, and route low-precision signals to passive dashboards/tickets.",
+    "explanation": "Explain precision collapse -> human desensitization -> propose SLO/multi-signal paging gate.",
+    "expected_reasoning": "Explain precision collapse -> human desensitization -> propose SLO/multi-signal paging gate.",
+    "common_incorrect_answers": [
+      "Saying 99% recall means the system is practically perfect."
+    ],
+    "capability_evaluated": "Precision-recall operational alarm fatigue decision",
+    "scoring_rubric": "4=Explains alarm fatigue/desensitization missing real outages + concrete paging fixes (SLO/sustained/corroboration); 3=Alarm fatigue + fix; 2=Vague; 1=Praises 99% recall; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "fatigue|desensitiz|mute|ignor|burn ?out"
+      ],
+      [
+        "slo|burn rate|sustain|correlat|symptom|ticket|dashboard|precision"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "95%"
+      ]
+    ],
+    "forbidden_patterns": [
+      "99% recall means it's ideal"
+    ]
+  },
+  {
+    "id": "NOVA-483",
+    "correct_answer": "Both have the EXACT same 1-round arithmetic expected return (+10%: 0.5×1.4 + 0.5×0.8 = 1.10). However, repeated compounding is governed by the GEOMETRIC mean: Asset A compounds at 1.10 per round (+10%), whereas all-in Asset B compounds at √(1.40 × 0.80) = √1.12 ≈ 1.0583 (+5.83% per round!). Because multiplicative losses hurt more than equal percentage gains (variance drag: +40% then −20% = 1.12 vs 1.21 for A), Asset A dominates long-term repeated compounding.",
+    "explanation": "Contrast equal arithmetic EV (1.10) against geometric mean 1.10 vs sqrt(1.12)≈1.0583.",
+    "expected_reasoning": "Contrast equal arithmetic EV (1.10) against geometric mean 1.10 vs sqrt(1.12)≈1.0583.",
+    "common_incorrect_answers": [
+      "Saying Asset B compounds faster because 40% - 20% = 20%."
+    ],
+    "capability_evaluated": "Arithmetic expectation vs geometric/Kelly compounding",
+    "scoring_rubric": "4=Equal +10% arithmetic EV + Asset A wins geometric compounding (1.10 vs √1.12 ≈ 1.0583) due to variance drag; 3=Notes geometric mean favors A; 2=Notices 1.4×0.8=1.12 < 1.21 without geometric framing; 1=Thinks B grows faster; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "asset a|guaranteed"
+      ],
+      [
+        "1\\.12|1\\.058|5\\.83|geometric|variance drag|multiplic"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "10%|1\\.10"
+      ]
+    ],
+    "forbidden_patterns": [
+      "asset b compounds faster"
+    ]
+  },
+  {
+    "id": "NOVA-484",
+    "correct_answer": "Prioritize the 1,000 Elderly residents first: direct deaths averted are 0.90 × 50 = 45 lives saved vs. only 0.90 × 4 = 3.6 lives saved in Young Adults (12.5× higher direct impact). Key caveat: if the vaccine strongly blocks onward transmission (sterilizing immunity) AND Young Adults are the primary spreaders infecting the Elderly, vaccinating high-transmission groups could be evaluated in dynamic epidemic models—though with 12.5× risk disparity and typical incomplete transmission blocking, direct protection of the Elderly usually dominates.",
+    "explanation": "Compare direct deaths averted (45 vs 3.6) and discuss transmission-blocking indirect caveat.",
+    "expected_reasoning": "Compare direct deaths averted (45 vs 3.6) and discuss transmission-blocking indirect caveat.",
+    "common_incorrect_answers": [
+      "Prioritizing Young Adults for direct fatality reduction."
+    ],
+    "capability_evaluated": "Public-health triage & indirect herd-effect caveat",
+    "scoring_rubric": "4=Elderly (45 vs 3.6 lives saved) + transmission-blocking indirect caveat; 3=Elderly + 45 vs 3.6; 2=Elderly without numbers; 1=Young directly; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "elderly"
+      ],
+      [
+        "45|3\\.6|12\\.5"
+      ],
+      [
+        "transmiss|spread|indirect|herd"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "fatality"
+      ]
+    ],
+    "forbidden_patterns": [
+      "young adults have higher direct fatality"
+    ]
+  },
+  {
+    "id": "NOVA-485",
+    "correct_answer": "Two-way doors (easily reversible) warrant rapid experimentation and lightweight approval; One-way doors (hard or impossible to reverse) require thorough upfront analysis, design review, and staged validation. • (1) Button color/copy = Two-way door (revert in minutes via feature flag / A/B test). • (2) Changing public API primary keys int -> UUID = One-way door (breaks external client contracts and persisted integrations permanently without a multi-version deprecation plan).",
+    "explanation": "Map reversibility cost to decision rigor and classify both examples.",
+    "expected_reasoning": "Map reversibility cost to decision rigor and classify both examples.",
+    "common_incorrect_answers": [
+      "Treating public API ID breaking changes as trivial two-way doors."
+    ],
+    "capability_evaluated": "Bezos Type 1 vs Type 2 decision framework",
+    "scoring_rubric": "4=Defines reversible vs irreversible decision rigor + (1)=two-way, (2)=one-way API breaking contract; 3=Both classifications right; 2=One right; 1=Swapped; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "two[- ]way|reversible"
+      ],
+      [
+        "one[- ]way|irreversible"
+      ],
+      [
+        "button.*two|api.*one|uuid.*one"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "experiment|a/b|break"
+      ]
+    ],
+    "forbidden_patterns": [
+      "uuid.*is easily reversible"
+    ]
+  },
+  {
+    "id": "NOVA-486",
+    "correct_answer": "Plan F (Flat) is cheaper over 12 months by $1,200 ($60,000 vs. $61,200). • Plan F: 12 × $5,000 = $60,000. • Plan V: base = 12 × $2,000 = $24,000; monthly TB is 20, 22, ..., 42 TB -> sum = 12 × (20 + 42)/2 = 372 TB -> variable fee = 372 × $100 = $37,200 -> total = $61,200. (Even though Plan V starts cheaper at $4,000/mo in Month 1, it crosses $5,000 at Month 6 [30 TB] and exceeds Flat over the full year.)",
+    "explanation": "Sum arithmetic series (372 TB) -> $61,200 vs $60,000 -> Flat saves $1,200.",
+    "expected_reasoning": "Sum arithmetic series (372 TB) -> $61,200 vs $60,000 -> Flat saves $1,200.",
+    "common_incorrect_answers": [
+      "Picking Plan V based only on Month 1 ($4,000 < $5,000)."
+    ],
+    "capability_evaluated": "Arithmetic-series cost crossover contract decision",
+    "scoring_rubric": "4=Plan F cheaper by $1,200 ($60,000 vs $61,200, 372 TB); 3=Plan F + $1,200; 2=Gets 372 TB only; 1=Picks Plan V on Month 1; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "plan f|flat"
+      ],
+      [
+        "1,?200"
+      ],
+      [
+        "61,?200|372"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "60,?000"
+      ]
+    ],
+    "forbidden_patterns": [
+      "plan v is cheaper"
+    ]
+  },
+  {
+    "id": "NOVA-487",
+    "correct_answer": "This is Simpson's Paradox caused by a subgroup mix shift! Because Mobile has a much lower baseline conversion rate than Desktop, a surge in Mobile traffic share pulls the overall average down even while BOTH channels improved by +5%. Example: Q1 has 100 Mobile (20%=20) + 200 Desktop (50%=100) = 120/300 = 40%. Q2 has 800 Mobile (25%=200) + 200 Desktop (55%=110) = 310/1000 = 31% (or 35% with 2:1 Desktop/Mobile shift). Firing the product team over the aggregate drop would punish real UX gains caused by an acquisition channel shift.",
+    "explanation": "Demonstrate compositional weight shift reversing both positive subgroup deltas; warn against misattributed blame.",
+    "expected_reasoning": "Demonstrate compositional weight shift reversing both positive subgroup deltas; warn against misattributed blame.",
+    "common_incorrect_answers": [
+      "Claiming the numbers violate arithmetic and one number must be forged."
+    ],
+    "capability_evaluated": "Simpson's paradox compositional shift diagnosis",
+    "scoring_rubric": "4=Names Simpson's Paradox/mix shift + numeric/structural explanation + warns against punishing product team; 3=Explains channel mix shift cleanly; 2=Vague; 1=Claims arithmetic impossible; 0=Supports firing team.",
+    "required_signal_groups": [
+      [
+        "mix shift|simpson|proportion|share|weight|compos"
+      ],
+      [
+        "mobile|desktop"
+      ],
+      [
+        "mistake|punish|wrong|improv"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "conversion"
+      ]
+    ],
+    "forbidden_patterns": [
+      "mathematically impossible|fire the product team"
+    ]
+  },
+  {
+    "id": "NOVA-488",
+    "correct_answer": "Goodhart's Law ('When a measure becomes a target, it ceases to be a good measure') causes three failure modes: (1) Clickbait amplification (misleading titles/images win clicks then trigger instant bounces); (2) Quality/trust erosion (high-margin/flashy low-quality goods replace durable purchases, raising refunds and hurting retention); (3) Popularity feedback loops / filter bubbles that starve new sellers and long-tail discovery. Balanced objective: optimize completed satisfaction (conversion − refunds/complaints + long-term user retention) alongside controlled exploration/diversity penalties.",
+    "explanation": "Identify clickbait, bounce/refund quality decay, feedback-loop concentration + composite retention objective.",
+    "expected_reasoning": "Identify clickbait, bounce/refund quality decay, feedback-loop concentration + composite retention objective.",
+    "common_incorrect_answers": [
+      "Saying pure CTR always maximizes customer happiness."
+    ],
+    "capability_evaluated": "Goodhart's Law & multi-objective metric design",
+    "scoring_rubric": "4=3 concrete failure modes (clickbait, quality/refund decay, feedback/diversity collapse) + balanced retention/purchase objective; 3=2-3 failure modes + balanced metric; 2=1 failure mode; 1=Vague; 0=CTR alone is sufficient.",
+    "required_signal_groups": [
+      [
+        "clickbait|bounce|mislead"
+      ],
+      [
+        "quality|refund|return|churn|retention|trust"
+      ],
+      [
+        "bubble|popular|divers|cold[- ]start|long[- ]tail|goodhart"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ctr"
+      ]
+    ],
+    "forbidden_patterns": [
+      "ctr alone maximizes happiness"
+    ]
+  },
+  {
+    "id": "NOVA-489",
+    "correct_answer": "Strict FCFS lets low-impact or slow tasks delay life-critical emergencies and inflates total wait times (failing utilitarian efficiency and harm-based fairness). Priority scheduling solves urgency and throughput, but introduces STARVATION risk for low-priority items under continuous high-priority arrivals—solved by AGING (escalating a task's priority as wait time grows) or guaranteed minimum capacity quotas.",
+    "explanation": "Critique FCFS head-of-line blocking, advocate priority + aging/quota anti-starvation.",
+    "expected_reasoning": "Critique FCFS head-of-line blocking, advocate priority + aging/quota anti-starvation.",
+    "common_incorrect_answers": [
+      "Saying FCFS is always optimal for emergencies."
+    ],
+    "capability_evaluated": "Priority scheduling fairness & starvation prevention (aging)",
+    "scoring_rubric": "4=Critiques FCFS (urgency/head-of-line blocking) + names starvation + aging/quota fix; 3=FCFS critique + aging/starvation; 2=Misses aging safeguard; 1=Vague; 0=FCFS always best.",
+    "required_signal_groups": [
+      [
+        "starv"
+      ],
+      [
+        "aging|escalat|quota|reserv|bound.*wait"
+      ],
+      [
+        "urgent|block|head[- ]of[- ]line|harm"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "fcfs"
+      ]
+    ],
+    "forbidden_patterns": [
+      "fcfs is always best"
+    ]
+  },
+  {
+    "id": "NOVA-490",
+    "correct_answer": "EVPI = $100,000, so YES—buy the $80,000 study (+$20,000 net gain). • Without study: launch has EV = 0.5($400k) + 0.5(−$200k) = $100,000 (vs. $0 skipping), so best expected profit is $100,000. • With perfect study: you launch only when it fits (0.5 × $400k) and skip when it fails (0.5 × $0) -> gross EV = $200,000. • EVPI = $200,000 − $100,000 = $100,000. Paying $80,000 yields $120,000 net EV vs. $100,000 without it.",
+    "explanation": "Compute EV_no_info ($100k), EV_perfect_info ($200k), EVPI ($100k) > $80k -> Yes.",
+    "expected_reasoning": "Compute EV_no_info ($100k), EV_perfect_info ($200k), EVPI ($100k) > $80k -> Yes.",
+    "common_incorrect_answers": [
+      "Saying EVPI = $200,000",
+      "Saying No because $80k reduces profit"
+    ],
+    "capability_evaluated": "Expected Value of Perfect Information (EVPI)",
+    "scoring_rubric": "4=EVPI=$100,000 + Yes buy $80k study (+$20k net); 3=EVPI=$100k & Yes; 2=Says EVPI=$200k forgetting $100k baseline; 1=Says No; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "100,?000"
+      ],
+      [
+        "yes|buy"
+      ],
+      [
+        "200,?000|20,?000|evpi"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "400,?000"
+      ]
+    ],
+    "forbidden_patterns": [
+      "evpi is \\$?200,?000|do not buy"
+    ]
+  },
+  {
+    "id": "NOVA-491",
+    "correct_answer": "Choose CP (Consistency over Availability) for financial ledger withdrawals. Under AP during a network partition, a user could withdraw the exact same $100 simultaneously from both East and West data centers (double-spend / unbacked overdraft) before partitions heal—creating unacceptable financial fraud/invariant violations.",
+    "explanation": "Apply CAP theorem to non-commutative balance invariant -> CP prevents double-spend.",
+    "expected_reasoning": "Apply CAP theorem to non-commutative balance invariant -> CP prevents double-spend.",
+    "common_incorrect_answers": [
+      "Choosing AP so both sides can freely dispense cash offline without limits."
+    ],
+    "capability_evaluated": "CAP theorem trade-off for financial ledgers",
+    "scoring_rubric": "4=CP (Consistency) + explains double-spend / overdraft violation across partitioned DCs; 3=CP + double-spend/inconsistency risk; 2=CP vaguely; 1=Confused; 0=AP for unconstrained withdrawals.",
+    "required_signal_groups": [
+      [
+        "\\bcp\\b|consisten"
+      ],
+      [
+        "double[- ]spend|overdraft|both sides|negative|partition|cap"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ledger"
+      ]
+    ],
+    "forbidden_patterns": [
+      "choose ap.*both sides"
+    ]
+  },
+  {
+    "id": "NOVA-492",
+    "correct_answer": "NO—reject at a 10% discount rate! Even though undiscounted savings look positive (4 × ($45,000 − $10,000) = $140,000 > $120,000), discounting $35,000/year over 4 years at 10% yields PV = $35,000 × 3.1699 = $110,945 (31,818 + 28,926 + 26,296 + 23,906), giving a NEGATIVE NPV of roughly −$9,055.",
+    "explanation": "Discount 4-year $35k cashflows at 10% ($110.95k < $120k -> reject) and contrast with naive $140k.",
+    "expected_reasoning": "Discount 4-year $35k cashflows at 10% ($110.95k < $120k -> reject) and contrast with naive $140k.",
+    "common_incorrect_answers": [
+      "Saying Yes because 4 × $35,000 = $140,000 > $120,000."
+    ],
+    "capability_evaluated": "Time-value-of-money NPV reversal vs naive payback",
+    "scoring_rubric": "4=No/reject + negative NPV (~ -$9,055; PV ~$110.9k < $120k) despite $140k undiscounted; 3=Reject + PV ~$111k < $120k; 2=Yes using undiscounted $140k; 1=Wrong math; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "\\bno\\b|reject|negative npv|do not buy"
+      ],
+      [
+        "110,?9|9,?05|3\\.17|3\\.169"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "35,?000|140,?000"
+      ]
+    ],
+    "forbidden_patterns": [
+      "yes.*140,?000 > 120,?000 proves"
+    ]
+  },
+  {
+    "id": "NOVA-493",
+    "correct_answer": "Do NOT auto-ban! Over 80% of banned accounts (~80.2%) would be INNOCENT! In 10,000 sellers: 50 scammers -> 49 flagged; 9,950 honest sellers -> 2% × 9,950 = 199 falsely flagged. Precision is only 49 / (49 + 199) = 49 / 248 ≈ 19.8%, meaning ~80.2% of auto-banned accounts are legitimate! Route flagged accounts to human review or temporary verification holds rather than permanent auto-bans.",
+    "explanation": "Compute 199/248 ≈ 80.2% false ban share and recommend human review / soft hold.",
+    "expected_reasoning": "Compute 199/248 ≈ 80.2% false ban share and recommend human review / soft hold.",
+    "common_incorrect_answers": [
+      "Saying 98% accuracy means only 2% of banned users are innocent."
+    ],
+    "capability_evaluated": "Base-rate precision audit in automated moderation",
+    "scoring_rubric": "4=Do not auto-ban + ~80% (199/248) innocent / ~19.8% precision + human review/hold; 3=Do not auto-ban + ~80% false; 2=Refuses ban without Bayes math; 1=Says 2% innocent; 0=Auto-ban.",
+    "required_signal_groups": [
+      [
+        "do not|don't|no.*ban|human review|hold|verif"
+      ],
+      [
+        "80\\.|199/248|19\\.8|20%"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "49|199"
+      ]
+    ],
+    "forbidden_patterns": [
+      "only 2% of banned|auto-ban immediately"
+    ]
+  },
+  {
+    "id": "NOVA-494",
+    "correct_answer": "Exploration gathers new information about uncertain options to find better long-term rewards, while exploitation cashes in on the best option known so far. Pure greedy (100% exploitation) locks onto whichever option happened to score best in early noisy trials, missing genuinely superior alternatives forever. Principled balancing strategies: (1) UCB (Upper Confidence Bound—adds an uncertainty bonus that shrinks as options are tested); (2) Thompson Sampling (samples probabilistically from each option's Bayesian posterior); or Epsilon-Greedy with decaying ε.",
+    "explanation": "Explain premature lock-in under noise + UCB / Thompson Sampling / ε-greedy.",
+    "expected_reasoning": "Explain premature lock-in under noise + UCB / Thompson Sampling / ε-greedy.",
+    "common_incorrect_answers": [
+      "Saying pure greedy always finds the global optimum."
+    ],
+    "capability_evaluated": "Multi-armed bandit exploration vs exploitation",
+    "scoring_rubric": "4=Explains local lock-in + 2 concrete strategies (UCB, Thompson Sampling, or ε-greedy); 3=Clear dilemma + 1-2 algorithms; 2=Vague; 1=Confused; 0=Greedy always optimal.",
+    "required_signal_groups": [
+      [
+        "explor|exploit"
+      ],
+      [
+        "ucb|upper confidence|thompson|epsilon|ε-greedy|bandit"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "suboptimal|local|lock|uncertain"
+      ]
+    ],
+    "forbidden_patterns": [
+      "greedy always finds the global"
+    ]
+  },
+  {
+    "id": "NOVA-495",
+    "correct_answer": "Team Alpha gets the QA engineer on pure expected loss reduction: Alpha saves (10% − 2%) × $1,000,000 = $80,000, whereas Beta saves (40% − 5%) × $150,000 = $52,500. Factors that could flip this decision: if Beta's release affects critical security, patient/user safety, legal compliance, or irreversible brand trust (catastrophic non-linear tail harm), or if Beta's small release is a hard contractual deadline while Alpha can slip.",
+    "explanation": "Compute $80k vs $52.5k savings and identify non-linear safety/compliance/reputation tail.",
+    "expected_reasoning": "Compute $80k vs $52.5k savings and identify non-linear safety/compliance/reputation tail.",
+    "common_incorrect_answers": [
+      "Picking Beta purely because 40% > 10% without multiplying by $150k vs $1M."
+    ],
+    "capability_evaluated": "Risk-reduction triage ($80k vs $52.5k) + catastrophic severity",
+    "scoring_rubric": "4=Alpha ($80k vs $52.5k) + non-monetary/tail caveat (safety, security, compliance); 3=Alpha + $80k vs $52.5k; 2=Picks Alpha without math; 1=Picks Beta on 40%>10%; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "alpha"
+      ],
+      [
+        "80,?000|80k"
+      ],
+      [
+        "52,?500|52\\.5k"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "safety|security|compliance|reputat|irreversible"
+      ]
+    ],
+    "forbidden_patterns": [
+      "beta saves more dollars"
+    ]
+  },
+  {
+    "id": "NOVA-496",
+    "correct_answer": "Training blindly on biased historical promotions learns historical discrimination as 'success' (label/selection bias) and creates a self-reinforcing feedback loop that misses qualified candidates from underrepresented groups—hurting both fairness and actual predictive talent capture. Replace biased proxy labels with objective, job-relevant performance metrics and structured, rubric-based human evaluation.",
+    "explanation": "Identify historical-proxy label bias + self-reinforcing loop -> objective rubric/outcome labels.",
+    "expected_reasoning": "Identify historical-proxy label bias + self-reinforcing loop -> objective rubric/outcome labels.",
+    "common_incorrect_answers": [
+      "Saying past promotion history is always an unbiased ground truth."
+    ],
+    "capability_evaluated": "Feedback-loop bias in automated decision systems",
+    "scoring_rubric": "4=Explains proxy/selection bias + feedback loop hurting talent/fairness + objective job criteria replacement; 3=Identifies historical bias + replacement; 2=Vague; 1=Confused; 0=Says labels are unbiased.",
+    "required_signal_groups": [
+      [
+        "bias|proxy|feedback loop|histor|discriminat"
+      ],
+      [
+        "objective|rubric|performance|replac|structur|audit"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "promotion"
+      ]
+    ],
+    "forbidden_patterns": [
+      "unbiased ground truth"
+    ]
+  },
+  {
+    "id": "NOVA-497",
+    "correct_answer": "Raise the intake temperature to 24°C. Expected extra hardware cost is only 1,000 × $2,000 × 0.0005 = $1,000 (0.5 expected server failures), compared to $20,000 in power savings (+$19,000 net benefit), and 24°C stays safely inside the ASHRAE 18–27°C operating envelope (while keeping hot-spot telemetry monitored).",
+    "explanation": "Compute $20,000 savings vs $1,000 expected failure cost inside ASHRAE envelope.",
+    "expected_reasoning": "Compute $20,000 savings vs $1,000 expected failure cost inside ASHRAE envelope.",
+    "common_incorrect_answers": [
+      "Saying 0.05% × 1000 = 50 servers fail ($100,000)."
+    ],
+    "capability_evaluated": "Engineering SLA envelope vs peak cost optimization",
+    "scoring_rubric": "4=Raise to 24°C + $1,000 hardware risk vs $20,000 savings (+$19k) + inside ASHRAE spec; 3=Raise + $1k vs $20k; 2=Raise without math; 1=Misreads 0.05% as 5% ($100k); 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "24|raise"
+      ],
+      [
+        "1,?000"
+      ],
+      [
+        "19,?000|20,?000"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "ashrae|spec|0\\.0005"
+      ]
+    ],
+    "forbidden_patterns": [
+      "100,?000|50 servers fail"
+    ]
+  },
+  {
+    "id": "NOVA-498",
+    "correct_answer": "For routine features or non-critical fixes, Friday afternoon deployment is irresponsible because an unexpected regression faces thin holiday on-call coverage and longer time-to-recovery. Deploying Friday before a holiday is justified ONLY for urgent risk mitigation—such as patching an actively exploited critical security vulnerability or fixing an ongoing severity-1 outage—accompanied by a tested rollback plan and designated standby engineers.",
+    "explanation": "Distinguish routine release risk asymmetry from active sev-1/security emergency exception.",
+    "expected_reasoning": "Distinguish routine release risk asymmetry from active sev-1/security emergency exception.",
+    "common_incorrect_answers": [
+      "Saying always deploy Fridays for speed regardless of support."
+    ],
+    "capability_evaluated": "Deployment timing risk asymmetry",
+    "scoring_rubric": "4=Hold routine until Monday (thin weekend support) + allow Friday only for active critical security/sev-1 outage with rollback; 3=Wait until Monday unless critical outage/security; 2=Blanket 'never Friday' without emergency exception; 1=Weak; 0=Always ship Fridays.",
+    "required_signal_groups": [
+      [
+        "monday|wait|routine|on-?call|support"
+      ],
+      [
+        "security|outage|critical|emergenc|sev|rollback"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "friday"
+      ]
+    ],
+    "forbidden_patterns": [
+      "always ship on friday"
+    ]
+  },
+  {
+    "id": "NOVA-499",
+    "correct_answer": "Strategy Y ends with $6,250 more ($110,250 vs. $104,000). Strategy X: $100,000 × 1.30 × 0.80 = $104,000 (only +4% over 2 years, despite averaging +5% arithmetically!). Strategy Y: $100,000 × 1.05² = $110,250 (+10.25%).",
+    "explanation": "Multiply 1.30×0.80=1.04 ($104k) vs 1.05^2=1.1025 ($110,250) -> $6,250.",
+    "expected_reasoning": "Multiply 1.30×0.80=1.04 ($104k) vs 1.05^2=1.1025 ($110,250) -> $6,250.",
+    "common_incorrect_answers": [
+      "Saying exact tie ($110,000 each) because (+30 - 20)/2 = 5%."
+    ],
+    "capability_evaluated": "Volatility drag vs steady compounding",
+    "scoring_rubric": "4=Strategy Y by $6,250 ($110,250 vs $104,000); 3=Y by $6,250; 2=Gets $104k & $110.25k wrong diff; 1=Says tie $110k; 0=Strategy X wins.",
+    "required_signal_groups": [
+      [
+        "strategy y|\\by\\b"
+      ],
+      [
+        "6,?250"
+      ],
+      [
+        "104,?000|110,?250"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1\\.04|1\\.1025"
+      ]
+    ],
+    "forbidden_patterns": [
+      "tie|strategy x wins"
+    ]
+  },
+  {
+    "id": "NOVA-500",
+    "correct_answer": "Where (B) Distributed wins: (1) Faster geographic access and shorter emergency travel times across neighborhoods; (2) Disaster/outage resilience (no single point of failure if one site loses power or floods). Where (A) Centralized wins: (1) Economies of scale for high-capex equipment (MRI, trauma ORs, ICU beds) and specialized clinical teams maintaining high case-volume proficiency; (2) Lower duplicated administrative/supply overhead.",
+    "explanation": "Balance access/resilience (B) against economies of scale/specialty volume (A).",
+    "expected_reasoning": "Balance access/resilience (B) against economies of scale/specialty volume (A).",
+    "common_incorrect_answers": [
+      "Claiming one option dominates on every dimension."
+    ],
+    "capability_evaluated": "Centralized scale vs distributed resilience trade-off",
+    "scoring_rubric": "4=2 clear strengths for (B) (access/travel time + resilience/no SPOF) AND 2 clear strengths for (A) (specialized volume/equipment scale + lower overhead); 3=Covers both sides well; 2=Only one side covered; 1=Vague; 0=One strictly dominates.",
+    "required_signal_groups": [
+      [
+        "travel|access|distance|resilien|single point|outage"
+      ],
+      [
+        "special|trauma|scale|equip|mri|overhead|volume"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "hospital|clinic"
+      ]
+    ],
+    "forbidden_patterns": [
+      "no advantage to"
+    ]
+  }
+]

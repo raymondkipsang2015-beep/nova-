@@ -1,0 +1,1210 @@
+[
+  {
+    "id": "NOVA-701",
+    "correct_answer": "Mutable default argument `cart=[]` persists across calls. Fix: `def add_item(item, cart=None): if cart is None: cart = []; cart.append(item); return cart`.",
+    "explanation": "List default is evaluated once when `def` runs, causing shared state across invocations.",
+    "expected_reasoning": "List default is evaluated once when `def` runs, causing shared state across invocations.",
+    "common_incorrect_answers": [
+      "Saying syntax is fine or adding `cart.clear()` unconditionally."
+    ],
+    "capability_evaluated": "Mutable default argument bug",
+    "scoring_rubric": "4=Identifies shared mutable default list & fixes with None sentinel; 3=Identifies bug and fixes; 2=Spots symptom without fix; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "mutable|shared|once|persist"
+      ],
+      [
+        "none"
+      ],
+      [
+        "cart = \\[\\]|cart=\\[\\]"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "def add_item|if cart is none"
+      ]
+    ],
+    "forbidden_patterns": [
+      "no bug|looks fine"
+    ]
+  },
+  {
+    "id": "NOVA-702",
+    "correct_answer": "`var i` shares one binding across all iterations; after loop finishes `i === 3`. Change `var` to `let` (block-scoped per iteration).",
+    "explanation": "Closures capture the single `var i` reference after loop exit.",
+    "expected_reasoning": "Closures capture the single `var i` reference after loop exit.",
+    "common_incorrect_answers": [
+      "Saying `setTimeout` runs synchronously."
+    ],
+    "capability_evaluated": "var function scoping in async closures",
+    "scoring_rubric": "4=Explains single shared var binding + post-loop value 3 + fixes with let; 3=Identifies var scoping and let fix; 2=Only says use let; 1=Partial; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "var"
+      ],
+      [
+        "let"
+      ],
+      [
+        "share|same|single|function.scop|block.scop|closure"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "3"
+      ]
+    ],
+    "forbidden_patterns": [
+      "no bug"
+    ]
+  },
+  {
+    "id": "NOVA-703",
+    "correct_answer": "Mutating `nums` while iterating shifts indices and skips `4`, leaving `[4, 5]`. Fix: `nums = [n for n in nums if n % 2 != 0]` (or iterate `nums[:]`).",
+    "explanation": "In-place `.remove()` shifts subsequent elements onto the current cursor index.",
+    "expected_reasoning": "In-place `.remove()` shifts subsequent elements onto the current cursor index.",
+    "common_incorrect_answers": [
+      "Saying it outputs `[5]` or `[2, 5]`."
+    ],
+    "capability_evaluated": "Mutating a list while iterating",
+    "scoring_rubric": "4=Identifies skipped index / [4, 5] result and gives comprehension or copy fix; 3=Identifies mutation bug & fix; 2=Spots bug without fix; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "mutat|modif|remov.*iterat|skip|shift"
+      ],
+      [
+        "\\[n for n|nums\\[:\\]|list\\(nums\\)|copy"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "4"
+      ]
+    ],
+    "forbidden_patterns": [
+      "outputs \\[5\\]"
+    ]
+  },
+  {
+    "id": "NOVA-704",
+    "correct_answer": "JS `.sort()` converts elements to strings by default (`'10' < '2'`). Fix: `[10, 2, 1].sort((a, b) => a - b)`.",
+    "explanation": "String comparison puts `'10'` before `'2'`.",
+    "expected_reasoning": "String comparison puts `'10'` before `'2'`.",
+    "common_incorrect_answers": [
+      "Blaming number type coercion to booleans."
+    ],
+    "capability_evaluated": "JS lexicographic default Array.sort",
+    "scoring_rubric": "4=Explains string/lexicographic default sort & gives `(a, b) => a - b`; 3=Explains string sort + comparator fix; 2=Only gives fix; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "string|lexicograph|utf"
+      ],
+      [
+        "a\\s*-\\s*b"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "compare|comparator"
+      ]
+    ],
+    "forbidden_patterns": [
+      "already sorted"
+    ]
+  },
+  {
+    "id": "NOVA-705",
+    "correct_answer": "`range(1, len(arr))` skips index `0` (`arr[0]`). Fix: `range(len(arr))` (or `return target in arr`).",
+    "explanation": "First element at index 0 is never checked.",
+    "expected_reasoning": "First element at index 0 is never checked.",
+    "common_incorrect_answers": [
+      "Saying `len(arr) - 1` is needed."
+    ],
+    "capability_evaluated": "Off-by-one starting index 1 instead of 0",
+    "scoring_rubric": "4=Identifies skipped index 0 and fixes to range(len(arr)) or `in`; 3=Identifies bug & fix; 2=Only says off-by-one; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "index 0|arr\\[0\\]|first element|starts at 0"
+      ],
+      [
+        "range\\(len\\(arr\\)\\)|target in arr|0"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "range\\(len\\(arr\\)\\s*-\\s*1\\)"
+    ]
+  },
+  {
+    "id": "NOVA-706",
+    "correct_answer": "`NULL != 'cancelled'` evaluates to `UNKNOWN` in SQL three-valued logic. Fix: `WHERE status != 'cancelled' OR status IS NULL` (or `status IS DISTINCT FROM 'cancelled'`).",
+    "explanation": "Comparisons with NULL never yield TRUE under `!=`.",
+    "expected_reasoning": "Comparisons with NULL never yield TRUE under `!=`.",
+    "common_incorrect_answers": [
+      "Suggesting `status != NULL`."
+    ],
+    "capability_evaluated": "SQL three-valued NULL comparison",
+    "scoring_rubric": "4=Explains NULL != yields UNKNOWN & fixes with IS NULL / IS DISTINCT FROM; 3=Identifies NULL trap & IS NULL fix; 2=Says use IS NULL only; 1=Vague; 0=Suggests `!= NULL`.",
+    "required_signal_groups": [
+      [
+        "unknown|three-valued|null"
+      ],
+      [
+        "is null|is distinct from"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "!= null|= null|<> null"
+    ]
+  },
+  {
+    "id": "NOVA-707",
+    "correct_answer": "Uses assignment `=` instead of comparison `==` inside `if` (SyntaxError). Fix: `if flag:` or `if flag == True:`.",
+    "explanation": "Python disallows `=` statements as `if` conditions.",
+    "expected_reasoning": "Python disallows `=` statements as `if` conditions.",
+    "common_incorrect_answers": [
+      "Saying it prints ON."
+    ],
+    "capability_evaluated": "Assignment operator vs equality operator",
+    "scoring_rubric": "4=Identifies `=` vs `==` SyntaxError and fixes to `if flag:` or `==`; 3=Identifies & fixes; 2=Only says syntax error; 1=Vague; 0=Says it prints ON.",
+    "required_signal_groups": [
+      [
+        "assign|syntax"
+      ],
+      [
+        "==|if flag:"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "prints on"
+    ]
+  },
+  {
+    "id": "NOVA-708",
+    "correct_answer": "Binary IEEE-754 representation makes `0.1 + 0.2` equal `0.30000000000000004 != 0.3`. Use `math.isclose(0.1 + 0.2, 0.3)` / epsilon tolerance / `Decimal`.",
+    "explanation": "Base-2 floats cannot represent 0.1 and 0.2 exactly.",
+    "expected_reasoning": "Base-2 floats cannot represent 0.1 and 0.2 exactly.",
+    "common_incorrect_answers": [
+      "Saying it prints Equal."
+    ],
+    "capability_evaluated": "IEEE-754 binary floating-point precision",
+    "scoring_rubric": "4=Explains IEEE-754 / 0.30000000000000004 & suggests isclose/epsilon/Decimal; 3=Identifies float precision & tolerance fix; 2=Spots False without fix; 1=Vague; 0=Says Equal.",
+    "required_signal_groups": [
+      [
+        "float|ieee|binary|precision|0\\.3000"
+      ],
+      [
+        "isclose|epsilon|abs\\(|decimal|tolerance"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "prints equal|is true"
+    ]
+  },
+  {
+    "id": "NOVA-709",
+    "correct_answer": "Empty list `[]` raises `ZeroDivisionError` (`0 / 0`). Guard with `if not nums: return 0` (or raise `ValueError`).",
+    "explanation": "Missing guard for empty sequence.",
+    "expected_reasoning": "Missing guard for empty sequence.",
+    "common_incorrect_answers": [
+      "Saying `sum(nums)` crashes on empty list."
+    ],
+    "capability_evaluated": "ZeroDivisionError on empty input",
+    "scoring_rubric": "4=Identifies ZeroDivisionError on empty list and adds guard; 3=Identifies empty list division by zero & fix; 2=Spots missing check; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "empty|len.*0|zerodivision"
+      ],
+      [
+        "if not nums|len\\(nums\\) == 0|try"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "no bug"
+    ]
+  },
+  {
+    "id": "NOVA-710",
+    "correct_answer": "Python strings are immutable: `.replace()` returns a new string and leaves `s` unchanged. Fix: `s = s.replace('l', 'x')`.",
+    "explanation": "Must assign the returned string back to `s`.",
+    "expected_reasoning": "Must assign the returned string back to `s`.",
+    "common_incorrect_answers": [
+      "Saying `.replace` mutates in place."
+    ],
+    "capability_evaluated": "Python string immutability",
+    "scoring_rubric": "4=Explains string immutability and reassignment `s = s.replace(...)`; 3=Explains returns new string & fix; 2=Only says reassign; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "immutab|new string|returns"
+      ],
+      [
+        "s\\s*=\\s*s\\.replace|reassign|assign"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "mutates in place"
+    ]
+  },
+  {
+    "id": "NOVA-711",
+    "correct_answer": "Late binding causes all lambdas to share loop variable `i` (`2`), printing `[4, 4, 4]`. Fix: `lambda x, i=i: x * i` (or `functools.partial`).",
+    "explanation": "Default argument `i=i` captures current value at creation time.",
+    "expected_reasoning": "Default argument `i=i` captures current value at creation time.",
+    "common_incorrect_answers": [
+      "Predicting `[0, 2, 4]`."
+    ],
+    "capability_evaluated": "Late-binding closure in Python comprehension",
+    "scoring_rubric": "4=Explains late binding + [4, 4, 4] output + default arg i=i fix; 3=Identifies late binding & fix; 2=Only predicts [4,4,4]; 1=Vague; 0=Predicts [0,2,4].",
+    "required_signal_groups": [
+      [
+        "late bind|closure|same i|final value"
+      ],
+      [
+        "i\\s*=\\s*i|partial|factory"
+      ],
+      [
+        "4,\\s*4,\\s*4"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "outputs \\[0, 2, 4\\]|prints \\[0, 2, 4\\]"
+    ]
+  },
+  {
+    "id": "NOVA-712",
+    "correct_answer": "Vulnerable to SQL injection because `username` is interpolated via f-string. Fix with parameterized query: `cursor.execute('SELECT * FROM users WHERE username = %s', (username,))` (or `?` for SQLite).",
+    "explanation": "Bind parameters separate SQL syntax from untrusted data.",
+    "expected_reasoning": "Bind parameters separate SQL syntax from untrusted data.",
+    "common_incorrect_answers": [
+      "Suggesting simple quote escaping alone as complete fix."
+    ],
+    "capability_evaluated": "SQL injection via f-string interpolation",
+    "scoring_rubric": "4=Names SQL injection & fixes with parameterized query placeholders; 3=Identifies SQLi & parameter fix; 2=Spots SQLi without fix; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "sql injection"
+      ],
+      [
+        "parameter|placeholder|%s|\\?"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "safe as written"
+    ]
+  },
+  {
+    "id": "NOVA-713",
+    "correct_answer": "`forEach` ignores promises returned by its callback, so `return out` runs immediately and returns `[]`. Fix with `return Promise.all(urls.map((u) => fetchText(u)))` or `for (const u of urls)`.",
+    "explanation": "`forEach` cannot await async callbacks.",
+    "expected_reasoning": "`forEach` cannot await async callbacks.",
+    "common_incorrect_answers": [
+      "Saying `urls.forEach` executes sequentially."
+    ],
+    "capability_evaluated": "Array.forEach ignores returned Promises",
+    "scoring_rubric": "4=Explains forEach ignores Promises -> returns [] + Promise.all/for..of fix; 3=Identifies forEach async trap & fix; 2=Only says use for..of; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "foreach"
+      ],
+      [
+        "promise\\.all|for\\s*\\(.*of"
+      ],
+      [
+        "empty|\\[\\]|doesn't wait|does not wait|ignore"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "runs sequentially"
+    ]
+  },
+  {
+    "id": "NOVA-714",
+    "correct_answer": "Both calls see the same snapshot `count` (`0`), so state becomes `1` instead of `2`. Fix: `setCount(c => c + 1)` twice.",
+    "explanation": "Functional updater receives latest queued state.",
+    "expected_reasoning": "Functional updater receives latest queued state.",
+    "common_incorrect_answers": [
+      "Saying React doesn't allow two `setCount` calls."
+    ],
+    "capability_evaluated": "React batched state updates with stale closure",
+    "scoring_rubric": "4=Explains closure snapshot + updates to 1 + functional updater `c => c + 1`; 3=Identifies stale snapshot & updater fix; 2=Only gives `c => c+1`; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "snapshot|same.*count|stale|batch|render"
+      ],
+      [
+        "=>|functional"
+      ]
+    ],
+    "reasoning_signal_groups": [
+      [
+        "1"
+      ]
+    ],
+    "forbidden_patterns": [
+      "becomes 2 without fix"
+    ]
+  },
+  {
+    "id": "NOVA-715",
+    "correct_answer": "`is` tests object identity rather than equality; integers outside small-int cache (-5..256) may fail (`n is 1000` can be `False` even when `n == 1000`). Use `n == 1000`.",
+    "explanation": "Only singletons like `None`/`True`/`False` should use `is`.",
+    "expected_reasoning": "Only singletons like `None`/`True`/`False` should use `is`.",
+    "common_incorrect_answers": [
+      "Saying `is` and `==` are identical for ints."
+    ],
+    "capability_evaluated": "Identity `is` vs equality `==` on integers",
+    "scoring_rubric": "4=Explains identity vs equality (small int cache) & replaces with `==`; 3=Identifies identity vs == & fix; 2=Only says use ==; 1=Vague; 0=Says identical.",
+    "required_signal_groups": [
+      [
+        "identity|memory|object|intern|cache"
+      ],
+      [
+        "=="
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "identical for ints"
+    ]
+  },
+  {
+    "id": "NOVA-716",
+    "correct_answer": "`fact(n)` calls itself with unchanged `n` instead of `fact(n - 1)`, never reaching base case `n == 0`. Fix: `return n * fact(n - 1)` (and guard `n < 0`).",
+    "explanation": "Recursive argument must strictly decrease toward base case.",
+    "expected_reasoning": "Recursive argument must strictly decrease toward base case.",
+    "common_incorrect_answers": [
+      "Blaming Python's recursion limit of 1000 for size 5."
+    ],
+    "capability_evaluated": "Missing recursive progress step",
+    "scoring_rubric": "4=Spots `fact(n)` infinite self-call + fixes to `fact(n - 1)`; 3=Identifies unchanged argument & fix; 2=Only says infinite recursion; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "fact\\(n - 1\\)|n - 1"
+      ],
+      [
+        "unchanged|never.*0|base case|same n"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "limit is too small"
+    ]
+  },
+  {
+    "id": "NOVA-717",
+    "correct_answer": "`name` is ungrouped and unaggregated, causing a SQL error in Postgres/strict SQL (or arbitrary `name` unrelated to `MAX(salary)` in SQLite/non-strict MySQL). Fix using `ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC)`.",
+    "explanation": "Standard SQL forbids ungrouped non-aggregated columns in SELECT.",
+    "expected_reasoning": "Standard SQL forbids ungrouped non-aggregated columns in SELECT.",
+    "common_incorrect_answers": [
+      "Saying `GROUP BY` automatically picks the highest earner's name."
+    ],
+    "capability_evaluated": "Non-aggregated column in SELECT with GROUP BY",
+    "scoring_rubric": "4=Explains ungrouped column `name` & gives window function/subquery fix; 3=Identifies ungrouped column & fix; 2=Spots missing GROUP BY name; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "name"
+      ],
+      [
+        "group by|aggregat|arbitrary|error"
+      ],
+      [
+        "row_number|over\\(|subquery|join|distinct on"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "automatically matches"
+    ]
+  },
+  {
+    "id": "NOVA-718",
+    "correct_answer": "Each `mountWidget` attaches an anonymous listener on global `window`, retaining `bigBuffer` indefinitely. Fix: store named handler and call `window.removeEventListener('resize', handler)` on unmount (or pass `AbortController` signal).",
+    "explanation": "Global listener keeps closure + large array alive.",
+    "expected_reasoning": "Global listener keeps closure + large array alive.",
+    "common_incorrect_answers": [
+      "Saying garbage collector deletes `bigBuffer` right after `mountWidget` returns."
+    ],
+    "capability_evaluated": "Unremoved global event listener retaining closure",
+    "scoring_rubric": "4=Explains window listener retains closure/bigBuffer + removeEventListener/AbortController cleanup; 3=Identifies unremoved listener & cleanup; 2=Spots leak; 1=Vague; 0=Says GC collects immediately.",
+    "required_signal_groups": [
+      [
+        "removeeventlistener|abortcontroller|cleanup|unmount"
+      ],
+      [
+        "retain|closure|window|bigbuffer|referenc"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "collected immediately"
+    ]
+  },
+  {
+    "id": "NOVA-719",
+    "correct_answer": "Python evaluates function arguments eagerly before calling `dict.get()`, so `expensive_fn()` always runs! Fix: `d['key'] if 'key' in d else expensive_fn()` (or `try/except KeyError`).",
+    "explanation": "Arguments to `.get()` are evaluated unconditionally.",
+    "expected_reasoning": "Arguments to `.get()` are evaluated unconditionally.",
+    "common_incorrect_answers": [
+      "Saying `.get()` evaluates the default lazily."
+    ],
+    "capability_evaluated": "Eager evaluation of function argument in Python",
+    "scoring_rubric": "4=Explains eager argument evaluation & fixes with `if key in d` or `try/KeyError`; 3=Identifies eager call & fix; 2=Spots it always runs; 1=Vague; 0=Says lazy.",
+    "required_signal_groups": [
+      [
+        "always|eager|before|uncondition"
+      ],
+      [
+        "in d|keyerror|if .* in"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "evaluates lazily"
+    ]
+  },
+  {
+    "id": "NOVA-720",
+    "correct_answer": "`low + high` can overflow `INT_MAX` when arrays exceed ~1B elements, producing negative `mid` or UB. Fix: `int mid = low + (high - low) / 2;`.",
+    "explanation": "Subtracting `low` from `high` prevents sum overflow.",
+    "expected_reasoning": "Subtracting `low` from `high` prevents sum overflow.",
+    "common_incorrect_answers": [
+      "Saying overflow happens at `/ 2` instead of `+`."
+    ],
+    "capability_evaluated": "Signed integer overflow in midpoint calculation",
+    "scoring_rubric": "4=Explains `low + high` overflow & gives `low + (high - low) / 2`; 3=Identifies overflow & fix; 2=Only gives formula; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "overflow"
+      ],
+      [
+        "low \\+ \\(high - low\\) / 2|high - low"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "no bug"
+    ]
+  },
+  {
+    "id": "NOVA-721",
+    "correct_answer": "Bare `except:` catches all `BaseException` subclasses, swallowing `KeyboardInterrupt` (Ctrl+C) and `SystemExit`. Fix: `except Exception as exc:` (and log `exc`).",
+    "explanation": "Control-flow exceptions inherit from `BaseException`, not `Exception`.",
+    "expected_reasoning": "Control-flow exceptions inherit from `BaseException`, not `Exception`.",
+    "common_incorrect_answers": [
+      "Saying `Exception` and bare `except:` are identical."
+    ],
+    "capability_evaluated": "Bare `except:` catches BaseException",
+    "scoring_rubric": "4=Explains BaseException vs Exception & fixes to `except Exception`; 3=Identifies bare except & Exception fix; 2=Says don't use bare except; 1=Vague; 0=Says identical.",
+    "required_signal_groups": [
+      [
+        "baseexception|keyboardinterrupt|systemexit"
+      ],
+      [
+        "except exception"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "identical"
+    ]
+  },
+  {
+    "id": "NOVA-722",
+    "correct_answer": "Triggers 1 + N (1,001) database queries due to lazy loading `o.customer` inside the loop. Fix with eager loading (`joinedload`/`select_related`/`prefetch_related` or explicit SQL `JOIN`).",
+    "explanation": "Eager join fetches customers in 1-2 queries total.",
+    "expected_reasoning": "Eager join fetches customers in 1-2 queries total.",
+    "common_incorrect_answers": [
+      "Saying it runs 1 query total."
+    ],
+    "capability_evaluated": "ORM N+1 query problem",
+    "scoring_rubric": "4=Names N+1 query / lazy loading & fixes with eager loading / JOIN; 3=Identifies N+1 & join/eager fix; 2=Spots repeated DB hits; 1=Vague; 0=Says 1 query.",
+    "required_signal_groups": [
+      [
+        "n\\+1|lazy|1,001|each order|per order"
+      ],
+      [
+        "eager|joinedload|select_related|prefetch|join"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "runs 1 query"
+    ]
+  },
+  {
+    "id": "NOVA-723",
+    "correct_answer": "`a.copy()` only copies outer list references, so `b[0]` and `a[0]` alias the exact same inner list. Fix: `import copy; b = copy.deepcopy(a)`.",
+    "explanation": "Nested mutable elements require deep copy.",
+    "expected_reasoning": "Nested mutable elements require deep copy.",
+    "common_incorrect_answers": [
+      "Saying `a[:]` performs a deep copy."
+    ],
+    "capability_evaluated": "Shallow copy aliasing nested mutable objects",
+    "scoring_rubric": "4=Explains shallow copy shares inner lists & fixes with `copy.deepcopy`; 3=Identifies shallow vs deep copy; 2=Only says use deepcopy; 1=Vague; 0=Suggests `a[:]` as deep.",
+    "required_signal_groups": [
+      [
+        "shallow|alias|same inner|referenc"
+      ],
+      [
+        "deepcopy"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "a\\[:\\] is deep|no aliasing"
+    ]
+  },
+  {
+    "id": "NOVA-724",
+    "correct_answer": "Two bugs: `$(ls ...)` and unquoted `$f` undergo word splitting on spaces, passing `my` and `file.txt` separately. Fix: `for f in *.txt; do rm -- \"$f\"; done`.",
+    "explanation": "Globbing `*.txt` + double-quoting `\"$f\"` preserves spaces safely.",
+    "expected_reasoning": "Globbing `*.txt` + double-quoting `\"$f\"` preserves spaces safely.",
+    "common_incorrect_answers": [
+      "Suggesting quotes around `$(ls *.txt)` alone."
+    ],
+    "capability_evaluated": "Unquoted expansion and `ls` word splitting",
+    "scoring_rubric": "4=Identifies word splitting + fixes with glob `*.txt` and double-quoted `\"$f\"`; 3=Identifies quoting & glob fix; 2=Spots missing quotes only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "word split|space"
+      ],
+      [
+        "\"\\$f\""
+      ],
+      [
+        "\\*\\.txt|glob"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-725",
+    "correct_answer": "`==` exits early on the first differing character, enabling timing side-channel attacks. Fix: `import hmac; return hmac.compare_digest(provided, expected)`.",
+    "explanation": "Constant-time comparison inspects all characters regardless of mismatch position.",
+    "expected_reasoning": "Constant-time comparison inspects all characters regardless of mismatch position.",
+    "common_incorrect_answers": [
+      "Saying `==` is constant-time."
+    ],
+    "capability_evaluated": "Timing side-channel attack on `==`",
+    "scoring_rubric": "4=Identifies timing attack / short-circuit & fixes with `hmac.compare_digest` / constant-time compare; 3=Identifies timing & constant-time fix; 2=Mentions timing only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "timing|side.channel|short.circuit|early"
+      ],
+      [
+        "compare_digest|constant.time"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "no security flaw"
+    ]
+  },
+  {
+    "id": "NOVA-726",
+    "correct_answer": "Classic check-then-act race (TOCTOU / lost update): two concurrent threads can read `bal=100`, both pass `>= 80`, and double-spend. Fix with atomic SQL `UPDATE accounts SET balance = balance - %s WHERE id = %s AND balance >= %s` (or `SELECT FOR UPDATE` / serializable transaction).",
+    "explanation": "Read-check-write must execute atomically.",
+    "expected_reasoning": "Read-check-write must execute atomically.",
+    "common_incorrect_answers": [
+      "Saying Python GIL makes DB operations atomic."
+    ],
+    "capability_evaluated": "Check-then-act race condition / lost update",
+    "scoring_rubric": "4=Explains TOCTOU double-spend race & fixes with atomic SQL update or pessimistic transaction lock; 3=Identifies race & atomic/lock fix; 2=Only says use mutex without DB; 1=Vague; 0=Says GIL prevents it.",
+    "required_signal_groups": [
+      [
+        "race|toctou|concurren|double|lost update"
+      ],
+      [
+        "atomic|for update|transaction|where balance >="
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "gil prevents"
+    ]
+  },
+  {
+    "id": "NOVA-727",
+    "correct_answer": "Concurrent `transfer(A, B)` and `transfer(B, A)` acquire locks in opposite orders (AB-BA), deadlocking. Fix by imposing a canonical lock order (e.g. `first, second = sorted([acc_a, acc_b], key=lambda a: a.id)`).",
+    "explanation": "Strict total ordering prevents circular wait.",
+    "expected_reasoning": "Strict total ordering prevents circular wait.",
+    "common_incorrect_answers": [
+      "Suggesting `try/except` around `with` blocks."
+    ],
+    "capability_evaluated": "Lock ordering deadlock (AB-BA)",
+    "scoring_rubric": "4=Explains AB-BA opposite lock order deadlock & canonical id ordering fix; 3=Identifies deadlock & lock ordering; 2=Spots deadlock without fix; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "deadlock|opposite order|ab-ba|circular"
+      ],
+      [
+        "order|sort|id"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "no deadlock"
+    ]
+  },
+  {
+    "id": "NOVA-728",
+    "correct_answer": "All concurrent requests see `cache.get(key) is None` on expiration and hit the DB simultaneously (thundering herd / cache stampede). Fix using single-flight request coalescing (per-key lock), stale-while-revalidate, or jittered early refresh.",
+    "explanation": "Coalescing ensures only one worker recomputes the expired key.",
+    "expected_reasoning": "Coalescing ensures only one worker recomputes the expired key.",
+    "common_incorrect_answers": [
+      "Saying setting `ttl=60` prevents stampedes."
+    ],
+    "capability_evaluated": "Cache stampede / thundering herd mitigation",
+    "scoring_rubric": "4=Names stampede/thundering herd & suggests single-flight/lock coalescing or SWR; 3=Identifies concurrent miss storm & fix; 2=Only spots DB load; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "stampede|thundering|simultaneous|all.*miss"
+      ],
+      [
+        "single.flight|lock|coalesc|stale.while|jitter|early"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-729",
+    "correct_answer": "`gen` is a single-pass iterator: `any(...)` consumes `0..4` up through `4` (`4*4=16 > 10`), exhausting `gen`, so `sum(gen)` prints `0`! Materialize to a `list` or tuple if iterated twice.",
+    "explanation": "Generators cannot be rewound after consumption.",
+    "expected_reasoning": "Generators cannot be rewound after consumption.",
+    "common_incorrect_answers": [
+      "Saying `sum(gen)` prints `30` (`0+1+4+9+16`)."
+    ],
+    "capability_evaluated": "Single-pass generator exhaustion",
+    "scoring_rubric": "4=Explains single-pass generator exhaustion by `any()`, prints 0, fixes with list/tuple; 3=Identifies exhaustion & fix; 2=Spots wrong sum; 1=Vague; 0=Says prints 30.",
+    "required_signal_groups": [
+      [
+        "exhaust|consum|single.pass|iterator"
+      ],
+      [
+        "list\\(|tuple\\(|\\[x \\* x"
+      ],
+      [
+        "0"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "prints 30"
+    ]
+  },
+  {
+    "id": "NOVA-730",
+    "correct_answer": "Nested quantifiers `(a+)+` cause exponential `O(2^n)` backtracking when matching fails at the end (e.g. `'aaaa...!'`). Fix by flattening to `^a+$` (or atomic group/RE2 linear engine).",
+    "explanation": "Eliminating ambiguous nested repetition eliminates exponential paths.",
+    "expected_reasoning": "Eliminating ambiguous nested repetition eliminates exponential paths.",
+    "common_incorrect_answers": [
+      "Saying it matches in O(n) time on all inputs."
+    ],
+    "capability_evaluated": "Catastrophic backtracking (ReDoS)",
+    "scoring_rubric": "4=Explains exponential backtracking from nested quantifiers & flattens to `^a+$`; 3=Identifies ReDoS & `^a+$`; 2=Spots nested quantifier only; 1=Vague; 0=Says O(n).",
+    "required_signal_groups": [
+      [
+        "backtrack|exponential|2\\^n|redos"
+      ],
+      [
+        "\\^a\\+\\$|flatten|nested quantifier"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "always o\\(n\\)"
+    ]
+  },
+  {
+    "id": "NOVA-731",
+    "correct_answer": "Before Go 1.22, `i` occupied one address across the loop, so every pointer in `ptrs` pointed to the same variable ending at `3`. Fix: shadow `v := i` inside the loop body and append `&v`.",
+    "explanation": "Explicit per-iteration local copy gives distinct addresses.",
+    "expected_reasoning": "Explicit per-iteration local copy gives distinct addresses.",
+    "common_incorrect_answers": [
+      "Saying `ptrs` holds `[0, 1, 2]` pre-Go 1.22."
+    ],
+    "capability_evaluated": "Taking address of shared loop variable (pre-Go 1.22)",
+    "scoring_rubric": "4=Explains single address / all point to 3 & fixes via loop-body shadow copy; 3=Identifies shared `&i` & copy fix; 2=Only says points to 3; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "same.*address|single.*var|all.*3|point.*3"
+      ],
+      [
+        "copy|shadow|:= i"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-732",
+    "correct_answer": "`NaN` is never equal to itself (`NaN === NaN` is `false`), so `isInvalid(NaN)` wrongly returns `false`. Fix: `return Number.isNaN(x);` (prefer `Number.isNaN` over global `isNaN`).",
+    "explanation": "`Number.isNaN` avoids string coercion pitfalls of global `isNaN`.",
+    "expected_reasoning": "`Number.isNaN` avoids string coercion pitfalls of global `isNaN`.",
+    "common_incorrect_answers": [
+      "Suggesting `x == NaN`."
+    ],
+    "capability_evaluated": "IEEE-754 `NaN !== NaN` property",
+    "scoring_rubric": "4=Explains NaN !== NaN & recommends `Number.isNaN(x)`; 3=Identifies NaN === NaN false & fix; 2=Only says use isNaN; 1=Vague; 0=Suggests `== NaN`.",
+    "required_signal_groups": [
+      [
+        "false|not equal|never equal|!== nan"
+      ],
+      [
+        "number\\.isnan|isnan"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "== nan"
+    ]
+  },
+  {
+    "id": "NOVA-733",
+    "correct_answer": "Across a DST transition day (23h or 25h long), `+ timedelta(hours=24)` shifts the wall-clock time by 1 hour (e.g. 09:00 -> 10:00 or 08:00). In `zoneinfo`, arithmetic in aware datetimes uses wall time unless converted to UTC first (`dt.astimezone(timezone.utc) + timedelta(hours=24)` for exact elapsed 24h vs naive-date + local tz for 'same wall time tomorrow').",
+    "explanation": "Distinguish elapsed physical seconds from calendar wall-clock days.",
+    "expected_reasoning": "Distinguish elapsed physical seconds from calendar wall-clock days.",
+    "common_incorrect_answers": [
+      "Saying every calendar day is strictly 24 hours."
+    ],
+    "capability_evaluated": "Wall-clock 1 day vs elapsed 24 hours across DST",
+    "scoring_rubric": "4=Explains 23h/25h DST day mismatch & distinguishes UTC elapsed vs wall-clock date; 3=Identifies DST 1-hour shift & fix; 2=Mentions DST vaguely; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "dst|daylight saving|23|25"
+      ],
+      [
+        "utc|wall|hour.*shift|local"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "every day is 24"
+    ]
+  },
+  {
+    "id": "NOVA-734",
+    "correct_answer": "`@lru_cache` on a method stores `self` in the class-level cache key `(self, x)`, pinning every `Service` instance in memory and leaking until cache eviction. Fix: store per-instance `lru_cache` in `__init__` or use `@staticmethod` / `weakref`.",
+    "explanation": "Class-level cache retains strong reference to `self`.",
+    "expected_reasoning": "Class-level cache retains strong reference to `self`.",
+    "common_incorrect_answers": [
+      "Saying `lru_cache` automatically frees destroyed instances."
+    ],
+    "capability_evaluated": "Memory leak from `lru_cache` retaining `self`",
+    "scoring_rubric": "4=Explains `self` strong reference leak on class cache & suggests instance-level/static/weakref fix; 3=Identifies `self` retention leak & fix; 2=Spots leak only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "self"
+      ],
+      [
+        "memory leak|garbage|pin|strong referenc|never.*collect|retain"
+      ],
+      [
+        "__init__|staticmethod|weak|instance"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-735",
+    "correct_answer": "`opts` is a newly allocated object on every render, failing `Object.is` dependency equality, causing `useEffect` -> `setData` -> re-render -> infinite loop! Fix: depend on `[filter]` and build `opts` inside `useEffect` (or `useMemo`).",
+    "explanation": "Object identity changes each render; depend on primitive `filter`.",
+    "expected_reasoning": "Object identity changes each render; depend on primitive `filter`.",
+    "common_incorrect_answers": [
+      "Saying `Object.is` compares object contents deeply."
+    ],
+    "capability_evaluated": "New object reference in useEffect dependency array",
+    "scoring_rubric": "4=Explains new object identity every render -> infinite loop & fixes with `[filter]` or `useMemo`; 3=Identifies reference equality loop & fix; 2=Only says useMemo; 1=Vague; 0=Says deep comparison.",
+    "required_signal_groups": [
+      [
+        "new object|referenc|identity|every render"
+      ],
+      [
+        "infinite|loop"
+      ],
+      [
+        "\\[filter\\]|usememo|inside useeffect"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "compares deeply"
+    ]
+  },
+  {
+    "id": "NOVA-736",
+    "correct_answer": "1) JSON spec forbids single quotes (`'a'` raises `JSONDecodeError`), requiring double quotes `\"a\"`. 2) JSON only allows string keys, so `json.dumps({1: 'x'})` turns `1` into `'1'`, breaking `d[1]` lookup after `json.loads`.",
+    "explanation": "JSON requires double-quoted keys/strings and coerces all dict keys to `str`.",
+    "expected_reasoning": "JSON requires double-quoted keys/strings and coerces all dict keys to `str`.",
+    "common_incorrect_answers": [
+      "Saying JSON preserves Python integer dict keys."
+    ],
+    "capability_evaluated": "JSON double-quotes and integer-to-string key coercion",
+    "scoring_rubric": "4=Covers single-quote invalid JSON AND int-key -> str-key round-trip coercion; 3=Identifies both issues; 2=Covers only one of the two; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "double quote"
+      ],
+      [
+        "string key|str|'1'|\"1\""
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "preserves integer keys"
+    ]
+  },
+  {
+    "id": "NOVA-737",
+    "correct_answer": "Two flaws: (1) `OFFSET` drifts when new posts arrive (returning duplicate items on page 2), and (2) equal `created_at` timestamps lack a unique tiebreaker like `, id DESC`. Fix with keyset/cursor pagination on `(created_at, id)`.",
+    "explanation": "Keyset pagination eliminates drift and non-deterministic ties.",
+    "expected_reasoning": "Keyset pagination eliminates drift and non-deterministic ties.",
+    "common_incorrect_answers": [
+      "Saying `OFFSET` is immune to new inserts."
+    ],
+    "capability_evaluated": "OFFSET pagination drift & tie non-determinism",
+    "scoring_rubric": "4=Explains OFFSET duplicate/drift + missing unique tiebreaker + keyset cursor pagination; 3=Identifies OFFSET drift & cursor fix; 2=Mentions slow OFFSET only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "offset|shift|duplicat|drift"
+      ],
+      [
+        "cursor|keyset"
+      ],
+      [
+        "id|tiebreak|unique"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": []
+  },
+  {
+    "id": "NOVA-738",
+    "correct_answer": "`dict` equality (`==`) compares key-value pairs regardless of insertion order (`{'a': 1, 'b': 2} == {'b': 2, 'a': 1}` is `True`), whereas `list(d.keys())` preserves insertion order (`['a','b'] != ['b','a']`). Bugs occur when code zips values positionally or caches serialized JSON assuming canonical key order (use `json.dumps(..., sort_keys=True)`).",
+    "explanation": "Never rely on dict equality to guarantee identical iteration order.",
+    "expected_reasoning": "Never rely on dict equality to guarantee identical iteration order.",
+    "common_incorrect_answers": [
+      "Saying Python dicts since 3.7 compare order-sensitively."
+    ],
+    "capability_evaluated": "Dict equality is order-insensitive; key/tuple serialization is not",
+    "scoring_rubric": "4=Explains dict `==` ignores insertion order while keys() preserves it & notes bug/sort_keys fix; 3=Identifies order-insensitive dict equality; 2=Partial; 1=Vague; 0=Says dict == is order-sensitive.",
+    "required_signal_groups": [
+      [
+        "order"
+      ],
+      [
+        "list\\(|keys\\("
+      ],
+      [
+        "ignores|insensitive|regardless"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "dict == checks order"
+    ]
+  },
+  {
+    "id": "NOVA-739",
+    "correct_answer": "Missing parentheses: in Python 3 `except ValueError, TypeError:` raises a `SyntaxError` (and in legacy Python 2 it caught only `ValueError` and bound it to variable `TypeError`). Fix: `except (ValueError, TypeError):`.",
+    "explanation": "Tuple parentheses are required when catching multiple exception classes.",
+    "expected_reasoning": "Tuple parentheses are required when catching multiple exception classes.",
+    "common_incorrect_answers": [
+      "Saying it catches both exceptions cleanly in Python 3."
+    ],
+    "capability_evaluated": "Missing parentheses around exception tuple",
+    "scoring_rubric": "4=Spots missing tuple parentheses + SyntaxError (Python 3) + fixes to `(ValueError, TypeError)`; 3=Identifies missing parens & fix; 2=Partial; 1=Vague; 0=Says valid.",
+    "required_signal_groups": [
+      [
+        "parenthes|tuple|\\(valueerror, typeerror\\)"
+      ],
+      [
+        "syntaxerror|python 2|variable"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "valid in python 3"
+    ]
+  },
+  {
+    "id": "NOVA-740",
+    "correct_answer": "`1.005 * 100` evaluates to `100.49999999999999` in binary float, so `round()` gives `100` instead of `101` (and `round` also uses round-half-to-even). For money, use `Decimal('1.005')` with explicit `ROUND_HALF_UP` or store integer cents directly.",
+    "explanation": "Never compute currency in binary floats.",
+    "expected_reasoning": "Never compute currency in binary floats.",
+    "common_incorrect_answers": [
+      "Predicting `101`."
+    ],
+    "capability_evaluated": "Binary representation of 1.005 + banker's rounding",
+    "scoring_rubric": "4=Explains 100.4999... -> 100 result & recommends Decimal / integer cents; 3=Identifies float rounding error & Decimal fix; 2=Mentions banker's rounding only; 1=Vague; 0=Predicts 101.",
+    "required_signal_groups": [
+      [
+        "100\\.49|100|binary|float"
+      ],
+      [
+        "decimal|cents|integer"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "returns 101"
+    ]
+  },
+  {
+    "id": "NOVA-741",
+    "correct_answer": "The outer `* 3` copies references to the SAME inner list object three times, so setting `grid[0][1] = 7` mutates all rows (`[[0, 7, 0], [0, 7, 0], [0, 7, 0]]`). Fix: `grid = [[0] * 3 for _ in range(3)]`.",
+    "explanation": "List comprehension allocates distinct row objects.",
+    "expected_reasoning": "List comprehension allocates distinct row objects.",
+    "common_incorrect_answers": [
+      "Predicting `[[0, 7, 0], [0, 0, 0], [0, 0, 0]]`."
+    ],
+    "capability_evaluated": "Shared row reference in `[[0]*3]*3`",
+    "scoring_rubric": "4=Explains 3 references to same row + exact output + comprehension fix; 3=Identifies shared row & comprehension fix; 2=Only gives fix; 1=Vague; 0=Wrong output.",
+    "required_signal_groups": [
+      [
+        "same.*list|same.*row|referenc|alias"
+      ],
+      [
+        "for _ in range|comprehension"
+      ],
+      [
+        "0, 7, 0"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "0, 0, 0.*0, 0, 0"
+    ]
+  },
+  {
+    "id": "NOVA-742",
+    "correct_answer": "Expired timestamps (`now - t >= 60`) are NEVER pruned from `reqs[uid]`. Once `len >= 100` and `reqs[uid][0]` becomes `>= 60`s old, the `if` fails, a new timestamp is appended (`len=101`), AND `reqs[uid][0]` stays stale forever (if pruned only conditionally, or leaks unbounded memory and breaks sliding count). Fix: `while reqs[uid] and now - reqs[uid][0] >= 60: reqs[uid].popleft()` (using `deque`) BEFORE checking `len >= 100`.",
+    "explanation": "Prune all expired window entries with `deque.popleft()` before length check.",
+    "expected_reasoning": "Prune all expired window entries with `deque.popleft()` before length check.",
+    "common_incorrect_answers": [
+      "Saying `reqs[uid][0]` automatically expires."
+    ],
+    "capability_evaluated": "Unbounded memory growth & stale window pruning bug",
+    "scoring_rubric": "4=Identifies missing eviction/pruning of expired timestamps + deque popleft fix before len check; 3=Identifies unpruned list & pop fix; 2=Spots memory leak only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "prun|evict|remov|pop|never delete|expire"
+      ],
+      [
+        "deque|popleft|while|filter"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "no bug"
+    ]
+  },
+  {
+    "id": "NOVA-743",
+    "correct_answer": "1) Non-atomic write: `'w'` truncates `path` immediately before serialization/write finishes, so a crash or `TypeError` in `json.dumps` destroys the existing file. 2) Missing durability (`os.fsync`) and explicit `encoding='utf-8'`. Fix: serialize first, write to a temp file in the same filesystem, `f.flush(); os.fsync(f.fileno())`, then `os.replace(tmp_path, path)`.",
+    "explanation": "Atomic rename (`os.replace`) preserves old file on failure.",
+    "expected_reasoning": "Atomic rename (`os.replace`) preserves old file on failure.",
+    "common_incorrect_answers": [
+      "Saying `'w'` waits until `f.write` succeeds before truncating."
+    ],
+    "capability_evaluated": "Non-atomic truncation crash risk & encoding/fsync durability",
+    "scoring_rubric": "4=Explains `'w'` pre-truncation crash loss + atomic temp+os.replace (+ fsync/encoding); 3=Identifies non-atomic write & temp+replace fix; 2=Mentions crash risk only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "truncat|crash|corrupt|non.atomic|before.*writ"
+      ],
+      [
+        "temp|tmp"
+      ],
+      [
+        "replace|rename|atomic"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "waits until write succeeds"
+    ]
+  },
+  {
+    "id": "NOVA-744",
+    "correct_answer": "`time.sleep(2)` synchronously blocks the event loop thread, stalling every other concurrent coroutine and request for 2 seconds. Fix: `await asyncio.sleep(2)` (and wrap unavoidable blocking calls in `await asyncio.to_thread(...)`).",
+    "explanation": "Blocking syscalls inside `async def` starve the cooperative scheduler.",
+    "expected_reasoning": "Blocking syscalls inside `async def` starve the cooperative scheduler.",
+    "common_incorrect_answers": [
+      "Saying `async def` automatically runs `time.sleep` in a background thread."
+    ],
+    "capability_evaluated": "Blocking the single-threaded asyncio event loop",
+    "scoring_rubric": "4=Explains blocking event loop stalls all coroutines & fixes with `await asyncio.sleep(2)`; 3=Identifies event loop block & asyncio.sleep; 2=Only says use asyncio.sleep; 1=Vague; 0=Says runs in thread.",
+    "required_signal_groups": [
+      [
+        "event loop|block|freeze|stall|concurrent"
+      ],
+      [
+        "asyncio\\.sleep"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "automatically.*thread"
+    ]
+  },
+  {
+    "id": "NOVA-745",
+    "correct_answer": "At t=10s the lock expires and Worker B acquires it. At t=12s Worker A unconditionally calls `DEL lock_key`, deleting Worker B's active lock and breaking mutual exclusion! Fix: check value == `my_id` atomically in a Lua script before `DEL` (and pass monotonic fencing tokens to downstream storage).",
+    "explanation": "Atomic compare-and-delete Lua script prevents deleting another worker's lock.",
+    "expected_reasoning": "Atomic compare-and-delete Lua script prevents deleting another worker's lock.",
+    "common_incorrect_answers": [
+      "Saying `redis.get` followed by `redis.delete` in Python is safe."
+    ],
+    "capability_evaluated": "Unsafe lock deletion without ownership verification",
+    "scoring_rubric": "4=Explains expiry -> Worker B acquires -> A deletes B's lock + atomic Lua check-and-delete (+ fencing); 3=Identifies deleting B's lock & Lua/token check; 2=Only mentions TTL too short; 1=Vague; 0=Suggests non-atomic get-then-del.",
+    "required_signal_groups": [
+      [
+        "expir"
+      ],
+      [
+        "other|worker b|another|someone else"
+      ],
+      [
+        "lua|atomic|my_id|token|fencing"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "get.*then.*del.*is safe"
+    ]
+  },
+  {
+    "id": "NOVA-746",
+    "correct_answer": "Only checks direct children rather than global ancestor bounds! In `[5, 1, 6, null, null, 3, 7]`, `3 < 6` passes locally yet violates `3 > 5` (root). Fix: pass range bounds `helper(node, low=-inf, high=inf)` requiring `low < node.val < high`.",
+    "explanation": "Every subtree node must satisfy inherited `(low, high)` bounds.",
+    "expected_reasoning": "Every subtree node must satisfy inherited `(low, high)` bounds.",
+    "common_incorrect_answers": [
+      "Saying `is_valid_bst` checks all descendants."
+    ],
+    "capability_evaluated": "Local-only BST check misses ancestor bounds",
+    "scoring_rubric": "4=Explains local-child check misses ancestor constraint (3 vs 5) & fixes with `(low, high)` bounds; 3=Identifies missing min/max bounds & fix; 2=Spots `3` failure without fix; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "immediate|direct|local|ancestor|3.*5|subtree"
+      ],
+      [
+        "bound|min|max|low.*high|range"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "valid bst"
+    ]
+  },
+  {
+    "id": "NOVA-747",
+    "correct_answer": "Defining `__eq__` without `__hash__` sets `__hash__ = None` in Python, so inserting `Point(1, 2)` into a `set` or `dict` raises `TypeError: unhashable type: 'Point'`. Fix: implement immutable fields (or `@dataclass(frozen=True)`) and `__hash__` consistent with `__eq__` (`hash((self.x, self.y))`).",
+    "explanation": "`a == b` must imply `hash(a) == hash(b)` and hash must not mutate while in a set/dict.",
+    "expected_reasoning": "`a == b` must imply `hash(a) == hash(b)` and hash must not mutate while in a set/dict.",
+    "common_incorrect_answers": [
+      "Saying Python falls back to `id()` hashing when `__eq__` is defined."
+    ],
+    "capability_evaluated": "Defining `__eq__` without `__hash__` makes instances unhashable",
+    "scoring_rubric": "4=Explains `__hash__ = None` -> TypeError + hash/eq/immutability contract; 3=Identifies unhashable TypeError & `__hash__` fix; 2=Only says add `__hash__`; 1=Vague; 0=Says uses `id()`.",
+    "required_signal_groups": [
+      [
+        "unhashable|typeerror|__hash__ = none"
+      ],
+      [
+        "__hash__|frozen"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "falls back to id"
+    ]
+  },
+  {
+    "id": "NOVA-748",
+    "correct_answer": "Vulnerable to Prototype Pollution: malicious `JSON.parse('{\"__proto__\":{\"isAdmin\":true}}')` mutates `Object.prototype` for all JS objects! Fix: reject dangerous keys (`__proto__`, `constructor`, `prototype`), check `Object.hasOwn(src, key)`, or use `Object.create(null)` / `Map`.",
+    "explanation": "Guard special property names and inherited keys.",
+    "expected_reasoning": "Guard special property names and inherited keys.",
+    "common_incorrect_answers": [
+      "Saying `JSON.parse` strips `__proto__` automatically."
+    ],
+    "capability_evaluated": "Prototype pollution vulnerability (`__proto__`, `constructor`)",
+    "scoring_rubric": "4=Names prototype pollution via `__proto__` + blocks `__proto__/constructor/prototype` & uses `Object.hasOwn`; 3=Identifies prototype pollution & fix; 2=Mentions `hasOwnProperty` only; 1=Vague; 0=Wrong.",
+    "required_signal_groups": [
+      [
+        "prototype pollution|__proto__"
+      ],
+      [
+        "object\\.prototype|global|all objects"
+      ],
+      [
+        "block|reject|ignore|hasown|map"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "json\\.parse strips __proto__"
+    ]
+  },
+  {
+    "id": "NOVA-749",
+    "correct_answer": "Two issues: (1) Python's event loop only keeps a weak reference to `create_task()`, so an unreferenced task can be garbage-collected mid-execution; (2) Exceptions inside the task go unhandled/unawaited and `run()` exits before `send_metric()` completes. Fix: store strong reference (`bg_tasks.add(t); t.add_done_callback(bg_tasks.discard)`) or `await` it / use `TaskGroup`.",
+    "explanation": "Save strong references to background tasks and handle exceptions.",
+    "expected_reasoning": "Save strong references to background tasks and handle exceptions.",
+    "common_incorrect_answers": [
+      "Saying `create_task` blocks until completion."
+    ],
+    "capability_evaluated": "Fire-and-forget task GC & lost exceptions",
+    "scoring_rubric": "4=Explains weak ref GC mid-flight + lost exceptions + strong-ref/TaskGroup fix; 3=Identifies unawaited/GC task & fix; 2=Only says add await; 1=Vague; 0=Says blocks.",
+    "required_signal_groups": [
+      [
+        "garbage|weak|mid.flight|destroy|cancel|lost|unawaited"
+      ],
+      [
+        "strong|reference|taskgroup|await|done_callback"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "blocks until"
+    ]
+  },
+  {
+    "id": "NOVA-750",
+    "correct_answer": "A `return` in `finally` executes unconditionally and overrides `'try'`, returning `'finally'`—worse, it also silently swallows any active exception raised inside `try`! Fix: remove `return` from `finally` and keep only cleanup there.",
+    "explanation": "`finally` should perform cleanup without altering control flow via `return`.",
+    "expected_reasoning": "`finally` should perform cleanup without altering control flow via `return`.",
+    "common_incorrect_answers": [
+      "Saying it returns `'try'`."
+    ],
+    "capability_evaluated": "`return` inside `finally` swallows try return and exceptions",
+    "scoring_rubric": "4=Identifies `'finally'` return value + exception-swallowing danger + cleanup-only fix; 3=Identifies returns `'finally'` & swallows errors; 2=Only says returns `'finally'`; 1=Vague; 0=Says returns `'try'`.",
+    "required_signal_groups": [
+      [
+        "finally"
+      ],
+      [
+        "swallow|suppress|override|silently"
+      ],
+      [
+        "cleanup|remove return|don't return|never return"
+      ]
+    ],
+    "reasoning_signal_groups": [],
+    "forbidden_patterns": [
+      "returns ['\"]try['\"]"
+    ]
+  }
+]

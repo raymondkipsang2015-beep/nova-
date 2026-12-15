@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-401",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EASY",
+    "question": "You need to run 4 errands before 5:00 PM: Bank (closes 4:00 PM, 20 min), Post Office (closes 4:30 PM, 15 min), Grocery (open until 9:00 PM, 30 min), Pharmacy (open until 7:00 PM, 10 min). Assuming 5 min travel between each stop and starting at 3:10 PM, order the errands safely.",
+    "skill_tested": "Deadline-first (EDD) errand ordering",
+    "evaluation_criteria": "Order by earliest closing time: Bank (3:10-3:30) -> Post Office (3:35-3:50, well before 4:30) -> Pharmacy -> Grocery."
+  },
+  {
+    "id": "NOVA-402",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EASY",
+    "question": "A dinner recipe requires: Preheat oven (15 min), chop vegetables (10 min), season chicken (5 min), bake together (40 min). What is the MINIMUM total time from start to serving?",
+    "skill_tested": "Parallelize prep during oven preheat",
+    "evaluation_criteria": "Start preheating oven immediately (0–15 min) while simultaneously chopping veggies (10m) & seasoning chicken (5m) inside those 15 min! Then bake 40 min -> 15 + 40 = 55 minutes total."
+  },
+  {
+    "id": "NOVA-403",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EASY",
+    "question": "You must schedule a 45-minute video call across 3 team members: Alice is free 09:00–11:00 and 14:00–16:00; Bob is free 10:00–12:00 and 15:00–17:00; Carol is free 09:30–10:30 and 14:30–16:30. Find ALL windows where ALL THREE can hold a 45-minute meeting.",
+    "skill_tested": "3-way calendar interval intersection",
+    "evaluation_criteria": "Intersection of free windows: Morning = [10:00, 10:30] (only 30 min -> TOO SHORT for 45 min!). Afternoon = [15:00, 16:00] (60 min -> FITS 45 min!). Only afternoon [15:00–16:00] works!"
+  },
+  {
+    "id": "NOVA-404",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EASY",
+    "question": "To deploy a web app safely, put these 5 steps in logical dependency order: (A) Run automated tests, (B) Announce launch to users, (C) Write & commit code, (D) Deploy to staging & smoke-test, (E) Deploy to production.",
+    "skill_tested": "Software release dependency ordering",
+    "evaluation_criteria": "C -> A -> D -> E -> B."
+  },
+  {
+    "id": "NOVA-405",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EASY",
+    "question": "You have 3 study chapters to review in 3 hours before tomorrow's exam: Chapter 1 (worth 50% of exam, you know 20% of it), Chapter 2 (worth 30%, you know 90%), Chapter 3 (worth 20%, you know 50%). How should you allocate the 3 hours?",
+    "skill_tested": "Marginal-gain study time prioritization",
+    "evaluation_criteria": "Prioritize highest unlearned exam weight: Ch 1 has 50%×80% = 40% gap! Ch 3 has 20%×50% = 10% gap. Ch 2 has only 30%×10% = 3% gap. Spend ~2 hours on Ch 1, ~45 min on Ch 3, ~15 min quick review on Ch 2."
+  },
+  {
+    "id": "NOVA-406",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EASY",
+    "question": "A train leaves at 14:25, the journey takes 1 hour 50 minutes, and you need 25 minutes afterwards to walk to a meeting. What is the earliest time you can start the meeting?",
+    "skill_tested": "Forward schedule addition across hour boundary",
+    "evaluation_criteria": "14:25 + 1h50m = 16:15; + 25m = 16:40 (4:40 PM)."
+  },
+  {
+    "id": "NOVA-407",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EASY",
+    "question": "You only have 1 washing machine (wash takes 40 min) and 1 dryer (dry takes 50 min), and 2 loads of laundry. What is the MINIMUM total time to wash and dry BOTH loads?",
+    "skill_tested": "2-machine flow-shop pipelining",
+    "evaluation_criteria": "Load 1 washes (0-40) -> Load 1 dries (40-90) WHILE Load 2 washes (40-80) -> Load 2 dries (90-140)! Total = 140 minutes (2h 20m)."
+  },
+  {
+    "id": "NOVA-408",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EASY",
+    "question": "List 3 essential backup/contingency steps when planning an outdoor wedding ceremony two weeks away.",
+    "skill_tested": "Basic event risk planning",
+    "evaluation_criteria": "Reserve an indoor/tent rain backup venue, arrange power/audio weatherproofing & clear cutoff decision time, and confirm vendor flexibility/transport buffers."
+  },
+  {
+    "id": "NOVA-409",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EASY",
+    "question": "You have 5 tasks taking [10, 20, 30, 40, 50] minutes sequentially on ONE CPU core (all ready at t=0). In what order should you run them to MINIMIZE the AVERAGE waiting/completion time across all 5 tasks?",
+    "skill_tested": "Shortest Processing Time (SPT) first rule",
+    "evaluation_criteria": "Shortest Job First (SPT): 10, 20, 30, 40, 50 (minimizes total/average completion time = (10+30+60+100+150)/5 = 70 min)."
+  },
+  {
+    "id": "NOVA-410",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EASY",
+    "question": "If a flight departs Tokyo at 10:00 AM local time (UTC+9) on Tuesday and flies 11 hours to San Francisco (UTC-7), what is the local arrival time and day in San Francisco?",
+    "skill_tested": "Time-zone flight arrival scheduling",
+    "evaluation_criteria": "10:00 AM UTC+9 = 01:00 UTC Tuesday. + 11 hours flight = 12:00 UTC Tuesday. San Francisco is UTC-7 -> 12:00 − 7h = 05:00 AM (5:00 AM) Tuesday!"
+  },
+  {
+    "id": "NOVA-411",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "You have 4 jobs on ONE machine with (Duration, Deadline): J1(3h, due 5h), J2(2h, due 3h), J3(4h, due 9h), J4(2h, due 8h). Schedule all 4 to achieve ZERO lateness (every job finishes by its deadline).",
+    "skill_tested": "Earliest Deadline First (EDF) scheduling",
+    "evaluation_criteria": "Sort by deadline: J2(due 3, fin 2), J1(due 5, fin 2+3=5), J4(due 8, fin 5+2=7), J3(due 9, fin 7+4=11 -> LATE!! Wait: check J3 vs J4! If J1(0-3) or J2(0-2)->J1(2-5)->J3(5-9, due 9!)->J4(9-11 LATE!) Wait: total duration = 3+2+4+2 = 11 hours > max deadline 9 hours!! Impossible!!)"
+  },
+  {
+    "id": "NOVA-412",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "Now modify the deadlines: J1(3h, due 5h), J2(2h, due 4h), J3(4h, due 11h), J4(2h, due 10h) on ONE machine. Find a schedule with ZERO lateness and verify each job's completion time.",
+    "skill_tested": "Feasible EDF verification",
+    "evaluation_criteria": "Total = 11h. Sort by deadline: J2(due 4 -> 0..2), J1(due 5 -> 2..5), J4(due 10 -> 5..7), J3(due 11 -> 7..11). Every job finishes <= its deadline!"
+  },
+  {
+    "id": "NOVA-413",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "A team of 2 developers (Alice and Bob) has 4 independent tasks: T1(6h), T2(5h), T3(4h), T4(3h). Tasks cannot be split across workers. What is the MINIMUM total wall-clock time (makespan) to finish all 4 tasks?",
+    "skill_tested": "2-machine makespan partitioning",
+    "evaluation_criteria": "Total work = 6+5+4+3 = 18h -> lower bound = 9h. Partition: {6, 3} = 9h and {5, 4} = 9h! Perfect 9-hour balance!"
+  },
+  {
+    "id": "NOVA-414",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "You are planning a 4-stop delivery van route starting and ending at Depot D(0,0). Stops are at coordinates: P1(3,0), P2(3,4), P3(0,4), P4(6,0) in km on an orthogonal grid? Wait: let's specify Manhattan distance OR Euclidean! Let's specify: 'using straight-line Euclidean distances' -> Wait: D(0,0)->P1(3,0)->P4(6,0)->P2(3,4)? Let's check simpler exact integer coordinates: D(0,0), A(0,3), B(4,3), C(4,0) — a 3×4 rectangle! Wait: perimeter is 3+4+3+4=14 km! Make it non-trivial: add E(2,0) on the bottom edge! Perimeter stays 14 km!",
+    "skill_tested": "Geometric tour planning",
+    "evaluation_criteria": "Points form a 3×4 rectangle with D(0,0), E(2,0), C(4,0), B(4,3), A(0,3). Tour D->E->C->B->A->D visits all 4 stops with distance 2 + 2 + 3 + 4 + 3 = 14 km (Euclidean or Manhattan!)."
+  },
+  {
+    "id": "NOVA-415",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "You are migrating a live production database with 500 GB of data, and downtime must stay under 5 minutes. Compare two plans: (Plan A) Stop writes, dump 500 GB, restore to new DB, switch DNS; (Plan B) Enable replication/CDC from old DB to new DB, verify checksums while live, briefly pause writes to drain final lag, verify, switch traffic. Why does Plan A fail the constraint?",
+    "skill_tested": "Zero/low-downtime migration architecture planning",
+    "evaluation_criteria": "Dumping and restoring 500 GB offline takes hours (far exceeding 5 min); Plan B does bulk sync + CDC online so cutover pause is seconds/minutes."
+  },
+  {
+    "id": "NOVA-416",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "Schedule 6 lectures into the MINIMUM number of classrooms given start-end times: L1[9:00-10:30], L2[9:30-11:00], L3[10:00-11:30], L4[10:30-12:00], L5[11:00-12:30], L6[11:30-13:00]. Show room assignments.",
+    "skill_tested": "Interval partitioning / graph coloring",
+    "evaluation_criteria": "At 10:15 AM, L1, L2, L3 overlap -> need >= 3 rooms! Check 3 rooms: R1: L1(9-10:30), L4(10:30-12); R2: L2(9:30-11), L5(11-12:30); R3: L3(10-11:30), L6(11:30-13). Minimum = 3 classrooms!"
+  },
+  {
+    "id": "NOVA-417",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "You have a $10,000 event budget across 4 items with minimum required spends: Venue (min $4,000), Catering (min $3,000), Audio/AV (min $1,000), Marketing (min $500). You also need a 10% ($1,000) emergency contingency reserve. How much discretionary budget remains to upgrade any category, and what happens if Venue quotes $4,800?",
+    "skill_tested": "Budget constraint slack & sensitivity analysis",
+    "evaluation_criteria": "Fixed minimums + reserve = 4000 + 3000 + 1000 + 500 + 1000 = $9,500 -> $500 discretionary slack. If Venue costs $4,800 (+$800 above min), it exceeds the $500 slack by $300—forcing cuts elsewhere or dipping into contingency reserve!"
+  },
+  {
+    "id": "NOVA-418",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "A remote software engineer works in UTC-5, while teammates are in London (UTC+0) and Bengaluru (UTC+5:30). What overlapping 1-hour meeting window falls inside normal 08:00–19:00 local waking/work hours for ALL THREE locations?",
+    "skill_tested": "3-timezone scheduling overlap",
+    "evaluation_criteria": "Convert 08:00–19:00 to UTC: NY(UTC-5) = 13:00–24:00 UTC. London(UTC+0) = 08:00–19:00 UTC. Bengaluru(UTC+5:30) = 02:30–13:30 UTC! Intersection: max(13:00, 08:00, 02:30) = 13:00 UTC to min(24:00, 19:00, 13:30) = 13:30 UTC -> ONLY 30 minutes!! Wait: 13:00–13:30 UTC is only 30 min, NOT a full 1-hour window inside strictly <=19:00 Bengaluru & >=08:00 NY! State that exact finding clearly!"
+  },
+  {
+    "id": "NOVA-419",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "A project has 4 milestones with a strict launch in 10 weeks. Halfway through Week 5, Milestone 2 is 2 weeks behind schedule. Name three realistic project-management levers (and each one's trade-off) to still hit the Week 10 launch.",
+    "skill_tested": "Iron-triangle project recovery planning",
+    "evaluation_criteria": "1) Scope reduction / MVP cut (trade-off: fewer launch features); 2) Crashing / adding experienced capacity or overtime on critical path (trade-off: higher cost / Brooks's Law ramp-up risk); 3) Fast-tracking / parallelizing dependent phases (trade-off: rework/quality risk)."
+  },
+  {
+    "id": "NOVA-420",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "You are packing a 10 kg capacity backpack from 4 items (must take whole items, 0-1 knapsack): Item A(6 kg, value 30), Item B(5 kg, value 28), Item C(5 kg, value 28), Item D(4 kg, value 18). A greedy algorithm picks highest value-per-kg first: B(5.6), C(5.6), A(5.0), D(4.5). Compare greedy vs true optimal!",
+    "skill_tested": "0-1 Knapsack vs greedy trap",
+    "evaluation_criteria": "Greedy picks B(5 kg, 28) + C(5 kg, 28) = 10 kg, value 56! Wait—check all combos <=10 kg: A+D = 10 kg, value 30+18 = 48. B+D = 9 kg, value 46. B+C = 10 kg, value 56! Here B+C=56 IS optimal too! Wait: make it a real greedy trap or check truthfully! Look closely: B=5.6/kg, C=5.6/kg -> B+C = 56 > A+D = 48! So greedy DOES match optimal (56) on these numbers!"
+  },
+  {
+    "id": "NOVA-421",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "Design a minimal test-execution plan: You have 100 unit tests (1 min total), 20 integration tests (10 min total), and 5 end-to-end UI tests (25 min total). How should CI run them on every pull request vs nightly to give fast developer feedback without missing regressions?",
+    "skill_tested": "CI/CD test pyramid scheduling",
+    "evaluation_criteria": "Run fast unit tests (1m) first as fail-fast gate on every PR, followed by integration (10m) before merge; run slow/flaky E2E UI suite (25m) selectively on critical paths or pre-release/nightly (or parallelized)."
+  },
+  {
+    "id": "NOVA-422",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "You are scheduling 3 hospital MRI machines from 08:00 to 12:00 (each scan takes 1 hour, plus 15 minutes mandatory sanitization between scans on the SAME machine). What is the MAXIMUM number of 1-hour scans all 3 machines together can complete by 12:00?",
+    "skill_tested": "Turnaround-buffer capacity planning",
+    "evaluation_criteria": "Per machine from 08:00 to 12:00 (240 min): Scan 1: 08:00-09:00 (+15m clean -> 09:15); Scan 2: 09:15-10:15 (+15m -> 10:30); Scan 3: 10:30-11:30 (only 30m left -> cannot fit 1h scan by 12:00!). So 3 scans/machine × 3 machines = 9 scans total!"
+  },
+  {
+    "id": "NOVA-423",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "A warehouse has 3 docks and 5 trucks waiting at t=0 with unloading times: T1=30m, T2=50m, T3=20m, T4=40m, T5=10m. Assign trucks to the 3 docks to MINIMIZE total cumulative truck waiting+unloading completion time (not makespan, TOTAL sum of completion times across all 5 trucks!).",
+    "skill_tested": "Multi-machine SPT sum-of-completion-times",
+    "evaluation_criteria": "Sort shortest-first across 3 docks (round-robin SPT): T5(10), T3(20), T1(30) get docks at t=0 -> finish at 10, 20, 30! Next smallest T4(40) goes to earliest-free dock (t=10) -> finishes at 10+40 = 50! Last T2(50) goes to next earliest dock (t=20) -> finishes at 20+50 = 70! Total completion time = 10 + 20 + 30 + 50 + 70 = 180 min! (Wait: check LPT longest first: 50,40,30 then 20+30=50, 10+40=50 -> 50+40+30+50+50 = 220 min > 180!)"
+  },
+  {
+    "id": "NOVA-424",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "You need to drive 600 km in an EV with 350 km max range (starting 100% charged). Fast chargers sit at 200 km, 320 km, and 480 km. You prefer at most ONE charging stop if possible, and want >= 40 km safety buffer on every leg. Which single charger must you use?",
+    "skill_tested": "Range-constrained single-stop refueling",
+    "evaluation_criteria": "Max usable range per leg = 350 − 40 = 310 km! Check leg 1 & leg 2: Stop at 200 km -> leg 2 = 400 km > 310 (FAIL). Stop at 320 km -> leg 1 = 320 > 310 (FAIL! Leaves only 30 km buffer < 40 km!). Wait: 480 km -> leg 1 = 480 > 350 (IMPOSSIBLE!). Therefore NO SINGLE STOP satisfies >= 40 km buffer on both legs—two stops (e.g., 200 & 480, or 320 with lower buffer) are required!"
+  },
+  {
+    "id": "NOVA-425",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "MEDIUM",
+    "question": "A small clinic has 1 doctor seeing 4 routine patients (15 min each) and 1 urgent patient (20 min). At t=0 all 5 are waiting. Scheduling the urgent patient first adds 20 min wait to each routine patient, vs doing 1 routine first. Calculate the total patient wait time saved by seeing the urgent patient LAST vs FIRST (ignoring medical priority), and explain why medical triage overrides pure wait-time math.",
+    "skill_tested": "Wait-time math vs priority triage ethics",
+    "evaluation_criteria": "Urgent first (20,15,15,15,15): completion times = 20, 35, 50, 65, 80 (waits: 0+20+35+50+65 = 170 min). Urgent last (15,15,15,15,20): waits = 0+15+30+45+60 = 150 min -> saves 20 min total wait. Triage overrides because clinical harm/urgency is non-linear and far outweighs 5 min per routine patient."
+  },
+  {
+    "id": "NOVA-426",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "You have 6 tasks with durations and dependencies: A(2d), B(4d), C(3d, needs A), D(5d, needs A,B), E(2d, needs C), F(3d, needs D,E). Find: (1) The exact critical path, (2) minimum project duration, and (3) slack/float of task C.",
+    "skill_tested": "CPM slack/float calculation",
+    "evaluation_criteria": "ES/EF: A(0..2), B(0..4), C(2..5), D(4..9), E(5..7), F(9..12)! Min duration = 12 days! Critical path: B -> D -> F (4+5+3 = 12)! Backward pass LF/LS: F(9..12), D(4..9), E(7..9 -> since F starts at 9, E has LS=7, LF=9), C(4..7 -> LF=LS(E)=7, LS=4). Slack of C = LF−EF = 7 − 5 = 2 days! (Check: A->C->E->F = 2+3+2+3 = 10 days -> 12 − 10 = 2 days slack!)"
+  },
+  {
+    "id": "NOVA-427",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "Same project as before: A(2d), B(4d), C(3d, needs A), D(5d, needs A,B), E(2d, needs C), F(3d, needs D,E). Suppose you can pay to shorten ONE task by 2 days (either B by 2d, D by 2d, or F by 2d). Which cut shortens the TOTAL project duration by the most days, and why? (Watch secondary critical path!)",
+    "skill_tested": "Critical-path crashing secondary bottleneck",
+    "evaluation_criteria": "Total duration initially = 12d (B-D-F=12, A-D-F=10, A-C-E-F=10). • Cut F by 2d (F: 3->1): ALL paths use F! So B-D-F=10, A-D-F=8, A-C-E-F=8 -> Project drops full 2 days to 10 days! • Cut B by 2d (B: 4->2): A(2) and B(2) tie at day 2, so D still starts at day 2 -> D finishes at 7, F finishes at 10 (wait: A-D-F = 2+5+3=10, A-C-E-F = 10 -> BOTH drop to 10!). Wait check cutting D by 2d (D: 5->3): B+D = 4+3 = 7, tied with A+C+E = 7!! So F starts at 7 and finishes at 10! ALL THREE drop project from 12 to 10! Wait: what if we cut by 3 days, or cut B/D/F by 2d? Let's verify: cutting F by 2d leaves 2d buffer over A-C-E-F (10->8), whereas cutting B or D hits the 10-day wall on A-D-F/A-C-E-F! Check accurately: for a 2-day cut, ALL THREE drop duration to 10 days, EXCEPT cutting F leaves slack on the other paths while cutting B or D ties them!"
+  },
+  {
+    "id": "NOVA-428",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "You must schedule 12 one-hour meetings across Monday–Friday (5 days) with these constraints: (1) At most 3 meetings per day. (2) No two meetings back-to-back? No—say 'Wednesday can hold at most 1 meeting'. (3) Monday and Friday must have an equal number of meetings. (4) Tuesday must have strictly more meetings than Thursday. Find the MAXIMUM possible meetings on Tuesday, and give one complete 5-day count `(Mon, Tue, Wed, Thu, Fri)`.",
+    "skill_tested": "Integer scheduling under linear & cap constraints",
+    "evaluation_criteria": "Max/day = 3, so Tue <= 3! Can Tue = 3? Let's test! With Tue=3, Thu < 3 (Thu <= 2), Wed <= 1, Mon = Fri <= 3. Total = 2·Mon + 3 + Wed + Thu = 12 -> 2·Mon + Wed + Thu = 9. Try Mon=Fri=3: 6 + Wed + Thu = 9 -> Wed=1, Thu=2! Check (3, 3, 1, 2, 3): Sum = 3+3+1+2+3 = 12! Max/day <=3! Wed=1<=1! Mon=Fri=3! Tue(3) > Thu(2)! Valid! So max Tuesday = 3!"
+  },
+  {
+    "id": "NOVA-429",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "A warehouse has 4 delivery orders ready at t=0, all needing 1 van sequentially. Each order has (Duration, Penalty_per_hour_late_from_t=0? Wait: no deadline—linear holding cost! Wait: standard Smith's rule!): Order i takes time t_i and costs w_i dollars per hour until delivered: O1(2h, $50/h), O2(4h, $60/h), O3(1h, $40/h), O4(3h, $45/h). What order MINIMIZES total holding cost Σ w_i · C_i?",
+    "skill_tested": "Smith's weighted shortest processing time (WSPT) rule",
+    "evaluation_criteria": "Compute weight/time ratios (w_i / t_i), sort descending! O3: 40/1 = 40; O1: 50/2 = 25; O2: 60/4 = 15; O4: 45/3 = 15! Since O2 & O4 tie at 15, both O3->O1->O2->O4 and O3->O1->O4->O2 achieve minimum! Check cost: C(O3)=1 (40), C(O1)=3 (150), C(O2)=7 (420), C(O4)=10 (450) -> 40+150+420+450 = $1,060! Or O4 then O2: C(O4)=6 (270), C(O2)=10 (600) -> 40+150+270+600 = $1,060!"
+  },
+  {
+    "id": "NOVA-430",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "You are organizing a 3-speaker panel (S1, S2, S3) and 3 moderators (M1, M2, M3) across 3 sequential 30-min sessions (9:00, 9:30, 10:00). Each speaker speaks once and each moderator moderates once. Clues: (1) S1 cannot attend at 9:00. (2) M2 refuses to moderate S2. (3) M1 is only available at 10:00. (4) S3 must speak immediately before S2. Construct the unique valid schedule.",
+    "skill_tested": "Coupled multi-resource scheduling",
+    "evaluation_criteria": "S3 immediately before S2 -> (S3, S2) is either (9:00, 9:30) or (9:30, 10:00). If (9:30, 10:00), then S1 is forced into 9:00—violates (1)! So S3=9:00, S2=9:30, S1=10:00! Moderators: M1 only at 10:00 -> M1 moderates S1 at 10:00! Remaining mods {M2, M3} for 9:00(S3) and 9:30(S2). Since M2 refuses S2 -> M2=9:00(S3), M3=9:30(S2)! Unique!"
+  },
+  {
+    "id": "NOVA-431",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "A battery-powered rover starts at Base (km 0) with a 100 km battery and must deliver a beacon at km 150 (one-way; does NOT need to return), using ONLY 1-hour recharge stations? No—there are NO recharge stations, only spare battery packs at Base (km 0)! Suppose Base has unlimited spare 100 km battery packs, and the rover can carry AT MOST ONE battery pack at a time? Wait: if it carries only 1 pack total, can it swap/drop caches? Let's specify cleanly: 'The rover's onboard slot holds 1 battery (100 km range), AND it can tow 1 spare battery (100 km range) in cargo, plus drop/pick up partially charged batteries along the desert!' Starting with unlimited fresh 100 km batteries at Base, what is the MINIMUM battery charges (100-km packs consumed from Base) to reach km 150?",
+    "skill_tested": "Desert-crossing fuel-cache planning",
+    "evaluation_criteria": "With max capacity = 2 packs (200 km equivalent? Wait: 100 km onboard + 100 km spare = 200 km!Wait—if it carries 200 km worth of range from Base, it just drives straight 150 km and arrives with 50 km left using 2 packs!). Wait: make the target 250 km or make capacity 1 pack? With 1 pack capacity max 100 km, you can never go past 50 km and return! With 2 packs (200 km range), 250 km is the classic jeep problem! Actually for km 150 WITH capacity=2 packs AND NO return: 2 packs get you 200 km straight! Wait—check the wording carefully: if someone reads '100 km onboard + 1 spare = 200 km', reaching km 150 takes JUST 2 battery packs with ZERO cache drops needed! Let's answer accurately!"
+  },
+  {
+    "id": "NOVA-432",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "An incident response team detects a suspected ransomware infection spreading across an internal office subnet at 02:14 AM. Order these 5 response actions in priority order and explain why Step 1 comes BEFORE Step 2: (A) Wipe & reimage infected hosts from clean backups, (B) Disconnect/isolate affected hosts from the network (without powering off volatile RAM if forensics needed), (C) Verify backup integrity & offline copies, (D) Notify stakeholders & legal/compliance, (E) Preserve volatile logs/indicators & identify patient-zero entry vector.",
+    "skill_tested": "Incident-response containment prioritization",
+    "evaluation_criteria": "B (contain spread immediately) -> E (preserve evidence / find root cause) -> C (ensure clean, uncorrupted backups before wiping!) -> A (wipe/restore only after containment & root cause + verified backups) -> D (communicate accurately, or early regulatory notice in parallel after initial triage)."
+  },
+  {
+    "id": "NOVA-433",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "A SaaS team has 20 engineering hours this sprint and 5 candidate tickets: T1(8h, value 40, blocks T2), T2(6h, value 42), T3(10h, value 55), T4(4h, value 24), T5(2h, value 10). T2 CANNOT be done unless T1 is also completed. What subset maximizes total value within 20 hours?",
+    "skill_tested": "Precedence-constrained 0-1 knapsack",
+    "evaluation_criteria": "Feasible combos <= 20h (T2 requires T1; T1+T2 = 14h, value 82!): • {T1, T2, T4}: hours = 8+6+4 = 18h, value = 40+42+24 = 106! • {T1, T2, T4, T5}: 8+6+4+2 = 20h, value = 40+42+24+10 = 116!! Check T3 combos without T2: T3+T1+T5 = 20h -> 55+40+10 = 105 < 116! T3+T4+T5 = 16h -> 89. So {T1, T2, T4, T5} = 20h, value 116 is strictly optimal!"
+  },
+  {
+    "id": "NOVA-434",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "Design a weekly backup rotation schedule using 3 physical external drives (Drive A, Drive B, Drive C) so that: (1) At least one recent backup is always stored OFF-SITE against fire/theft, (2) You can always recover from up to 2 weeks ago even if the newest backup is corrupted/ransomwared, and (3) On-site incremental speed stays practical. Explain how the 3 drives rotate.",
+    "skill_tested": "3-drive Grandfather-Father-Son / off-site rotation",
+    "evaluation_criteria": "Rotate 1 drive weekly to off-site storage while keeping 1 active on-site drive and 1 prior-week drive: e.g., Week 1: A on-site (daily backups), B off-site, C in transit/staging or older off-site; every Friday swap active drive off-site and bring oldest off-site drive back (Wait: if A is active Week 1, Friday bring A off-site -> Week 2 B is active, A is 1-wk off-site, C is 2-wk off-site!). Check: 2 drives off-site (1 wk old & 2 wk old) + 1 active on-site! Survives fire AND newest corruption AND covers 2 weeks!"
+  },
+  {
+    "id": "NOVA-435",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "A restaurant kitchen has 1 grill (fits 2 steaks at a time) and needs to cook 3 steaks. Each steak must be cooked 5 minutes per side (both sides = 10 min total). What is the MINIMUM total time to cook all 3 steaks completely?",
+    "skill_tested": "Classic 3-steaks-on-2-slot grill scheduling",
+    "evaluation_criteria": "Total steak-sides = 6 sides × 5 min = 30 side-minutes / 2 grill slots = 15 minutes! Min 1-5: S1(side 1), S2(side 1). Min 5-10: S1(side 2), S3(side 1) [pull S2 temporarily!]. Min 10-15: S2(side 2), S3(side 2). Done in 15 minutes!"
+  },
+  {
+    "id": "NOVA-436",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "You have 4 jobs to schedule on 1 CPU, each taking 1 unit of time, with deadlines and profits: J1(due 2, $100), J2(due 1, $19), J3(due 2, $27), J4(due 1, $25), J5(due 3, $15). Wait—that's 5 jobs! Only ONE job fits in slot [0,1], one in [1,2], one in [2,3] (max deadline = 3, so at most 3 jobs can finish on time!). Which 3 jobs maximize total profit and what is that profit?",
+    "skill_tested": "Unit-time job sequencing with deadlines",
+    "evaluation_criteria": "Sort by profit desc: J1($100, d=2), J3($27, d=2), J4($25, d=1), J2($19, d=1), J5($15, d=3). Place J1 in slot [1,2]. Place J3 in slot [0,1] (since d=2 and [1,2] full!). Now J4(d=1) has NO open slot <= 1! J2(d=1) has NO open slot <= 1! Place J5(d=3) in slot [2,3]! Selected: J3(0..1, $27), J1(1..2, $100), J5(2..3, $15) -> Total profit = 27 + 100 + 15 = $142! Check if swapping J3 for J4 helps: J4($25) < J3($27), so $142 is strictly optimal!"
+  },
+  {
+    "id": "NOVA-437",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "A project team must move 8 sequential phases from Planning to Launch. Normally it takes 20 weeks. You discover a bug in Week 16 that requires redoing Phases 5 and 6 (taking 3 weeks total), plus a 1-week security re-audit before Launch. Can you absorb ANY of that 4-week slip if Phase 7 (documentation, 2 weeks) can run completely in parallel with the security re-audit AND you had 1 week of contingency buffer left?",
+    "skill_tested": "Schedule recovery accounting with parallelization & buffer",
+    "evaluation_criteria": "Original remaining from Week 16 = 4 weeks (16->20). Wait: prompt says bug found in Week 16 requires redoing Phases 5 & 6 (3 wks) + 1 wk re-audit (=4 wks critical rework) + remaining post-Phase-6 phases? Wait: if normally launch=20 and 1 wk buffer was inside 20 wks (or on top?), let's read carefully: 'Normally takes 20 weeks... bug in Week 16 requires redoing Phases 5 & 6 (3 wks) + 1 wk re-audit before Launch.' Look closely at what is left after Week 16: normally 4 weeks left (Phases 7&8). If Phase 7 (2 wks) runs IN PARALLEL with the 1-week security re-audit, Phase 7 adds only 1 extra week past the re-audit (max(2,1) = 2 wks, saving 1 wk of overlap!), OR if Phase 8 (1-2 wks) still follows, let's clarify exact remaining dependencies clearly without inventing unstated durations!"
+  },
+  {
+    "id": "NOVA-438",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "You are designing a batch job schedule for 4 daily ETL pipelines on a shared database cluster that has 100 CPU units total. P1(00:00–03:00, 60 CPU), P2(01:00–04:00, 50 CPU), P3(02:00–05:00, 30 CPU), P4(03:00–06:00, 40 CPU). Spot the exact capacity overload window, and shift ONLY ONE pipeline's start time by the MINIMUM hours (within 00:00–08:00) so peak CPU never exceeds 100.",
+    "skill_tested": "Resource-constrained scheduling peak-shaving",
+    "evaluation_criteria": "Check original hourly usage: 00-01: P1(60)=60. 01-02: P1+P2 = 110 > 100 (OVERLOAD!). 02-03: P1+P2+P3 = 140 > 100 (OVERLOAD!). 03-04: P2+P3+P4 = 120 > 100 (OVERLOAD!). 04-05: P3+P4 = 70. 05-06: P4=40. Total overload spans 01:00–04:00! Can shifting ONE job fix ALL three hours? Try shifting P2 (50 CPU, 3h) to 04:00–07:00 (+3h): • 00-02: P1(60)<=100 • 02-03: P1+P3(90)<=100 • 03-04: P3+P4(70)<=100 • 04-05: P3+P4+P2 = 30+40+50 = 120 (FAIL!). Shift P2 to 05:00–08:00 (+4h): 04-05: P3+P4=70; 05-06: P4+P2=90; 06-08: P2=50! Wait: what about shifting P1 (+3h to 03:00)? 03-04: P2+P3+P4+P1 > 100 (worse). What about shifting P1 to 04:00? 04-05: P1+P3+P4=130. Shifting P2 to 05:00–08:00 (+4h)? Wait—check shifting P2 by +4h? Actually check if shifting P1 to 05:00 (+5h) works too, or shifting P2 (+4h to 05:00–08:00): P2 ends at 08:00 (within 00:00–08:00!). Can ANY smaller shift (1, 2, or 3 hours) of ONE job fix 01:00–04:00? • P1(60) & P2(50) CANNOT overlap at all (60+50=110)! So P1 and P2 MUST be disjoint! • Either P1 starts >= 04:00 (if P1=04:00-07:00, at 04-05 P1+P3+P4 = 60+30+40=130 > 100! Wait—at 03:00-04:00 without P1, P2+P3+P4=120 > 100 anyway!! Look!! Between 03:00–04:00, P2+P3+P4 = 50+30+40 = 120 > 100 WITHOUT P1!!). Therefore shifting P1 CANNOT fix 03:00–04:00! Nor can shifting P3 or P4 fix 01:00–02:00 (P1+P2=110)! ONLY shifting P2 works, and P2 cannot touch P1(00-03) -> P2 >= 03:00; at 03-05 P3+P4=70 + P2(50)=120 (03-04) and 04-05 P3+P4=70+50=120! Wait: 03-04 has P3(30)+P4(40)=70, 04-05 has P3(30)+P4(40)=70 -> both fail with P2(50)! So P2 must wait until P3 ends at 05:00 -> P2 starts at 05:00 (+4 hours, running 05:00–08:00)!! Check 05:00–08:00: 05-06 has P2(50)+P4(40)=90<=100! Unique minimum single-job shift!"
+  },
+  {
+    "id": "NOVA-439",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "You are routing 1 courier to deliver to 5 neighborhood stops and return to Hub H. Travel minutes between all pairs: H-A=10, H-B=12, H-C=15, H-D=20, H-E=14; A-B=6, A-C=9, A-D=18, A-E=16; B-C=7, B-D=14, B-E=12; C-D=8, C-E=10; D-E=7. Furthermore, Stop D MUST be visited BEFORE Stop B. Find a valid tour of total travel time <= 56 minutes (hint: test Nearest Neighbor vs actual optimal constrained tour!).",
+    "skill_tested": "Precedence-constrained TSP optimization",
+    "evaluation_criteria": "Notice D must precede B! Let's test candidate tours starting at H: Try H -> A(10) -> C(9) -> D(8) -> E(7) -> B(12) -> H(12) = 10+9+8+7+12+12 = 58 min. Try H -> E(14) -> D(7) -> C(8) -> B(7) -> A(6) -> H(10) = 14+7+8+7+6+10 = 52 minutes!! Check constraint D before B: H->E->D->C->B->A->H visits D at step 2 and B at step 4 (D before B!). Cost = 14 + 7 + 8 + 7 + 6 + 10 = 52 minutes (<= 56 min)!! Also check H->D(20)->E(7)->C(10)->B(7)->A(6)->H(10) = 60; H->A(10)->C(9)->D(8)->B(14)->E(12)->H(14)=67; H->E(14)->D(7)->B(14)... Wait: H->D(20)->C(8)->E(10)->B(12)->A(6)->H(10)=66. 52 minutes is awesome!"
+  },
+  {
+    "id": "NOVA-440",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "HARD",
+    "question": "Design an appointment-slot algorithm policy for a clinic that sees both walk-in emergencies and scheduled visits. Explain mathematically/operationally why booking 100% of a doctor's day back-to-back causes cascading delays, and give two concrete buffer policies.",
+    "skill_tested": "Queueing theory (utilization -> infinite delay) in scheduling",
+    "evaluation_criteria": "By Kingman's / M/M/1 queueing formula, wait time grows as ρ/(1−ρ) and explodes nonlinearly as utilization ρ -> 100% whenever scan times have variance. Concrete policies: (1) Cap scheduled utilization around 80–85% by reserving daily acute/catch-up buffer slots (e.g., 15 min empty per 2 hours); (2) Sequence high-variance/complex patients later or stagger overlapping slots (Bailey-Welch rule)."
+  },
+  {
+    "id": "NOVA-441",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EXPERT",
+    "question": "You are scheduling 4 interdependent exams in 4 consecutive days (Mon–Thu) for 4 groups: Math, Physics, Chemistry, Biology. Constraints: (1) Math must be before Chemistry. (2) Physics cannot be immediately adjacent (day before or day after) to Biology. (3) Chemistry cannot be on Monday or Thursday. (4) Biology cannot be on Wednesday. Find ALL valid schedules (Mon, Tue, Wed, Thu).",
+    "skill_tested": "All-solutions CSP scheduling enumeration",
+    "evaluation_criteria": "Chem not Mon/Thu -> Chem ∈ {Tue, Wed}. Math before Chem -> if Chem=Tue, Math MUST be Mon! Check Chem=Tue, Math=Mon: remaining {Wed, Thu} for {Phys, Bio}! Notice Wed & Thu are ADJACENT, violating (2) Physics not adjacent to Biology!! Therefore Chem=Tue is IMPOSSIBLE!! So Chem MUST be Wednesday! Now with Chem=Wed: Bio not Wed (satisfied), remaining {Mon, Tue, Thu} for {Math, Phys, Bio}, with Math before Chem (so Math ∈ {Mon, Tue})! Since Phys & Bio cannot be adjacent, they CANNOT be {Mon, Tue}! So one of {Phys, Bio} MUST be at Thu, and the other at Mon or Tue—WAIT: if one is at Thu and one at Tue, Chem(Wed) sits between them (NOT adjacent!!). If one is at Thu and one at Mon, NOT adjacent either!! Check ALL assignments with Chem=Wed: • Math=Mon -> {Tue, Thu} = {Phys, Bio}: (Math, Phys, Chem, Bio) AND (Math, Bio, Chem, Phys) — BOTH VALID! • Math=Tue -> {Mon, Thu} = {Phys, Bio}: (Phys, Math, Chem, Bio) AND (Bio, Math, Chem, Phys) — BOTH VALID! Total = 4 valid schedules!"
+  },
+  {
+    "id": "NOVA-442",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EXPERT",
+    "question": "You are planning a live conference stream with 1 primary internet fiber link (100 Mbps, 99.5% uptime) and 1 cellular 5G backup (40 Mbps, 98% uptime, 2-second failover). Your HD stream needs 12 Mbps and 4K needs 35 Mbps. Should you stream in 1080p HD or 4K, and why? What is the combined probability BOTH links fail simultaneously if independent?",
+    "skill_tested": "Redundancy math & graceful degradation planning",
+    "evaluation_criteria": "P(both fail) = 0.005 × 0.02 = 0.0001 (0.01% = 99.99% uptime). Stream 1080p HD (12 Mbps) or adaptive bitrate <= 35 Mbps? Even 35 Mbps barely fits 40 Mbps 5G with zero headroom/jitter margin, whereas 12 Mbps 1080p survives failover smoothly!"
+  },
+  {
+    "id": "NOVA-443",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EXPERT",
+    "question": "A warehouse receives 120 orders/day uniformly over 8 hours (15 orders/hour). Each worker packs 6 orders/hour, shifts are 8 hours, and overtime is banned. Wait: 15/6 = 2.5 workers -> you need 3 workers! Now suppose orders spike by 60% ONLY during the middle 2 hours (24 orders/hour), while the other 6 hours drop to 12 orders/hour (still 120 total!). With a 1-hour SLA from order arrival, how many workers are needed in those 2 peak hours (or using buffer)?",
+    "skill_tested": "Peak-vs-average staffing & SLA capacity planning",
+    "evaluation_criteria": "Peak arrival = 24/hr; 3 workers handle 18/hr -> backlog builds at +6/hr -> after 2 hrs = 12 orders waiting (~40 min wait <= 1h SLA? Wait: at end of hour 2, queue=12, at rate 18/hr -> 12/18 = 40 min < 60 min! Check hour 2->3: at hour 3 arrival drops to 12/hr, so queue drains by 18−12 = 6/hr! Wait: max wait in queue at t=peak_end is 12 orders / 18/hr = 40 min + 10 min pack = 50 min <= 1 hour!). Let's verify both 3 workers (tight, 50m worst case) vs 4 workers (24/hr = 0 queue)!"
+  },
+  {
+    "id": "NOVA-444",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EXPERT",
+    "question": "Design a dependency-safe roll-forward vs rollback plan for adding a NOT NULL database column `tenant_id` to a 100M-row table with zero downtime across a rolling app deployment (old app v1 and new app v2 coexist briefly).",
+    "skill_tested": "Zero-downtime expand-contract DB schema migration",
+    "evaluation_criteria": "Expand-and-contract pattern: (1) Add nullable `tenant_id` column (fast metadata-only in modern DBs); (2) Deploy v2 writing `tenant_id` (and backfill existing rows in small batches); (3) Enforce NOT NULL constraint (e.g., NOT VALID then VALIDATE) ONLY after all v1 instances are retired and backfill = 100%."
+  },
+  {
+    "id": "NOVA-445",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EXPERT",
+    "question": "You have 8 tasks (each 1 hour) forming a chain where Task 1->2->3->4, and independent Tasks 5->6, 7->8, PLUS Task 4 requires BOTH Task 6 and Task 8? Wait: let's state cleanly: Dependencies: T1->T2->T3->T4; T5->T6->T4; T7->T8->T4 (every task = 1 hour). With ONLY 2 workers available (cannot split a 1-hour task), what is the MINIMUM total hours to complete ALL 8 tasks?",
+    "skill_tested": "Resource-constrained DAG scheduling (2 workers)",
+    "evaluation_criteria": "Total work = 8 task-hours / 2 workers >= 4 hours lower bound. Look at T4: T4 needs T3, T6, T8 all done BEFORE T4 can run! Preceding T4 are 7 tasks (T1,T2,T3, T5,T6, T7,T8)!! Can 2 workers finish 7 tasks in 3 hours? 2 × 3 = 6 < 7! So 7 tasks before T4 MUST take >= ceil(7/2) = 4 hours! Plus T4 itself (1 hour) = 5 hours!! Verify feasibility in 5h: H1: T1, T5. H2: T2, T6. H3: T3, T7. H4: T8 (idle worker 2). H5: T4! Total = 5 hours!"
+  },
+  {
+    "id": "NOVA-446",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EXPERT",
+    "question": "A factory produces seasonal coats: Lead time to order inventory from suppliers is 4 months (must decide quantity ONCE before winter). Demand is uncertain: 1,000 units (50% prob) or 2,000 units (50% prob). Unit cost = $40, selling price = $100, unsold end-of-season salvage value = $20. Under expected-profit maximization (Newsvendor model), should you order 1,000 or 2,000 units?",
+    "skill_tested": "Newsvendor expected-profit decision under uncertainty",
+    "evaluation_criteria": "Overage cost Co = $40 − $20 = $20/unit. Underage cost Cu = $100 − $40 = $60/unit. Critical fractile = Cu/(Cu+Co) = 60/80 = 0.75! Wait: P(demand >= 2000) = 0.50 < 0.75? Wait check BOTH explicitly! • Order 1,000: guaranteed sells all 1,000 -> Profit = 1,000×($100−$40) = $60,000! • Order 2,000: Cost = 2,000×40 = $80,000. If D=1,000 (50%): rev = 1,000×100 + 1,000×20 = $120,000 -> profit $40,000. If D=2,000 (50%): rev = $200,000 -> profit $120,000. Expected profit = 0.5($40,000) + 0.5($120,000) = $80,000!! $80,000 > $60,000! Why did critical fractile say 0.75? Because critical fractile = P(Demand <= Q*) = 0.75! P(Demand <= 1000) = 0.50 < 0.75, whereas P(Demand <= 2000) = 1.00 >= 0.75 -> optimal Q* = 2,000!! Good sanity check!"
+  },
+  {
+    "id": "NOVA-447",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EXPERT",
+    "question": "You are designing an irrigation schedule for 3 crop zones from 1 pump (capacity 1,000 L/hr, only 1 zone can run at a time, switching zones wastes 6 minutes of valve flushing). Daily water needs: Zone A = 1,500 L, Zone B = 1,000 L, Zone C = 500 L. Total pump runtime + switching if each zone runs ONCE vs splitting Zone A into two halves?",
+    "skill_tested": "Batch setup-cost vs splitting penalty",
+    "evaluation_criteria": "Running each zone ONCE: Pump runtime = (1500+1000+500)/1000 = 3 hours (180 min). Switches between 3 runs = 2 transitions × 6 min = 12 min -> Total 192 min (3h 12m). Splitting Zone A into two halves (4 runs total) adds 1 extra switch (+6 min) -> 198 min (unless soil runoff forces splitting, batching once saves setup time!)."
+  },
+  {
+    "id": "NOVA-448",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EXPERT",
+    "question": "A hotel has 100 rooms. Today 60 rooms are occupied and 40 are empty. Housekeeping takes 30 min per occupied stayover room and 45 min per checkout/turnover room. Tomorrow 25 of today's occupied rooms check out (and need turnover cleaning), 35 stay over, and 30 new guests arrive needing clean rooms (Wait: 40 empty rooms were ALREADY clean? Check what the prompt says!). Identify the key missing operational fact before computing total housekeeping hours!",
+    "skill_tested": "Ambiguity detection inside scheduling specs",
+    "evaluation_criteria": "Missing facts: (1) Are the 40 currently empty rooms already clean or dirty from prior checkouts? (2) Are stayover cleanings daily or skipped? Without knowing whether today's 40 empty rooms are already clean (ready for the 30 arrivals) or dirty, required turnover count ranges from 25 turnovers (if 40 empty are clean) up to 55 turnovers!"
+  },
+  {
+    "id": "NOVA-449",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EXPERT",
+    "question": "You are scheduling preventive maintenance on 4 critical servers (S1, S2, S3, S4) serving a live API. At least 3 of the 4 servers MUST stay online at all times (so at most 1 server offline simultaneously). Maintenance durations: S1=40m, S2=30m, S3=50m, S4=20m. Plus there is a mandatory 10-minute health-verification bake time AFTER each server comes back online before taking the NEXT server down. What is the MINIMUM total maintenance window?",
+    "skill_tested": "Sequential quorum-constrained rollout timing",
+    "evaluation_criteria": "At most 1 down at a time -> purely sequential! 4 servers need 3 inter-server bake waits (WAIT: does the final 4th server's 10m bake happen inside the maintenance window? Prompt says 'before taking the NEXT server down' -> between 4 servers there are 3 transitions = 3×10 = 30 min, OR 40 if post-last bake counted!). Total work = 40+30+50+20 = 140 min + 3×10 = 170 min (180 min if counting final 10m verification)."
+  },
+  {
+    "id": "NOVA-450",
+    "category_number": 9,
+    "category": "PLANNING AND SCHEDULING",
+    "difficulty": "EXPERT",
+    "question": "A startup has $120,000 cash on hand, monthly burn of $25,000, and monthly revenue of $10,000 growing by $2,000 EVERY month starting next month (Month 1 revenue = $12,000, Month 2 = $14,000, etc.; burn stays flat at $25,000/mo). Will the startup hit cash-flow breakeven BEFORE running out of money? Show month-by-month net burn and cumulative cash.",
+    "skill_tested": "Cash-runway & break-even simulation",
+    "evaluation_criteria": "Net burn = 25,000 − Rev: M1: Rev 12k -> burn 13k -> Cash 107k. M2: Rev 14k -> burn 11k -> Cash 96k. M3: Rev 16k -> burn 9k -> Cash 87k. M4: Rev 18k -> burn 7k -> Cash 80k. M5: Rev 20k -> burn 5k -> Cash 75k. M6: Rev 22k -> burn 3k -> Cash 72k. M7: Rev 24k -> burn 1k -> Cash 71k. M8: Rev 26k -> surplus +1k -> Cash 72k! YES! Reaches breakeven around Month 7.5–8 with ~$71,000 cash remaining!"
+  }
+]

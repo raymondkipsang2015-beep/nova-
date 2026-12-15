@@ -1,0 +1,452 @@
+[
+  {
+    "id": "NOVA-601",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Explain the primary difference between nuclear FISSION (used in current nuclear power plants) and nuclear FUSION (powering the Sun).",
+    "skill_tested": "Nuclear fission vs fusion basics",
+    "evaluation_criteria": "Fission splits heavy unstable nuclei (like Uranium-235) into lighter nuclei releasing energy; Fusion combines/fuses light nuclei (like hydrogen isotopes) into heavier nuclei (helium) at extreme temperature/pressure."
+  },
+  {
+    "id": "NOVA-602",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Why is copper commonly used for household electrical wiring while plastic/PVC coats the outside of those wires?",
+    "skill_tested": "Conductors vs insulators in electrical design",
+    "evaluation_criteria": "Copper is an excellent low-resistance electrical conductor; PVC plastic is an electrical insulator preventing shock and short circuits."
+  },
+  {
+    "id": "NOVA-603",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "In biology, what is the primary functional difference between DNA and mRNA inside a eukaryotic cell?",
+    "skill_tested": "Central dogma DNA vs mRNA roles",
+    "evaluation_criteria": "DNA is the long-term stable double-stranded genetic blueprint stored in the nucleus; mRNA is a temporary single-stranded working copy transcribed from DNA that carries instructions to ribosomes for protein synthesis."
+  },
+  {
+    "id": "NOVA-604",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "What does HTTPS provide over plain HTTP when you visit a banking website? Name the two core security guarantees (beyond speed).",
+    "skill_tested": "TLS/HTTPS encryption & authentication",
+    "evaluation_criteria": "1) Confidentiality via encryption (eavesdroppers cannot read passwords/data); 2) Authentication & Integrity (TLS certificate verifies server identity so you aren't talking to an imposter, and detects tampering in transit)."
+  },
+  {
+    "id": "NOVA-605",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Explain the difference between mass and weight. If an astronaut travels from Earth to the Moon (where surface gravity is ~1/6 of Earth's), which changes and which stays constant?",
+    "skill_tested": "Mass (inertial matter) vs weight (gravitational force)",
+    "evaluation_criteria": "Mass (amount of matter/inertia, in kg) stays constant; Weight (gravitational force W = m·g, in Newtons) drops to ~1/6 on the Moon."
+  },
+  {
+    "id": "NOVA-606",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Why is a vaccine designed to expose your immune system to a weakened, killed, or harmless piece (like an antigen/mRNA) of a pathogen rather than waiting for full natural infection?",
+    "skill_tested": "Adaptive immune memory priming mechanism",
+    "evaluation_criteria": "Trains adaptive immune memory (B-cell antibodies & T-cells) safely WITHOUT the tissue damage, severe disease complications, or death risk of full live infection—allowing rapid secondary response upon real exposure."
+  },
+  {
+    "id": "NOVA-607",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "What is the pH scale measuring, and which is more acidic: lemon juice (pH ~2) or pure water (pH 7)? By roughly what factor of hydrogen-ion concentration [H+] do they differ?",
+    "skill_tested": "Logarithmic pH scale calculation",
+    "evaluation_criteria": "pH measures −log10[H+] (acidity/basicity). Lemon juice (pH 2) is more acidic than pure water (pH 7) by 5 pH units -> 10^5 = 100,000× higher H+ concentration!"
+  },
+  {
+    "id": "NOVA-608",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "In computing, contrast RAM (volatile memory) with an SSD (non-volatile storage) in terms of speed, capacity/cost, and what happens when power turns off.",
+    "skill_tested": "Memory hierarchy RAM vs SSD",
+    "evaluation_criteria": "RAM: nanosecond-scale ultra-fast random access directly used by CPU, higher cost/GB, volatile (data wiped when power cuts). SSD: microsecond-scale persistent flash storage, much cheaper/higher capacity, non-volatile (retains files across power off)."
+  },
+  {
+    "id": "NOVA-609",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Why do objects look red under white sunlight, yet appear nearly black if illuminated ONLY by a pure narrow-band blue LED light in a dark room?",
+    "skill_tested": "Selective spectral absorption & reflection",
+    "evaluation_criteria": "Red paint absorbs green/blue wavelengths and reflects mostly red wavelengths. Under pure blue light there is no red light to reflect, and the blue light is absorbed—so almost no light reflects to the eye (black)."
+  },
+  {
+    "id": "NOVA-610",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EASY",
+    "question": "Explain what 'CPU cache' is and why modern processors use tiny L1/L2/L3 caches instead of making all 32 GB of RAM operate directly at L1 speed.",
+    "skill_tested": "Memory hierarchy physics & cost trade-off",
+    "evaluation_criteria": "Cache is ultra-fast SRAM sitting physically next to CPU cores exploiting temporal/spatial locality. Making 32 GB of SRAM at L1 speed hits physical wire-distance/speed-of-light latency limits, huge silicon die area/cost, and extreme power/heat."
+  },
+  {
+    "id": "NOVA-611",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "In thermodynamics, what does the Second Law say about entropy in an isolated system, and why does a living human cell creating highly ordered proteins NOT violate the Second Law?",
+    "skill_tested": "Second Law of Thermodynamics & open-system life",
+    "evaluation_criteria": "Entropy of an isolated system never decreases (ΔS_total >= 0). Living cells are OPEN systems: they decrease local entropy by importing low-entropy chemical/solar energy and exporting MORE entropy (heat + metabolic waste) to their environment so total universe entropy rises."
+  },
+  {
+    "id": "NOVA-612",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Contrast TCP and UDP transport protocols, and name one real-world application ideally suited to each (with technical justification).",
+    "skill_tested": "TCP vs UDP trade-offs in networking",
+    "evaluation_criteria": "TCP: connection-oriented, reliable ordered byte stream with acks/retransmissions & flow/congestion control -> ideal for HTTPS web pages, file downloads, or DB replication where 0% missing data matters. UDP: connectionless, low-overhead datagrams with no retransmission stalls -> ideal for live voice/video calls, fast multiplayer gaming, or DNS where stale retransmissions hurt real-time latency."
+  },
+  {
+    "id": "NOVA-613",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Explain the Greenhouse Effect physically: why do greenhouse gases like CO2 and methane let incoming sunlight IN easily while trapping outgoing Earth heat?",
+    "skill_tested": "Wavelength-selective radiative absorption (shortwave vs longwave IR)",
+    "evaluation_criteria": "Sunlight peaks in shortwave visible wavelengths (high-temp ~5,800K Sun), which pass largely through CO2/CH4 transparently. Earth (~288K) emits longwave thermal infrared radiation, which matches vibrational/rotational absorption bands of CO2/CH4/H2O—absorbing and re-emitting IR energy in all directions (including back toward the surface)."
+  },
+  {
+    "id": "NOVA-614",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "In electrical circuits, calculate the equivalent resistance of two 10 Ω resistors connected (1) in SERIES and (2) in PARALLEL, and explain why parallel wiring lowers total resistance.",
+    "skill_tested": "Series vs parallel resistor networks",
+    "evaluation_criteria": "Series: R_eq = 10 + 10 = 20 Ω. Parallel: 1/R_eq = 1/10 + 1/10 = 2/10 -> R_eq = 5 Ω. Parallel provides multiple simultaneous current paths, letting total current double for the same voltage (I = V/R)."
+  },
+  {
+    "id": "NOVA-615",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Compare symmetric encryption (e.g., AES) vs asymmetric public-key encryption (e.g., RSA/ECC), and explain why TLS uses BOTH together in a hybrid handshake.",
+    "skill_tested": "Hybrid cryptography architecture",
+    "evaluation_criteria": "Symmetric (1 shared key): orders of magnitude faster for bulk data, but struggles to share the secret key securely over an untrusted network. Asymmetric (public/private key pair): solves key exchange & signatures over untrusted channels, but is slow/computationally heavy. TLS uses asymmetric crypto to authenticate & agree on a fresh symmetric session key, then AES/ChaCha20 for fast bulk encryption."
+  },
+  {
+    "id": "NOVA-616",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Why does sound NOT travel through a hard vacuum (like outer space), whereas light and radio waves cross billions of light-years of vacuum effortlessly?",
+    "skill_tested": "Mechanical longitudinal waves vs electromagnetic waves",
+    "evaluation_criteria": "Sound is a mechanical pressure wave requiring colliding matter particles (molecules) in a medium (gas/liquid/solid). Light/radio are self-propagating oscillating electric and magnetic fields (EM waves) requiring no material medium."
+  },
+  {
+    "id": "NOVA-617",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Explain the difference between accuracy, precision, and recall in binary classification—or wait, in scientific measurement, contrast ACCURACY vs PRECISION (bias vs variance), and give a sensor example showing high precision with terrible accuracy.",
+    "skill_tested": "Measurement accuracy vs precision",
+    "evaluation_criteria": "Accuracy = closeness to the true value (low systematic bias). Precision = repeatability/tight clustering among repeated readings (low random variance). Example: a digital scale systematically miscalibrated by +5 kg reads 75.01, 75.00, 75.01 kg on a 70 kg mass—very high precision (0.01 kg spread), poor accuracy (+5 kg bias)."
+  },
+  {
+    "id": "NOVA-618",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "In chemistry/materials, diamond and graphite are BOTH made 100% of pure carbon atoms. Why is diamond the hardest natural mineral and an electrical insulator, while graphite is soft enough to write with on paper and conducts electricity?",
+    "skill_tested": "Allotrope crystal bonding & delocalized electrons",
+    "evaluation_criteria": "Diamond: each C forms 4 rigid tetrahedral sp³ covalent bonds in a 3D lattice -> extreme hardness and no free electrons (insulator). Graphite: each C forms 3 planar sp² covalent bonds in 2D hexagonal sheets with weak van der Waals forces between layers (sheets slide off easily -> soft) and 1 delocalized π electron per carbon (conducts electricity)."
+  },
+  {
+    "id": "NOVA-619",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Explain how a CPU/OS 'virtual memory' page table lets two separate processes BOTH use address `0x400000` simultaneously without overwriting each other's data.",
+    "skill_tested": "Virtual-to-physical address translation",
+    "evaluation_criteria": "The OS + hardware MMU (Memory Management Unit) maintain separate per-process page tables mapping identical virtual addresses (`0x400000`) to completely distinct physical RAM frames (hardware memory isolation)."
+  },
+  {
+    "id": "NOVA-620",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Why do high-voltage long-distance electrical transmission lines operate at 100,000+ volts (stepping down near homes) instead of transmitting directly at 120 V or 240 V?",
+    "skill_tested": "I²R Joule heating transmission loss math",
+    "evaluation_criteria": "Power transmitted P = V·I. Raising voltage V by 1,000× cuts current I by 1,000× for the same power! Since resistive line heat loss scales as P_loss = I²·R, cutting current 1,000× reduces wasted line heat by 1,000² = 1,000,000×!"
+  },
+  {
+    "id": "NOVA-621",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "In biology/ecology, explain why food chains rarely support more than 4 or 5 trophic levels (e.g., grass -> grasshopper -> frog -> snake -> hawk -> rarely higher apex predator).",
+    "skill_tested": "Ecological 10% trophic energy transfer pyramid",
+    "evaluation_criteria": "Only ~10% of energy at each trophic level converts into biomass for the next level (~90% lost as metabolic heat, movement, respiration, and waste). After 4–5 steps, only ~0.01% of primary solar/plant energy remains—insufficient to sustain viable top-level populations."
+  },
+  {
+    "id": "NOVA-622",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Why is a SHA-256 cryptographic hash ideal for storing user passwords ONLY when combined with a unique per-user random SALT and a slow work-factor KDF (like Argon2id/bcrypt), rather than bare fast `SHA256(password)`?",
+    "skill_tested": "Password hashing security (salts & slow KDFs)",
+    "evaluation_criteria": "Bare fast SHA-256 is vulnerable to: (1) Precomputed rainbow tables & identical-password correlation across users; (2) Brute-force GPU cracking at billions of hashes/sec. Unique per-user salts defeat rainbow tables/duplicate correlation, and memory-hard slow KDFs (Argon2id/bcrypt) throttle attacker GPU guesses."
+  },
+  {
+    "id": "NOVA-623",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Explain why an airplane wing generates lift using BOTH pressure difference (Bernoulli/streamline curvature) AND Newton's Third Law (downward deflection of air).",
+    "skill_tested": "Dual consistent aerodynamics of lift",
+    "evaluation_criteria": "They are two complementary views of the same physics: cambered/angled wing accelerates & curves airflow above the wing creating lower pressure above and higher pressure below, which simultaneously imparts a net downward momentum change (downwash) to the air—by Newton's 3rd law, pushing air down pushes the wing up."
+  },
+  {
+    "id": "NOVA-624",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "In statistics, explain the difference between a 95% confidence interval for a population mean and a claim that '95% of individual people in the population fall inside that interval.'",
+    "skill_tested": "Standard error of mean vs population dispersion",
+    "evaluation_criteria": "A 95% CI estimates uncertainty around the POPULATION MEAN (95% of similarly constructed sample intervals capture the true mean μ, width shrinks as 1/√n), NOT the spread of individuals (which stays wide regardless of n)."
+  },
+  {
+    "id": "NOVA-625",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "MEDIUM",
+    "question": "Why do database B-tree indexes speed up range queries (`WHERE age BETWEEN 25 AND 35`) and prefix `LIKE 'ali%'`, whereas a pure hash index does NOT?",
+    "skill_tested": "B-tree ordered traversal vs hash unordered buckets",
+    "evaluation_criteria": "B-tree stores keys in sorted order across balanced tree leaves, enabling O(log N + k) range scans; hash indexes scatter keys pseudo-randomly across buckets, supporting only exact equality `=` lookups."
+  },
+  {
+    "id": "NOVA-626",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Explain the photoelectric effect: why does shining a blindingly intense RED beam onto a metal plate with work function 2.3 eV eject ZERO electrons, while even a faint VIOLET beam ejects electrons immediately?",
+    "skill_tested": "Quantum photon energy E=hf vs classical intensity",
+    "evaluation_criteria": "Light delivers energy in discrete photons of energy E = h·f. Red photons (~1.8–2.0 eV) fall below the 2.3 eV work function regardless of beam intensity (more photons still lack enough energy individually); violet photons (~3.0 eV > 2.3 eV) immediately knock electrons free one-to-one."
+  },
+  {
+    "id": "NOVA-627",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "In floating-point computing (IEEE-754 binary64), why does `0.1 + 0.2 == 0.3` evaluate to `False` in Python/JavaScript (`0.30000000000000004`), and how should financial software avoid rounding bugs with money?",
+    "skill_tested": "IEEE-754 binary representation & decimal money fix",
+    "evaluation_criteria": "0.1 (1/10) and 0.2 (1/5) have non-terminating repeating binary fractions (`0.000110011..._2`), so rounding to 53 mantissa bits introduces tiny representation error that adds past 0.3. Fix for money: store exact integer minor units (cents) or use arbitrary/fixed base-10 `Decimal` types."
+  },
+  {
+    "id": "NOVA-628",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Compare `O(n log n)` comparison sorting (like MergeSort) against `O(n)` Radix/Counting sort: why does `O(n)` Radix sort NOT violate the well-known Ω(n log n) lower bound theorem for sorting?",
+    "skill_tested": "Comparison vs non-comparison sorting lower bound",
+    "evaluation_criteria": "The Ω(n log n) lower bound applies strictly to COMPARISON-based sorting (decision tree model with binary <= comparisons needs log2(n!) = Ω(n log n) comparisons). Counting/Radix sort inspects key bits/digits/buckets directly rather than pairwise comparisons, trading key-range/digit-length k (`O(k·n)` or `O(n+U)`) assumptions."
+  },
+  {
+    "id": "NOVA-629",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Explain why CRISPR-Cas9 gene editing is fundamentally programmable compared to earlier protein-engineered nucleases (ZFNs/TALENs), AND name one major biological safety/technical challenge before clinical gene therapy.",
+    "skill_tested": "CRISPR RNA-guided programmability & off-target risk",
+    "evaluation_criteria": "ZFNs/TALENs require re-engineering complex DNA-binding protein domains for every new target; Cas9 uses one constant enzyme guided simply by swapping a short ~20-nt synthetic guide RNA (gRNA) base-pairing with target DNA. Challenges: off-target cuts at near-matching sequences, delivery/immune response to Cas9, or mosaicism/unintended large deletions."
+  },
+  {
+    "id": "NOVA-630",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "A rocket burns fuel to push exhaust backward at speed v_e. Why does a rocket STILL accelerate in the hard vacuum of deep space (where there is 'nothing to push against'), and why can a rocket eventually travel FASTER than its own exhaust speed v_e?",
+    "skill_tested": "Rocket propulsion & Tsiolkovsky conservation of momentum",
+    "evaluation_criteria": "1) Conservation of momentum (Newton's 3rd Law): rocket pushes internal exhaust mass backward, so exhaust pushes the rocket forward—pushing against its own propellant, not external air! 2) Tsiolkovsky equation Δv = v_e · ln(m_0 / m_f): once mass ratio m_0/m_f > e (≈2.718), ln(m_0/m_f) > 1, so rocket velocity exceeds v_e (because remaining rocket mass gets lighter and lighter in its own moving frame!)."
+  },
+  {
+    "id": "NOVA-631",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Explain how a standard PID controller uses Proportional (P), Integral (I), and Derivative (D) terms to hold a drone at target altitude—specifically, what problem does P-only suffer from (steady-state error), how does I fix it, and how does D prevent overshoot?",
+    "skill_tested": "Control theory PID roles",
+    "evaluation_criteria": "P acts on current error (u = Kp·e) -> against constant gravity/wind disturbance, P=0 at target error=0 gives zero thrust, leaving permanent steady-state droop! I accumulates past error (∫e dt) -> builds persistent baseline thrust to eliminate steady-state offset. D reacts to error rate-of-change (de/dt) -> applies damping braking before crossing target to tame overshoot/oscillation."
+  },
+  {
+    "id": "NOVA-632",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "In chemistry/biochemistry, enzymes speed up reactions by factors of 10^6 to 10^12, yet they do NOT alter the final equilibrium ratio of products to reactants (ΔG°). Explain this apparent paradox using activation energy vs free energy change.",
+    "skill_tested": "Catalyst kinetics vs thermodynamic equilibrium",
+    "evaluation_criteria": "Enzymes lower the transition-state activation energy barrier (ΔG‡) equally for BOTH forward and reverse reactions—accelerating forward & reverse rates equally so equilibrium is reached vastly faster, while leaving initial/final thermodynamic states (ΔG° and Keq) unchanged."
+  },
+  {
+    "id": "NOVA-633",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Contrast vertical scaling (scale-up) vs horizontal scaling (scale-out) in distributed backend architectures, and identify the exact distributed-state problem that makes scaling stateless API servers horizontally trivial while scaling primary SQL databases horizontally hard.",
+    "skill_tested": "Horizontal vs vertical scaling & shared mutable state",
+    "evaluation_criteria": "Vertical: bigger single machine (simple, zero code change, hits hardware ceiling & single point of failure). Horizontal: more machines behind load balancer (near-linear scale & resilience). Stateless API servers share no local mutable state so any instance handles any request; primary SQL databases hold shared mutable ACID state requiring distributed consensus/sharding/cross-node transactions."
+  },
+  {
+    "id": "NOVA-634",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "In optics & digital photography, why does stepping a camera lens from f/2.0 to f/8.0 (a smaller aperture opening) make the background MUCH sharper (deeper depth of field), AND also require 16× longer exposure time (or 16× higher ISO) for the same brightness?",
+    "skill_tested": "Aperture f-stop geometry: area (1/N²) vs circle of confusion",
+    "evaluation_criteria": "Aperture diameter d = f/N shrinks by 4× (from f/2 to f/8). (1) Light-gathering area ∝ d² shrinks by 4² = 16× (4 full stops), requiring 16× exposure! (2) Narrower light cone creates smaller circles of confusion for out-of-focus planes, extending sharp depth of field."
+  },
+  {
+    "id": "NOVA-635",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Explain how CRISPR/antibiotics/vaccine examples aside—actually in computer architecture: What is 'branch prediction' in modern pipelined CPUs, why does a branch misprediction waste ~15–20 cycles, and why did speculative execution create the Spectre security vulnerability?",
+    "skill_tested": "CPU pipelining, branch misprediction & Spectre",
+    "evaluation_criteria": "Deep CPU pipelines fetch/execute instructions ahead before knowing a conditional `if` outcome by predicting the branch path. On misprediction, speculative work must be flushed/discarded (~15–20 cycles lost). Spectre exploits the fact that flushed speculative instructions still leave persistent side effects in the CPU L1/L2 cache (measurable via timing side channels) even after architectural rollback."
+  },
+  {
+    "id": "NOVA-636",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Contrast two fundamental paradigms in machine learning / statistics: why can a high-variance deep neural network achieve 99.9% training accuracy on noisy data yet generalize WORSE than a simpler regularized model (bias-variance trade-off), AND what surprising phenomenon ('double descent') occurs in modern hugely overparameterized networks?",
+    "skill_tested": "Classical bias-variance U-curve & modern double descent",
+    "evaluation_criteria": "Classical regime: overfit model memorizes training noise (low bias, huge variance -> high test error). Double descent: past the interpolation threshold (parameters ≈ samples where test error spikes), vastly overparameterized models trained with SGD/implicit regularization find smoother minimum-norm interpolators, causing test error to drop again!"
+  },
+  {
+    "id": "NOVA-637",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "In general relativity & GPS engineering: GPS satellites orbit ~20,200 km up moving at ~3.9 km/s. Two relativistic clock corrections run in OPPOSITE directions—state the direction of BOTH Special Relativity (velocity) and General Relativity (gravity) relative to Earth-surface clocks, and explain why ignoring them ruins GPS navigation within a single day.",
+    "skill_tested": "GPS Special vs General Relativistic time dilation",
+    "evaluation_criteria": "SR (high orbital speed 3.9 km/s): moving clocks tick SLOWER (~−7 microseconds/day). GR (weaker gravity at 20,200 km altitude): higher-potential clocks tick FASTER (~+45 microseconds/day). Net = +38 μs/day! At speed of light c ≈ 300 m/μs, 38 μs/day × 300 m/μs ≈ 11 km/day positioning drift!!"
+  },
+  {
+    "id": "NOVA-638",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Explain how Garbage Collection (mark-and-sweep / generational GC) differs from deterministic Reference Counting in memory management—specifically: what memory leak bug breaks naive Reference Counting (cyclic references), and what runtime trade-off GC pays instead (stop-the-world pauses / memory overhead)?",
+    "skill_tested": "Tracing GC vs Reference Counting trade-offs",
+    "evaluation_criteria": "Naive ref-counting frees immediately when count==0 (deterministic latency), BUT fails to reclaim reference cycles (A->B and B->A both keep count>=1 forever -> memory leak!). Tracing GC handles cycles cleanly via reachability from roots, at the cost of periodic GC pause latency (stop-the-world / concurrent barriers) and higher heap headroom overhead."
+  },
+  {
+    "id": "NOVA-639",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "In electrochemistry and energy storage, explain why lithium-ion batteries suffer irreversible capacity fade if routinely fast-charged at sub-freezing (<0°C) temperatures (name the physical plating mechanism and safety hazard).",
+    "skill_tested": "Cold lithium plating & dendrite thermal runaway hazard",
+    "evaluation_criteria": "At <0°C, lithium-ion diffusion into graphite anode layers becomes sluggish -> incoming Li+ ions accumulate at the anode surface and deposit as metallic LITHIUM PLATING instead of intercalating cleanly. That permanently traps active lithium (capacity fade) and grows metallic dendrites that can pierce the separator -> internal short circuit & thermal runaway fire!"
+  },
+  {
+    "id": "NOVA-640",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "HARD",
+    "question": "Explain why modern HTTPS/TLS uses Perfect Forward Secrecy (ephemeral ECDHE key exchange) rather than encrypting the session key directly with the server's static long-term RSA public key.",
+    "skill_tested": "Forward secrecy (ECDHE) vs static RSA compromise",
+    "evaluation_criteria": "With static RSA encryption, anyone recording encrypted traffic today can store it and—if they steal or compromise the server's private key years later—decrypt ALL past recorded sessions! Ephemeral ECDHE generates fresh per-session temporary keys never stored long-term; compromising the server's identity key later only enables future impersonation, leaving past traffic undecryptable."
+  },
+  {
+    "id": "NOVA-641",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "In biology/physiology, explain the Bohr Effect: why does actively exercising muscle tissue (higher CO2, lower pH, higher temperature) automatically cause hemoglobin to unload MORE oxygen right where it is needed, while lungs (low CO2, higher pH) favor oxygen binding?",
+    "skill_tested": "Allosteric hemoglobin Bohr effect",
+    "evaluation_criteria": "Active muscles generate CO2 + lactic acid (lowering pH) + heat -> H+ and CO2 bind allosterically to hemoglobin, stabilizing the low-affinity T (tense) state and shifting the O2 dissociation curve RIGHTWARD -> hemoglobin releases more O2 to active tissues; in lungs, CO2 is exhaled (higher pH), shifting back to high-affinity R state for loading."
+  },
+  {
+    "id": "NOVA-642",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "In distributed databases (e.g., Paxos/Raft vs Dynamo-style eventual consistency), explain what a 'quorum read/write' rule `R + W > N` guarantees, and give a concrete failure example if you set `N = 3, W = 2, R = 1`.",
+    "skill_tested": "Dynamo quorum intersection math (R + W > N)",
+    "evaluation_criteria": "`R + W > N` guarantees via pigeonhole principle that any read set of size R overlaps with the latest write set of size W in at least 1 node (seeing the newest version). With N=3, W=2, R=1: R+W = 3 (NOT > 3!) -> a write lands on {Node1, Node2} while a single-node read hits Node3, returning STALE outdated data!"
+  },
+  {
+    "id": "NOVA-643",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Why can an electric induction motor (or AC grid transformer) waste current and overheat utility wires if a factory has a terrible 'power factor' (say cos φ = 0.5), even though average TRUE power consumed (watts) appears modest?",
+    "skill_tested": "Reactive power (VAR) vs real power (W) I²R losses",
+    "evaluation_criteria": "Apparent current I = P / (V · cos φ). At power factor 0.5, carrying the same real watts P requires TWICE the RMS current (reactively sloshing back and forth between source and motor inductors every half-cycle)! Because line/transformer copper heating scales as I²R, 2× current causes 4× I²R heat losses without doing extra real mechanical work."
+  },
+  {
+    "id": "NOVA-644",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "In fluid dynamics / plumbing, explain 'water hammer' (hydraulic shock) when a fast solenoid valve snaps shut on a long copper pipe carrying fast-moving water, AND explain how an air chamber / arrestor prevents pipe bursts.",
+    "skill_tested": "Water hammer impulse & compressible air-cushioning",
+    "evaluation_criteria": "Water is nearly incompressible with substantial momentum m·v; snapping a valve shut stops the column over tiny Δt -> huge impulse force F = Δp/Δt creates a high-pressure acoustic shockwave bouncing along rigid copper pipes. An air arrestor traps compressible gas that expands/compresses smoothly, extending stopping time Δt and absorbing kinetic energy safely."
+  },
+  {
+    "id": "NOVA-645",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Contrast RNA interference (siRNA/miRNA) vs CRISPR-Cas9 gene knockout in terms of: (1) molecule targeted (DNA vs mRNA), (2) permanence/heritability of the edit, and (3) reversibility.",
+    "skill_tested": "siRNA/RNAi post-transcriptional silencing vs CRISPR DNA edit",
+    "evaluation_criteria": "RNAi: targets mRNA transcripts post-transcriptionally -> temporary knockdown (reversible once siRNA degrades, zero permanent DNA change / not heritable). CRISPR-Cas9 knockout: cuts genomic DNA directly -> permanent, heritable genetic mutation across cell divisions (irreversible in edited cells)."
+  },
+  {
+    "id": "NOVA-646",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "In numerical computing, explain 'catastrophic cancellation': why computing `sqrt(x + 1) - sqrt(x)` directly in float64 for `x = 1e16` produces `0.0` (100% relative error!) instead of `~5e-9`, and rewrite the expression algebraically to preserve full accuracy.",
+    "skill_tested": "Numerical stability & conjugate rationalization",
+    "evaluation_criteria": "At x = 1e16, `x + 1 == x` in float64 (53-bit mantissa ~15–17 decimal digits, ULP at 1e16 is 2!), or subtracting nearly equal floats wipes out significant digits! Rationalize by multiplying by conjugate: `(sqrt(x+1) - sqrt(x)) * (sqrt(x+1) + sqrt(x)) / (sqrt(x+1) + sqrt(x)) = 1 / (sqrt(x + 1) + sqrt(x))` -> evaluates cleanly to ~5e-9!"
+  },
+  {
+    "id": "NOVA-647",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "In evolutionary genetics, explain why a harmful recessive genetic disease allele (requiring two copies `aa` to manifest) can persist at high frequency in a human population for thousands of years (give the classic Sickle-Cell / malaria heterozygote advantage mechanism).",
+    "skill_tested": "Balancing selection / heterozygote advantage",
+    "evaluation_criteria": "Heterozygote advantage (balancing selection): `AA` is vulnerable to severe malaria; `aa` suffers sickle-cell disease; `Aa` carriers suffer minimal anemia while gaining strong resistance against severe malaria -> highest fitness in malaria zones preserves `a` allele at stable equilibrium."
+  },
+  {
+    "id": "NOVA-648",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Why do superconducting magnets (like those in MRI machines or the LHC) require cryogenic liquid helium cooling (~4 K) AND what happens during a sudden 'quench' if a tiny spot of wire warms above its critical temperature?",
+    "skill_tested": "Superconductor critical temperature & thermal quench runaway",
+    "evaluation_criteria": "Above critical temperature Tc (or critical current/field), superconductivity collapses into normal electrical resistance R > 0 -> massive stored magnetic current I immediately produces intense I²R Joule heating -> warms adjacent wire past Tc -> chain-reaction quench boils off liquid helium explosively (requiring emergency vent pipes!)."
+  },
+  {
+    "id": "NOVA-649",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "In acoustics/signal processing (Nyquist-Shannon sampling theorem), CD audio uses a 44.1 kHz sampling rate to cover human hearing up to 20 kHz. Why MUST the sample rate exceed 2× the highest frequency, and what audible artifact ('aliasing') occurs if you sample a 30 kHz ultrasonic tone at 44.1 kHz without an anti-aliasing filter?",
+    "skill_tested": "Nyquist sampling theorem & exact folding frequency",
+    "evaluation_criteria": "Nyquist requires f_s > 2·f_max (to distinguish cycles without ambiguity, >40 kHz for 20 kHz audio). Without an anti-aliasing low-pass filter, a 30 kHz tone sampled at 44.1 kHz folds back around Nyquist (22.05 kHz) to `|44.1 − 30| = 14.1 kHz`—producing a fake audible 14.1 kHz whistle/tone inside the music!"
+  },
+  {
+    "id": "NOVA-650",
+    "category_number": 13,
+    "category": "SCIENCE AND TECHNICAL UNDERSTANDING",
+    "difficulty": "EXPERT",
+    "question": "Compare two database concurrency isolation levels: READ COMMITTED vs SERIALIZABLE, by constructing a concrete 'write skew' anomaly (e.g., two doctors on-call check `on_call_count >= 2` and both sign off) that passes Snapshot Isolation / Read Committed yet is prevented by true Serializable isolation.",
+    "skill_tested": "Write-skew anomaly & Serializable vs Snapshot/RC",
+    "evaluation_criteria": "Setup: invariant requires >=1 doctor on call; Alice and Bob are both on call (count=2). Under Read Committed or Snapshot Isolation, both transactions start concurrently, read count=2 (>=2 OK), and update DIFFERENT rows (`Alice.on_call=false` and `Bob.on_call=false`)—disjoint write sets mean neither conflicts under snapshot! Both commit leaving 0 doctors on call! True Serializable detects the read-set/write-set dependency (SSI/2PL) and aborts one."
+  }
+]
