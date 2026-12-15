@@ -1,0 +1,6 @@
+{
+  "name": "NOVA AI — Independent Computational Intelligence",
+  "description": "An independent non-neural computational intelligence engine with symbolic reasoning, structured knowledge memory, multi-source research, deterministic code synthesis, and an OpenAI-compatible API (nova-1).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
